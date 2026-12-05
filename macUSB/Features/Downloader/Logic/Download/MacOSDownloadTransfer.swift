@@ -35,7 +35,12 @@ extension MontereyDownloadFlowModel {
             let bytesDownloaded = try await downloadItemWithRetry(
                 item,
                 destinationURL: itemDestinationURL,
-                maxAttempts: 3
+                maxAttempts: 3,
+                progressBaseline: { startBytes in
+                    // Keep the reconnect wait and the resumed offset out of the speed samples.
+                    lastSampleDate = Date()
+                    lastSampleBytes = startBytes
+                }
             ) { [weak self] receivedBytes, expectedBytes in
                 guard let self else { return }
                 let fileExpected = max(expectedBytes, item.expectedSizeBytes, 1)
@@ -75,17 +80,31 @@ extension MontereyDownloadFlowModel {
     func downloadItem(
         _ item: DownloadManifestItem,
         to destinationURL: URL,
+        resumeData: Data?,
+        progressBaseline: @escaping @MainActor (_ startBytes: Int64) -> Void,
         progress: @escaping @MainActor (_ receivedBytes: Int64, _ expectedBytes: Int64) -> Void
     ) async throws -> Int64 {
+        try Task.checkCancellation()
+        let workflow = loggingWorkflow
         let delegate = FileDownloadTaskDelegate(
             expectedBytesFallback: item.expectedSizeBytes,
             destinationURL: destinationURL,
-            fileName: item.name
-        ) { received, expected in
-            Task { @MainActor in
-                progress(received, expected)
+            fileName: item.name,
+            progressHandler: { received, expected in
+                Task { @MainActor in
+                    progress(received, expected)
+                }
+            },
+            resumeHandler: { offset, expected in
+                Task { @MainActor in
+                    progressBaseline(offset)
+                    AppLogging.info(
+                        "Download of \(item.name) resumed at offset \(offset) of \(expected) bytes.",
+                        stage: .downloader, workflow: workflow
+                    )
+                }
             }
-        }
+        )
 
         let configuration = URLSessionConfiguration.ephemeral
         configuration.timeoutIntervalForRequest = 60
@@ -93,27 +112,34 @@ extension MontereyDownloadFlowModel {
         let session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil)
         activeDownloadSession = session
         activeDownloadTaskDelegate = delegate
+        defer {
+            // A replaced workflow may already own the active references.
+            if activeDownloadSession === session {
+                activeDownloadTask = nil
+                activeDownloadSession = nil
+                activeDownloadTaskDelegate = nil
+            }
+            session.invalidateAndCancel()
+        }
 
-        var request = URLRequest(url: item.url)
-        request.timeoutInterval = 60
-        request.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData
-
-        let task = session.downloadTask(with: request)
+        let task: URLSessionDownloadTask
+        if let resumeData {
+            task = session.downloadTask(withResumeData: resumeData)
+        } else {
+            var request = URLRequest(url: item.url)
+            request.timeoutInterval = 60
+            request.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData
+            task = session.downloadTask(with: request)
+        }
         activeDownloadTask = task
 
         let fileSize: Int64 = try await withTaskCancellationHandler(operation: {
             try await delegate.run(task: task)
-        }, onCancel: { [weak self] in
-            Task { @MainActor [weak self] in
-                self?.activeDownloadTask?.cancel()
-                self?.activeDownloadSession?.invalidateAndCancel()
-            }
+        }, onCancel: {
+            // Cancel this attempt's own transfer, never one started by a newer workflow.
+            task.cancel()
+            session.invalidateAndCancel()
         })
-
-        activeDownloadTask = nil
-        activeDownloadSession?.invalidateAndCancel()
-        activeDownloadSession = nil
-        activeDownloadTaskDelegate = nil
 
         return max(0, fileSize)
     }
@@ -124,18 +150,21 @@ final class FileDownloadTaskDelegate: NSObject, URLSessionDownloadDelegate {
     private let destinationURL: URL
     private let fileName: String
     private let progressHandler: (_ receivedBytes: Int64, _ expectedBytes: Int64) -> Void
+    private let resumeHandler: (_ offset: Int64, _ expectedBytes: Int64) -> Void
     private var continuation: CheckedContinuation<Int64, Error>?
 
     init(
         expectedBytesFallback: Int64,
         destinationURL: URL,
         fileName: String,
-        progressHandler: @escaping (_ receivedBytes: Int64, _ expectedBytes: Int64) -> Void
+        progressHandler: @escaping (_ receivedBytes: Int64, _ expectedBytes: Int64) -> Void,
+        resumeHandler: @escaping (_ offset: Int64, _ expectedBytes: Int64) -> Void
     ) {
         self.expectedBytesFallback = expectedBytesFallback
         self.destinationURL = destinationURL
         self.fileName = fileName
         self.progressHandler = progressHandler
+        self.resumeHandler = resumeHandler
     }
 
     func run(task: URLSessionDownloadTask) async throws -> Int64 {
@@ -154,6 +183,16 @@ final class FileDownloadTaskDelegate: NSObject, URLSessionDownloadDelegate {
     ) {
         let expected = totalBytesExpectedToWrite > 0 ? totalBytesExpectedToWrite : expectedBytesFallback
         progressHandler(max(0, totalBytesWritten), max(1, expected))
+    }
+
+    func urlSession(
+        _ session: URLSession,
+        downloadTask: URLSessionDownloadTask,
+        didResumeAtOffset fileOffset: Int64,
+        expectedTotalBytes: Int64
+    ) {
+        let expected = expectedTotalBytes > 0 ? expectedTotalBytes : expectedBytesFallback
+        resumeHandler(max(0, fileOffset), max(1, expected))
     }
 
     func urlSession(
