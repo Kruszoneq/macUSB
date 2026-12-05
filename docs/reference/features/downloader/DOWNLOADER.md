@@ -159,7 +159,9 @@ Both modes share the same staged UI and runtime skeleton:
 2. Sequential file download
   - one file at a time,
   - progress %, speed sampling, transferred bytes text,
-  - staged under `macUSB_temp/downloads/<session_id>/payload`.
+  - staged under `macUSB_temp/downloads/<session_id>/payload`,
+  - a transfer that fails with a `URLError` carrying `downloadTaskResumeData` continues on the next attempt (after a reconnect wait or a backoff retry) through `downloadTask(withResumeData:)` from the transferred offset,
+  - errors without resume data (such as an HTTP status or file write failure) restart the file from the beginning; speed sampling restarts after a reconnect or resume; verification is unchanged.
 3. File verification
   - size validation for each file,
   - IntegrityData/chunklist verification when available,
@@ -358,6 +360,7 @@ Downloader logs should include:
 - verification step outputs (expected vs actual),
 - helper assembly progress and movement logs,
 - disk-space preflight results for every checked volume, including required and available capacity as exact bytes and decimal GB,
+- transfer reconnects and retries, stating whether resume data was used (with its byte size) or the file restarted from the beginning, and the resumed offset reported by the session (`resumed at offset N of M bytes`),
 - disk-image creation start and terminal result, including technical error details when creation fails,
 - cleanup result and final destination status.
 

@@ -5,17 +5,31 @@ extension MontereyDownloadFlowModel {
         _ item: DownloadManifestItem,
         destinationURL: URL,
         maxAttempts: Int,
+        progressBaseline: @escaping @MainActor (_ startBytes: Int64) -> Void,
         progress: @escaping @MainActor (_ receivedBytes: Int64, _ expectedBytes: Int64) -> Void
     ) async throws -> Int64 {
         let attempts = max(1, maxAttempts)
         var lastError: Error?
+        var resumeData: Data?
 
         for attempt in 1...attempts {
+            progressBaseline(0)
             do {
-                return try await downloadItem(item, to: destinationURL, progress: progress)
+                return try await downloadItem(
+                    item,
+                    to: destinationURL,
+                    resumeData: resumeData,
+                    progressBaseline: progressBaseline,
+                    progress: progress
+                )
             } catch is CancellationError {
                 throw CancellationError()
             } catch {
+                // Stopping the workflow cancels the transfer, which surfaces as URLError.cancelled.
+                try Task.checkCancellation()
+                // Errors without resume data, such as HTTP or file failures, restart the file.
+                resumeData = (error as? URLError)?.downloadTaskResumeData
+
                 if isOfflineDownloadError(error) {
                     AppLogging.error(
                         "Internet connection lost while downloading \(item.name). Waiting up to 60 seconds for reconnection.",
@@ -29,7 +43,7 @@ extension MontereyDownloadFlowModel {
                             item.name
                         )
                         AppLogging.info(
-                            "Internet connection restored. Resuming download of \(item.name).",
+                            "Internet connection restored. Continuing download of \(item.name) \(retryStartDescription(resumeData)).",
                             stage: .downloader, workflow: loggingWorkflow
                         )
                         continue
@@ -42,7 +56,7 @@ extension MontereyDownloadFlowModel {
                 if attempt < attempts {
                     let delayNanoseconds = UInt64(500_000_000 * attempt * attempt)
                     AppLogging.info(
-                        "Retrying file download \(item.name): attempt \(attempt + 1)/\(attempts), delay \(delayNanoseconds / 1_000_000) ms.",
+                        "Retrying file download \(item.name) \(retryStartDescription(resumeData)): attempt \(attempt + 1)/\(attempts), delay \(delayNanoseconds / 1_000_000) ms.",
                         stage: .downloader, workflow: loggingWorkflow
                     )
                     try await Task.sleep(nanoseconds: delayNanoseconds)
@@ -52,6 +66,11 @@ extension MontereyDownloadFlowModel {
         }
 
         throw lastError ?? DownloadFailureReason.downloadFailed(String(localized: "downloader.transfer.error.unknown", table: "Downloader"))
+    }
+
+    private func retryStartDescription(_ resumeData: Data?) -> String {
+        guard let resumeData else { return "from the beginning" }
+        return "with resume data (\(resumeData.count) bytes)"
     }
 
     func isOfflineDownloadError(_ error: Error) -> Bool {
