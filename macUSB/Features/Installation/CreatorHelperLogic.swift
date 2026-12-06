@@ -242,6 +242,14 @@ extension UniversalInstallationView {
                                     if shouldPromptLinuxForceUnmountAlert(for: result) {
                                         showLinuxForceUnmountAlert(
                                             onForce: {
+                                                // The alert can stay open while the target is unplugged and another
+                                                // disk takes its BSD name, so verify it before forcing the unmount.
+                                                if let reason = confirmedTargetBlockReason() {
+                                                    logError("Forced target unmount blocked: target=\(workflowRequest.targetBSDName), reason=\(reason).", category: "LinuxInstallFlow")
+                                                    workflowResultDetailMessage = String(localized: "creator.disconnected.title", table: "Creator")
+                                                    performLinuxUnmountDeclinedCleanupAndCancel()
+                                                    return
+                                                }
                                                 workflowResultDetailMessage = nil
                                                 workflowResultErrorPresentation = nil
                                                 let forcedRequest = makeLinuxForceUnmountRequest(from: workflowRequest)
@@ -269,6 +277,14 @@ extension UniversalInstallationView {
                                     if shouldPromptWindowsForceUnmountAlert(for: result) {
                                         showWindowsForceUnmountAlert(
                                             onForce: {
+                                                // The alert can stay open while the target is unplugged and another
+                                                // disk takes its BSD name, so verify it before forcing the unmount.
+                                                if let reason = confirmedTargetBlockReason() {
+                                                    logError("Forced target unmount blocked: target=\(workflowRequest.targetBSDName), reason=\(reason).", category: "WindowsInstallFlow")
+                                                    workflowResultDetailMessage = String(localized: "creator.disconnected.title", table: "Creator")
+                                                    performWindowsUnmountDeclinedCleanupAndCancel()
+                                                    return
+                                                }
                                                 workflowResultDetailMessage = nil
                                                 workflowResultErrorPresentation = nil
                                                 let forcedRequest = makeWindowsForceUnmountRequest(from: workflowRequest)
