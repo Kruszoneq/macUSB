@@ -84,7 +84,7 @@ extension UniversalInstallationView {
 
     /// Compares the physical parent with the registry identity verified at the
     /// analysis handoff. Replugging the same disk also changes this identity.
-    private func confirmedTargetBlockReason() -> String? {
+    func confirmedTargetBlockReason() -> String? {
         if isUSBDisconnectedLock || isUSBDisconnectAlertPending {
             return "disconnect detected"
         }
