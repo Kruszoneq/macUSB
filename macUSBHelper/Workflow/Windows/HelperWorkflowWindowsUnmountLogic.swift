@@ -76,6 +76,8 @@ extension HelperWorkflowExecutor {
             }
         }
 
+        try throwIfCancelled()
+        markWindowsFormatting()
         try runWindowsFormatCommand(stage: stage, wholeDisk: wholeDisk)
         let target = try waitForWindowsTargetVolume(stage: stage, wholeDisk: wholeDisk)
         windowsPreparedTargetPartitionBSDName = target.partitionBSDName
@@ -115,7 +117,7 @@ extension HelperWorkflowExecutor {
         var lastLine: String?
 
         do {
-            try process.run()
+            try launchChecked(process)
         } catch {
             stateQueue.sync {
                 activeProcess = nil

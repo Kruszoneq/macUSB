@@ -69,6 +69,7 @@ extension HelperWorkflowExecutor {
     }
 
     func detachWindowsMountedSourceIfNeeded() {
+        guard windowsMountedByHelper else { return }
         let explicitDevice = windowsMountedImageDevice?.trimmingCharacters(in: .whitespacesAndNewlines)
         let explicitMountPath = windowsActiveSourceMountPath?.trimmingCharacters(in: .whitespacesAndNewlines)
 
@@ -76,12 +77,18 @@ extension HelperWorkflowExecutor {
         if let explicitDevice, !explicitDevice.isEmpty {
             detachTargets.append(explicitDevice)
         }
-        if let explicitMountPath, !explicitMountPath.isEmpty {
+        if detachTargets.isEmpty, let explicitMountPath, !explicitMountPath.isEmpty {
             detachTargets.append(explicitMountPath)
         }
 
         let uniqueTargets = Array(Set(detachTargets))
         for target in uniqueTargets {
+            let bsd = (target as NSString).lastPathComponent
+            guard let windowsImageEntry,
+                  USBTargetIdentity.entry(bsd, whole: !bsd.dropFirst(4).contains("s")) == windowsImageEntry else {
+                cleanupSucceeded = false
+                continue
+            }
             let process = Process()
             process.executableURL = URL(fileURLWithPath: "/usr/bin/hdiutil")
             process.arguments = ["detach", target, "-force"]
@@ -91,6 +98,7 @@ extension HelperWorkflowExecutor {
             do {
                 try process.run()
                 process.waitUntilExit()
+                if process.terminationStatus != 0 { cleanupSucceeded = false }
                 emitProgress(
                     stageKey: "windows_cleanup_temp",
                     titleKey: HelperWorkflowLocalizationKeys.windowsCleanupTempTitle,
@@ -100,6 +108,7 @@ extension HelperWorkflowExecutor {
                     shouldAdvancePercent: false
                 )
             } catch {
+                cleanupSucceeded = false
                 emitProgress(
                     stageKey: "windows_cleanup_temp",
                     titleKey: HelperWorkflowLocalizationKeys.windowsCleanupTempTitle,

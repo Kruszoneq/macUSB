@@ -196,7 +196,7 @@ Contract invariants:
 - Windows media copy runs only the system-provided `/usr/bin/rsync` with explicit recursive/link/time preservation. The privileged helper does not execute user-managed Homebrew or MacPorts `rsync` binaries and does not request POSIX ownership metadata for the FAT32 target.
 - Windows WIM split decisions, solid-format classification, conversion commands, temporary-space estimates, progress, and validation limits are defined in [Windows WIM Splitting](../windows/WINDOWS_WIM_SPLITTING.md). The three conversion preflight/export-directory errors use shared `HelperWindowsWimErrorLocalizationKey` values in the existing `errorMessage` field; their presentation and best-effort cleanup are defined in [Windows WIM Failure and Cleanup](../usb/FINISH_AND_CLEANUP.md#windows-wim-failure-and-cleanup).
 - BIOS mode appends `windows_install_macusboot` after `windows_verify_media` and before cleanup. UEFI retains the existing stage graph.
-- The BIOS stage validates the pinned bundled artifact and the target MBR gap, installs StageTwo at LBA 1...5 before MBR boot code, synchronizes and reads back each write, then verifies the full protected range. It blocks Disk Arbitration auto-mounts, ignores cancellation while active, and performs exactly one final `mountDisk` attempt after releasing raw-device ownership.
+- The BIOS stage validates the pinned bundled artifact and the target MBR gap, installs StageTwo at LBA 1...5 before MBR boot code, synchronizes and reads back each write, then verifies the full protected range. It blocks Disk Arbitration auto-mounts, ignores cancellation while active, and with valid continuity performs one final `mountDisk` attempt after releasing raw-device ownership.
 - Full macUSBoot invariants and failure categories are defined in `docs/reference/features/windows/MACUSBOOT_INSTALLATION.md`.
 
 ### Downloader Assembly Flow
@@ -433,3 +433,5 @@ Do not duplicate process-policy details here; keep those in `docs/AGENTS.md`.
 - Skipping cross-feature verification after helper modifications.
 
 Use this document as the first checkpoint before any helper change and as a closure checklist after implementation.
+
+Mandatory target or owner loss overrides the manual Stop gate. macUSBoot checks the opened character device and the monitored session before subsequent reads, writes and synchronization. It closes the descriptor and releases Disk Arbitration without a remount after loss. No rollback is performed.

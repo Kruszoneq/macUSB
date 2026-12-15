@@ -190,11 +190,8 @@ extension HelperWorkflowExecutor {
     }
     func buildStages(using context: PreparedWorkflowContext) throws -> [WorkflowStage] {
         let wholeDisk = try extractWholeDiskName(from: request.targetBSDName)
-        let formatTargetWholeDisk = resolvePartitionTargetWholeDisk(
-            fromRequestedBSDName: request.targetBSDName,
-            targetVolumePath: request.targetVolumePath,
-            fallbackWholeDisk: wholeDisk
-        )
+        try requireTarget(wholeDisk == monitor.target.disk)
+        let formatTargetWholeDisk = monitor.target.disk
         emitProgress(
             stageKey: "prepare_source",
             titleKey: HelperWorkflowLocalizationKeys.prepareSourceTitle,

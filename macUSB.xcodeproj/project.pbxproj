@@ -42,6 +42,7 @@
 		A10000012F0000010000005D /* Workflow/Windows/HelperWorkflowWindowsTargetResolution.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000012F0000010000005E /* Workflow/Windows/HelperWorkflowWindowsTargetResolution.swift */; };
 		B10000012F00000100000001 /* macUSB/Resources/Sounds/burn_complete.aif in Resources */ = {isa = PBXBuildFile; fileRef = B10000012F00000100000002 /* macUSB/Resources/Sounds/burn_complete.aif */; };
 		C10000012F00000100000001 /* ../macUSB/Shared/Localization/HelperWorkflowLocalizationKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000012F00000100000002 /* ../macUSB/Shared/Localization/HelperWorkflowLocalizationKeys.swift */; };
+		DD0000052F00000100000001 /* Workflow/HelperWorkflowTargetGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000052F00000100000002 /* Workflow/HelperWorkflowTargetGuard.swift */; };
 		DD0000032F00000100000001 /* Service/HelperTargetRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000032F00000100000002 /* Service/HelperTargetRegistry.swift */; };
 		DD0000012F00000100000001 /* ../macUSB/Shared/Services/USBTargetMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000012F00000100000002 /* ../macUSB/Shared/Services/USBTargetMonitor.swift */; };
 		D10000012F00000100000001 /* macUSB/Resources/Icons/Linux/Distros in Resources */ = {isa = PBXBuildFile; fileRef = D10000012F00000100000002 /* macUSB/Resources/Icons/Linux/Distros */; };
@@ -166,6 +167,7 @@
 		A10000012F0000010000005E /* Workflow/Windows/HelperWorkflowWindowsTargetResolution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/Windows/HelperWorkflowWindowsTargetResolution.swift; sourceTree = "<group>"; };
 		B10000012F00000100000002 /* macUSB/Resources/Sounds/burn_complete.aif */ = {isa = PBXFileReference; lastKnownFileType = audio.aiff; path = macUSB/Resources/Sounds/burn_complete.aif; sourceTree = "<group>"; };
 		C10000012F00000100000002 /* ../macUSB/Shared/Localization/HelperWorkflowLocalizationKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../macUSB/Shared/Localization/HelperWorkflowLocalizationKeys.swift; sourceTree = "<group>"; };
+		DD0000052F00000100000002 /* Workflow/HelperWorkflowTargetGuard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/HelperWorkflowTargetGuard.swift; sourceTree = "<group>"; };
 		DD0000032F00000100000002 /* Service/HelperTargetRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Service/HelperTargetRegistry.swift; sourceTree = "<group>"; };
 		DD0000012F00000100000002 /* ../macUSB/Shared/Services/USBTargetMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../macUSB/Shared/Services/USBTargetMonitor.swift; sourceTree = "<group>"; };
 		D10000012F00000100000002 /* macUSB/Resources/Icons/Linux/Distros */ = {isa = PBXFileReference; lastKnownFileType = folder; path = macUSB/Resources/Icons/Linux/Distros; sourceTree = "<group>"; };
@@ -657,6 +659,7 @@
 				A10000012F00000100000029 /* DownloaderAssembly/DownloaderAssemblyExecutor.swift */,
 				A10000012F0000010000002A /* DownloaderAssembly/DownloaderAssemblyProcess.swift */,
 				C10000012F00000100000002 /* ../macUSB/Shared/Localization/HelperWorkflowLocalizationKeys.swift */,
+				DD0000052F00000100000002 /* Workflow/HelperWorkflowTargetGuard.swift */,
 				DD0000032F00000100000002 /* Service/HelperTargetRegistry.swift */,
 				DD0000012F00000100000002 /* ../macUSB/Shared/Services/USBTargetMonitor.swift */,
 				A10000012F00000100000013 /* macUSBHelper.debug.entitlements */,
@@ -889,6 +892,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C10000012F00000100000001 /* ../macUSB/Shared/Localization/HelperWorkflowLocalizationKeys.swift in Sources */,
+				DD0000052F00000100000001 /* Workflow/HelperWorkflowTargetGuard.swift in Sources */,
 				DD0000032F00000100000001 /* Service/HelperTargetRegistry.swift in Sources */,
 				DD0000012F00000100000001 /* ../macUSB/Shared/Services/USBTargetMonitor.swift in Sources */,
 				A10000012F00000100000001 /* main.swift in Sources */,

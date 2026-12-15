@@ -30,7 +30,7 @@ Result, cleanup, completion duration, guidance, ejection cards/actions, and USB 
 
 Cleanup ownership and ordering must remain deterministic.
 Fallback cleanup UX should remain explicit for failure cases.
-For Windows BIOS creation, macUSBoot owns one final whole-disk mount attempt after its raw-write transaction. A mount failure is logged as a warning and does not turn an otherwise verified installation into a failure; normal temporary-file cleanup and finalization continue afterward.
+For Windows BIOS creation, with valid continuity macUSBoot owns one final whole-disk mount attempt after its raw-write transaction. A mount failure is logged as a warning and does not turn an otherwise verified installation into a failure; normal temporary-file cleanup and finalization continue afterward.
 App-termination path must execute centralized source-image cleanup for Windows/Linux workflows:
 - tracked source ISO image entities are force-detached on app termination (final shutdown step),
 - this applies regardless of active screen (`analysis`, `summary`, `progress`, `finish`) to prevent stale mounted installer images after app exit.
@@ -73,3 +73,5 @@ Allowed application termination records cleanup, temporary-directory removal, he
 ## Update Trigger
 
 Update when finish result semantics or cleanup sequencing/ownership changes.
+
+Mandatory target or owner loss overrides the manual Stop gate. macUSBoot checks the opened character device and the monitored session before subsequent reads, writes and synchronization. It closes the descriptor and releases Disk Arbitration without a remount after loss. No rollback is performed.

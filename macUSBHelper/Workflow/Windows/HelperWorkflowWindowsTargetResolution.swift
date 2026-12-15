@@ -33,8 +33,10 @@ extension HelperWorkflowExecutor {
             }
 
             if let target = candidates.first {
+                try requireTarget(monitor.target.owns(target.partitionBSDName))
                 if let mountPath = target.mountPath,
                    isExistingWindowsTargetDirectory(atPath: mountPath) {
+                    try requireTarget(monitor.target.mountedBSD(mountPath) == target.partitionBSDName)
                     return WindowsTargetVolumeResolution(
                         wholeDiskBSDName: target.wholeDiskBSDName,
                         partitionBSDName: target.partitionBSDName,
@@ -84,6 +86,7 @@ extension HelperWorkflowExecutor {
                expectedPartition: windowsPreparedTargetPartitionBSDName,
                expectedVolumeUUID: windowsPreparedTargetVolumeUUID
            ) {
+            try requireTarget(monitor.target.mountedBSD(target.mountPath) == target.partitionBSDName)
             windowsPreparedTargetPartitionBSDName = target.partitionBSDName
             windowsPreparedTargetVolumePath = target.mountPath
             windowsPreparedTargetVolumeUUID = target.volumeUUID

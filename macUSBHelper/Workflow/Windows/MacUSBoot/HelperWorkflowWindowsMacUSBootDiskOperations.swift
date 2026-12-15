@@ -107,7 +107,7 @@ extension HelperWorkflowExecutor {
         stateQueue.sync { activeProcess = process }
 
         do {
-            try process.run()
+            try launchChecked(process)
         } catch {
             stateQueue.sync { activeProcess = nil }
             throw HelperWorkflowWindowsMacUSBootFailure.targetAccess(

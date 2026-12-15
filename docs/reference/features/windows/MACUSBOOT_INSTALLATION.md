@@ -74,7 +74,7 @@ Some raw character devices and USB storage bridges do not support `F_FULLFSYNC`.
 
 Cancellation is disabled in the progress UI and helper cancellation requests return `false` without setting cancellation state while `windows_install_macusboot` is active. The app rechecks the active stage when a previously opened cancellation alert is confirmed and again before sending the request. A `false` helper response is authoritative: the app keeps the workflow handlers and active state, clears its transient cancelling indicator, and must not navigate to a cancelled result.
 
-Every terminal path closes the raw descriptor and releases the Disk Arbitration guard. The stage then issues exactly one logical `diskutil mountDisk` attempt. A remount failure is logged as a warning but does not invalidate a completed, fully verified transaction. Workflow cleanup and finalization continue normally.
+Every terminal path closes the raw descriptor and releases the Disk Arbitration guard. With valid continuity the stage then issues exactly one logical `diskutil mountDisk` attempt. A remount failure is logged as a warning but does not invalidate a completed, fully verified transaction. Workflow cleanup and finalization continue normally.
 
 ## Progress and Diagnostics
 
@@ -100,3 +100,5 @@ Minimum implementation verification is a successful macOS Debug build plus bundl
 ## Update Trigger
 
 Update this document when capability identifiers, bundled artifact metadata, accepted disk layout, write ordering, cancellation/remount semantics, stage/status keys, or BIOS/UEFI routing changes.
+
+Mandatory target or owner loss overrides the manual Stop gate. macUSBoot checks the opened character device and the monitored session before subsequent reads, writes and synchronization. It closes the descriptor and releases Disk Arbitration without a remount after loss. No rollback is performed.
