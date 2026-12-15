@@ -83,6 +83,21 @@ struct WindowsAutounattendConfigurationPayload: Codable {
     }
 }
 
+struct HelperTargetRequest: Codable {
+    static let capability = "usb.target.identity.v1"
+    let target: USBTargetIdentity
+    let execution: UUID
+    let request: HelperWorkflowRequestPayload
+    var id: String { target.attempt.uuidString + ":" + execution.uuidString }
+}
+
+struct HelperTargetStatus: Codable {
+    enum Phase: String, Codable { case starting, running, stopping, finished, unknown }
+    let id: String
+    let phase: Phase
+    let result: HelperWorkflowResultPayload?
+}
+
 struct HelperWorkflowRequestPayload: Codable {
     let workflowKind: HelperWorkflowKind
     let systemName: String
@@ -231,11 +246,15 @@ struct HelperProgressEventPayload: Codable {
 }
 
 struct HelperWorkflowResultPayload: Codable {
+    var loss: USBTargetLoss? = nil
+    var interruptionStage: String? = nil
+    var mayHaveWritten: Bool = false
+    var cleanupSucceeded: Bool? = nil
     let workflowID: String
     let success: Bool
     let failedStage: String?
     let errorCode: Int?
-    let errorMessage: String?
+    var errorMessage: String?
     let isUserCancelled: Bool
 }
 
@@ -287,7 +306,9 @@ struct RosettaInstallationResultPayload: Codable {
 
 @objc(MacUSBPrivilegedHelperToolXPCProtocol)
 protocol PrivilegedHelperToolXPCProtocol {
-    func startWorkflow(_ requestData: NSData, reply: @escaping (NSString?, NSError?) -> Void)
+    func targetStatus(_ id: String, reply: @escaping (NSData?) -> Void)
+    func invalidateTarget(_ id: String)
+    func startMonitoredWorkflow(_ requestData: NSData, reply: @escaping (NSString?, NSError?) -> Void)
     func cancelWorkflow(_ workflowID: String, reply: @escaping (Bool, NSError?) -> Void)
     func startDownloaderAssembly(_ requestData: NSData, reply: @escaping (NSString?, NSError?) -> Void)
     func cancelDownloaderAssembly(_ workflowID: String, reply: @escaping (Bool, NSError?) -> Void)
@@ -299,6 +320,7 @@ protocol PrivilegedHelperToolXPCProtocol {
 
 @objc(MacUSBPrivilegedHelperClientXPCProtocol)
 protocol PrivilegedHelperClientXPCProtocol {
+    func targetLost(_ id: String, reason: String, stage: String, modified: Bool)
     func receiveProgressEvent(_ eventData: NSData)
     func finishWorkflow(_ resultData: NSData)
     func receiveDownloaderAssemblyProgress(_ eventData: NSData)

@@ -3,6 +3,15 @@ import SwiftUI
 
 @MainActor
 enum CreatorTargetAlert {
+    static func waiting() {
+        let alert = NSAlert()
+        alert.icon = NSApp.applicationIconImage
+        alert.messageText = String(localized: "app.helper.xpc.response_timeout.message", table: "App")
+        alert.informativeText = String(localized: "app.helper.xpc.connection_interrupted.message", table: "App")
+        alert.addButton(withTitle: String(localized: "creator.action.continue", table: "Creator"))
+        if let window = NSApp.mainWindow { alert.beginSheetModal(for: window) }
+    }
+
     static func present() {
         let alert = NSAlert()
         alert.icon = NSApp.applicationIconImage
@@ -30,11 +39,11 @@ extension UniversalInstallationView {
                 logError("USB attempt \(usbMonitor.target.attempt) interrupted: \(cause.rawValue), stage=\(helperCurrentStageKey).")
                 if awaitingUSBResult {
                     isCancelling = true
-                    if activeHelperWorkflowID != nil { cancelHelperWorkflowIfNeeded { _ in } }
+                    if let id = activeHelperWorkflowID { PrivilegedOperationClient.shared.invalidateTarget(id) }
                 } else {
                     finishTargetLoss()
                 }
-                CreatorTargetAlert.present()
+                if cause != .transport { CreatorTargetAlert.present() }
             }
         }
     }

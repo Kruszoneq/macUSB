@@ -207,3 +207,4 @@
 
 Update when file responsibilities move, module boundaries change, or new runtime modules are introduced.
 - USBTargetMonitor.swift in macUSB/Shared/Services is compiled into both the app and daemon for physical identity checks and IOKit termination events.
+- CreatorTargetMonitoring.swift handles interruption in installation. PrivilegedOperationClientTarget.swift manages monitored submission and status recovery. HelperTargetRegistry.swift owns cross-connection admission and terminal evidence.

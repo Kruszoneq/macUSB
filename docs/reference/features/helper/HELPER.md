@@ -118,7 +118,7 @@ Contract invariants:
 - Stage keys and status keys are treated as stable technical identifiers.
 - App-side localization rendering must stay compatible with helper payload content.
 - Helper workflow `stageTitleKey` and `statusKey` values must be localization catalog keys only (no user-facing literal strings in payload fields).
-- USB workflow presentation identifiers are `creator.*` keys shared through `HelperWorkflowLocalizationKeys.swift` and rendered from `Creator.xcstrings` by the app. The app decoder normalizes older `helper.workflow.*` identifiers, including macUSBoot phase statuses, into their current catalog keys. Workflow/stage identifiers and IPC fields retain their existing shape.
+- USB workflow presentation identifiers are `creator.*` keys shared through `HelperWorkflowLocalizationKeys.swift` and rendered from `Creator.xcstrings` by the app. The app decoder normalizes older `helper.workflow.*` identifiers, including macUSBoot phase statuses, into their current catalog keys. Stage identifiers retain their existing shape.
 - IPC shape changes are major helper changes and require explicit confirmation before implementation.
 - `queryCapabilities` returns `HelperCapabilitiesPayload`; a macUSBoot-compatible helper advertises `windows.macusboot.v1` only after the signed bundle resource set passes full artifact validation against names, sizes, and SHA-256 values compiled into the helper executable. The manifest and checksum file are consistency metadata and cannot authorize a different artifact. Capability versions describe functional contract compatibility; app version/build fingerprint changes remain responsible for helper re-registration.
 
@@ -131,7 +131,7 @@ Contract invariants:
 - If another task is already active, the new request is rejected with conflict semantics and must be retried by app-side flow when appropriate.
 - App-side active-operation tracking covers accepted USB workflow IDs, accepted downloader assembly IDs, downloader cleanup requests, and Rosetta installation requests.
 - Health checks, capability queries, normal ensure-ready checks, and status reads do not create standalone helper-activity tokens.
-- Helper activity ends on the final result, a terminal request error, result decode failure, or XPC invalidation; cancellation acknowledgement alone does not end USB helper activity.
+- USB activity ends only on explicit rejection or a matching terminal result, including one recovered by status query; cancellation acknowledgement alone does not end USB helper activity.
 
 ### Ensure-Ready Flow
 - Entry point: `HelperServiceManager` ensure-ready path.
@@ -177,7 +177,9 @@ Contract invariants:
   - progress, summary, and details sheets use the same owning app window, resolving any active sheet to its parent before presentation; details are presented on the next main-queue turn after the summary response so they cannot attach to the dismissing summary window.
 
 ### USB Workflow Flow
-- App sends `HelperWorkflowRequestPayload`.
+- The signed client verifies usb.target.identity.v1 on the submitting connection. startMonitoredWorkflow requires HelperTargetRequest wrapping the operation, immutable media identity and execution UUID. Events and results carry attempt UUID and execution UUID joined by a colon as workflowID. Force Unmount creates a new execution only after a terminal busy result.
+- HelperTargetRegistry serializes admission across connections. A per-configuration atomic record under /private/var/db retains the latest starting or finished state without tool output. An unreadable or unfinished record at restart blocks new work. Missing state never confirms completion. Status queries do not initiate writes.
+- Owner interruption or invalidation triggers mandatory interruption even in BIOS. A missing start reply or transport failure discards the connection and retains activity tokens. The app polls matching status every second and warns once after 15 seconds without confirmation. The independent physical observer stays active.
 - Daemon executes staged workflow (`prepare`, format/restore/createinstallmedia/copy/finalize patterns by workflow kind, plus Linux raw-copy branch).
 - macOS legacy restore and Mavericks can reuse the existing `needsPreformat=false` execution branch for an analysis-selected GPT/HFS+ Option volume. The app sends its mount point as `targetVolumePath`; helper skips whole-disk `partitionDisk` and passes that path to `asr restore --target ... --erase`. Source staging, image scanning, restore arguments, IPC fields, stage keys, cancellation and cleanup remain the existing pipeline. Whole-disk targets still request preformat, and PPC retains its dedicated format/restore stages. Target eligibility and admission are defined in `../usb/USB_VALIDATION_AND_CAPACITY.md`.
 - Progress events are emitted with stage/status keys and percent updates.

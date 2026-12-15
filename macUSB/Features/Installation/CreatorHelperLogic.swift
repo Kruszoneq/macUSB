@@ -180,6 +180,12 @@ extension UniversalInstallationView {
                             else { self.usbMonitor?.invalidate(.identity); return }
                             awaitingUSBResult = true
                             PrivilegedOperationClient.shared.startWorkflow(
+                                monitor: usbMonitor,
+                                onTransportLoss: {
+                                    isCancelling = true
+                                    logError("USB helper transport lost. Waiting for terminal status.")
+                                },
+                                onTimeout: { CreatorTargetAlert.waiting() },
                                 request: workflowRequest,
                                 logWorkflow: creationLogWorkflow,
                                 onEvent: { event in
@@ -244,6 +250,7 @@ extension UniversalInstallationView {
                                     stopHelperWriteSpeedMonitoring()
                                     finishWorkflowCleanupOperationIfNeeded()
 
+                                    if let loss = result.loss { usbMonitor.invalidate(loss) }
                                     guard usbMonitor.check() else { finishTargetLoss(); return }
                                     if result.isUserCancelled || isCancelled {
                                         completeCancellationFlow()
@@ -370,7 +377,7 @@ extension UniversalInstallationView {
                                 },
                                 onStarted: { workflowID in
                                     activeHelperWorkflowID = workflowID
-                                    if usbMonitor.loss != nil { cancelHelperWorkflowIfNeeded { _ in }; return }
+                                    if usbMonitor.loss != nil { PrivilegedOperationClient.shared.invalidateTarget(workflowID); return }
                                     if cancellationRequestedBeforeWorkflowStart {
                                         cancelHelperWorkflowIfNeeded { cancellationAccepted in
                                             if cancellationAccepted {

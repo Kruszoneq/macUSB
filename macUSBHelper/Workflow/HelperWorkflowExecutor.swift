@@ -3,6 +3,22 @@ import Darwin
 import os.log
 
 final class HelperWorkflowExecutor {
+    let monitor: USBTargetMonitor
+    var cleanupSucceeded: Bool?
+    private var interruption: (String, Bool)?
+    private var modified = false
+
+    func snapshot() -> (String, Bool) {
+        stateQueue.sync { interruption ?? (currentStageKey ?? "prepare_source", modified) }
+    }
+
+    func interrupt() {
+        stateQueue.sync {
+            if interruption == nil { interruption = (currentStageKey ?? "prepare_source", modified) }
+        }
+        _ = cancel(mandatory: true)
+    }
+
     let request: HelperWorkflowRequestPayload
     let workflowID: String
     let sendEvent: (HelperProgressEventPayload) -> Void
@@ -36,15 +52,16 @@ final class HelperWorkflowExecutor {
     var windowsLegacyRsyncToCheckUsesProcessedCount: Bool?
     var currentStageKey: String?
 
-    init(request: HelperWorkflowRequestPayload, workflowID: String, sendEvent: @escaping (HelperProgressEventPayload) -> Void) {
+    init(monitor: USBTargetMonitor, request: HelperWorkflowRequestPayload, workflowID: String, sendEvent: @escaping (HelperProgressEventPayload) -> Void) {
+        self.monitor = monitor
         self.request = request
         self.workflowID = workflowID
         self.sendEvent = sendEvent
     }
 
-    func cancel() -> Bool {
+    func cancel(mandatory: Bool = false) -> Bool {
         stateQueue.sync {
-            guard currentStageKey != "windows_install_macusboot" else {
+            guard mandatory || currentStageKey != "windows_install_macusboot" else {
                 return false
             }
             isCancelled = true
@@ -68,6 +85,7 @@ final class HelperWorkflowExecutor {
         }
 
         do {
+            try throwIfCancelled()
             let context = try prepareWorkflowContext()
             let stages = try buildStages(using: context)
             try startLinuxMountGuardIfNeeded(stages: stages)
@@ -78,6 +96,8 @@ final class HelperWorkflowExecutor {
                 }
                 stateQueue.sync {
                     currentStageKey = stage.key
+                    if ["preformat", "ppc_format", "windows_prepare_target", "linux_raw_copy",
+                        "restore", "ppc_restore", "createinstallmedia"].contains(stage.key) { modified = true }
                 }
                 try throwIfCancelled()
                 if stage.key == "catalina_copy" {
@@ -101,7 +121,7 @@ final class HelperWorkflowExecutor {
             }
 
             stateQueue.sync {
-                currentStageKey = nil
+                currentStageKey = "finalize"
             }
             runBestEffortTempCleanupStage()
             runFinalizeStage()
@@ -219,6 +239,7 @@ final class HelperWorkflowExecutor {
     private func attemptLinuxTargetMountAfterWorkflowIfNeeded() {
         guard request.workflowKind == .linux else { return }
 
+        guard monitor.check() else { return }
         guard let targetWholeDisk = try? resolveLinuxTargetWholeDiskName() else {
             HelperDiagnosticLogging.info("Linux post-mount attempt skipped: cannot resolve target whole disk", stage: .usb)
             emitLinuxPostMountDiagnostic("Raw-copy post-mount attempt: skipped because target whole disk could not be resolved.")
