@@ -69,8 +69,14 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
             }
 
             let workflowID = envelope.id
+            guard HelperTargetRegistry.acceptsWorkDirectory(envelope) else {
+                HelperDiagnosticLogging.error("USB admission rejected: invalid work directory, execution=\(workflowID).", stage: .usb)
+                reply(nil, NSError(domain: "macUSB.target", code: 422))
+                return
+            }
             let monitor = USBTargetMonitor(envelope.target)
             guard HelperTargetRegistry.accepts(envelope), monitor.start() else {
+                HelperDiagnosticLogging.error("USB admission rejected: target scope or monitor, execution=\(workflowID).", stage: .usb)
                 reply(nil, NSError(domain: "macUSB.target", code: 412))
                 return
             }

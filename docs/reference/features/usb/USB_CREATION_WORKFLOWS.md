@@ -205,7 +205,7 @@ Recognized Linux creation uses English `[USB_LINUX]` diagnostics; the manually s
 
 ## Attempt ownership
 
-The application creates macUSB_temp/<attempt UUID> for USB work. The helper validates the directory name, owner and resolved location before admission. A confirmed busy result allows a new execution ID for the same attempt. An uncertain reply allows status queries only. A lost session cannot be revived by a delayed Start, Rosetta or unmount response.
+The application creates macUSB_temp/<attempt UUID> for USB work. The helper validates the directory name, owner and physical location using Darwin realpath so /var and /private/var resolve consistently. A rejected work directory is logged separately from target identity failures and does not invalidate the media monitor. A confirmed busy result allows a new execution ID for the same attempt. An uncertain reply allows status queries only. A lost session cannot be revived by a delayed Start, Rosetta or unmount response.
 
 ## Update Trigger
 

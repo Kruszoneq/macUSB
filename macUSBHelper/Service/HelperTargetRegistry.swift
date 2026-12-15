@@ -24,16 +24,26 @@ enum HelperTargetRegistry {
 
     static var busy: Bool { otherWork || current?.phase == .running || current?.phase == .starting || current?.phase == .stopping }
 
-    static func accepts(_ value: HelperTargetRequest) -> Bool {
+    static func acceptsWorkDirectory(_ value: HelperTargetRequest) -> Bool {
         let request = value.request
         let work = URL(fileURLWithPath: request.tempWorkPath, isDirectory: true)
-        var status = stat()
-        guard request.targetBSDName == value.target.disk,
-              work.lastPathComponent == value.target.attempt.uuidString,
+        // Foundation can shorten /private/var to /var. Resolve the existing
+        // directory with Darwin so the physical root check uses a single form.
+        guard work.lastPathComponent == value.target.attempt.uuidString,
               work.deletingLastPathComponent().lastPathComponent == "macUSB_temp",
-              work.resolvingSymlinksInPath().path.hasPrefix("/private/var/folders/"),
-              lstat(work.path, &status) == 0, (status.st_mode & S_IFMT) == S_IFDIR,
-              Int(status.st_uid) == request.requesterUID else { return false }
+              let resolved = realpath(work.path, nil) else { return false }
+        defer { free(resolved) }
+        let canonical = String(cString: resolved)
+        var status = stat()
+        return canonical.hasPrefix("/private/var/folders/")
+            && canonical.hasSuffix("/macUSB_temp/" + value.target.attempt.uuidString)
+            && lstat(work.path, &status) == 0 && (status.st_mode & S_IFMT) == S_IFDIR
+            && Int(status.st_uid) == request.requesterUID
+    }
+
+    static func accepts(_ value: HelperTargetRequest) -> Bool {
+        let request = value.request
+        guard request.targetBSDName == value.target.disk else { return false }
         switch request.workflowKind {
         case .ppc, .linux, .windows:
             return value.target.volume == nil && !request.needsPreformat

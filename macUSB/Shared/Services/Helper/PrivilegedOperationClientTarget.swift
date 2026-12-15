@@ -78,9 +78,19 @@ extension PrivilegedOperationClient {
                             let token = self.workflowActivityTokens.removeValue(forKey: id)
                             self.lock.unlock()
                             token?.finish()
-                            if error.code == 412 { monitor.invalidate(.identity) }
+                            if error.domain == "macUSB.target", error.code == 422 {
+                                AppLogging.error("Helper rejected USB work directory: execution=\(id).", stage: .usb, workflow: logWorkflow)
+                                onStartError(String(localized: "creator.error.helper_not_ready", table: "Creator"))
+                                return
+                            }
+                            AppLogging.error("Helper rejected USB request: execution=\(id), domain=\(error.domain), code=\(error.code).", stage: .usb, workflow: logWorkflow)
+                            if error.domain == "macUSB.target", error.code == 412 { monitor.invalidate(.identity) }
                             onStartError(incompatible)
-                        } else if reply as String? != id { self.recoverTarget(run) }
+                        } else if reply as String? != id {
+                            self.recoverTarget(run)
+                        } else {
+                            AppLogging.info("Helper accepted USB workflow: \(id).", stage: .usb, workflow: logWorkflow)
+                        }
                     }
                 }
                 guard monitor.submit({ proxy.startMonitoredWorkflow(payload as NSData, reply: replyHandler) }) else {

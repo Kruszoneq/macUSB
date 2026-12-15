@@ -439,7 +439,7 @@ extension UniversalInstallationView {
                                     helperTransferMonitoringLastKnownPath = workflowRequest.targetVolumePath
                                     MenuState.shared.updateDebugCopiedData(bytes: 0)
                                     startHelperWriteSpeedMonitoring(for: drive)
-                                    log("Helper workflow started: \(workflowID)")
+                                    log("Helper workflow submitted: \(workflowID)")
                                 }
                             )
                         }
