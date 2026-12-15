@@ -27,9 +27,11 @@ extension HelperWorkflowExecutor {
             in: targetURL,
             configuration: configuration
         )
+        try validateWindowsMount()
         try prepareWindowsAutounattendOutputDirectory(for: outputURL, stage: stage.key)
 
         do {
+            try validateWindowsMount()
             try xmlData.write(to: outputURL, options: .atomic)
         } catch {
             throw HelperExecutionError.failed(

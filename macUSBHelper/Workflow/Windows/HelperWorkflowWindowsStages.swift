@@ -351,7 +351,8 @@ extension HelperWorkflowExecutor {
         process.standardError = Pipe()
 
         do {
-            try process.run()
+            try validateWindowsMount()
+            try launchChecked(process)
         } catch {
             return nil
         }
@@ -406,7 +407,8 @@ extension HelperWorkflowExecutor {
         var buffer = Data()
 
         do {
-            try process.run()
+            try validateWindowsMount()
+            try launchChecked(process)
         } catch {
             stateQueue.sync {
                 activeProcess = nil

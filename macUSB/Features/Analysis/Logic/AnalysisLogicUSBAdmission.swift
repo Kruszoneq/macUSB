@@ -6,7 +6,7 @@ extension AnalysisLogic {
     /// It uses no subprocess and adds no normal-flow prompt or visible control.
     /// A current registry identity is required in addition to the presentation
     /// cache, including when another child is holding the discovery runner slot.
-    func confirmUSBTargetForHandoff(_ proceed: @escaping () -> Void) {
+    func confirmUSBTargetForHandoff(_ proceed: @escaping (USBTargetMonitor) -> Void) {
         guard usbDiscoveryState.admissionRequest == nil else { return }
         checkCapacity()
         guard let drive = selectedDriveForInstallation,
@@ -14,15 +14,38 @@ extension AnalysisLogic {
               let expectedIdentity = selectedTargetIdentity,
               let required = usbTargetCapacityRequirement?.minimumBytes else { return }
         let request = UUID()
+        let parts = expectedIdentity.split(separator: ":")
+        guard parts.count == (selected.isWholeDiskTarget ? 1 : 2),
+              let parentID = UInt64(parts[0]) else { return }
+        var volume: USBTargetIdentity.Volume?
+        if !selected.isWholeDiskTarget {
+            guard let id = UInt64(parts[1]) else { return }
+            volume = .init(bsd: selected.device, id: id, path: selected.url.path)
+        }
+        let monitor = USBTargetMonitor(.init(attempt: request, disk: USBDriveLogic.wholeDiskName(from: drive.device),
+                                             id: parentID, volume: volume))
         let generation = physicalDriveRefreshGeneration
         usbDiscoveryState.admissionRequest = USBAdmissionRequest(id: request)
         log("USB handoff verification started: generation=\(generation), request=\(request), device=\(selected.device), identity=\(expectedIdentity), required=\(required) B.", category: "USBSelection")
+        monitor.observe { [weak self] reason in
+            DispatchQueue.main.async {
+                guard let self, self.usbDiscoveryState.admissionRequest?.id == request,
+                      self.selectedDrive?.selectionID == selected.selectionID,
+                      self.isDriveRefreshVisible else { return }
+                self.usbDiscoveryState.admissionRequest = nil
+                self.usbTargetReadiness = .unverified(.identityUnavailable)
+                self.log("USB admission interrupted: attempt=\(request), reason=\(reason.rawValue).", category: "USBSelection")
+                CreatorTargetAlert.notifyIfInactive(reason, attempt: request)
+                CreatorTargetAlert.present(reason, attempt: request)
+            }
+        }
         DispatchQueue.global(qos: .utility).async { [weak self] in
+            let armed = monitor.start()
             let whole = USBDriveLogic.wholeDiskName(from: drive.device)
             let parent = USBDiscoveryRegistryProbe.media(named: whole)
             let expectedParent = expectedIdentity.components(separatedBy: ":").first
             let readiness: USBTargetReadiness
-            if parent.map({ String($0.identity) }) != expectedParent {
+            if !armed || parent.map({ String($0.identity) }) != expectedParent {
                 readiness = .unverified(parent == nil ? .identityUnavailable : .identityChanged)
             } else if drive.mediaKind == .sdCard, parent?.mediaKind != .sdCard || parent?.removable != true {
                 readiness = .unverified(.incompleteData)
@@ -92,7 +115,14 @@ extension AnalysisLogic {
                     self.usbTargetReadiness = readiness
                 }
                 self.log("USB handoff verification completed: request=\(request), device=\(selected.device), previous=\(previous), result=\(readiness).", category: "USBSelection")
-                if readiness.isReady { proceed() }
+                if readiness.isReady && monitor.check(original: true) {
+                    proceed(monitor)
+                } else if monitor.loss != nil {
+                    self.usbTargetReadiness = .unverified(.identityUnavailable)
+                    let reason = monitor.loss ?? .identity
+                    CreatorTargetAlert.present(reason, attempt: request)
+                    CreatorTargetAlert.notifyIfInactive(reason, attempt: request)
+                }
             }
         }
     }

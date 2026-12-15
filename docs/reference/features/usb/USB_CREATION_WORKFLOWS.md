@@ -5,7 +5,7 @@
 Start path is destructive and must require explicit confirmation.
 Workflow selection must respect analyzed compatibility flags.
 
-Confirming Start re-reads the physical parent's registry identity verified at the analysis handoff in the same main-thread turn that starts the workflow. A target can be unplugged and replaced under the open confirmation sheet, and the disconnect alert raised meanwhile is queued behind it. If a disconnect is pending, the identity is unavailable, or it no longer matches, the workflow does not start, the creation token is released, `Start confirmation blocked` is logged, and the disconnect alert is shown once. Replugging the same disk also changes this identity and blocks the start.
+Continue arms a physical monitor from existing admission evidence. The analysis owner keeps it across summary and progress. Start rechecks the approved disk and Option volume after confirmation. The Option permission probe uses a directory descriptor and faccessat without creating a test file. Force Unmount and helper submission recheck the same attempt. Back closes it. A changed identity is terminal even during Rosetta preparation.
 
 Every confirmed creation attempt owns one USB-creation token across macOS, Linux, and Windows branches. The token begins before workflow preflight and ends only on start failure, terminal success/failure, or confirmed terminal cancellation. An accepted helper cancellation request keeps the token active until the final helper result. Helper cleanup stages add a nested cleanup token.
 
@@ -36,7 +36,7 @@ macOS target preparation:
 - standard `createinstallmedia`, legacy restore, and Mavericks may skip `preformat` only for a mounted GPT/HFS+ volume selected through the analysis-screen Option override; the existing volume path is then passed directly to `createinstallmedia` or to `asr restore --target`, respectively,
 - legacy restore and Mavericks keep their existing source staging and `imagescan -> restore` sequence; for an Option volume, the existing `needsPreformat=false` branch omits `partitionDisk` and uses `asr restore --erase` on the selected volume rather than repartitioning the whole disk,
 - PPC receives a physical whole-disk target but remains exempt from standard `preformat`; its existing `ppc_format` stage continues to create APM/HFS+ media labeled `PPC`,
-- helper request fields, workflow kinds, and stage identifiers remain unchanged.
+- workflow kinds and stage identifiers stay stable inside the monitored request.
 
 macOS architecture preflight:
 
@@ -55,7 +55,7 @@ Linux raw-copy stages:
 - `finalize` — terminal state transition.
 
 Manual raw-image workflow contract:
-- helper requests continue to use `workflowKind: .linux`; helper IPC, events, stage keys, mount guard, `dd`, cancellation, and SHA-256 verification remain unchanged,
+- helper requests continue to use `workflowKind: .linux`; the monitored envelope uses the Linux stage keys, mount guard, descriptor-based dd and SHA-256 verification,
 - `isRawImageSelection` exists only in app analysis/install context and selects neutral UI wording,
 - progress overrides presentation only for `linux_raw_copy` and `linux_verify_write`, without changing the emitted stage keys,
 - the finish screen uses neutral success/failure wording and omits Linux post-write guidance,
@@ -147,7 +147,7 @@ The complete pre-start summary, start confirmation, prerequisites, Windows confi
 - Windows BIOS source and target verification require case-insensitive `BOOTMGR`, `boot/BCD`, and `sources/boot.wim`. UEFI verification retains the EFI-directory plus accepted EFI-loader-marker contract and also requires `sources/boot.wim` on target media.
 - `windows_install_macusboot` is appended only for BIOS after `windows_verify_media` and before `windows_cleanup_temp`; the UEFI stage graph and media contents remain unchanged.
 - macUSBoot accepts only the pinned, exact three-file bundled resource set and the supported 512-byte logical-sector MBR layout. It writes StageTwo first, synchronizes and fully reads it back, then writes the MBR boot-code bytes while preserving the target partition table/signature bytes, synchronizes and reads back again, and finally verifies the protected range.
-- macUSBoot has no retry, rollback, or checkpoint. Cancellation is disabled and helper cancellation requests are ignored while this stage is active. The app rechecks this gate before dispatch and remains in the active workflow when the helper rejects a racing cancellation request; it must not present a cancelled result. The Disk Arbitration guard and raw descriptor are released on every terminal path, followed by exactly one whole-disk mount attempt.
+- macUSBoot has no retry, rollback, or checkpoint. Manual cancellation is disabled and manual requests are rejected while this stage is active. The app rechecks this gate before dispatch and remains in the active workflow when the helper rejects a racing cancellation request; it must not present a cancelled result. The Disk Arbitration guard and raw descriptor are released on every terminal path, followed by one whole-disk mount attempt only with valid continuity.
 - Windows automatic configuration may add or replace only the Windows answer-file location selected by the generated passes, when explicitly enabled by the user. If the generated XML contains `windowsPE`, helper writes root-level `Autounattend.xml`; otherwise it writes `sources/$OEM$/$$/Panther/unattend.xml` so Windows Setup copies it to `%WINDIR%/Panther/unattend.xml` for later passes. The `windowsPE` pass is generated for options that require Windows PE setup data, such as the Windows 11 hardware-requirements bypass. Windows 10 64-bit automatic configuration does not generate the TPM 2.0/Secure Boot/RAM bypass. When automatic BitLocker device-encryption prevention is enabled, macUSB writes a `specialize` pass command that sets `HKLM\SYSTEM\CurrentControlSet\Control\BitLocker\PreventDeviceEncryption` to `1`.
 - Windows automatic configuration may set `Microsoft-Windows-International-Core` language, input, system locale, and user locale values in `oobeSystem` when Mac language/region transfer is enabled.
 - Windows automatic configuration may set `OOBE/ProtectYourPC` to `3` when privacy data-collection opt-out is enabled.
@@ -203,6 +203,16 @@ Linux workflow logs should additionally include:
 
 Recognized Linux creation uses English `[USB_LINUX]` diagnostics; the manually selected raw-image path uses `[USB_RAW]` for the same helper `dd` and SHA-256 stages. Forwarded helper lines, including raw command output, mount-guard activity, verification hashes, and the best-effort post-workflow mount attempt, append `[HELPER]`. The app ignores mount-guard and post-mount diagnostic-only progress events when mapping visible stages, so those logs do not change progress presentation or the terminal result.
 
+## Attempt ownership
+
+The application creates macUSB_temp/<attempt UUID> for USB work. The helper validates the directory name, owner and physical location using Darwin realpath so /var and /private/var resolve consistently. A rejected work directory is logged separately from target identity failures and does not invalidate the media monitor. A confirmed busy result allows a new execution ID for the same attempt. An uncertain reply allows status queries only. A lost session cannot be revived by a delayed Start, Rosetta or unmount response.
+
 ## Update Trigger
 
 Update when stage sequencing, branching, or helper interaction semantics change.
+
+## Target checks during execution
+
+HelperWorkflowTargetGuard checks the original physical IOMedia before command launch. macOS and PPC use the mounted HFS+ child of that physical disk, and Option requires the original volume before restore or createinstallmedia. Catalina follow-up operations bind the resulting child. Windows checks the mounted partition for copying, splitting and XML output. Linux and manual images use dd with a validated raw descriptor as stdout and stderr for progress. Verification validates its own read descriptor.
+
+Mandatory loss cancels the active child, signals its private process group when available and suppresses target remounts. The executor waits for child exit and tracked group termination. Already submitted system calls and independently opened paths in diskutil, asr, createinstallmedia, rsync and wimlib cannot be made atomic by an IOKit notification. Detached descendants outside the owned group and hardware-specific registry behavior need separate verification.

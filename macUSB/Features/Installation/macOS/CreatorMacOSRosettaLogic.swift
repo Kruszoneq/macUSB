@@ -85,12 +85,14 @@ extension UniversalInstallationView {
     }
 
     func startMacOSRosettaInstallation() {
+        guard usbMonitor?.check(original: true) == true else { return }
         beginMacOSRosettaOperation(context: "installation")
         macOSRosettaState = .installing
         macOSRosettaRetryGeneration = UUID()
         AppLogging.info("Preparing the helper for Rosetta installation.", stage: .usb, workflow: creationLogWorkflow)
 
         HelperServiceManager.shared.ensureReadyForPrivilegedWork { ready, failureReason in
+            guard usbMonitor?.check(original: true) == true else { finishMacOSRosettaOperation(); return }
             guard ready else {
                 macOSRosettaState = .installFailed
                 finishMacOSRosettaOperation()

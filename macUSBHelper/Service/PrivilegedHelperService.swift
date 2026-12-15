@@ -12,11 +12,26 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
     private var workflowLifecycleLease: HelperProcessLifecycle.Lease?
     private var downloaderAssemblyLifecycleLease: HelperProcessLifecycle.Lease?
     private var rosettaLifecycleLease: HelperProcessLifecycle.Lease?
-    private let queue = DispatchQueue(label: "macUSB.helper.service")
+    private let queue = HelperTargetRegistry.queue
+    private var disconnected = false
 
-    func startWorkflow(_ requestData: NSData, reply: @escaping (NSString?, NSError?) -> Void) {
+    func targetStatus(_ id: String, reply: @escaping (NSData?) -> Void) {
+        queue.async {
+            let status = HelperTargetRegistry.status(id)
+            reply((try? HelperXPCCodec.encode(status)) as NSData?)
+        }
+    }
+
+    func invalidateTarget(_ id: String, reason: String) {
+        queue.async {
+            guard self.activeWorkflowID == id else { return }
+            self.activeExecutor?.monitor.invalidate(reason == USBTargetLoss.disconnected.rawValue ? .disconnected : .identity)
+        }
+    }
+
+    func startMonitoredWorkflow(_ requestData: NSData, reply: @escaping (NSString?, NSError?) -> Void) {
         queue.async { [self] in
-            guard self.activeExecutor == nil,
+            guard !self.disconnected, !HelperTargetRegistry.busy, self.activeExecutor == nil,
                   self.activeDownloaderAssemblyExecutor == nil,
                   !self.isRosettaInstallationActive else {
                 let error = NSError(
@@ -28,9 +43,11 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
                 return
             }
 
+            let envelope: HelperTargetRequest
             let request: HelperWorkflowRequestPayload
             do {
-                request = try HelperXPCCodec.decode(HelperWorkflowRequestPayload.self, from: requestData as Data)
+                envelope = try HelperXPCCodec.decode(HelperTargetRequest.self, from: requestData as Data)
+                request = envelope.request
             } catch {
                 let err = NSError(
                     domain: "macUSBHelper",
@@ -51,8 +68,24 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
                 return
             }
 
-            let workflowID = UUID().uuidString
+            let workflowID = envelope.id
+            guard HelperTargetRegistry.acceptsWorkDirectory(envelope) else {
+                HelperDiagnosticLogging.error("USB admission rejected: invalid work directory, execution=\(workflowID).", stage: .usb)
+                reply(nil, NSError(domain: "macUSB.target", code: 422))
+                return
+            }
+            let monitor = USBTargetMonitor(envelope.target)
+            guard HelperTargetRegistry.accepts(envelope), monitor.start() else {
+                HelperDiagnosticLogging.error("USB admission rejected: target scope or monitor, execution=\(workflowID).", stage: .usb)
+                reply(nil, NSError(domain: "macUSB.target", code: 412))
+                return
+            }
+            guard HelperTargetRegistry.begin(workflowID) else {
+                reply(nil, NSError(domain: "macUSB.target", code: 409))
+                return
+            }
             let executor = HelperWorkflowExecutor(
+                monitor: monitor,
                 request: request,
                 workflowID: workflowID,
                 sendEvent: { [weak self] event in
@@ -60,6 +93,16 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
                 }
             )
 
+            monitor.observe { [weak executor, weak self] reason in
+                guard let executor else { return }
+                executor.interrupt()
+                HelperDiagnosticLogging.info("Mandatory interruption: execution=\(workflowID), reason=\(reason.rawValue).", stage: .usb)
+                let (stage, modified) = executor.snapshot()
+                let client = self?.connection?.remoteObjectProxyWithErrorHandler { _ in } as? PrivilegedHelperClientXPCProtocol
+                client?.targetLost(workflowID, reason: reason.rawValue, stage: stage, modified: modified)
+                HelperTargetRegistry.queue.async { HelperTargetRegistry.stopping(workflowID) }
+            }
+            HelperTargetRegistry.running(workflowID)
             self.activeWorkflowID = workflowID
             self.activeExecutor = executor
             self.workflowLifecycleLease = HelperProcessLifecycle.shared.beginOperation()
@@ -68,7 +111,21 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
             DispatchQueue.global(qos: .userInitiated).async {
                 let result = executor.run()
                 self.queue.async {
-                    self.sendResult(result)
+                    monitor.check()
+                    monitor.close()
+                    var terminal = result
+                    let (stage, modified) = executor.snapshot()
+                    terminal.mayHaveWritten = modified
+                    terminal.cleanupSucceeded = executor.cleanupSucceeded
+                    if let loss = monitor.loss {
+                        terminal = HelperWorkflowResultPayload(loss: loss, interruptionStage: stage,
+                            mayHaveWritten: modified, cleanupSucceeded: executor.cleanupSucceeded,
+                            workflowID: workflowID, success: false, failedStage: stage,
+                            errorCode: nil, errorMessage: nil, isUserCancelled: false)
+                    }
+                    HelperDiagnosticLogging.info("USB execution finished: execution=\(workflowID), stage=\(stage), modified=\(modified), cleanup=\(String(describing: terminal.cleanupSucceeded)).", stage: .usb)
+                    HelperTargetRegistry.finish(terminal)
+                    self.sendResult(terminal)
                     self.activeWorkflowID = nil
                     self.activeExecutor = nil
                     self.workflowLifecycleLease?.finish()
@@ -90,7 +147,7 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
 
     func startDownloaderAssembly(_ requestData: NSData, reply: @escaping (NSString?, NSError?) -> Void) {
         queue.async { [self] in
-            guard self.activeExecutor == nil,
+            guard !self.disconnected, !HelperTargetRegistry.busy, self.activeExecutor == nil,
                   self.activeDownloaderAssemblyExecutor == nil,
                   !self.isRosettaInstallationActive else {
                 let error = NSError(
@@ -124,6 +181,7 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
                 }
             )
 
+            HelperTargetRegistry.otherWork = true
             self.activeDownloaderAssemblyID = workflowID
             self.activeDownloaderAssemblyExecutor = executor
             self.downloaderAssemblyLifecycleLease = HelperProcessLifecycle.shared.beginOperation()
@@ -133,6 +191,7 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
                 let result = executor.run()
                 self.queue.async {
                     self.sendDownloaderAssemblyResult(result)
+                    HelperTargetRegistry.otherWork = false
                     self.activeDownloaderAssemblyID = nil
                     self.activeDownloaderAssemblyExecutor = nil
                     self.downloaderAssemblyLifecycleLease?.finish()
@@ -160,7 +219,7 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
         let lifecycleLease = HelperProcessLifecycle.shared.beginOperation()
         queue.async {
             defer { lifecycleLease.finish() }
-            guard self.activeExecutor == nil,
+            guard !self.disconnected, !HelperTargetRegistry.busy, self.activeExecutor == nil,
                   self.activeDownloaderAssemblyExecutor == nil,
                   !self.isRosettaInstallationActive else {
                 let error = NSError(
@@ -219,7 +278,7 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
 
     func installRosetta(_ reply: @escaping (NSData?, NSError?) -> Void) {
         queue.async {
-            guard self.activeExecutor == nil,
+            guard !self.disconnected, !HelperTargetRegistry.busy, self.activeExecutor == nil,
                   self.activeDownloaderAssemblyExecutor == nil,
                   !self.isRosettaInstallationActive else {
                 reply(
@@ -240,11 +299,13 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
                 return
             }
 
+            HelperTargetRegistry.otherWork = true
             self.isRosettaInstallationActive = true
             self.rosettaLifecycleLease = HelperProcessLifecycle.shared.beginOperation()
             DispatchQueue.global(qos: .userInitiated).async {
                 let result = HelperRosettaInstaller.run()
                 self.queue.async {
+                    HelperTargetRegistry.otherWork = false
                     self.isRosettaInstallationActive = false
                     self.rosettaLifecycleLease?.finish()
                     self.rosettaLifecycleLease = nil
@@ -275,7 +336,7 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
     func queryCapabilities(_ reply: @escaping (NSData?, NSError?) -> Void) {
         do {
             let payload = HelperCapabilitiesPayload(
-                capabilities: try PrivilegedHelperServiceCapabilities.validatedCapabilities()
+                capabilities: PrivilegedHelperServiceCapabilities.validatedCapabilities()
             )
             reply(try HelperXPCCodec.encode(payload) as NSData, nil)
         } catch {
@@ -293,7 +354,8 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
     func handleClientDisconnection() {
         queue.async {
             self.connection = nil
-            _ = self.activeExecutor?.cancel()
+            self.disconnected = true
+            self.activeExecutor?.monitor.invalidate(.transport)
             self.activeDownloaderAssemblyExecutor?.cancel()
         }
     }

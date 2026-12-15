@@ -140,6 +140,7 @@ The localization-key, source-language, catalog, and translation-review rules in 
 - Give shared text a feature-owned copy when isolating that feature's catalog. Keep the original entry for other consumers and use a semantic key in the dedicated catalog.
 - During catalog-only migrations, copy existing wording and translations without rewriting them. When replacing a Polish source-text key with a semantic key, preserve its effective Polish source value explicitly in the destination catalog.
 - Polish is the source language for new UI copy.
+- Use impersonal wording for all new or revised Polish UI text and its translations in every supported language. Avoid addressing the user directly or writing in the first person. Use natural phrasing in each language and follow standard macOS terminology for actions and controls. Check this in both language reviews.
 - When planning a change that introduces or modifies UI text, always include the proposed Polish and English wording.
 - During implementation, provide translations for every language supported by the application.
 - Review every new or modified text twice in each supported language. Both reviews must cover:

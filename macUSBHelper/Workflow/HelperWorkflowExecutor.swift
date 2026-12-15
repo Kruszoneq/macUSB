@@ -3,6 +3,26 @@ import Darwin
 import os.log
 
 final class HelperWorkflowExecutor {
+    let monitor: USBTargetMonitor
+    var cleanupSucceeded: Bool?
+    private var interruption: (String, Bool)?
+    private var modified = false
+
+    func markWindowsFormatting() {
+        stateQueue.sync { modified = true }
+    }
+
+    func snapshot() -> (String, Bool) {
+        stateQueue.sync { interruption ?? (currentStageKey ?? "prepare_source", modified) }
+    }
+
+    func interrupt() {
+        stateQueue.sync {
+            if interruption == nil { interruption = (currentStageKey ?? "prepare_source", modified) }
+        }
+        _ = cancel(mandatory: true)
+    }
+
     let request: HelperWorkflowRequestPayload
     let workflowID: String
     let sendEvent: (HelperProgressEventPayload) -> Void
@@ -11,11 +31,14 @@ final class HelperWorkflowExecutor {
     var isCancelled = false
     let stateQueue = DispatchQueue(label: "macUSB.helper.executor.state")
     var activeProcess: Process?
+    var groupToDrain: pid_t?
+    var catalinaVolume: USBTargetIdentity.Volume?
     var latestPercent: Double = 0
     var lastStageOutputLine: String?
     var linuxSourceImageSizeBytes: Int64?
     var linuxMountGuard: HelperWorkflowLinuxMountGuard?
     var windowsMountedByHelper = false
+    var windowsImageEntry: UInt64?
     var windowsMountedImageDevice: String?
     var windowsActiveSourceMountPath: String?
     var windowsInstallWimPath: String?
@@ -36,23 +59,31 @@ final class HelperWorkflowExecutor {
     var windowsLegacyRsyncToCheckUsesProcessedCount: Bool?
     var currentStageKey: String?
 
-    init(request: HelperWorkflowRequestPayload, workflowID: String, sendEvent: @escaping (HelperProgressEventPayload) -> Void) {
+    init(monitor: USBTargetMonitor, request: HelperWorkflowRequestPayload, workflowID: String, sendEvent: @escaping (HelperProgressEventPayload) -> Void) {
+        self.monitor = monitor
         self.request = request
         self.workflowID = workflowID
         self.sendEvent = sendEvent
     }
 
-    func cancel() -> Bool {
+    func cancel(mandatory: Bool = false) -> Bool {
         stateQueue.sync {
-            guard currentStageKey != "windows_install_macusboot" else {
+            guard mandatory || currentStageKey != "windows_install_macusboot" else {
                 return false
             }
             isCancelled = true
             guard let process = activeProcess, process.isRunning else { return true }
-            process.terminate()
             let pid = process.processIdentifier
+            if getpgid(pid) == pid && pid != getpgrp() {
+                groupToDrain = pid
+                kill(-pid, SIGTERM)
+            } else {
+                process.terminate()
+            }
             DispatchQueue.global().asyncAfter(deadline: .now() + 5) {
-                if process.isRunning {
+                if self.stateQueue.sync(execute: { self.groupToDrain == pid }) {
+                    kill(-pid, SIGKILL)
+                } else if process.isRunning {
                     kill(pid, SIGKILL)
                 }
             }
@@ -63,11 +94,13 @@ final class HelperWorkflowExecutor {
     func run() -> HelperWorkflowResultPayload {
         var linuxMountGuardReleaseReason: String?
         defer {
+            waitForTargetChildren()
             stopLinuxMountGuardIfNeeded(reason: linuxMountGuardReleaseReason ?? "workflow_failed_pre_verify")
             attemptLinuxTargetMountAfterWorkflowIfNeeded()
         }
 
         do {
+            try throwIfCancelled()
             let context = try prepareWorkflowContext()
             let stages = try buildStages(using: context)
             try startLinuxMountGuardIfNeeded(stages: stages)
@@ -78,6 +111,8 @@ final class HelperWorkflowExecutor {
                 }
                 stateQueue.sync {
                     currentStageKey = stage.key
+                    if ["preformat", "ppc_format", "linux_raw_copy",
+                        "restore", "ppc_restore", "createinstallmedia"].contains(stage.key) { modified = true }
                 }
                 try throwIfCancelled()
                 if stage.key == "catalina_copy" {
@@ -101,7 +136,7 @@ final class HelperWorkflowExecutor {
             }
 
             stateQueue.sync {
-                currentStageKey = nil
+                currentStageKey = "finalize"
             }
             runBestEffortTempCleanupStage()
             runFinalizeStage()
@@ -185,6 +220,7 @@ final class HelperWorkflowExecutor {
 
         let targetWholeDisk = try resolveLinuxTargetWholeDiskName()
         let guardInstance = HelperWorkflowLinuxMountGuard(
+            monitor: monitor,
             targetWholeDisk: targetWholeDisk,
             log: { [weak self] message in
                 guard let self else { return }
@@ -219,6 +255,7 @@ final class HelperWorkflowExecutor {
     private func attemptLinuxTargetMountAfterWorkflowIfNeeded() {
         guard request.workflowKind == .linux else { return }
 
+        guard monitor.check() else { return }
         guard let targetWholeDisk = try? resolveLinuxTargetWholeDiskName() else {
             HelperDiagnosticLogging.info("Linux post-mount attempt skipped: cannot resolve target whole disk", stage: .usb)
             emitLinuxPostMountDiagnostic("Raw-copy post-mount attempt: skipped because target whole disk could not be resolved.")
@@ -240,11 +277,11 @@ final class HelperWorkflowExecutor {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: commandExecutable)
         process.arguments = commandArguments
-        process.standardOutput = Pipe()
-        process.standardError = Pipe()
+        process.standardOutput = FileHandle.nullDevice
+        process.standardError = FileHandle.nullDevice
 
         do {
-            try process.run()
+            try launchChecked(process, allowManualCancellation: true)
             process.waitUntilExit()
             HelperDiagnosticLogging.info("Linux post-mount attempt finished: target=\(targetDevice) exitCode=\(process.terminationStatus)", stage: .usb)
             emitLinuxPostMountDiagnostic("Raw-copy post-mount attempt: target=\(targetDevice), exitCode=\(process.terminationStatus).")

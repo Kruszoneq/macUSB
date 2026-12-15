@@ -672,91 +672,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der weitere Betrieb der Anwendung wird blockiert"
+            "value" : "Für einen neuen Versuch muss das Laufwerk erneut angeschlossen und ausgewählt werden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Further operation of the application will be blocked"
+            "value" : "The drive must be reconnected and selected again before another attempt."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se bloqueará el funcionamiento posterior de la aplicación"
+            "value" : "Para volver a intentarlo, es necesario conectar y seleccionar de nuevo la unidad."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ادامهٔ کارکرد برنامه مسدود خواهد شد"
+            "value" : "برای تلاش دوباره، درایو باید دوباره متصل و انتخاب شود."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le fonctionnement ultérieur de l'application sera bloqué"
+            "value" : "Le support doit être reconnecté et sélectionné à nouveau avant toute nouvelle tentative."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'ulteriore funzionamento dell'applicazione verrà bloccato"
+            "value" : "Per un nuovo tentativo è necessario ricollegare e selezionare di nuovo l’unità."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アプリケーションのそれ以上の操作はブロックされます"
+            "value" : "再試行するには、ドライブを再接続して選択し直す必要があります。"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verder gebruik van de app wordt geblokkeerd"
+            "value" : "Voor een nieuwe poging moet de schijf opnieuw worden aangesloten en geselecteerd."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dalsze działanie aplikacji zostanie zablokowane"
+            "value" : "Kolejna próba wymaga ponownego podłączenia i wybrania nośnika."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A operação posterior do aplicativo será bloqueada"
+            "value" : "Para tentar novamente, é necessário reconectar e selecionar a unidade de novo."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дальнейшая работа приложения будет заблокирована"
+            "value" : "Перед новой попыткой необходимо заново подключить и выбрать носитель."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uygulamanın daha fazla çalışması engellenecek"
+            "value" : "Yeni bir deneme için sürücünün yeniden bağlanması ve seçilmesi gerekir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подальша робота програми буде заблокована"
+            "value" : "Перед новою спробою потрібно знову під’єднати й вибрати носій."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hoạt động tiếp theo của ứng dụng sẽ bị chặn"
+            "value" : "Cần kết nối và chọn lại ổ đĩa trước khi thử lại."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "应用程序的进一步操作将被阻止"
+            "value" : "再次尝试前，需要重新连接并选择驱动器。"
           }
         }
       }
@@ -767,91 +767,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "USB-Laufwerk getrennt"
+            "value" : "Das Laufwerk wurde getrennt"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "USB drive disconnected"
+            "value" : "The drive was disconnected"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Memoria USB desconectada"
+            "value" : "Se ha desconectado la unidad"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "درایو USB قطع شد"
+            "value" : "اتصال درایو قطع شد"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clé USB déconnectée"
+            "value" : "Le support a été déconnecté"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unità USB disconnessa"
+            "value" : "L’unità è stata scollegata"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "USBメモリが切断されました"
+            "value" : "ドライブが取り外されました"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "USB-schijf losgekoppeld"
+            "value" : "De schijf is losgekoppeld"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odłączono nośnik USB"
+            "value" : "Nośnik został odłączony"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pen drive desconectado"
+            "value" : "A unidade foi desconectada"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "USB-накопитель отключен"
+            "value" : "Носитель отключён"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "USB sürücüsünün bağlantısı kesildi"
+            "value" : "Sürücü bağlantısı kesildi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "USB-накопичувач від’єднано"
+            "value" : "Носій від’єднано"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ổ USB bị ngắt kết nối"
+            "value" : "Ổ đĩa đã bị ngắt kết nối"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "U 盘已断开"
+            "value" : "驱动器已断开连接"
           }
         }
       }
@@ -1137,6 +1137,101 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "没有权限写入所选 USB 介质。请在“选项”→“重置外部驱动器访问权限”中重置应用权限，然后重试。"
+          }
+        }
+      }
+    },
+    "creator.identity.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Identität des Laufwerks konnte nicht bestätigt werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The drive’s identity could not be verified"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido verificar la identidad de la unidad"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هویت درایو تأیید نشد"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’identité du support n’a pas pu être vérifiée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile verificare l’identità dell’unità"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ドライブの識別情報を確認できませんでした"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De identiteit van de schijf kon niet worden bevestigd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można potwierdzić tożsamości nośnika"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível verificar a identidade da unidade"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось подтвердить, что это выбранный носитель"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürücünün kimliği doğrulanamadı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося підтвердити, що це вибраний носій"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể xác nhận đây là ổ đĩa đã chọn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法验证驱动器的身份"
           }
         }
       }
@@ -5032,6 +5127,291 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在验证写入结果"
+          }
+        }
+      }
+    },
+    "creator.transport.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Verbindung zum Hilfsdienst wurde unterbrochen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The connection to the helper was lost"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se ha perdido la conexión con el servicio auxiliar"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ارتباط با سرویس کمکی قطع شد"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La connexion au service auxiliaire a été perdue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connessione al servizio ausiliario interrotta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヘルパーとの接続が失われました"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De verbinding met de hulpservice is verbroken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utracono połączenie z usługą pomocniczą"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A conexão com o serviço auxiliar foi perdida"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Связь со вспомогательной службой потеряна"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yardımcı servisle bağlantı kesildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зв’язок із допоміжною службою втрачено"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã mất kết nối với dịch vụ hỗ trợ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "与辅助服务的连接已断开"
+          }
+        }
+      }
+    },
+    "creator.transport.waiting.action" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter warten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep Waiting"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir esperando"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادامهٔ انتظار"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer à attendre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continua ad attendere"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "待機を続ける"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blijf wachten"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czekaj dalej"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar Aguardando"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить ожидание"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beklemeye Devam Et"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чекати далі"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiếp tục chờ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "继续等待"
+          }
+        }
+      }
+    },
+    "creator.transport.waiting.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Stopp des Vorgangs wurde noch nicht bestätigt. Der Status des Hilfsdienstes wird weiter geprüft."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It’s still unclear whether the operation has stopped. macUSB is checking the helper’s status."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha confirmado que la operación se haya detenido. Se sigue comprobando el estado del servicio auxiliar."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توقف عملیات تأیید نشده است. وضعیت سرویس کمکی همچنان در حال بررسی است."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’arrêt de l’opération n’est pas confirmé. La vérification de l’état du service auxiliaire se poursuit."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’arresto dell’operazione non è stato confermato. La verifica dello stato del servizio ausiliario continua."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "操作の停止を確認できません。ヘルパーの状態を引き続き確認しています。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het is nog niet bevestigd dat de bewerking is gestopt. De status van de hulpservice wordt nog gecontroleerd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie potwierdzono zatrzymania operacji. Nadal trwa sprawdzanie stanu usługi pomocniczej."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A interrupção da operação não foi confirmada. A verificação do estado do serviço auxiliar continua."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановка операции не подтверждена. Проверка состояния вспомогательной службы продолжается."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İşlemin durdurulduğu doğrulanamadı. Yardımcı servisin durumu hâlâ denetleniyor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зупинку операції не підтверджено. Перевірка стану допоміжної служби триває."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa xác nhận được thao tác đã dừng. Trạng thái của dịch vụ hỗ trợ vẫn đang được kiểm tra."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚未确认操作已停止。仍在检查辅助服务的状态。"
           }
         }
       }

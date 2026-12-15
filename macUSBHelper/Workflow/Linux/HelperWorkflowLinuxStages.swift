@@ -52,7 +52,6 @@ extension HelperWorkflowExecutor {
                 executable: "/bin/dd",
                 arguments: [
                     "if=\(context.sourcePath)",
-                    "of=\(rawTargetDevice)",
                     "bs=4m",
                     "status=progress",
                     "conv=fsync"

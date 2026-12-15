@@ -30,7 +30,7 @@ Result, cleanup, completion duration, guidance, ejection cards/actions, and USB 
 
 Cleanup ownership and ordering must remain deterministic.
 Fallback cleanup UX should remain explicit for failure cases.
-For Windows BIOS creation, macUSBoot owns one final whole-disk mount attempt after its raw-write transaction. A mount failure is logged as a warning and does not turn an otherwise verified installation into a failure; normal temporary-file cleanup and finalization continue afterward.
+For Windows BIOS creation, with valid continuity macUSBoot owns one final whole-disk mount attempt after its raw-write transaction. A mount failure is logged as a warning and does not turn an otherwise verified installation into a failure; normal temporary-file cleanup and finalization continue afterward.
 App-termination path must execute centralized source-image cleanup for Windows/Linux workflows:
 - tracked source ISO image entities are force-detached on app termination (final shutdown step),
 - this applies regardless of active screen (`analysis`, `summary`, `progress`, `finish`) to prevent stale mounted installer images after app exit.
@@ -70,6 +70,14 @@ Finish cleanup, duration/result, and eject diagnostics retain the selected `[USB
 
 Allowed application termination records cleanup, temporary-directory removal, helper XPC disconnection, and termination-operation start/finish with English `[APP]` lines. After these lines, the app records an `[APP]` separator and a final success or cleanup-error line. Protected-operation details remain available in blocked-termination diagnostics.
 
+## Monitored interruption
+
+The first interruption retains a cause, a stage and the possibility of modification. An asynchronous alert replaces the pending confirmation. It does not own cleanup. Transport uncertainty keeps progress active until a matching terminal result. Source detach uses the selected image path against hdiutil info. USB fallback cleanup removes only the attempt subdirectory. A declined force prompt uses the common finish cleanup.
+
+After success the same monitor checks both standard and forced eject again at command submission. Removal keeps success visible and disables both actions permanently for this attempt. Explicit ejection closes observation. Neither path substitutes another disk at the same BSD address.
+
 ## Update Trigger
 
 Update when finish result semantics or cleanup sequencing/ownership changes.
+
+Mandatory target or owner loss overrides the manual Stop gate. macUSBoot checks the opened character device and the monitored session before subsequent reads, writes and synchronization. It closes the descriptor and releases Disk Arbitration without a remount after loss. No rollback is performed.

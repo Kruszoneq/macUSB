@@ -116,6 +116,8 @@ extension HelperWorkflowExecutor {
         let attachResult = try attachWindowsSourceISO(stage: stage)
         windowsMountedByHelper = true
         windowsMountedImageDevice = attachResult.device
+        let imageBSD = (attachResult.device as NSString).lastPathComponent
+        windowsImageEntry = USBTargetIdentity.entry(imageBSD, whole: !imageBSD.dropFirst(4).contains("s"))
         emitProgress(
             stageKey: stage.key,
             titleKey: stage.titleKey,
@@ -135,7 +137,7 @@ extension HelperWorkflowExecutor {
         process.standardError = Pipe()
 
         do {
-            try process.run()
+            try launchChecked(process)
         } catch {
             throw HelperExecutionError.failed(
                 stage: stage.key,
@@ -194,7 +196,7 @@ extension HelperWorkflowExecutor {
         process.standardError = Pipe()
 
         do {
-            try process.run()
+            try launchChecked(process)
         } catch {
             return nil
         }
@@ -430,7 +432,7 @@ extension HelperWorkflowExecutor {
         process.standardError = Pipe()
 
         do {
-            try process.run()
+            try launchChecked(process)
         } catch {
             return nil
         }

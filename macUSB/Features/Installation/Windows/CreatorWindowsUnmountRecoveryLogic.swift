@@ -49,6 +49,7 @@ extension UniversalInstallationView {
         alert.addButton(withTitle: String(localized: "creator.action.force_unmount", table: "Creator"))
 
         let completionHandler = { (response: NSApplication.ModalResponse) in
+            guard self.usbMonitor?.check(original: true) == true else { return }
             if response == .alertSecondButtonReturn {
                 onForce()
             } else {
@@ -70,16 +71,7 @@ extension UniversalInstallationView {
         helperStatusKey = HelperWorkflowLocalizationKeys.windowsCleanupTempStatus
         helperWriteSpeedText = "- MB/s"
 
-        withAnimation {
-            isHelperWorking = true
-        }
-
-        DispatchQueue.global(qos: .userInitiated).async {
-            performEmergencyCleanupIfNeeded(tempURL: tempWorkURL)
-            DispatchQueue.main.async {
-                isHelperWorking = false
-                completeCancellationFlow()
-            }
-        }
+        // Finish owns source detach and attempt-directory cleanup.
+        completeCancellationFlow()
     }
 }

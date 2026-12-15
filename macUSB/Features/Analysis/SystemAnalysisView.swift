@@ -22,6 +22,7 @@ struct SystemAnalysisView: View {
     
     @State private var selectedDriveDisplayNameSnapshot: String? = nil
     @State private var selectedDriveForInstallationSnapshot: USBDrive? = nil
+    @State private var usbMonitor: USBTargetMonitor?
     @State private var selectedTargetIdentitySnapshot: String? = nil
     @State private var isBetaInstallerSnapshot: Bool = false
     @State private var linuxFlowContextSnapshot: LinuxInstallationFlowContext? = nil
@@ -192,6 +193,8 @@ struct SystemAnalysisView: View {
         navigateToInstall = false
         selectedDriveDisplayNameSnapshot = nil
         selectedDriveForInstallationSnapshot = nil
+        usbMonitor?.close()
+        usbMonitor = nil
         selectedTargetIdentitySnapshot = nil
         isBetaInstallerSnapshot = false
         linuxFlowContextSnapshot = nil
@@ -521,6 +524,7 @@ struct SystemAnalysisView: View {
                         sourceAppURL: sourceURL,
                         targetDrive: selectedDriveForInstallationSnapshot,
                         targetDriveIdentity: selectedTargetIdentitySnapshot,
+                        usbMonitor: usbMonitor,
                         targetDriveDisplayName: selectedDriveDisplayNameSnapshot,
                         systemName: logic.recognizedVersion,
                         detectedSystemIcon: logic.detectedSystemIcon,
@@ -579,7 +583,8 @@ struct SystemAnalysisView: View {
     }
 
     private func handleProceedToInstall() {
-        logic.confirmUSBTargetForHandoff {
+        logic.confirmUSBTargetForHandoff { monitor in
+            usbMonitor = monitor
             completeProceedToInstall()
         }
     }
@@ -682,6 +687,7 @@ struct SystemAnalysisView: View {
                     logic.cancelDriveRefresh()
                 }
                 .onChange(of: navigateToInstall) {
+                    if !navigateToInstall { usbMonitor?.close(); usbMonitor = nil }
                     logic.setDriveRefreshVisible(!navigateToInstall)
                 }
                 .onReceive(NotificationCenter.default.publisher(for: .macUSBResetToStart)) { _ in

@@ -62,12 +62,13 @@ extension HelperWorkflowExecutor {
                 )
             }
             mountGuard?.stop(reason: completed ? "installation_success" : "installation_failure")
-            if shouldAttemptFinalMount {
+            if shouldAttemptFinalMount && monitor.check() {
                 macUSBootAttemptFinalMount(wholeDisk, stage: stage)
             }
         }
 
         let guardInstance = HelperWorkflowWindowsMacUSBootMountGuard(
+            monitor: monitor,
             targetWholeDisk: wholeDisk,
             log: { message in
                 self.emitMacUSBootProgress(
@@ -77,6 +78,7 @@ extension HelperWorkflowExecutor {
                 )
             }
         )
+        try throwIfCancelled()
         try guardInstance.start()
         mountGuard = guardInstance
         shouldAttemptFinalMount = true
@@ -84,7 +86,7 @@ extension HelperWorkflowExecutor {
         try macUSBootUnmountDisk(wholeDisk, stage: stage)
         try macUSBootConfirmDiskUnmounted(wholeDisk, stage: stage)
 
-        let openedDevice = try HelperWorkflowWindowsMacUSBootRawDevice(path: rawPath)
+        let openedDevice = try HelperWorkflowWindowsMacUSBootRawDevice(path: rawPath, monitor: monitor)
         rawDevice = openedDevice
         emitMacUSBootProgress(
             stage,

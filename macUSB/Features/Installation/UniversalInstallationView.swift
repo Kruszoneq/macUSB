@@ -9,6 +9,7 @@ struct UniversalInstallationView: View {
     let targetDrive: USBDrive?
     /// Registry identity verified at the analysis handoff.
     let targetDriveIdentity: String?
+    let usbMonitor: USBTargetMonitor?
     let targetDriveDisplayName: String?
     let systemName: String
     let detectedSystemIcon: NSImage?
@@ -72,8 +73,11 @@ struct UniversalInstallationView: View {
     @State var cancellationRequestedBeforeWorkflowStart: Bool = false
     @State var isCancelled: Bool = false
     @State var isUSBDisconnectedLock: Bool = false
-    @State var isUSBDisconnectAlertPending: Bool = false
-    @State var usbCheckTimer: Timer?
+    @State var interruption: CreatorTargetInterruption?
+    @State var lossCleanupStarted = false
+    @State var helperCleanupSucceeded: Bool?
+    @State var transportPending = false
+    @State var awaitingUSBResult = false
 
     @State var helperOperationFailed: Bool = false
     @State var workflowResultDetailMessage: String? = nil
@@ -100,7 +104,8 @@ struct UniversalInstallationView: View {
     @State var hostingWindow: NSWindow?
     
     var tempWorkURL: URL {
-        return FileManager.default.temporaryDirectory.appendingPathComponent("macUSB_temp")
+        FileManager.default.temporaryDirectory.appendingPathComponent("macUSB_temp", isDirectory: true)
+            .appendingPathComponent(usbMonitor?.target.attempt.uuidString ?? "unavailable", isDirectory: true)
     }
     private var targetWholeDiskBSDNameForFinish: String? {
         guard let targetDrive else { return nil }
@@ -110,7 +115,7 @@ struct UniversalInstallationView: View {
     private var showsIdleActions: Bool {
         !isProcessing && !isHelperWorking && !isCancelled && !isUSBDisconnectedLock && !isCancelling
     }
-    private var isRawImageWorkflow: Bool {
+    var isRawImageWorkflow: Bool {
         linuxFlowContext?.isRawImageSelection == true
     }
     private var selectedDriveSummaryName: String? {
@@ -521,40 +526,6 @@ struct UniversalInstallationView: View {
                     .macUSBSecondaryButtonStyle()
                 }
 
-                if isUSBDisconnectedLock {
-                    StatusCard(tone: .error, density: .compact) {
-                        HStack(alignment: .center) {
-                            Image(systemName: "xmark.octagon.fill")
-                                .font(sectionIconFont)
-                                .foregroundColor(.red)
-                                .frame(width: MacUSBDesignTokens.iconColumnWidth)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(LocalizedStringKey("summary.disconnected.title"), tableName: "Summary")
-                                    .font(.headline)
-                                    .foregroundColor(.red)
-                                Text(LocalizedStringKey("summary.disconnected.card.description"), tableName: "Summary")
-                                    .font(.caption)
-                                    .foregroundColor(.red.opacity(0.8))
-                            }
-                            Spacer()
-                        }
-                    }
-                    .transition(.opacity)
-
-                    Button(action: {
-                        NotificationCenter.default.post(name: .macUSBResetToStart, object: nil)
-                        self.isTabLocked = false
-                        self.rootIsActive = false
-                    }) {
-                        HStack {
-                            Text(LocalizedStringKey("summary.action.restart"), tableName: "Summary")
-                            Image(systemName: "arrow.counterclockwise")
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(8)
-                    }
-                    .macUSBSecondaryButtonStyle()
-                }
             }
         }
         .frame(width: MacUSBDesignTokens.windowWidth, height: MacUSBDesignTokens.windowHeight)
@@ -589,6 +560,10 @@ struct UniversalInstallationView: View {
                     windowsWillInstallMacUSBootExpected: resolvedWindowsBootMode == .bios,
                     shouldDetachMountPoint: shouldDetachMountPointAfterFinish,
                     targetWholeDiskBSDName: targetWholeDiskBSDNameForFinish,
+                    usbMonitor: usbMonitor,
+                    interruption: interruption,
+                    cleanupURL: tempWorkURL,
+                    sourceImage: isRawImageWorkflow ? nil : (originalImageURL ?? (isWindowsWorkflow ? sourceAppURL : nil)),
                     needsPreformat: (targetDrive?.needsFormatting ?? false) && !isPPC,
                     onReset: {
                         NotificationCenter.default.post(name: .macUSBResetToStart, object: nil)
@@ -596,7 +571,7 @@ struct UniversalInstallationView: View {
                         self.rootIsActive = false
                     },
                     onCancelRequested: showCreationProgressCancelAlert,
-                    canCancelWorkflow: !didCancelCreation
+                    canCancelWorkflow: !transportPending && !isUSBDisconnectedLock && !didCancelCreation
                         && !navigateToFinish
                         && !isWindowsMacUSBootCancellationBlocked,
                     helperStageTitleKey: $helperStageTitleKey,
@@ -655,7 +630,6 @@ struct UniversalInstallationView: View {
         .onDisappear {
             invalidateMacOSRosettaChecks()
             menuState.setDownloaderAccessBlocked(false, reason: downloaderBlockReason)
-            stopUSBMonitoring()
             if !navigateToCreationProgress && !isHelperWorking {
                 stopHelperWriteSpeedMonitoring()
             }

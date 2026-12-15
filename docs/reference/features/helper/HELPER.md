@@ -118,7 +118,7 @@ Contract invariants:
 - Stage keys and status keys are treated as stable technical identifiers.
 - App-side localization rendering must stay compatible with helper payload content.
 - Helper workflow `stageTitleKey` and `statusKey` values must be localization catalog keys only (no user-facing literal strings in payload fields).
-- USB workflow presentation identifiers are `creator.*` keys shared through `HelperWorkflowLocalizationKeys.swift` and rendered from `Creator.xcstrings` by the app. The app decoder normalizes older `helper.workflow.*` identifiers, including macUSBoot phase statuses, into their current catalog keys. Workflow/stage identifiers and IPC fields retain their existing shape.
+- USB workflow presentation identifiers are `creator.*` keys shared through `HelperWorkflowLocalizationKeys.swift` and rendered from `Creator.xcstrings` by the app. The app decoder normalizes older `helper.workflow.*` identifiers, including macUSBoot phase statuses, into their current catalog keys. Stage identifiers retain their existing shape.
 - IPC shape changes are major helper changes and require explicit confirmation before implementation.
 - `queryCapabilities` returns `HelperCapabilitiesPayload`; a macUSBoot-compatible helper advertises `windows.macusboot.v1` only after the signed bundle resource set passes full artifact validation against names, sizes, and SHA-256 values compiled into the helper executable. The manifest and checksum file are consistency metadata and cannot authorize a different artifact. Capability versions describe functional contract compatibility; app version/build fingerprint changes remain responsible for helper re-registration.
 
@@ -131,7 +131,7 @@ Contract invariants:
 - If another task is already active, the new request is rejected with conflict semantics and must be retried by app-side flow when appropriate.
 - App-side active-operation tracking covers accepted USB workflow IDs, accepted downloader assembly IDs, downloader cleanup requests, and Rosetta installation requests.
 - Health checks, capability queries, normal ensure-ready checks, and status reads do not create standalone helper-activity tokens.
-- Helper activity ends on the final result, a terminal request error, result decode failure, or XPC invalidation; cancellation acknowledgement alone does not end USB helper activity.
+- USB activity ends only on explicit rejection or a matching terminal result, including one recovered by status query; cancellation acknowledgement alone does not end USB helper activity.
 
 ### Ensure-Ready Flow
 - Entry point: `HelperServiceManager` ensure-ready path.
@@ -146,7 +146,7 @@ Contract invariants:
 - `HelperProcessLifecycle` tracks accepted XPC connections and active privileged operations.
 - The helper schedules a short idle exit when both counts reach zero. A new connection or operation cancels the pending exit.
 - App termination explicitly invalidates its XPC connection after termination cleanup.
-- XPC invalidation or interruption also covers app crash and Force Quit. It requests cancellation for active USB and downloader work; non-cancellable stages and Rosetta installation finish before the process exits.
+- XPC invalidation or interruption also covers app crash and Force Quit. USB owner loss mandates a stop, including during macUSBoot. Downloader cancellation and Rosetta keep their respective lifecycle policies.
 - The helper process exiting does not unregister the service. A later Mach-service connection launches it again on demand.
 
 ### Passive Readiness Probe
@@ -177,7 +177,9 @@ Contract invariants:
   - progress, summary, and details sheets use the same owning app window, resolving any active sheet to its parent before presentation; details are presented on the next main-queue turn after the summary response so they cannot attach to the dismissing summary window.
 
 ### USB Workflow Flow
-- App sends `HelperWorkflowRequestPayload`.
+- The signed client verifies usb.target.identity.v1 on the submitting connection. startMonitoredWorkflow requires HelperTargetRequest wrapping the operation, immutable media identity and execution UUID. Events and results carry attempt UUID and execution UUID joined by a colon as workflowID. Force Unmount creates a new execution only after a terminal busy result.
+- HelperTargetRegistry serializes admission across connections. A per-configuration atomic record under /private/var/db retains the latest starting or finished state without tool output. An unreadable or unfinished record at restart blocks new work. Missing state never confirms completion. Status queries do not initiate writes.
+- Owner interruption or invalidation triggers mandatory interruption even in BIOS. A missing start reply or transport failure discards the connection and retains activity tokens. The app polls matching status every second and warns once after 15 seconds without confirmation. The independent physical observer stays active.
 - Daemon executes staged workflow (`prepare`, format/restore/createinstallmedia/copy/finalize patterns by workflow kind, plus Linux raw-copy branch).
 - macOS legacy restore and Mavericks can reuse the existing `needsPreformat=false` execution branch for an analysis-selected GPT/HFS+ Option volume. The app sends its mount point as `targetVolumePath`; helper skips whole-disk `partitionDisk` and passes that path to `asr restore --target ... --erase`. Source staging, image scanning, restore arguments, IPC fields, stage keys, cancellation and cleanup remain the existing pipeline. Whole-disk targets still request preformat, and PPC retains its dedicated format/restore stages. Target eligibility and admission are defined in `../usb/USB_VALIDATION_AND_CAPACITY.md`.
 - Progress events are emitted with stage/status keys and percent updates.
@@ -194,7 +196,7 @@ Contract invariants:
 - Windows media copy runs only the system-provided `/usr/bin/rsync` with explicit recursive/link/time preservation. The privileged helper does not execute user-managed Homebrew or MacPorts `rsync` binaries and does not request POSIX ownership metadata for the FAT32 target.
 - Windows WIM split decisions, solid-format classification, conversion commands, temporary-space estimates, progress, and validation limits are defined in [Windows WIM Splitting](../windows/WINDOWS_WIM_SPLITTING.md). The three conversion preflight/export-directory errors use shared `HelperWindowsWimErrorLocalizationKey` values in the existing `errorMessage` field; their presentation and best-effort cleanup are defined in [Windows WIM Failure and Cleanup](../usb/FINISH_AND_CLEANUP.md#windows-wim-failure-and-cleanup).
 - BIOS mode appends `windows_install_macusboot` after `windows_verify_media` and before cleanup. UEFI retains the existing stage graph.
-- The BIOS stage validates the pinned bundled artifact and the target MBR gap, installs StageTwo at LBA 1...5 before MBR boot code, synchronizes and reads back each write, then verifies the full protected range. It blocks Disk Arbitration auto-mounts, ignores cancellation while active, and performs exactly one final `mountDisk` attempt after releasing raw-device ownership.
+- The BIOS stage validates the pinned bundled artifact and the target MBR gap, installs StageTwo at LBA 1...5 before MBR boot code, synchronizes and reads back each write, then verifies the full protected range. It blocks Disk Arbitration auto-mounts, rejects manual cancellation while active, and with valid continuity performs one final `mountDisk` attempt after releasing raw-device ownership.
 - Full macUSBoot invariants and failure categories are defined in `docs/reference/features/windows/MACUSBOOT_INSTALLATION.md`.
 
 ### Downloader Assembly Flow
@@ -316,7 +318,7 @@ Daemon helper runtime:
 Design expectations:
 - Errors are explicit and stage-aware.
 - Cancellation is deterministic and not treated as generic failure.
-- Cancellation returns `false` and does not mutate cancellation state while `windows_install_macusboot` is active; the app also disables the cancel action for that stage, rechecks the stage before dispatch, and treats a rejected helper request as authoritative without clearing handlers or presenting a cancelled result.
+- Manual cancellation returns `false` and does not mutate cancellation state while `windows_install_macusboot` is active; the app also disables the cancel action for that stage, rechecks the stage before dispatch, and treats a rejected helper request as authoritative without clearing handlers or presenting a cancelled result.
 - Recovery should be bounded and observable, not infinite retry loops.
 
 Important behavior:
@@ -431,3 +433,5 @@ Do not duplicate process-policy details here; keep those in `docs/AGENTS.md`.
 - Skipping cross-feature verification after helper modifications.
 
 Use this document as the first checkpoint before any helper change and as a closure checklist after implementation.
+
+Mandatory target or owner loss overrides the manual Stop gate. macUSBoot checks the opened character device and the monitored session before subsequent reads, writes and synchronization. It closes the descriptor and releases Disk Arbitration without a remount after loss. No rollback is performed.
