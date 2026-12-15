@@ -48,6 +48,7 @@ extension UniversalInstallationView {
         alert.addButton(withTitle: String(localized: "creator.action.force_unmount", table: "Creator"))
 
         let completionHandler = { (response: NSApplication.ModalResponse) in
+            guard self.usbMonitor?.check(original: true) == true else { return }
             if response == .alertSecondButtonReturn {
                 onForce()
             } else {

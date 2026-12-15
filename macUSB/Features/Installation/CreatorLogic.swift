@@ -4,6 +4,7 @@ import AppKit
 // Shared installation utilities used by the helper-only flow
 extension UniversalInstallationView {
     func showStartCreationAlert() {
+        guard usbMonitor?.check(original: true) == true else { return }
         beginUSBCreationOperationIfNeeded()
         guard windowsMacUSBootPreflightRequired else {
             continueStartCreationAlert()
@@ -21,6 +22,7 @@ extension UniversalInstallationView {
     }
 
     private func continueStartCreationAlert() {
+        guard usbMonitor?.check(original: true) == true else { return }
         guard resolveWindowsAutounattendStartReadiness() else {
             finishUSBCreationOperationIfNeeded()
             return
@@ -36,6 +38,7 @@ extension UniversalInstallationView {
     }
 
     private func showConfirmedStartCreationAlert() {
+        guard usbMonitor?.check(original: true) == true else { return }
         let alert = NSAlert()
         alert.icon = NSApp.applicationIconImage
         alert.alertStyle = .warning
@@ -54,9 +57,8 @@ extension UniversalInstallationView {
             if let reason = self.confirmedTargetBlockReason() {
                 self.logError("Start confirmation blocked: target=\(self.targetDrive?.device ?? "none"), reason=\(reason).")
                 self.abandonConfirmedStart()
-                self.stopUSBMonitoring()
                 if !self.isUSBDisconnectAlertPending && !self.isUSBDisconnectedLock {
-                    self.showUSBDisconnectAlert()
+                    self.usbMonitor?.invalidate(.identity)
                 }
                 return
             }
@@ -85,7 +87,7 @@ extension UniversalInstallationView {
     /// Compares the physical parent with the registry identity verified at the
     /// analysis handoff. Replugging the same disk also changes this identity.
     private func confirmedTargetBlockReason() -> String? {
-        if isUSBDisconnectedLock || isUSBDisconnectAlertPending {
+        if usbMonitor?.check(original: true) != true || isUSBDisconnectedLock || isUSBDisconnectAlertPending {
             return "disconnect detected"
         }
         guard let drive = targetDrive,
@@ -149,7 +151,7 @@ extension UniversalInstallationView {
     }
 
     func returnToAnalysisViewPreservingSelection() {
-        stopUSBMonitoring()
+        usbMonitor?.close()
         isTabLocked = false
         rootIsActive = false
     }
@@ -208,7 +210,6 @@ extension UniversalInstallationView {
             return
         }
 
-        stopUSBMonitoring()
 
         if activeHelperWorkflowID == nil {
             cancellationRequestedBeforeWorkflowStart = true
@@ -242,6 +243,8 @@ extension UniversalInstallationView {
     }
 
     func completeCancellationFlow() {
+        guard !navigateToFinish else { return }
+        if usbMonitor?.loss != nil { finishTargetLoss(); return }
         log("Workflow cancelled; opening the finish screen.")
         if let token = usbProcessSleepBlockToken {
             SystemSleepBlocker.shared.end(token)
@@ -298,71 +301,5 @@ extension UniversalInstallationView {
         }
 
         unmountDMG()
-    }
-
-    func startUSBMonitoring() {
-        guard !isProcessing,
-              !isHelperWorking,
-              !isCancelled,
-              !isUSBDisconnectedLock,
-              !navigateToFinish,
-              !navigateToCreationProgress
-        else {
-            return
-        }
-
-        usbCheckTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { _ in
-            self.checkDriveAvailability()
-        }
-    }
-
-    func stopUSBMonitoring() {
-        usbCheckTimer?.invalidate()
-        usbCheckTimer = nil
-    }
-
-    func checkDriveAvailability() {
-        if isProcessing || isHelperWorking || isCancelled || isUSBDisconnectedLock || navigateToFinish || navigateToCreationProgress {
-            stopUSBMonitoring()
-            return
-        }
-
-        guard let drive = targetDrive else { return }
-        let isReachable = (try? drive.url.checkResourceIsReachable()) ?? false
-        if !isReachable {
-            stopUSBMonitoring()
-            showUSBDisconnectAlert()
-        }
-    }
-
-    func showUSBDisconnectAlert() {
-        let alert = NSAlert()
-        alert.icon = NSApp.applicationIconImage
-        alert.messageText = String(localized: "creator.disconnected.title", table: "Creator")
-        alert.informativeText = String(localized: "creator.disconnected.alert.description", table: "Creator")
-        alert.alertStyle = .warning
-        alert.addButton(withTitle: String(localized: "creator.action.continue", table: "Creator"))
-
-        isUSBDisconnectAlertPending = true
-        let completionHandler = { (_: NSApplication.ModalResponse) in
-            DispatchQueue.main.async {
-                self.isUSBDisconnectAlertPending = false
-                self.isTabLocked = false
-                DispatchQueue.global(qos: .userInitiated).async {
-                    self.unmountSourceImageIfNeeded()
-                }
-                withAnimation(.easeInOut(duration: 0.5)) {
-                    self.isUSBDisconnectedLock = true
-                    self.navigateToFinish = false
-                }
-            }
-        }
-
-        if let window = NSApp.windows.first {
-            alert.beginSheetModal(for: window, completionHandler: completionHandler)
-        } else {
-            alert.runModal()
-            completionHandler(NSApplication.ModalResponse.alertFirstButtonReturn)
-        }
     }
 }

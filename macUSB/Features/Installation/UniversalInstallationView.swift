@@ -9,6 +9,7 @@ struct UniversalInstallationView: View {
     let targetDrive: USBDrive?
     /// Registry identity verified at the analysis handoff.
     let targetDriveIdentity: String?
+    let usbMonitor: USBTargetMonitor?
     let targetDriveDisplayName: String?
     let systemName: String
     let detectedSystemIcon: NSImage?
@@ -73,7 +74,7 @@ struct UniversalInstallationView: View {
     @State var isCancelled: Bool = false
     @State var isUSBDisconnectedLock: Bool = false
     @State var isUSBDisconnectAlertPending: Bool = false
-    @State var usbCheckTimer: Timer?
+    @State var awaitingUSBResult = false
 
     @State var helperOperationFailed: Bool = false
     @State var workflowResultDetailMessage: String? = nil
@@ -596,7 +597,7 @@ struct UniversalInstallationView: View {
                         self.rootIsActive = false
                     },
                     onCancelRequested: showCreationProgressCancelAlert,
-                    canCancelWorkflow: !didCancelCreation
+                    canCancelWorkflow: !isUSBDisconnectedLock && !didCancelCreation
                         && !navigateToFinish
                         && !isWindowsMacUSBootCancellationBlocked,
                     helperStageTitleKey: $helperStageTitleKey,
@@ -655,7 +656,6 @@ struct UniversalInstallationView: View {
         .onDisappear {
             invalidateMacOSRosettaChecks()
             menuState.setDownloaderAccessBlocked(false, reason: downloaderBlockReason)
-            stopUSBMonitoring()
             if !navigateToCreationProgress && !isHelperWorking {
                 stopHelperWriteSpeedMonitoring()
             }

@@ -11,7 +11,7 @@ extension UniversalInstallationView {
         )
     }
 
-    private func releaseUSBProcessSleepBlockIfNeeded() {
+    func releaseUSBProcessSleepBlockIfNeeded() {
         guard let token = usbProcessSleepBlockToken else { return }
         SystemSleepBlocker.shared.end(token)
         usbProcessSleepBlockToken = nil
@@ -30,6 +30,7 @@ extension UniversalInstallationView {
     }
 
     func startCreationProcessWithHelper() {
+        guard usbMonitor?.check(original: true) == true else { return }
         guard let drive = targetDrive else {
             navigateToCreationProgress = false
             errorMessage = String(localized: "creator.error.target_missing", table: "Creator")
@@ -55,7 +56,6 @@ extension UniversalInstallationView {
         didCancelCreation = false
         cancellationRequestedBeforeWorkflowStart = false
         helperOperationFailed = false
-        stopUSBMonitoring()
         processingIcon = "lock.shield.fill"
         isCancelled = false
         helperProgressPercent = 0
@@ -83,6 +83,7 @@ extension UniversalInstallationView {
         do {
             try preflightTargetVolumeWriteAccess(drive.url)
         } catch {
+            guard usbMonitor?.loss == nil else { return }
             logError("Target volume write preflight failed: path=\(drive.url.path), error=\(error.localizedDescription)")
             if cancellationRequestedBeforeWorkflowStart {
                 completeCancellationFlow()
@@ -104,6 +105,7 @@ extension UniversalInstallationView {
         }
 
         HelperServiceManager.shared.ensureReadyForPrivilegedWork { ready, failureReason in
+            guard usbMonitor?.check(original: true) == true else { return }
             guard ready else {
                 logError("Helper readiness check failed: \(failureReason ?? "no details")")
                 if cancellationRequestedBeforeWorkflowStart {
@@ -127,12 +129,14 @@ extension UniversalInstallationView {
 
             DispatchQueue.global(qos: .userInitiated).async {
                 do {
+                    guard usbMonitor?.check(original: true) == true else { return }
                     var workflowRequest = try prepareHelperWorkflowRequest(for: drive)
                     if !isWindowsWorkflow && !isLinuxWorkflow {
                         log("Workflow selected: kind=\(workflowRequest.workflowKind.rawValue), source=\(workflowRequest.sourceAppPath), target=\(workflowRequest.targetBSDName), preformat=\(workflowRequest.needsPreformat), catalina=\(workflowRequest.isCatalina), sierra=\(workflowRequest.isSierra).")
                     }
                     let transferTotals = calculateTransferStageTotals(for: workflowRequest)
                     DispatchQueue.main.async {
+                        guard usbMonitor?.check(original: true) == true else { return }
                         helperTransferMonitoringRequestedBSDName = workflowRequest.targetBSDName
                         helperTransferMonitoringWholeDiskBSDName = extractWholeDiskName(from: workflowRequest.targetBSDName)
                         helperTransferMonitoringTargetVolumePath = workflowRequest.targetVolumePath
@@ -170,6 +174,11 @@ extension UniversalInstallationView {
 
                         var startHelperWorkflow: ((Bool) -> Void)!
                         startHelperWorkflow = { allowCompatibilityRecovery in
+                            guard let usbMonitor, usbMonitor.check(original: true),
+                                  workflowRequest.targetBSDName == usbMonitor.target.disk,
+                                  usbMonitor.target.volume == nil || (!workflowRequest.needsPreformat && workflowRequest.targetVolumePath == usbMonitor.target.volume?.path)
+                            else { self.usbMonitor?.invalidate(.identity); return }
+                            awaitingUSBResult = true
                             PrivilegedOperationClient.shared.startWorkflow(
                                 request: workflowRequest,
                                 logWorkflow: creationLogWorkflow,
@@ -229,11 +238,13 @@ extension UniversalInstallationView {
                                 onCompletion: { result in
                                     guard result.workflowID == activeHelperWorkflowID else { return }
 
+                                    awaitingUSBResult = false
                                     activeHelperWorkflowID = nil
                                     isHelperWorking = false
                                     stopHelperWriteSpeedMonitoring()
                                     finishWorkflowCleanupOperationIfNeeded()
 
+                                    guard usbMonitor.check() else { finishTargetLoss(); return }
                                     if result.isUserCancelled || isCancelled {
                                         completeCancellationFlow()
                                         return
@@ -335,6 +346,8 @@ extension UniversalInstallationView {
                                     finishUSBCreationOperationIfNeeded()
                                 },
                                 onStartError: { message in
+                                    awaitingUSBResult = false
+                                    guard usbMonitor.check(original: true) else { finishTargetLoss(); return }
                                     guard allowCompatibilityRecovery, isLikelyHelperIPCContractMismatch(message) else {
                                         failWorkflowStart(message)
                                         return
@@ -357,6 +370,7 @@ extension UniversalInstallationView {
                                 },
                                 onStarted: { workflowID in
                                     activeHelperWorkflowID = workflowID
+                                    if usbMonitor.loss != nil { cancelHelperWorkflowIfNeeded { _ in }; return }
                                     if cancellationRequestedBeforeWorkflowStart {
                                         cancelHelperWorkflowIfNeeded { cancellationAccepted in
                                             if cancellationAccepted {
@@ -404,6 +418,7 @@ extension UniversalInstallationView {
                     }
                 } catch {
                     DispatchQueue.main.async {
+                        guard usbMonitor?.loss == nil else { return }
                         logError("Helper workflow request preparation failed: \(error.localizedDescription)")
                         if cancellationRequestedBeforeWorkflowStart {
                             completeCancellationFlow()
@@ -552,13 +567,8 @@ extension UniversalInstallationView {
     }
 
     func resolveHelperTargetBSDName(for drive: USBDrive) -> String {
-        if let resolved = USBDriveLogic.resolveFormattingWholeDiskBSDName(
-            forVolumeURL: drive.url,
-            fallbackBSDName: drive.device
-        ) {
-            return resolved
-        }
-        return extractWholeDiskName(from: drive.device)
+        // Never redirect consent through a newly resolved APFS store.
+        USBDriveLogic.wholeDiskName(from: drive.device)
     }
 
     private func isLikelyHelperIPCContractMismatch(_ message: String) -> Bool {
@@ -570,29 +580,22 @@ extension UniversalInstallationView {
     }
 
     private func preflightTargetVolumeWriteAccess(_ volumeURL: URL) throws {
-        guard volumeURL.path.hasPrefix("/Volumes/") else {
-            return
+        guard let usbMonitor, usbMonitor.check(original: true) else { throw USBTargetLoss.identity }
+        guard let volume = usbMonitor.target.volume else { return }
+        // Check access without creating or removing anything on a pathname.
+        let fd = open(volumeURL.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        guard fd >= 0 else { throw POSIXError(.EACCES) }
+        defer { close(fd) }
+        guard volume.path == volumeURL.path,
+              usbMonitor.target.mountedBSD(volume.path, descriptor: fd) == volume.bsd,
+              usbMonitor.check(original: true) else {
+            usbMonitor.invalidate(.identity)
+            throw USBTargetLoss.identity
         }
-
-        let probeURL = volumeURL.appendingPathComponent(".macusb-write-probe-\(UUID().uuidString)")
-
-        do {
-            try Data("macUSB".utf8).write(to: probeURL, options: .atomic)
-            try? FileManager.default.removeItem(at: probeURL)
-        } catch {
-            let nsError = error as NSError
-            let underlyingCode = (nsError.userInfo[NSUnderlyingErrorKey] as? NSError)?.code
-            let code = underlyingCode ?? nsError.code
-            if code == Int(EPERM) || code == Int(EACCES) {
-                throw NSError(
-                    domain: "macUSB",
-                    code: code,
-                    userInfo: [
-                        NSLocalizedDescriptionKey: String(localized: "creator.error.target_write_permission", table: "Creator")
-                    ]
-                )
-            }
-            throw error
+        guard faccessat(fd, ".", W_OK, 0) == 0 else {
+            throw NSError(domain: "macUSB", code: Int(errno), userInfo: [
+                NSLocalizedDescriptionKey: String(localized: "creator.error.target_write_permission", table: "Creator")
+            ])
         }
     }
 
