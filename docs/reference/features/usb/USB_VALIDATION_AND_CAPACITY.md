@@ -157,3 +157,7 @@ Issue #128's observed watchdog panic motivated investigation; neither PR #129 no
 ## Update Trigger
 
 Update when thresholds, generation split, target-selection policy, or preformat eligibility changes.
+
+## Physical continuity
+
+USBTargetMonitor binds an attempt UUID to a whole IOMedia registry ID. It arms a termination notification and checks again after draining the iterator. A scoped Option target also requires its exact mount root, BSD child, registry ID and physical ancestor. No label, reader, path or reconnected device can supply replacement evidence. Whole-media entry replacement during repartitioning fails closed and needs hardware validation.

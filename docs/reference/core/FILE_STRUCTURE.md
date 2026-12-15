@@ -206,3 +206,4 @@
 ## Update Trigger
 
 Update when file responsibilities move, module boundaries change, or new runtime modules are introduced.
+- USBTargetMonitor.swift in macUSB/Shared/Services is compiled into both the app and daemon for physical identity checks and IOKit termination events.
