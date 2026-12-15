@@ -38,7 +38,7 @@ For an oversized WIM classified as solid-format, `windows_prepare_source` estima
 
 The helper queries the parent of `request.tempWorkPath`, preferring `volumeAvailableCapacityForImportantUsage` and falling back to `volumeAvailableCapacity`. Known available capacity below the estimate stops the workflow before `windows_prepare_target`. An unavailable capacity value is logged as `-1` and does not block execution. Equality with the estimate passes.
 
-The app supplies `FileManager.default.temporaryDirectory/macUSB_temp` as the work directory. Export space is needed on that temporary volume, independently of free space on USB. The check reserves no space and is not repeated immediately before export, which occurs after formatting and file copy. The `1.6` factor is a heuristic, so a passing check does not guarantee that conversion will fit or that space will remain available.
+The app supplies `FileManager.default.temporaryDirectory/macUSB_temp/<attempt UUID>` as the work directory. Export space is needed on that temporary volume, independently of free space on USB. The check reserves no space and is not repeated immediately before export, which occurs after formatting and file copy. The `1.6` factor is a heuristic, so a passing check does not guarantee that conversion will fit or that space will remain available.
 
 USB admission continues to use the source ISO size plus 5%. It does not account for expansion when converting solid resources to non-solid LZX. The resulting SWM payload can therefore exceed the admitted target capacity; see [Windows WIM Capacity Limits](../usb/USB_VALIDATION_AND_CAPACITY.md#windows-wim-capacity-limits).
 

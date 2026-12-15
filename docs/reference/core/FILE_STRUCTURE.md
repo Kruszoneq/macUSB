@@ -203,6 +203,8 @@
 
 - `macUSB/Resources/Bootloaders/macUSBoot/*` — pinned macUSBoot binary, manifest, and SHA-256 checksum bundled at `Contents/Resources/macUSBoot`.
 
+CreatorTargetAlert.swift presents asynchronous loss and transport alerts. HelperWorkflowTargetGuard.swift checks command targets and raw descriptors and waits for interrupted child groups.
+
 ## Update Trigger
 
 Update when file responsibilities move, module boundaries change, or new runtime modules are introduced.

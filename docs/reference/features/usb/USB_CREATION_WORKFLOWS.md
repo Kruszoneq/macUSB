@@ -55,7 +55,7 @@ Linux raw-copy stages:
 - `finalize` — terminal state transition.
 
 Manual raw-image workflow contract:
-- helper requests continue to use `workflowKind: .linux`; helper IPC, events, stage keys, mount guard, `dd`, cancellation, and SHA-256 verification remain unchanged,
+- helper requests continue to use `workflowKind: .linux`; the monitored envelope uses the Linux stage keys, mount guard, descriptor-based dd and SHA-256 verification,
 - `isRawImageSelection` exists only in app analysis/install context and selects neutral UI wording,
 - progress overrides presentation only for `linux_raw_copy` and `linux_verify_write`, without changing the emitted stage keys,
 - the finish screen uses neutral success/failure wording and omits Linux post-write guidance,
@@ -147,7 +147,7 @@ The complete pre-start summary, start confirmation, prerequisites, Windows confi
 - Windows BIOS source and target verification require case-insensitive `BOOTMGR`, `boot/BCD`, and `sources/boot.wim`. UEFI verification retains the EFI-directory plus accepted EFI-loader-marker contract and also requires `sources/boot.wim` on target media.
 - `windows_install_macusboot` is appended only for BIOS after `windows_verify_media` and before `windows_cleanup_temp`; the UEFI stage graph and media contents remain unchanged.
 - macUSBoot accepts only the pinned, exact three-file bundled resource set and the supported 512-byte logical-sector MBR layout. It writes StageTwo first, synchronizes and fully reads it back, then writes the MBR boot-code bytes while preserving the target partition table/signature bytes, synchronizes and reads back again, and finally verifies the protected range.
-- macUSBoot has no retry, rollback, or checkpoint. Cancellation is disabled and helper cancellation requests are ignored while this stage is active. The app rechecks this gate before dispatch and remains in the active workflow when the helper rejects a racing cancellation request; it must not present a cancelled result. The Disk Arbitration guard and raw descriptor are released on every terminal path, followed by one whole-disk mount attempt only with valid continuity.
+- macUSBoot has no retry, rollback, or checkpoint. Manual cancellation is disabled and manual requests are rejected while this stage is active. The app rechecks this gate before dispatch and remains in the active workflow when the helper rejects a racing cancellation request; it must not present a cancelled result. The Disk Arbitration guard and raw descriptor are released on every terminal path, followed by one whole-disk mount attempt only with valid continuity.
 - Windows automatic configuration may add or replace only the Windows answer-file location selected by the generated passes, when explicitly enabled by the user. If the generated XML contains `windowsPE`, helper writes root-level `Autounattend.xml`; otherwise it writes `sources/$OEM$/$$/Panther/unattend.xml` so Windows Setup copies it to `%WINDIR%/Panther/unattend.xml` for later passes. The `windowsPE` pass is generated for options that require Windows PE setup data, such as the Windows 11 hardware-requirements bypass. Windows 10 64-bit automatic configuration does not generate the TPM 2.0/Secure Boot/RAM bypass. When automatic BitLocker device-encryption prevention is enabled, macUSB writes a `specialize` pass command that sets `HKLM\SYSTEM\CurrentControlSet\Control\BitLocker\PreventDeviceEncryption` to `1`.
 - Windows automatic configuration may set `Microsoft-Windows-International-Core` language, input, system locale, and user locale values in `oobeSystem` when Mac language/region transfer is enabled.
 - Windows automatic configuration may set `OOBE/ProtectYourPC` to `3` when privacy data-collection opt-out is enabled.
@@ -202,6 +202,10 @@ Linux workflow logs should additionally include:
 - terminal result (`success/fail/cancel`) and failed stage when present.
 
 Recognized Linux creation uses English `[USB_LINUX]` diagnostics; the manually selected raw-image path uses `[USB_RAW]` for the same helper `dd` and SHA-256 stages. Forwarded helper lines, including raw command output, mount-guard activity, verification hashes, and the best-effort post-workflow mount attempt, append `[HELPER]`. The app ignores mount-guard and post-mount diagnostic-only progress events when mapping visible stages, so those logs do not change progress presentation or the terminal result.
+
+## Attempt ownership
+
+The application creates macUSB_temp/<attempt UUID> for USB work. The helper validates the directory name, owner and resolved location before admission. A confirmed busy result allows a new execution ID for the same attempt. An uncertain reply allows status queries only. A lost session cannot be revived by a delayed Start, Rosetta or unmount response.
 
 ## Update Trigger
 

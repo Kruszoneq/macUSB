@@ -27,12 +27,25 @@ extension AnalysisLogic {
         let generation = physicalDriveRefreshGeneration
         usbDiscoveryState.admissionRequest = USBAdmissionRequest(id: request)
         log("USB handoff verification started: generation=\(generation), request=\(request), device=\(selected.device), identity=\(expectedIdentity), required=\(required) B.", category: "USBSelection")
+        monitor.observe { [weak self] reason in
+            DispatchQueue.main.async {
+                guard let self, self.usbDiscoveryState.admissionRequest?.id == request,
+                      self.selectedDrive?.selectionID == selected.selectionID,
+                      self.isDriveRefreshVisible else { return }
+                self.usbDiscoveryState.admissionRequest = nil
+                self.usbTargetReadiness = .unverified(.identityUnavailable)
+                self.log("USB admission interrupted: attempt=\(request), reason=\(reason.rawValue).", category: "USBSelection")
+                CreatorTargetAlert.notifyIfInactive(reason, attempt: request)
+                CreatorTargetAlert.present(reason, attempt: request)
+            }
+        }
         DispatchQueue.global(qos: .utility).async { [weak self] in
+            let armed = monitor.start()
             let whole = USBDriveLogic.wholeDiskName(from: drive.device)
             let parent = USBDiscoveryRegistryProbe.media(named: whole)
             let expectedParent = expectedIdentity.components(separatedBy: ":").first
             let readiness: USBTargetReadiness
-            if !monitor.start() || parent.map({ String($0.identity) }) != expectedParent {
+            if !armed || parent.map({ String($0.identity) }) != expectedParent {
                 readiness = .unverified(parent == nil ? .identityUnavailable : .identityChanged)
             } else if drive.mediaKind == .sdCard, parent?.mediaKind != .sdCard || parent?.removable != true {
                 readiness = .unverified(.incompleteData)
@@ -106,7 +119,9 @@ extension AnalysisLogic {
                     proceed(monitor)
                 } else if monitor.loss != nil {
                     self.usbTargetReadiness = .unverified(.identityUnavailable)
-                    CreatorTargetAlert.present()
+                    let reason = monitor.loss ?? .identity
+                    CreatorTargetAlert.present(reason, attempt: request)
+                    CreatorTargetAlert.notifyIfInactive(reason, attempt: request)
                 }
             }
         }

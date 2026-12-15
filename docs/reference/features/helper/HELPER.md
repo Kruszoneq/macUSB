@@ -146,7 +146,7 @@ Contract invariants:
 - `HelperProcessLifecycle` tracks accepted XPC connections and active privileged operations.
 - The helper schedules a short idle exit when both counts reach zero. A new connection or operation cancels the pending exit.
 - App termination explicitly invalidates its XPC connection after termination cleanup.
-- XPC invalidation or interruption also covers app crash and Force Quit. It requests cancellation for active USB and downloader work; non-cancellable stages and Rosetta installation finish before the process exits.
+- XPC invalidation or interruption also covers app crash and Force Quit. USB owner loss mandates a stop, including during macUSBoot. Downloader cancellation and Rosetta keep their respective lifecycle policies.
 - The helper process exiting does not unregister the service. A later Mach-service connection launches it again on demand.
 
 ### Passive Readiness Probe
@@ -196,7 +196,7 @@ Contract invariants:
 - Windows media copy runs only the system-provided `/usr/bin/rsync` with explicit recursive/link/time preservation. The privileged helper does not execute user-managed Homebrew or MacPorts `rsync` binaries and does not request POSIX ownership metadata for the FAT32 target.
 - Windows WIM split decisions, solid-format classification, conversion commands, temporary-space estimates, progress, and validation limits are defined in [Windows WIM Splitting](../windows/WINDOWS_WIM_SPLITTING.md). The three conversion preflight/export-directory errors use shared `HelperWindowsWimErrorLocalizationKey` values in the existing `errorMessage` field; their presentation and best-effort cleanup are defined in [Windows WIM Failure and Cleanup](../usb/FINISH_AND_CLEANUP.md#windows-wim-failure-and-cleanup).
 - BIOS mode appends `windows_install_macusboot` after `windows_verify_media` and before cleanup. UEFI retains the existing stage graph.
-- The BIOS stage validates the pinned bundled artifact and the target MBR gap, installs StageTwo at LBA 1...5 before MBR boot code, synchronizes and reads back each write, then verifies the full protected range. It blocks Disk Arbitration auto-mounts, ignores cancellation while active, and with valid continuity performs one final `mountDisk` attempt after releasing raw-device ownership.
+- The BIOS stage validates the pinned bundled artifact and the target MBR gap, installs StageTwo at LBA 1...5 before MBR boot code, synchronizes and reads back each write, then verifies the full protected range. It blocks Disk Arbitration auto-mounts, rejects manual cancellation while active, and with valid continuity performs one final `mountDisk` attempt after releasing raw-device ownership.
 - Full macUSBoot invariants and failure categories are defined in `docs/reference/features/windows/MACUSBOOT_INSTALLATION.md`.
 
 ### Downloader Assembly Flow
@@ -318,7 +318,7 @@ Daemon helper runtime:
 Design expectations:
 - Errors are explicit and stage-aware.
 - Cancellation is deterministic and not treated as generic failure.
-- Cancellation returns `false` and does not mutate cancellation state while `windows_install_macusboot` is active; the app also disables the cancel action for that stage, rechecks the stage before dispatch, and treats a rejected helper request as authoritative without clearing handlers or presenting a cancelled result.
+- Manual cancellation returns `false` and does not mutate cancellation state while `windows_install_macusboot` is active; the app also disables the cancel action for that stage, rechecks the stage before dispatch, and treats a rejected helper request as authoritative without clearing handlers or presenting a cancelled result.
 - Recovery should be bounded and observable, not infinite retry loops.
 
 Important behavior:

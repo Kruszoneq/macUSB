@@ -16,6 +16,8 @@ struct FinishUSBView: View {
     let isWindowsWorkflow: Bool
     let loggingWorkflow: AppLogging.Workflow
     let didFail: Bool
+    let sourceImage: URL?
+    let interruption: CreatorTargetInterruption?
     let didCancel: Bool
     let creationStartedAt: Date?
     let cleanupTempWorkURL: URL?
@@ -53,6 +55,9 @@ struct FinishUSBView: View {
         resultDetailMessage: String? = nil,
         linuxErrorPresentation: LinuxWorkflowErrorPresentation? = nil,
         targetWholeDiskBSDName: String? = nil,
+        usbMonitor: USBTargetMonitor? = nil,
+        sourceImage: URL? = nil,
+        interruption: CreatorTargetInterruption? = nil,
         isDebugEjectMode: Bool = false
     ) {
         self.systemName = systemName
@@ -64,6 +69,8 @@ struct FinishUSBView: View {
         self.isRawImageSelection = isRawImageSelection
         self.isWindowsWorkflow = isWindowsWorkflow
         self.loggingWorkflow = loggingWorkflow
+        self.sourceImage = sourceImage
+        self.interruption = interruption
         self.didFail = didFail
         self.didCancel = didCancel
         self.creationStartedAt = creationStartedAt
@@ -76,6 +83,7 @@ struct FinishUSBView: View {
         self.isDebugEjectMode = isDebugEjectMode
         _ejectLogic = StateObject(
             wrappedValue: FinishUSBEjectLogic(
+                monitor: usbMonitor,
                 targetWholeDiskBSDName: targetWholeDiskBSDName,
                 isDebugMode: isDebugEjectMode,
                 loggingWorkflow: loggingWorkflow
@@ -154,17 +162,19 @@ struct FinishUSBView: View {
         return .green
     }
     private var primaryResultTitle: String {
+        if let interruption { return CreatorTargetAlert.title(interruption.cause) }
         if isCancelledResult { return String(localized: "finish.result.cancelled.title", table: "FinishUSB") }
         if isFailedResult { return String(localized: "finish.result.failure.title", table: "FinishUSB") }
         return String(localized: "finish.result.success.title", table: "FinishUSB")
     }
     private var primaryResultSubtitle: String {
+        if let interruption { return interruption.detail }
         if isCancelledResult { return String(localized: "finish.result.cancelled.description", table: "FinishUSB") }
         if isFailedResult { return String(localized: "finish.result.failure.description", table: "FinishUSB") }
         return String(localized: "finish.result.success.description", table: "FinishUSB")
     }
     private var summaryTitleText: String {
-        if isCancelledResult { return String(localized: "finish.summary.cancelled.title", table: "FinishUSB") }
+        if interruption != nil || isCancelledResult { return String(localized: "finish.summary.cancelled.title", table: "FinishUSB") }
         if isRawImageSelection, isFailedResult { return String(localized: "finish.raw_image.result.failure.title", table: "FinishUSB") }
         if isRawImageSelection { return String(localized: "finish.raw_image.result.success.title", table: "FinishUSB") }
         if isFailedResult { return String(localized: "finish.summary.failure.title", table: "FinishUSB") }
@@ -432,11 +442,18 @@ struct FinishUSBView: View {
         )
         .onAppear {
             menuState.setDownloaderAccessBlocked(true, reason: downloaderBlockReason)
-            ejectLogic.prepareForPresentation()
-            ejectLogic.startAvailabilityMonitoring()
+            if isSuccessResult {
+                ejectLogic.prepareForPresentation()
+                ejectLogic.startAvailabilityMonitoring()
+            }
             playResultSoundOnce()
-            performCleanupWithDelay()
-            sendSystemNotificationIfInactive()
+            if let interruption {
+                cleanupSuccess = interruption.cleaned
+                isCleaning = false
+            } else {
+                performCleanupWithDelay()
+                sendSystemNotificationIfInactive()
+            }
         }
         .onDisappear {
             menuState.setDownloaderAccessBlocked(false, reason: downloaderBlockReason)
@@ -593,7 +610,13 @@ struct FinishUSBView: View {
         DispatchQueue.global(qos: .userInitiated).async {
             var success = true
             var errorMsg: String? = nil
-            if self.shouldDetachMountPoint {
+            if let source = self.sourceImage {
+                if source.pathExtension.lowercased() != "app" {
+                    let family: InstallerSourceImageFamily? = self.isWindowsWorkflow ? .windows : (self.isLinuxWorkflow ? .linux : nil)
+                    success = InstallerSourceImageUnmountRegistry.shared.detachConfirmedSource(source.path, family: family)
+                    AppLogging.info("Confirmed source cleanup: success=\(success).", stage: .usb, workflow: self.loggingWorkflow)
+                }
+            } else if self.shouldDetachMountPoint && self.isDebugEjectMode {
                 let unmountTask = Process()
                 unmountTask.launchPath = "/usr/bin/hdiutil"
                 unmountTask.arguments = ["detach", self.mountPoint.path, "-force"]

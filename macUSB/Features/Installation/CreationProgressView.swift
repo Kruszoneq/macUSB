@@ -35,6 +35,10 @@ struct CreationProgressView: View {
     let windowsWillInstallMacUSBootExpected: Bool
     let shouldDetachMountPoint: Bool
     let targetWholeDiskBSDName: String?
+    let usbMonitor: USBTargetMonitor?
+    let interruption: CreatorTargetInterruption?
+    let cleanupURL: URL
+    let sourceImage: URL?
     let needsPreformat: Bool
     let onReset: () -> Void
     let onCancelRequested: () -> Void
@@ -209,11 +213,15 @@ struct CreationProgressView: View {
                     didFail: helperOperationFailed,
                     didCancel: didCancelCreation,
                     creationStartedAt: creationStartedAt,
+                    cleanupTempWorkURL: cleanupURL,
                     shouldDetachMountPoint: shouldDetachMountPoint,
                     detectedSystemIcon: detectedSystemIcon,
                     resultDetailMessage: workflowResultDetailMessage,
                     linuxErrorPresentation: workflowResultErrorPresentation,
-                    targetWholeDiskBSDName: targetWholeDiskBSDName
+                    targetWholeDiskBSDName: targetWholeDiskBSDName,
+                    usbMonitor: usbMonitor,
+                    sourceImage: sourceImage,
+                    interruption: interruption
                 ),
                 isActive: $navigateToFinish
             ) { EmptyView() }

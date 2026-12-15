@@ -79,13 +79,15 @@ nonisolated final class USBTargetMonitor: @unchecked Sendable {
     private static let events = DispatchQueue(label: "macUSB.media.termination", qos: .userInitiated)
     private static let registry = NSLock()
     private static var next = 0
-    private static var callbacks: [Int: () -> Void] = [:]
+    private static var callbacks: [Int: (UInt64?) -> Void] = [:]
     private let cookie: Int
     let target: USBTargetIdentity
     private let lock = NSLock()
     private var port: IONotificationPortRef?
     private var iterator: io_iterator_t = 0
     private var failure: USBTargetLoss?
+    private var helperEvidence: (String, Bool)?
+    var evidence: (String, Bool)? { lock.withLock { helperEvidence } }
     private var handler: ((USBTargetLoss) -> Void)?
     private var closed = false
 
@@ -96,14 +98,28 @@ nonisolated final class USBTargetMonitor: @unchecked Sendable {
 
     var loss: USBTargetLoss? { lock.withLock { failure } }
 
+    /// For short, nonblocking submissions only. A termination already recorded
+    /// on the event queue must prevent dispatch even after a successful probe.
+    func submit(_ action: () throws -> Void) rethrows -> Bool {
+        try lock.withLock {
+            guard !closed, failure == nil else { return false }
+            try action()
+            return true
+        }
+    }
+
+    var isClosed: Bool { lock.withLock { closed } }
+
     func observe(_ action: @escaping (USBTargetLoss) -> Void) {
         let prior = lock.withLock { handler = action; return failure }
         if let prior { action(prior) }
     }
 
-    func invalidate(_ cause: USBTargetLoss) {
+    func invalidate(_ cause: USBTargetLoss, evidence: (String, Bool)? = nil) {
         let action = lock.withLock { () -> ((USBTargetLoss) -> Void)? in
-            guard !closed, failure == nil else { return nil }
+            guard !closed else { return nil }
+            if helperEvidence == nil { helperEvidence = evidence }
+            guard failure == nil || (cause == .disconnected && failure == .transport) else { return nil }
             failure = cause
             return handler
         }
@@ -113,7 +129,7 @@ nonisolated final class USBTargetMonitor: @unchecked Sendable {
     @discardableResult
     func check(original: Bool = false) -> Bool {
         guard lock.withLock({ !closed && failure == nil }) else { return false }
-        if !target.connected { invalidate(.disconnected) }
+        if !target.connected { invalidate(.identity) }
         else if original && !target.originalScope { invalidate(.identity) }
         return lock.withLock { !closed && failure == nil }
     }
@@ -124,7 +140,13 @@ nonisolated final class USBTargetMonitor: @unchecked Sendable {
             return false
         }
         port = p
-        Self.registry.withLock { Self.callbacks[cookie] = { [weak self] in self?.invalidate(.disconnected) } }
+        Self.registry.withLock {
+            Self.callbacks[cookie] = { [weak self] terminated in
+                guard let self else { return }
+                if terminated == self.target.id { self.invalidate(.disconnected) }
+                else if terminated == nil { self.invalidate(.identity) }
+            }
+        }
         IONotificationPortSetDispatchQueue(p, Self.events)
         guard let match = IORegistryEntryIDMatching(target.id),
               IOServiceAddMatchingNotification(p, kIOTerminatedNotification, match, { context, iterator in
@@ -140,9 +162,11 @@ nonisolated final class USBTargetMonitor: @unchecked Sendable {
 
     private static func drain(_ iterator: io_iterator_t, cookie: Int) {
         while case let item = IOIteratorNext(iterator), item != 0 {
+            var entry: UInt64 = 0
+            let known = IORegistryEntryGetRegistryEntryID(item, &entry) == KERN_SUCCESS
             IOObjectRelease(item)
             let callback = registry.withLock { callbacks[cookie] }
-            callback?()
+            callback?(known ? entry : nil)
         }
     }
 

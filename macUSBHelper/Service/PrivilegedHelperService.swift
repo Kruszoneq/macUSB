@@ -22,10 +22,10 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
         }
     }
 
-    func invalidateTarget(_ id: String) {
+    func invalidateTarget(_ id: String, reason: String) {
         queue.async {
             guard self.activeWorkflowID == id else { return }
-            self.activeExecutor?.monitor.invalidate(.identity)
+            self.activeExecutor?.monitor.invalidate(reason == USBTargetLoss.disconnected.rawValue ? .disconnected : .identity)
         }
     }
 
@@ -90,6 +90,7 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
             monitor.observe { [weak executor, weak self] reason in
                 guard let executor else { return }
                 executor.interrupt()
+                HelperDiagnosticLogging.info("Mandatory interruption: execution=\(workflowID), reason=\(reason.rawValue).", stage: .usb)
                 let (stage, modified) = executor.snapshot()
                 let client = self?.connection?.remoteObjectProxyWithErrorHandler { _ in } as? PrivilegedHelperClientXPCProtocol
                 client?.targetLost(workflowID, reason: reason.rawValue, stage: stage, modified: modified)
@@ -116,6 +117,7 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
                             workflowID: workflowID, success: false, failedStage: stage,
                             errorCode: nil, errorMessage: nil, isUserCancelled: false)
                     }
+                    HelperDiagnosticLogging.info("USB execution finished: execution=\(workflowID), stage=\(stage), modified=\(modified), cleanup=\(String(describing: terminal.cleanupSucceeded)).", stage: .usb)
                     HelperTargetRegistry.finish(terminal)
                     self.sendResult(terminal)
                     self.activeWorkflowID = nil

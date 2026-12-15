@@ -201,6 +201,33 @@ final class InstallerSourceImageUnmountRegistry {
         return trimmed
     }
 
+    /// Never fall back to an old mount hint during interruption cleanup.
+    func detachConfirmedSource(_ path: String, family: InstallerSourceImageFamily?) -> Bool {
+        guard let normalized = normalizedFileSystemPath(path) else { return false }
+        let current = collectDetachTargetsForTrackedPaths([normalized])
+        guard current.succeeded else { return false }
+        defer {
+            if let family {
+                queue.sync {
+                    trackedSourcePaths[family]?.remove(normalized)
+                    trackedMountHints[family]?.subtract(current.targets)
+                    if trackedSourcePaths[family]?.isEmpty == true { trackedMountHints[family] = nil }
+                }
+            }
+        }
+        let devices = current.targets.filter { $0.hasPrefix("/dev/") }
+        let roots = devices.filter { $0.range(of: #"^/dev/disk[0-9]+$"#, options: .regularExpression) != nil }
+        guard roots.count <= 1, let device = roots.first ?? (devices.count == 1 ? devices.first : nil) else {
+            return current.targets.isEmpty
+        }
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/hdiutil")
+        process.arguments = ["detach", device, "-force"]
+        do { try process.run() } catch { return false }
+        process.waitUntilExit()
+        return process.terminationStatus == 0
+    }
+
     private func collectDetachTargetsForTrackedPaths(_ trackedPaths: Set<String>) -> (targets: [String], succeeded: Bool) {
         guard !trackedPaths.isEmpty else { return ([], true) }
         let process = Process()
@@ -220,9 +247,8 @@ final class InstallerSourceImageUnmountRegistry {
             )
             return ([], false)
         }
-        process.waitUntilExit()
-
         let outputData = outputPipe.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
         let errorData = errorPipe.fileHandleForReading.readDataToEndOfFile()
         guard process.terminationStatus == 0 else {
             let stderrText = String(decoding: errorData, as: UTF8.self)

@@ -26,7 +26,14 @@ enum HelperTargetRegistry {
 
     static func accepts(_ value: HelperTargetRequest) -> Bool {
         let request = value.request
-        guard request.targetBSDName == value.target.disk else { return false }
+        let work = URL(fileURLWithPath: request.tempWorkPath, isDirectory: true)
+        var status = stat()
+        guard request.targetBSDName == value.target.disk,
+              work.lastPathComponent == value.target.attempt.uuidString,
+              work.deletingLastPathComponent().lastPathComponent == "macUSB_temp",
+              work.resolvingSymlinksInPath().path.hasPrefix("/private/var/folders/"),
+              lstat(work.path, &status) == 0, (status.st_mode & S_IFMT) == S_IFDIR,
+              Int(status.st_uid) == request.requesterUID else { return false }
         switch request.workflowKind {
         case .ppc, .linux, .windows:
             return value.target.volume == nil && !request.needsPreformat
@@ -54,7 +61,11 @@ enum HelperTargetRegistry {
     static func begin(_ id: String) -> Bool {
         guard !busy, current?.phase != .unknown, current?.id != id else { return false }
         let status = HelperTargetStatus(id: id, phase: .starting, result: nil)
-        do { try save(status) } catch { return false }
+        do { try save(status) }
+        catch {
+            HelperDiagnosticLogging.error("Unable to persist USB start: \(error)", stage: .usb)
+            return false
+        }
         current = status
         return true
     }
@@ -67,6 +78,7 @@ enum HelperTargetRegistry {
     static func finish(_ result: HelperWorkflowResultPayload) {
         let status = HelperTargetStatus(id: result.workflowID, phase: .finished, result: result)
         current = status
-        try? save(status)
+        do { try save(status) }
+        catch { HelperDiagnosticLogging.error("Unable to persist terminal USB status: \(error)", stage: .usb) }
     }
 }

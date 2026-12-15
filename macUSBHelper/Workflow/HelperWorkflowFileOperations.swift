@@ -170,7 +170,7 @@ extension HelperWorkflowExecutor {
         }
 
         let tempURL = URL(fileURLWithPath: request.tempWorkPath)
-        guard tempURL.lastPathComponent == "macUSB_temp",
+        guard tempURL.lastPathComponent == monitor.target.attempt.uuidString,
               !tempURL.resolvingSymlinksInPath().path.hasPrefix("/Volumes/") else {
             cleanupSucceeded = false
             return

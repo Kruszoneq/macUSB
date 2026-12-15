@@ -130,6 +130,7 @@ extension UniversalInstallationView {
             DispatchQueue.global(qos: .userInitiated).async {
                 do {
                     guard usbMonitor?.check(original: true) == true else { return }
+                    try FileManager.default.createDirectory(at: tempWorkURL, withIntermediateDirectories: true)
                     var workflowRequest = try prepareHelperWorkflowRequest(for: drive)
                     if !isWindowsWorkflow && !isLinuxWorkflow {
                         log("Workflow selected: kind=\(workflowRequest.workflowKind.rawValue), source=\(workflowRequest.sourceAppPath), target=\(workflowRequest.targetBSDName), preformat=\(workflowRequest.needsPreformat), catalina=\(workflowRequest.isCatalina), sierra=\(workflowRequest.isSierra).")
@@ -172,8 +173,7 @@ extension UniversalInstallationView {
                             finishUSBCreationOperationIfNeeded()
                         }
 
-                        var startHelperWorkflow: ((Bool) -> Void)!
-                        startHelperWorkflow = { allowCompatibilityRecovery in
+                        func startHelperWorkflow(_ allowCompatibilityRecovery: Bool) {
                             guard let usbMonitor, usbMonitor.check(original: true),
                                   workflowRequest.targetBSDName == usbMonitor.target.disk,
                                   usbMonitor.target.volume == nil || (!workflowRequest.needsPreformat && workflowRequest.targetVolumePath == usbMonitor.target.volume?.path)
@@ -182,14 +182,23 @@ extension UniversalInstallationView {
                             PrivilegedOperationClient.shared.startWorkflow(
                                 monitor: usbMonitor,
                                 onTransportLoss: {
+                                    transportPending = true
                                     isCancelling = true
+                                    if interruption == nil {
+                                        interruption = CreatorTargetInterruption(.transport, stage: helperCurrentStageKey, modified: nil)
+                                    }
                                     logError("USB helper transport lost. Waiting for terminal status.")
                                 },
-                                onTimeout: { CreatorTargetAlert.waiting() },
+                                onTimeout: {
+                                    DispatchQueue.main.async {
+                                        guard awaitingUSBResult, !navigateToFinish else { return }
+                                        CreatorTargetAlert.waiting(usbMonitor.target.attempt)
+                                    }
+                                },
                                 request: workflowRequest,
                                 logWorkflow: creationLogWorkflow,
                                 onEvent: { event in
-                                    guard event.workflowID == activeHelperWorkflowID else { return }
+                                    guard !transportPending, usbMonitor.loss == nil, event.workflowID == activeHelperWorkflowID else { return }
                                     if shouldIgnoreLinuxMountGuardStageEvent(event) {
                                         return
                                     }
@@ -250,7 +259,20 @@ extension UniversalInstallationView {
                                     stopHelperWriteSpeedMonitoring()
                                     finishWorkflowCleanupOperationIfNeeded()
 
-                                    if let loss = result.loss { usbMonitor.invalidate(loss) }
+                                    helperCleanupSucceeded = result.cleanupSucceeded
+                                    log("Helper terminal result: execution=\(result.workflowID), stage=\(result.interruptionStage ?? helperCurrentStageKey), modified=\(result.mayHaveWritten), cleanup=\(String(describing: result.cleanupSucceeded)).")
+                                    if let loss = result.loss {
+                                        if interruption == nil || interruption?.modified == nil {
+                                            interruption = CreatorTargetInterruption(usbMonitor.loss ?? loss, stage: result.interruptionStage ?? helperCurrentStageKey,
+                                                                                    modified: result.mayHaveWritten)
+                                        }
+                                        usbMonitor.invalidate(loss)
+                                    }
+                                    if transportPending { usbMonitor.invalidate(.transport) }
+                                    if !usbMonitor.check(), interruption == nil {
+                                        interruption = CreatorTargetInterruption(usbMonitor.loss ?? .identity, stage: helperCurrentStageKey,
+                                                                                modified: result.mayHaveWritten)
+                                    }
                                     guard usbMonitor.check() else { finishTargetLoss(); return }
                                     if result.isUserCancelled || isCancelled {
                                         completeCancellationFlow()
@@ -355,8 +377,8 @@ extension UniversalInstallationView {
                                 onStartError: { message in
                                     awaitingUSBResult = false
                                     guard usbMonitor.check(original: true) else { finishTargetLoss(); return }
-                                    guard allowCompatibilityRecovery, isLikelyHelperIPCContractMismatch(message) else {
-                                        failWorkflowStart(message)
+                                    guard allowCompatibilityRecovery, message == "usb.target.incompatible" else {
+                                        failWorkflowStart(message == "usb.target.incompatible" ? String(localized: "summary.windows.error.helper_refresh_failed", table: "Summary") : message)
                                         return
                                     }
 
@@ -365,8 +387,9 @@ extension UniversalInstallationView {
                                     helperStatusKey = HelperWorkflowLocalizationKeys.startingStatus
 
                                     HelperServiceManager.shared.forceReloadForIPCContractMismatch { ready, recoveryMessage in
+                                        guard usbMonitor.check(original: true) else { return }
                                         guard ready else {
-                                            failWorkflowStart(recoveryMessage ?? message)
+                                            failWorkflowStart(recoveryMessage ?? String(localized: "summary.windows.error.helper_refresh_failed", table: "Summary"))
                                             return
                                         }
 
@@ -576,14 +599,6 @@ extension UniversalInstallationView {
     func resolveHelperTargetBSDName(for drive: USBDrive) -> String {
         // Never redirect consent through a newly resolved APFS store.
         USBDriveLogic.wholeDiskName(from: drive.device)
-    }
-
-    private func isLikelyHelperIPCContractMismatch(_ message: String) -> Bool {
-        let lowered = message.lowercased()
-        return lowered.contains("nieprawidłowe żądanie helpera")
-            || lowered.contains("nieprawidłowe zadanie helpera")
-            || lowered.contains("couldn’t be read because it is missing")
-            || lowered.contains("keynotfound")
     }
 
     private func preflightTargetVolumeWriteAccess(_ volumeURL: URL) throws {

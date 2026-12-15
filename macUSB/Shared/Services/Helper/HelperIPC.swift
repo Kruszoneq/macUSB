@@ -307,7 +307,7 @@ struct RosettaInstallationResultPayload: Codable {
 @objc(MacUSBPrivilegedHelperToolXPCProtocol)
 protocol PrivilegedHelperToolXPCProtocol {
     func targetStatus(_ id: String, reply: @escaping (NSData?) -> Void)
-    func invalidateTarget(_ id: String)
+    func invalidateTarget(_ id: String, reason: String)
     func startMonitoredWorkflow(_ requestData: NSData, reply: @escaping (NSString?, NSError?) -> Void)
     func cancelWorkflow(_ workflowID: String, reply: @escaping (Bool, NSError?) -> Void)
     func startDownloaderAssembly(_ requestData: NSData, reply: @escaping (NSString?, NSError?) -> Void)

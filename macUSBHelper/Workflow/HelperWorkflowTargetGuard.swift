@@ -30,7 +30,9 @@ extension HelperWorkflowExecutor {
                 throw HelperExecutionError.cancelled
             }
             activeProcess = process
-            do { try process.run() }
+            do {
+                guard try monitor.submit({ try process.run() }) else { throw HelperExecutionError.cancelled }
+            }
             catch { activeProcess = nil; throw error }
         }
     }

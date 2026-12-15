@@ -64,6 +64,8 @@ Windows-specific runtime behavior:
 - Downloader options can enable session-only DMG output and select its destination directory. Preflight resolves output-name collisions and checks the system and destination volumes before any session directory or payload download is started.
 - A DMG-enabled workflow adds an indeterminate disk-image stage after `.app` assembly. Success removes the source `.app`; cancellation or image-creation failure restores it.
 
+Continue starts an attempt bound to the physical media instance. Loss in summary, confirmation or progress interrupts creation. After success, loss retains the result and disables ejection. Transport failure keeps progress active pending confirmation from the helper.
+
 ## Update Trigger
 
 Update when flow order, transitions, or gate behavior changes.

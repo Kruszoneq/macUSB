@@ -33,7 +33,7 @@ extension PrivilegedOperationClient {
         func failPreflight() {
             guard pending else { return }
             pending = false
-            onStartError(incompatible)
+            onStartError("usb.target.incompatible")
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) { failPreflight() }
         guard let proxy = owner.remoteObjectProxyWithErrorHandler({ _ in
@@ -64,7 +64,7 @@ extension PrivilegedOperationClient {
                 self.workflowLogWorkflows[id] = logWorkflow
                 self.registerWorkflowActivityLocked(workflowID: id, logWorkflow: logWorkflow)
                 self.lock.unlock()
-                proxy.startMonitoredWorkflow(payload as NSData) { reply, error in
+                let replyHandler: (NSString?, NSError?) -> Void = { reply, error in
                     DispatchQueue.main.async {
                         guard self.lock.withLock({ self.targetRun === run }) else { return }
                         run.acknowledged = true
@@ -83,6 +83,10 @@ extension PrivilegedOperationClient {
                         } else if reply as String? != id { self.recoverTarget(run) }
                     }
                 }
+                guard monitor.submit({ proxy.startMonitoredWorkflow(payload as NSData, reply: replyHandler) }) else {
+                    replyHandler(nil, NSError(domain: "macUSB.target", code: 412))
+                    return
+                }
                 onStarted(id)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 10) {
                     if !run.acknowledged { self.recoverTarget(run) }
@@ -94,18 +98,22 @@ extension PrivilegedOperationClient {
     func targetLost(_ id: String, reason: String, stage: String, modified: Bool) {
         guard let run = lock.withLock({ targetRun }), id == run.id,
               let loss = USBTargetLoss(rawValue: reason) else { return }
-        run.monitor.invalidate(loss)
+        run.monitor.invalidate(loss, evidence: (stage, modified))
     }
 
     func invalidateTarget(_ id: String) {
-        guard let owner = lock.withLock({ targetRun?.id == id ? connection : nil }) else { return }
+        guard let (owner, run) = lock.withLock({ () -> (NSXPCConnection, ClientTargetRun)? in
+            guard let targetRun, targetRun.id == id, !targetRun.recovering, let connection else { return nil }
+            return (connection, targetRun)
+        }) else { return }
         let proxy = owner.remoteObjectProxyWithErrorHandler { _ in owner.invalidate() }
-        (proxy as? PrivilegedHelperToolXPCProtocol)?.invalidateTarget(id)
+        (proxy as? PrivilegedHelperToolXPCProtocol)?.invalidateTarget(id, reason: (run.monitor.loss ?? .identity).rawValue)
     }
 
     func recoverTarget(_ run: ClientTargetRun) {
         guard !run.recovering, lock.withLock({ targetRun === run }) else { return }
         run.recovering = true
+        AppLogging.error("Waiting for USB terminal evidence: execution=\(run.id).", stage: .usb)
         run.lost()
         // Discard the owner even for a missing reply. Its disconnect handler
         // stops the executor. Subsequent proxies can only query this execution.
@@ -115,7 +123,10 @@ extension PrivilegedOperationClient {
         }
         old?.invalidate()
         DispatchQueue.main.asyncAfter(deadline: .now() + 15) {
-            if self.lock.withLock({ self.targetRun === run }) { run.timeout() }
+            if self.lock.withLock({ self.targetRun === run }) {
+                AppLogging.error("USB stop unconfirmed after 15 seconds: execution=\(run.id).", stage: .usb)
+                run.timeout()
+            }
         }
         pollTarget(run)
     }

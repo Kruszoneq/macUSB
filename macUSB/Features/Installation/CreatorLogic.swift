@@ -12,6 +12,7 @@ extension UniversalInstallationView {
         }
 
         runWindowsMacUSBootPreflight { ready, message in
+            guard usbMonitor?.check(original: true) == true else { return }
             guard ready else {
                 errorMessage = message ?? String(localized: "summary.windows.error.helper_refresh_failed", table: "Summary")
                 finishUSBCreationOperationIfNeeded()
@@ -29,6 +30,7 @@ extension UniversalInstallationView {
         }
 
         resolveWindowsAutounattendExistingFileIfNeeded { shouldContinue in
+            guard usbMonitor?.check(original: true) == true else { return }
             guard shouldContinue else {
                 self.finishUSBCreationOperationIfNeeded()
                 return
@@ -48,6 +50,7 @@ extension UniversalInstallationView {
         alert.addButton(withTitle: String(localized: "summary.action.yes", table: "Summary"))
 
         let completionHandler = { (response: NSApplication.ModalResponse) in
+            guard !self.isUSBDisconnectedLock else { return }
             guard response == .alertSecondButtonReturn else {
                 self.abandonConfirmedStart()
                 return
@@ -57,7 +60,7 @@ extension UniversalInstallationView {
             if let reason = self.confirmedTargetBlockReason() {
                 self.logError("Start confirmation blocked: target=\(self.targetDrive?.device ?? "none"), reason=\(reason).")
                 self.abandonConfirmedStart()
-                if !self.isUSBDisconnectAlertPending && !self.isUSBDisconnectedLock {
+                if !self.isUSBDisconnectedLock {
                     self.usbMonitor?.invalidate(.identity)
                 }
                 return
@@ -87,7 +90,7 @@ extension UniversalInstallationView {
     /// Compares the physical parent with the registry identity verified at the
     /// analysis handoff. Replugging the same disk also changes this identity.
     private func confirmedTargetBlockReason() -> String? {
-        if usbMonitor?.check(original: true) != true || isUSBDisconnectedLock || isUSBDisconnectAlertPending {
+        if usbMonitor?.check(original: true) != true || isUSBDisconnectedLock {
             return "disconnect detected"
         }
         guard let drive = targetDrive,
@@ -121,29 +124,6 @@ extension UniversalInstallationView {
         AppLogging.error(message, stage: .usb, workflow: creationLogWorkflow)
     }
 
-    func performEmergencyCleanup(mountPoint: URL, tempURL: URL) {
-        let cleanupToken = AppActiveOperationRegistry.shared.begin(
-            kind: .cleanup,
-            context: "installation_emergency_cleanup",
-            logStage: .usb,
-            logWorkflow: creationLogWorkflow
-        )
-        defer { cleanupToken.finish() }
-        log("Emergency cleanup: detaching \(mountPoint.path)")
-        log("Emergency cleanup: removing temporary directory \(tempURL.path)")
-
-        let unmountTask = Process()
-        unmountTask.launchPath = "/usr/bin/hdiutil"
-        unmountTask.arguments = ["detach", mountPoint.path, "-force"]
-        try? unmountTask.run()
-        unmountTask.waitUntilExit()
-
-        if FileManager.default.fileExists(atPath: tempURL.path) {
-            try? FileManager.default.removeItem(at: tempURL)
-        }
-        log("Emergency cleanup completed: temporaryDirectoryExists=\(FileManager.default.fileExists(atPath: tempURL.path)).")
-    }
-
     func resetFlowToStartImmediately() {
         NotificationCenter.default.post(name: .macUSBResetToStart, object: nil)
         isTabLocked = false
@@ -157,6 +137,7 @@ extension UniversalInstallationView {
     }
 
     func showCreationProgressCancelAlert() {
+        guard !transportPending, !isUSBDisconnectedLock, !navigateToFinish else { return }
         guard !isWindowsMacUSBootCancellationBlocked else {
             log(
                 "Cancellation confirmation skipped: the macUSBoot stage cannot be interrupted.",
@@ -198,6 +179,7 @@ extension UniversalInstallationView {
     }
 
     func performCancellationAndNavigateToFinish() {
+        guard !transportPending, !isUSBDisconnectedLock, !navigateToFinish else { return }
         guard !isWindowsMacUSBootCancellationBlocked else {
             cancellationRequestedBeforeWorkflowStart = false
             withAnimation(.easeInOut(duration: 0.2)) {
@@ -260,46 +242,5 @@ extension UniversalInstallationView {
             navigateToFinish = true
         }
         finishUSBCreationOperationIfNeeded()
-    }
-
-    func unmountDMG() {
-        let mountPoint = sourceAppURL.deletingLastPathComponent().path
-        log("Source image detach requested: \(mountPoint)")
-        guard mountPoint.hasPrefix("/Volumes/") else { return }
-
-        let task = Process()
-        task.launchPath = "/usr/bin/hdiutil"
-        task.arguments = ["detach", mountPoint, "-force"]
-        try? task.run()
-        task.waitUntilExit()
-        log("Source image detach command completed: \(mountPoint)")
-    }
-
-    func unmountSourceImageIfNeeded() {
-        if isWindowsWorkflow {
-            log("Source image detach skipped: Windows source mount is managed by the helper.")
-            return
-        }
-
-        if let linuxMountPoint = linuxFlowContext?.mountPointURLForCleanup {
-            let mountPath = linuxMountPoint.path
-            log("Source image detach requested: \(mountPath)")
-
-            let task = Process()
-            task.launchPath = "/usr/bin/hdiutil"
-            task.arguments = ["detach", mountPath, "-force"]
-            try? task.run()
-            task.waitUntilExit()
-
-            log("Source image detach command completed: \(mountPath)")
-            return
-        }
-
-        if linuxFlowContext != nil {
-            log("Source image detach skipped: no mounted image path.")
-            return
-        }
-
-        unmountDMG()
     }
 }

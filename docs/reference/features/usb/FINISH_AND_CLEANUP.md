@@ -70,6 +70,12 @@ Finish cleanup, duration/result, and eject diagnostics retain the selected `[USB
 
 Allowed application termination records cleanup, temporary-directory removal, helper XPC disconnection, and termination-operation start/finish with English `[APP]` lines. After these lines, the app records an `[APP]` separator and a final success or cleanup-error line. Protected-operation details remain available in blocked-termination diagnostics.
 
+## Monitored interruption
+
+The first interruption retains a cause, a stage and the possibility of modification. An asynchronous alert replaces the pending confirmation. It does not own cleanup. Transport uncertainty keeps progress active until a matching terminal result. Source detach uses the selected image path against hdiutil info. USB fallback cleanup removes only the attempt subdirectory. A declined force prompt uses the common finish cleanup.
+
+After success the same monitor checks both standard and forced eject again at command submission. Removal keeps success visible and disables both actions permanently for this attempt. Explicit ejection closes observation. Neither path substitutes another disk at the same BSD address.
+
 ## Update Trigger
 
 Update when finish result semantics or cleanup sequencing/ownership changes.
