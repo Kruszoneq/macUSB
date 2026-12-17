@@ -62,20 +62,28 @@ struct CreateInstallMediaCheckReport {
     let executableSignature: CreateInstallMediaSignatureOutcome
     /// Apple signatures of the frameworks bundled in the installer's `Contents/Frameworks`.
     let frameworks: CreateInstallMediaFrameworksOutcome
+    /// Apple signatures of the Mach-O files in the installer's `Contents/Resources`, including
+    /// the `createinstallmedia.dylib` that the Big Sur and later launcher loads.
+    let resourceCode: CreateInstallMediaResourceCodeOutcome
     let secondSHA256: String?
     /// English diagnostic lines, including retry attempts and error causes.
     let diagnostics: [String]
 
     /// The signature decision used by analysis and the helper. The installer counts as
-    /// recognized only when `createinstallmedia` and every bundled framework satisfy an
-    /// accepted Apple requirement.
+    /// recognized only when `createinstallmedia`, every bundled framework, and every Mach-O
+    /// file in `Contents/Resources` satisfy an accepted Apple requirement.
     var signature: CreateInstallMediaSignatureOutcome {
-        frameworks.isRecognized ? executableSignature : .notRecognized
+        isBundledCodeRecognized ? executableSignature : .notRecognized
     }
 
-    /// `createinstallmedia` was recognized, but at least one bundled framework was not.
-    var frameworksAloneNotRecognized: Bool {
-        executableSignature.rule != nil && !frameworks.isRecognized
+    /// Every framework and every Mach-O file in `Contents/Resources` was recognized.
+    var isBundledCodeRecognized: Bool {
+        frameworks.isRecognized && resourceCode.isRecognized
+    }
+
+    /// `createinstallmedia` was recognized, but other installer code it can load was not.
+    var bundledCodeAloneNotRecognized: Bool {
+        executableSignature.rule != nil && !isBundledCodeRecognized
     }
 
     /// Both reads succeeded and produced the same value.
@@ -107,22 +115,23 @@ enum CreateInstallMediaVerifier {
         appURL.appendingPathComponent(relativePath)
     }
 
-    /// Computes SHA-256, checks the Apple signature of `createinstallmedia` and of the
-    /// installer's bundled frameworks, and computes SHA-256 again.
+    /// Computes SHA-256, checks the Apple signature of `createinstallmedia`, of the installer's
+    /// bundled frameworks, and of the Mach-O files in its `Contents/Resources`, and computes
+    /// SHA-256 again.
     /// Each step is retried once after a technical failure.
     static func check(fileAt fileURL: URL) -> CreateInstallMediaCheckReport {
         var diagnostics: [String] = []
         let first = sha256WithRetry(of: fileURL, readLabel: "first read", diagnostics: &diagnostics)
         let signature = signatureWithRetry(of: fileURL, diagnostics: &diagnostics)
-        let frameworks = CreateInstallMediaFrameworkVerifier.check(
-            applicationAt: applicationURL(containingExecutableAt: fileURL),
-            diagnostics: &diagnostics
-        )
+        let appURL = applicationURL(containingExecutableAt: fileURL)
+        let frameworks = CreateInstallMediaFrameworkVerifier.check(applicationAt: appURL, diagnostics: &diagnostics)
+        let resourceCode = CreateInstallMediaResourceCodeVerifier.check(applicationAt: appURL, diagnostics: &diagnostics)
         let second = sha256WithRetry(of: fileURL, readLabel: "second read", diagnostics: &diagnostics)
         return CreateInstallMediaCheckReport(
             firstSHA256: first,
             executableSignature: signature,
             frameworks: frameworks,
+            resourceCode: resourceCode,
             secondSHA256: second,
             diagnostics: diagnostics
         )

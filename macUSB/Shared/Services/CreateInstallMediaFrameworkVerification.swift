@@ -4,7 +4,8 @@ import Security
 // Shared by the macUSB app and the macUSBHelper daemon. Keep this file free of
 // UI code and of types that exist in only one of the two targets.
 
-/// Apple requirements accepted for a framework bundled in an installer's `Contents/Frameworks`.
+/// Apple requirements accepted for code bundled in an installer: frameworks and libraries in
+/// `Contents/Frameworks`, and Mach-O files in `Contents/Resources`.
 /// They mirror the `createinstallmedia` families without the identifier clause: Yosemite and
 /// El Capitan installers are signed through Apple's Mac App Store certificate, and later
 /// installers are signed with Apple's own anchor.
@@ -143,21 +144,28 @@ enum CreateInstallMediaFrameworkVerifier {
         return bundles.sorted { $0.path < $1.path }
     }
 
-    private static func rejectionWithRetry(of frameworkURL: URL, relativePath: String, diagnostics: inout [String]) -> String? {
+    /// Validates one code item against the accepted Apple requirements, retrying once after a
+    /// technical failure. Returns `nil` when the item is accepted, otherwise the rejection detail.
+    static func rejectionWithRetry(
+        of codeURL: URL,
+        relativePath: String,
+        checkLabel: String = "Frameworks check",
+        diagnostics: inout [String]
+    ) -> String? {
         var lastTechnicalFailure = ""
         for attempt in 1...2 {
-            switch evaluate(frameworkURL) {
+            switch evaluate(codeURL) {
             case .accepted:
                 return nil
             case .rejected(let detail):
-                diagnostics.append("Frameworks check: \(relativePath) rejected (\(detail)).")
+                diagnostics.append("\(checkLabel): \(relativePath) rejected (\(detail)).")
                 return detail
             case .technicalFailure(let reason):
                 lastTechnicalFailure = reason
-                diagnostics.append("Frameworks check: \(relativePath) attempt \(attempt) of 2 failed with a technical error: \(reason)")
+                diagnostics.append("\(checkLabel): \(relativePath) attempt \(attempt) of 2 failed with a technical error: \(reason)")
             }
         }
-        diagnostics.append("Frameworks check: \(relativePath) treated as not recognized after two technical failures.")
+        diagnostics.append("\(checkLabel): \(relativePath) treated as not recognized after two technical failures.")
         return lastTechnicalFailure
     }
 

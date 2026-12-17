@@ -178,7 +178,7 @@ extension HelperWorkflowExecutor {
             emitCreateInstallMediaVerificationLog("\(tag): \(line)", stage: stage)
         }
         emitCreateInstallMediaVerificationLog(
-            "\(tag): SHA-256 first=\(report.firstSHA256 ?? "unavailable"), second=\(report.secondSHA256 ?? "unavailable"); signature \(report.signature.diagnosticLabel) (createinstallmedia \(report.executableSignature.diagnosticLabel); bundled frameworks \(report.frameworks.diagnosticLabel)).",
+            "\(tag): SHA-256 first=\(report.firstSHA256 ?? "unavailable"), second=\(report.secondSHA256 ?? "unavailable"); signature \(report.signature.diagnosticLabel) (createinstallmedia \(report.executableSignature.diagnosticLabel); bundled frameworks \(report.frameworks.diagnosticLabel); Resources code \(report.resourceCode.diagnosticLabel)).",
             stage: stage
         )
 
