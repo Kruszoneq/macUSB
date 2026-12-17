@@ -51,14 +51,7 @@ extension HelperWorkflowExecutor {
         )
 
         if shouldSplitWim {
-            guard let executable = resolveExecutablePath(named: "wimlib-imagex") else {
-                throw HelperExecutionError.failed(
-                    stage: stage.key,
-                    exitCode: -1,
-                    description: "Plik install.wim przekracza limit FAT32, ale nie znaleziono polecenia wimlib-imagex. Zainstaluj wimlib i spróbuj ponownie."
-                )
-            }
-            windowsWimlibExecutablePath = executable
+            windowsWimlibExecutablePath = try prepareWindowsBundledWimlibExecutable(stage: stage)
 
             if let installWimInfo, isWindowsWimSolid(atPath: installWimInfo.path) {
                 windowsInstallWimIsSolid = true
@@ -395,61 +388,6 @@ extension HelperWorkflowExecutor {
             exitCode: -1,
             description: HelperWindowsWimErrorLocalizationKey.insufficientSpace.rawValue
         )
-    }
-
-    private func resolveExecutablePath(named executable: String) -> String? {
-        let fm = fileManager
-        let fixedSearchRoots = [
-            "/opt/homebrew/bin",
-            "/usr/local/bin",
-            "/opt/local/bin",
-            "/usr/bin",
-            "/bin",
-            "/usr/sbin",
-            "/sbin"
-        ]
-
-        for root in fixedSearchRoots {
-            let candidate = URL(fileURLWithPath: root).appendingPathComponent(executable).path
-            if fm.isExecutableFile(atPath: candidate) {
-                return candidate
-            }
-        }
-
-        if let pathEnv = ProcessInfo.processInfo.environment["PATH"], !pathEnv.isEmpty {
-            for root in pathEnv.split(separator: ":").map(String.init) {
-                let candidate = URL(fileURLWithPath: root).appendingPathComponent(executable).path
-                if fm.isExecutableFile(atPath: candidate) {
-                    return candidate
-                }
-            }
-        }
-
-        let process = Process()
-        process.executableURL = URL(fileURLWithPath: "/usr/bin/which")
-        process.arguments = [executable]
-        process.standardOutput = Pipe()
-        process.standardError = Pipe()
-
-        do {
-            try launchChecked(process)
-        } catch {
-            return nil
-        }
-
-        process.waitUntilExit()
-        guard process.terminationStatus == 0 else {
-            return nil
-        }
-
-        let outputData = (process.standardOutput as? Pipe)?.fileHandleForReading.readDataToEndOfFile() ?? Data()
-        guard let output = String(data: outputData, encoding: .utf8)?
-            .trimmingCharacters(in: .whitespacesAndNewlines),
-              !output.isEmpty else {
-            return nil
-        }
-
-        return output
     }
 
     private func fileSize(at path: String) -> Int64? {

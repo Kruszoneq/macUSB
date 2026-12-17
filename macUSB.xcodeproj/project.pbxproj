@@ -63,6 +63,7 @@
 		EE0000052F00000100000001 /* COPYING in CopyFiles */ = {isa = PBXBuildFile; fileRef = EE0000052F00000100000002 /* COPYING */; };
 		EE0000062F00000100000001 /* COPYING.GPLv3 in CopyFiles */ = {isa = PBXBuildFile; fileRef = EE0000062F00000100000002 /* COPYING.GPLv3 */; };
 		EE0000072F00000100000001 /* COPYING.LGPL in CopyFiles */ = {isa = PBXBuildFile; fileRef = EE0000072F00000100000002 /* COPYING.LGPL */; };
+		EE00000B2F00000100000001 /* Workflow/Windows/HelperWorkflowWindowsBundledWimlib.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000B2F00000100000002 /* Workflow/Windows/HelperWorkflowWindowsBundledWimlib.swift */; };
 		F10000012F00000100000001 /* Service/PrivilegedHelperServiceCapabilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000012F00000100000011 /* Service/PrivilegedHelperServiceCapabilities.swift */; };
 		F10000012F00000100000002 /* Workflow/Windows/HelperWorkflowWindowsBootValidation.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000012F00000100000012 /* Workflow/Windows/HelperWorkflowWindowsBootValidation.swift */; };
 		F10000012F00000100000003 /* Workflow/Windows/MacUSBoot/HelperWorkflowWindowsMacUSBootTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000012F00000100000013 /* Workflow/Windows/MacUSBoot/HelperWorkflowWindowsMacUSBootTypes.swift */; };
@@ -220,6 +221,7 @@
 		EE0000062F00000100000002 /* COPYING.GPLv3 */ = {isa = PBXFileReference; lastKnownFileType = text; path = COPYING.GPLv3; sourceTree = "<group>"; };
 		EE0000072F00000100000002 /* COPYING.LGPL */ = {isa = PBXFileReference; lastKnownFileType = text; path = COPYING.LGPL; sourceTree = "<group>"; };
 		EE0000082F00000100000002 /* bin/wimlib-imagex */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; path = "bin/wimlib-imagex"; sourceTree = "<group>"; };
+		EE00000B2F00000100000002 /* Workflow/Windows/HelperWorkflowWindowsBundledWimlib.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/Windows/HelperWorkflowWindowsBundledWimlib.swift; sourceTree = "<group>"; };
 		F10000012F00000100000011 /* Service/PrivilegedHelperServiceCapabilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Service/PrivilegedHelperServiceCapabilities.swift; sourceTree = "<group>"; };
 		F10000012F00000100000012 /* Workflow/Windows/HelperWorkflowWindowsBootValidation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/Windows/HelperWorkflowWindowsBootValidation.swift; sourceTree = "<group>"; };
 		F10000012F00000100000013 /* Workflow/Windows/MacUSBoot/HelperWorkflowWindowsMacUSBootTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/Windows/MacUSBoot/HelperWorkflowWindowsMacUSBootTypes.swift; sourceTree = "<group>"; };
@@ -700,6 +702,7 @@
 				A10000012F00000100000047 /* Workflow/Linux/HelperWorkflowLinuxMountGuard.swift */,
 				A10000012F0000010000004A /* Workflow/Windows/HelperWorkflowWindowsStages.swift */,
 				A10000012F0000010000004C /* Workflow/Windows/HelperWorkflowWindowsSourceLogic.swift */,
+				EE00000B2F00000100000002 /* Workflow/Windows/HelperWorkflowWindowsBundledWimlib.swift */,
 				A10000012F0000010000004E /* Workflow/Windows/HelperWorkflowWindowsUnmountLogic.swift */,
 				A10000012F0000010000005E /* Workflow/Windows/HelperWorkflowWindowsTargetResolution.swift */,
 				A10000012F00000100000050 /* Workflow/Windows/HelperWorkflowWindowsCopyProgressParsing.swift */,
@@ -1035,6 +1038,7 @@
 				A10000012F00000100000048 /* Workflow/Linux/HelperWorkflowLinuxMountGuard.swift in Sources */,
 				A10000012F00000100000049 /* Workflow/Windows/HelperWorkflowWindowsStages.swift in Sources */,
 				A10000012F0000010000004B /* Workflow/Windows/HelperWorkflowWindowsSourceLogic.swift in Sources */,
+				EE00000B2F00000100000001 /* Workflow/Windows/HelperWorkflowWindowsBundledWimlib.swift in Sources */,
 				A10000012F0000010000004D /* Workflow/Windows/HelperWorkflowWindowsUnmountLogic.swift in Sources */,
 				A10000012F0000010000005D /* Workflow/Windows/HelperWorkflowWindowsTargetResolution.swift in Sources */,
 				A10000012F0000010000004F /* Workflow/Windows/HelperWorkflowWindowsCopyProgressParsing.swift in Sources */,

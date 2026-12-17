@@ -7220,6 +7220,101 @@
           }
         }
       }
+    },
+    "finish.windows.error.wimlib_bundle.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das in macUSB enthaltene Tool wimlib ist nicht verfügbar oder hat die Überprüfung nicht bestanden. Eine Neuinstallation der App kann das Problem beheben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The wimlib tool included with macUSB is unavailable or failed verification. Reinstalling the app may resolve the issue."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La herramienta wimlib incluida en macUSB no está disponible o no ha superado la verificación. Reinstalar la app puede resolver el problema."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابزار wimlib همراه macUSB در دسترس نیست یا تأیید آن ناموفق بود. نصب دوبارهٔ برنامه ممکن است مشکل را برطرف کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’outil wimlib inclus dans macUSB est indisponible ou n’a pas réussi la vérification. La réinstallation de l’app peut résoudre le problème."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo strumento wimlib incluso in macUSB non è disponibile o non ha superato la verifica. La reinstallazione dell’app può risolvere il problema."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macUSBに含まれるwimlibツールが見つからないか、検証に失敗しました。Appを再インストールすると問題が解決する場合があります。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De met macUSB meegeleverde wimlib-tool is niet beschikbaar of heeft de verificatie niet doorstaan. Het opnieuw installeren van de app kan het probleem verhelpen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Narzędzie wimlib dołączone do macUSB jest niedostępne lub nie przeszło weryfikacji. Ponowna instalacja aplikacji może rozwiązać problem."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A ferramenta wimlib incluída no macUSB não está disponível ou não passou na verificação. Reinstalar o app pode resolver o problema."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Инструмент wimlib, входящий в состав macUSB, недоступен или не прошел проверку. Переустановка приложения может устранить проблему."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macUSB ile birlikte gelen wimlib aracı kullanılamıyor veya doğrulamadan geçemedi. Uygulamanın yeniden yüklenmesi sorunu çözebilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Інструмент wimlib, що входить до складу macUSB, недоступний або не пройшов перевірку. Перевстановлення програми може усунути проблему."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Công cụ wimlib đi kèm macUSB không khả dụng hoặc không vượt qua bước xác minh. Cài đặt lại ứng dụng có thể khắc phục sự cố."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macUSB 附带的 wimlib 工具不可用或未通过验证。重新安装 App 可能会解决此问题。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"
