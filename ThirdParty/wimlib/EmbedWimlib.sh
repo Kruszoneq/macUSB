@@ -11,10 +11,14 @@ CODE_IDENTIFIER="com.kruszoneq.macusb.thirdparty.wimlib-imagex"
 source_binary="${SRCROOT}/ThirdParty/wimlib/bin/wimlib-imagex"
 destination="${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Library/Helpers/wimlib-imagex"
 
-mkdir -p "$(dirname "$destination")"
-rm -f "$destination"
-ditto "$source_binary" "$destination"
-chmod 0755 "$destination"
+# With user script sandboxing, the phase may write only its declared output.
+# codesign creates a temporary file next to the file it signs, so the program
+# is signed in a temporary folder and then copied to the declared output.
+work_dir=$(mktemp -d "${TMPDIR:-/tmp}/macusb-wimlib.XXXXXX")
+trap 'rm -rf "$work_dir"' EXIT
+signed_binary="$work_dir/wimlib-imagex"
+ditto "$source_binary" "$signed_binary"
+chmod 0755 "$signed_binary"
 
 identity="${EXPANDED_CODE_SIGN_IDENTITY:-}"
 if [ "${CODE_SIGNING_ALLOWED:-YES}" != "YES" ] || [ -z "$identity" ]; then
@@ -33,4 +37,8 @@ codesign --force \
     --options runtime \
     "$timestamp_option" \
     --identifier "$CODE_IDENTIFIER" \
-    "$destination"
+    "$signed_binary"
+
+mkdir -p "$(dirname "$destination")"
+rm -f "$destination"
+ditto "$signed_binary" "$destination"
