@@ -97,6 +97,7 @@ Primary protocols:
 
 Primary request types:
 - `HelperWorkflowRequestPayload` for USB workflows.
+- `HelperCreateInstallMediaVerificationPayload` as the optional `createInstallMediaVerification` field of standard workflow requests: analysis rule raw value, analysis SHA-256, consent to an unrecognized signature, and the SHA-256 the consent is bound to.
 - `HelperWindowsBootMode` (`bios` / `uefi`) as the required `windowsBootMode` value for every Windows workflow request.
 - `WindowsAutounattendConfigurationPayload` as an optional Windows workflow sub-payload for Windows answer-file generation, including separate local-account `Name` and `DisplayName` values when automatic local-account creation is enabled.
 - `DownloaderAssemblyRequestPayload` for downloader `.pkg` to `.app` assembly.
@@ -105,7 +106,7 @@ Primary request types:
 
 Primary progress/result types:
 - `HelperProgressEventPayload`
-- `HelperWorkflowResultPayload`
+- `HelperWorkflowResultPayload`, with optional `createInstallMediaVerification` (`HelperCreateInstallMediaVerificationResultPayload`: `outcome`, `stage`, `reasons`, `afterFormatting`) when verification stopped a standard workflow.
 - `DownloaderAssemblyProgressPayload`
 - `DownloaderAssemblyResultPayload`
 - `DownloaderCleanupResultPayload`
@@ -121,6 +122,7 @@ Contract invariants:
 - USB workflow presentation identifiers are `creator.*` keys shared through `HelperWorkflowLocalizationKeys.swift` and rendered from `Creator.xcstrings` by the app. The app decoder normalizes older `helper.workflow.*` identifiers, including macUSBoot phase statuses, into their current catalog keys. Stage identifiers retain their existing shape.
 - IPC shape changes are major helper changes and require explicit confirmation before implementation.
 - `queryCapabilities` returns `HelperCapabilitiesPayload`; a macUSBoot-compatible helper advertises `windows.macusboot.v1` only after the signed bundle resource set passes full artifact validation against names, sizes, and SHA-256 values compiled into the helper executable. The manifest and checksum file are consistency metadata and cannot authorize a different artifact. Capability versions describe functional contract compatibility; app version/build fingerprint changes remain responsible for helper re-registration.
+- Every helper advertises `createinstallmedia-verification-v1`. The app requires it in the USB start preflight only for `workflowKind: .standard`; a missing value uses the existing `failPreflight` / helper reload path. The new request and result fields are optional additions.
 
 ---
 
@@ -183,6 +185,7 @@ Contract invariants:
 - Daemon executes staged workflow (`prepare`, format/restore/createinstallmedia/copy/finalize patterns by workflow kind, plus Linux raw-copy branch).
 - macOS legacy restore and Mavericks can reuse the existing `needsPreformat=false` execution branch for an analysis-selected GPT/HFS+ Option volume. The app sends its mount point as `targetVolumePath`; helper skips whole-disk `partitionDisk` and passes that path to `asr restore --target ... --erase`. Source staging, image scanning, restore arguments, IPC fields, stage keys, cancellation and cleanup remain the existing pipeline. Whole-disk targets still request preformat, and PPC retains its dedicated format/restore stages. Target eligibility and admission are defined in `../usb/USB_VALIDATION_AND_CAPACITY.md`.
 - Progress events are emitted with stage/status keys and percent updates.
+- Standard workflows verify `createinstallmedia` at `source`, `copy`, and `pre_launch` through `HelperWorkflowCreateInstallMediaVerification.swift`; points, decisions, and the stop result are defined in `../usb/USB_CREATION_WORKFLOWS.md#createinstallmedia-verification-during-creation`.
 - Cancellation and failure return deterministic result payloads.
 - Linux raw-copy branch uses helper-side Disk Arbitration mount guard for target USB (`diskX` and `diskXsY`) from `linux_unmount_target` start until `linux_verify_write` terminal outcome, then always releases guard immediately after verify.
 - Manual `.iso`/`.img` raw-image writing reuses `workflowKind: .linux`, the same stage graph, `dd`, mount guard, and SHA-256 verification. The app-only presentation flag is not part of IPC, and no helper contract or stage key changes for this entry path.
@@ -282,6 +285,10 @@ Daemon helper runtime:
   - disk resolution and target mapping helpers.
 - `macUSBHelper/Workflow/HelperWorkflowFileOperations.swift`
   - helper-side file operations and command wrappers.
+- `macUSBHelper/Workflow/HelperWorkflowCreateInstallMediaVerification.swift`
+  - standard-workflow `createinstallmedia` verification session, decisions, and stop error.
+- `macUSB/Shared/Services/CreateInstallMediaVerification.swift` (compiled into app and helper)
+  - shared Apple signature rules, Security framework evaluation, and streamed SHA-256 for `createinstallmedia`.
 - `macUSBHelper/Workflow/Linux/HelperWorkflowLinuxStages.swift`
   - Linux-specific stage graph (`linux_unmount_target`, `linux_raw_copy`).
 - `macUSBHelper/Workflow/Linux/HelperWorkflowLinuxProgressParsing.swift`

@@ -172,6 +172,20 @@ Checksum calculation:
 - runs in the app process as a background utility task,
 - supports progress, cancellation, and cancellation on sheet dismissal.
 
+## createinstallmedia Verification
+
+Applies only when the analysis result routes to the standard `createinstallmedia` workflow (`sourceAppURL` present, system detected, and not PPC, restore-legacy, Mavericks, Linux, or Windows). Restore paths are neither checked nor changed. Only `Contents/Resources/createinstallmedia` is verified; frameworks and other bundle files are out of scope.
+
+- After the existing result and source-capacity requirement are applied, analysis runs one check on a background queue: SHA-256, Apple signature, SHA-256. Each SHA-256 read and the signature evaluation retry once on a technical error.
+- The signature is accepted when the file satisfies any of three designated requirements (`yosemite_el_capitan`, `sierra_catalina`, `big_sur_and_later`) through `SecStaticCodeCheckValidity` with `kSecCSStrictValidate | kSecCSCheckAllArchitectures`. The rule is never chosen from `Info.plist` or the bundle name, and no `codesign` process is started. Expired Apple certificates are accepted exactly as by `codesign`.
+- Recognized signature and two matching SHA-256 values: the result is accepted silently and USB selection stays unchanged.
+- Signature not recognized, SHA-256 unavailable after both attempts, or both: one `NSAlert` with the app icon, `Cancel` as the default button (Return), `Continue Anyway` requiring a deliberate click, and Escape mapped to `Cancel`. It is shown right after the result, before USB selection is used.
+- Different SHA-256 values within the check: informational alert; the source is blocked until it is selected or analyzed again.
+- Declining keeps the analysis screen, clears the USB selection, disables USB selection and Continue for that source, and shows an orange card until the source is selected again or another file is chosen.
+- `Continue` remains disabled while the check is pending or a decision is outstanding. Other workflows are never gated.
+- Accepted evidence (`MacOSCreateInstallMediaAnalysisHandoff`: source path, recognized rule, first available SHA-256, whether it was confirmed, and whether the unrecognized signature was explicitly accepted) is snapshotted when the summary opens. It is valid only for that source and attempt; starting analysis, changing the source, or resetting invalidates it, and late results for an older source are ignored.
+- The helper repeats the check during USB creation; see `../usb/USB_CREATION_WORKFLOWS.md#createinstallmedia-verification-during-creation`.
+
 ## Logging and Diagnostics
 
 Analysis-screen app diagnostics are written through `AppLogging` in English with `[HH:MM:SS] [ANALYSIS]` before the workflow is known, then `[ANALYSIS_MACOS]`, `[ANALYSIS_PPC]`, `[ANALYSIS_WINDOWS]`, `[ANALYSIS_LINUX]`, or `[ANALYSIS_RAW]` when a branch is known. The manual SHA-256 action uses the shared `ANALYSIS` stage because it applies across source workflows. Source-image registration diagnostics use `ANALYSIS_WINDOWS` or `ANALYSIS_LINUX` when the image family is known. Shared source-image discovery and detach diagnostics use the base `ANALYSIS` stage. Diagnostic fields, raw tool output, paths, and system error descriptions remain available in the exported log.
@@ -184,6 +198,7 @@ Analysis should log:
 - image-analysis timeout start/finish events for `.dmg`/`.iso`/`.cdr`,
 - timeout-triggered image detach result (success/failure + mount path),
 - ignored stale callbacks when an expired image-analysis session returns results after timeout.
+- `createinstallmedia verification [analysis]` lines under `[ANALYSIS_MACOS]`: start with the file path, every technical retry/failure, the matched rule or `not recognized`, SHA-256 values and whether a reference was established, the alert kind, the user's decision, and whether consent was bound to a SHA-256 or covered a missing one.
 
 Manual source checksum action should additionally log:
 

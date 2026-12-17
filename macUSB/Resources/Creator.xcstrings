@@ -1866,7 +1866,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostrar Resumo"
+            "value" : "Mostrar resumo"
           }
         },
         "ru" : {
@@ -1878,7 +1878,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Özeti Göster"
+            "value" : "Özeti göster"
           }
         },
         "uk" : {

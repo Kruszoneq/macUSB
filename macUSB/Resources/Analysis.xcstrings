@@ -2626,7 +2626,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Continuar Mesmo Assim"
+            "value" : "Continuar mesmo assim"
           }
         },
         "ru" : {
@@ -2638,7 +2638,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yine de Devam Et"
+            "value" : "Yine de devam et"
           }
         },
         "uk" : {
@@ -3303,7 +3303,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "createinstallmedia aracının kaynağı doğrulanamadı ve SHA-256 sağlama toplamı hesaplanamadı. Devam edilirse bütünlüğü doğrulanmadan yönetici ayrıcalıklarıyla çalıştırılır ve bu durum bu Mac'i riske atabilir."
+            "value" : "createinstallmedia aracının kaynağı doğrulanamadı ve SHA-256 sağlama toplamı hesaplanamadı. Devam edilirse bütünlüğü doğrulanmadan yönetici ayrıcalıklarıyla çalıştırılır ve bu durum bu Mac’i riske atabilir."
           }
         },
         "uk" : {
@@ -3398,7 +3398,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "createinstallmedia aracının kaynağı doğrulanamadı. Devam edilirse yönetici ayrıcalıklarıyla çalıştırılır ve bu durum bu Mac'i riske atabilir."
+            "value" : "createinstallmedia aracının kaynağı doğrulanamadı. Devam edilirse yönetici ayrıcalıklarıyla çalıştırılır ve bu durum bu Mac’i riske atabilir."
           }
         },
         "uk" : {
