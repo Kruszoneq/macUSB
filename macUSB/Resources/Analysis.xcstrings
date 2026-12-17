@@ -3041,6 +3041,101 @@
         }
       }
     },
+    "analysis.macos.createinstallmedia.frameworks_unrecognized.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Herkunft der Frameworks des Installationsprogramms, die createinstallmedia verwendet, konnte nicht überprüft werden. Beim Fortfahren werden sie mit Administratorrechten ausgeführt, was die Sicherheit dieses Mac gefährden kann."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The origin of the installer frameworks used by createinstallmedia couldn’t be verified. Continuing will run them with administrator privileges, which may put this Mac at risk."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido verificar el origen de los frameworks del instalador que usa createinstallmedia. Si se continúa, se ejecutarán con privilegios de administrador, lo que puede poner en riesgo este Mac."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منشأ فریم‌ورک‌های نصب‌کننده که createinstallmedia از آن‌ها استفاده می‌کند تأیید نشد. ادامه دادن باعث می‌شود آن‌ها با امتیازات مدیر اجرا شوند که ممکن است این Mac را در معرض خطر قرار دهد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’origine des frameworks du programme d’installation utilisés par createinstallmedia n’a pas pu être vérifiée. Continuer les exécutera avec les privilèges d’administrateur, ce qui peut mettre ce Mac en danger."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non è stato possibile verificare l’origine dei framework del programma di installazione usati da createinstallmedia. Continuando, verranno eseguiti con privilegi di amministratore, il che può mettere a rischio questo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmediaが使用するインストーラのフレームワークの出所を確認できませんでした。続行すると管理者権限で実行され、このMacが危険にさらされる可能性があります。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De herkomst van de frameworks van het installatieprogramma die createinstallmedia gebruikt, kon niet worden gecontroleerd. Bij doorgaan worden ze met beheerdersrechten uitgevoerd, wat deze Mac in gevaar kan brengen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się potwierdzić pochodzenia frameworków instalatora, z których korzysta narzędzie createinstallmedia. Kontynuowanie spowoduje ich uruchomienie z uprawnieniami administratora, co może zagrozić bezpieczeństwu tego Maca."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível verificar a origem dos frameworks do instalador usados pelo createinstallmedia. Ao continuar, eles serão executados com privilégios de administrador, o que pode colocar este Mac em risco."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось подтвердить происхождение фреймворков установщика, которые использует createinstallmedia. При продолжении они будут запущены с правами администратора, что может поставить под угрозу этот Mac."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmedia aracının kullandığı yükleyici framework’lerinin kaynağı doğrulanamadı. Devam edilirse yönetici ayrıcalıklarıyla çalıştırılırlar ve bu durum bu Mac’i riske atabilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося підтвердити походження фреймворків інсталятора, які використовує createinstallmedia. У разі продовження їх буде запущено з правами адміністратора, що може загрожувати безпеці цього Mac."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể xác minh nguồn gốc của các framework trong trình cài đặt mà createinstallmedia sử dụng. Nếu tiếp tục, chúng sẽ chạy với quyền quản trị viên, điều này có thể gây rủi ro cho máy Mac này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法验证 createinstallmedia 所使用的安装器框架的来源。继续操作将以管理员权限运行它们，这可能会给这台 Mac 带来风险。"
+          }
+        }
+      }
+    },
     "analysis.macos.createinstallmedia.sha256_unavailable.message" : {
       "extractionState" : "manual",
       "localizations" : {

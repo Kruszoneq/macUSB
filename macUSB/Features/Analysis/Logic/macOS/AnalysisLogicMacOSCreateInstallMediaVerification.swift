@@ -14,6 +14,8 @@ struct MacOSCreateInstallMediaAnalysisHandoff: Equatable {
 
 enum MacOSCreateInstallMediaAnalysisAlertKind: Equatable {
     case signatureNotRecognized
+    /// `createinstallmedia` was recognized, but a framework bundled in the installer was not.
+    case frameworksNotRecognized
     case sha256Unavailable
     case signatureNotRecognizedAndSHA256Unavailable
     case fileChangedDuringCheck
@@ -120,7 +122,7 @@ extension AnalysisLogic {
         for line in report.diagnostics {
             logMacOSError("createinstallmedia verification [analysis]: \(line)")
         }
-        logMacOS("createinstallmedia verification [analysis]: signature \(report.signature.diagnosticLabel).")
+        logMacOS("createinstallmedia verification [analysis]: signature \(report.signature.diagnosticLabel) (createinstallmedia \(report.executableSignature.diagnosticLabel); bundled frameworks \(report.frameworks.diagnosticLabel)).")
 
         if report.changedDuringCheck {
             logMacOSError(
@@ -154,7 +156,7 @@ extension AnalysisLogic {
             logMacOS("createinstallmedia verification [analysis]: passed.")
             return
         case (false, true):
-            kind = .signatureNotRecognized
+            kind = report.frameworksAloneNotRecognized ? .frameworksNotRecognized : .signatureNotRecognized
         case (true, false):
             kind = .sha256Unavailable
         case (false, false):

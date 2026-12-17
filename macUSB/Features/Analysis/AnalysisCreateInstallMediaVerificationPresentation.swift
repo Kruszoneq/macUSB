@@ -56,7 +56,7 @@ enum AnalysisCreateInstallMediaAlertPresenter {
 
     private static func titleResource(for kind: MacOSCreateInstallMediaAnalysisAlertKind) -> LocalizedStringResource {
         switch kind {
-        case .signatureNotRecognized, .signatureNotRecognizedAndSHA256Unavailable:
+        case .signatureNotRecognized, .frameworksNotRecognized, .signatureNotRecognizedAndSHA256Unavailable:
             return LocalizedStringResource("analysis.macos.createinstallmedia.signature_unrecognized.title", table: "Analysis")
         case .sha256Unavailable:
             return LocalizedStringResource("analysis.macos.createinstallmedia.sha256_unavailable.title", table: "Analysis")
@@ -69,6 +69,8 @@ enum AnalysisCreateInstallMediaAlertPresenter {
         switch kind {
         case .signatureNotRecognized:
             return LocalizedStringResource("analysis.macos.createinstallmedia.signature_unrecognized.message", table: "Analysis")
+        case .frameworksNotRecognized:
+            return LocalizedStringResource("analysis.macos.createinstallmedia.frameworks_unrecognized.message", table: "Analysis")
         case .signatureNotRecognizedAndSHA256Unavailable:
             return LocalizedStringResource("analysis.macos.createinstallmedia.signature_and_sha256_unavailable.message", table: "Analysis")
         case .sha256Unavailable:
