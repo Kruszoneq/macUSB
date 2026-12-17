@@ -150,6 +150,17 @@ struct SystemAnalysisView: View {
         }
     }
 
+    private func presentCreateInstallMediaVerificationAlert(_ request: MacOSCreateInstallMediaAnalysisAlertRequest) {
+        AnalysisCreateInstallMediaAlertPresenter.present(
+            request,
+            window: hostingWindow,
+            isCurrent: { logic.macOSCreateInstallMediaAlertRequest == request },
+            completion: { continueAnyway in
+                logic.resolveMacOSCreateInstallMediaAlert(request, continueAnyway: continueAnyway)
+            }
+        )
+    }
+
     private func updateOptionModifierState(_ isPressed: Bool) {
         guard isOptionModifierPressed != isPressed else { return }
         isOptionModifierPressed = isPressed
@@ -511,6 +522,13 @@ struct SystemAnalysisView: View {
                 }
                 .transition(.opacity)
             }
+
+            if logic.macOSCreateInstallMediaVerificationBlocksSource {
+                AnalysisCreateInstallMediaVerificationCard(
+                    changedDuringCheck: logic.macOSCreateInstallMediaVerificationChangedDuringCheck,
+                    iconFont: sectionIconFont
+                )
+            }
         }
         .transition(.opacity)
     }
@@ -571,6 +589,7 @@ struct SystemAnalysisView: View {
     private var canUseUSBSelection: Bool {
         ((logic.sourceAppURL != nil) || logic.isPPC || logic.isLinuxDetected || logic.isWindowsWorkflowSupported)
             && (logic.isSystemDetected || logic.isPPC || logic.isMavericks || logic.isLinuxDetected || logic.isWindowsWorkflowSupported)
+            && !logic.macOSCreateInstallMediaVerificationBlocksSource
     }
 
     private var canProceedToInstall: Bool {
@@ -580,6 +599,7 @@ struct SystemAnalysisView: View {
             && logic.capacityCheckFinished
             && logic.isCapacitySufficient
             && (!logic.isWindowsWorkflowSupported || logic.selectedFileUrl != nil)
+            && logic.macOSCreateInstallMediaVerificationAllowsProceed
     }
 
     private func handleProceedToInstall() {
@@ -735,6 +755,9 @@ struct SystemAnalysisView: View {
                 }
                 .onChange(of: logic.shouldShowSourceSizeUnavailableAlert) { show in
                     if show { presentSourceSizeUnavailableDialog() }
+                }
+                .onChange(of: logic.macOSCreateInstallMediaAlertRequest) { request in
+                    if let request { presentCreateInstallMediaVerificationAlert(request) }
                 }
         )
     }

@@ -38,6 +38,8 @@ final class AnalysisLogic: ObservableObject {
     @Published var createInstallMediaInspection: MacOSCreateInstallMediaInspection = .notApplicable
     @Published var macOSArchitectureBlockReason: MacOSArchitectureBlockReason? = nil
     @Published var macOSRosettaRequirement: MacOSRosettaRequirement = .notRequired
+    @Published var macOSCreateInstallMediaVerification: MacOSCreateInstallMediaVerificationState = .notApplicable
+    @Published var macOSCreateInstallMediaAlertRequest: MacOSCreateInstallMediaAnalysisAlertRequest? = nil
     @Published var userSkippedAnalysis: Bool = false
     @Published var isLinuxDetected: Bool = false
     @Published var isRawImageSelection: Bool = false

@@ -51,6 +51,7 @@ extension AnalysisLogic {
         createInstallMediaInspection = .notApplicable
         macOSArchitectureBlockReason = nil
         macOSRosettaRequirement = .notRequired
+        resetMacOSCreateInstallMediaVerification()
         shouldShowAlreadyMountedSourceAlert = false
         usbTargetCapacityRequirement = nil
         shouldShowSourceSizeUnavailableAlert = false
@@ -153,6 +154,7 @@ extension AnalysisLogic {
                                 sourceURL: url,
                                 macOSMajorVersion: self.marketingMajorVersion(raw: rawVer, name: name)
                             )
+                            self.beginMacOSCreateInstallMediaVerificationIfNeeded()
                         } else if sourceAlreadyMounted {
                             self.recognizedVersion = ""
                             self.sourceAppURL = nil
@@ -275,6 +277,7 @@ extension AnalysisLogic {
                                 sourceURL: url,
                                 macOSMajorVersion: self.marketingMajorVersion(raw: rawVer, name: name)
                             )
+                            self.beginMacOSCreateInstallMediaVerificationIfNeeded()
                         } else {
                             self.applyInvalidMacOSInstallerAppState(reason: inspection.decisionReason)
                         }

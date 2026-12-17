@@ -198,6 +198,7 @@
 			membershipExceptions = (
 				App/ContentView.swift,
 				App/macUSBApp.swift,
+				Features/Analysis/AnalysisCreateInstallMediaVerificationPresentation.swift,
 				Features/Analysis/AnalysisLogic.swift,
 				Features/Analysis/AnalysisNotifications.swift,
 				Features/Analysis/AnalysisSelectionHandoff.swift,
@@ -223,6 +224,7 @@
 				Features/Analysis/Logic/Linux/AnalysisLogicRawLinuxImageLifecycle.swift,
 				Features/Analysis/Logic/macOS/AnalysisLogicMacOSArchitectureCompatibility.swift,
 				Features/Analysis/Logic/macOS/AnalysisLogicMacOSCompatibility.swift,
+				Features/Analysis/Logic/macOS/AnalysisLogicMacOSCreateInstallMediaVerification.swift,
 				Features/Analysis/Logic/macOS/AnalysisLogicMacOSImageMounting.swift,
 				Features/Analysis/Logic/macOS/AnalysisLogicMacOSInstallerIcon.swift,
 				Features/Analysis/Logic/macOS/AnalysisLogicMacOSInstallerMetadata.swift,
@@ -409,6 +411,8 @@
 			membershipExceptions = (
 				App/ContentView.swift,
 				App/macUSBApp.swift,
+				Features/Analysis/AnalysisCreateInstallMediaVerificationPresentation.swift,
+				Features/Analysis/Logic/macOS/AnalysisLogicMacOSCreateInstallMediaVerification.swift,
 				Features/Downloader/Logic/Assembly/MacOSAssemblyFileUtils.swift,
 				Features/Downloader/Logic/Assembly/MacOSAssemblyLegacyFlow.swift,
 				Features/Downloader/Logic/Assembly/MacOSAssemblyLegacyProgress.swift,
