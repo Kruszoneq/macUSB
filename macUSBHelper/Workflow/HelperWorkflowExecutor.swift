@@ -59,6 +59,7 @@ final class HelperWorkflowExecutor {
     var windowsLegacyRsyncToCheckUsesProcessedCount: Bool?
     var currentStageKey: String?
     var createInstallMediaVerificationSession: HelperCreateInstallMediaVerificationSession?
+    var privateWorkDirectoryURL: URL?
 
     init(monitor: USBTargetMonitor, request: HelperWorkflowRequestPayload, workflowID: String, sendEvent: @escaping (HelperProgressEventPayload) -> Void) {
         self.monitor = monitor

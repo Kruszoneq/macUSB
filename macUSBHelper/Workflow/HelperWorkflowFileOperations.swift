@@ -163,6 +163,15 @@ extension HelperWorkflowExecutor {
             detachWindowsMountedSourceIfNeeded()
         }
 
+        if !removePrivateWorkDirectoryIfNeeded(
+            stageKey: stageKey,
+            titleKey: stageTitleKey,
+            statusKey: statusKey,
+            percent: stageStart
+        ) {
+            cleanupSucceeded = false
+        }
+
         guard !request.tempWorkPath.isEmpty else {
             emitProgress(
                 stageKey: stageKey,

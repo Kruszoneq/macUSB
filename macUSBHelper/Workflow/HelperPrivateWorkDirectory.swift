@@ -93,3 +93,77 @@ enum HelperPrivateWorkDirectory {
         }
     }
 }
+
+extension HelperWorkflowExecutor {
+    /// Prepares the private folder that receives the installer copy for this attempt.
+    func preparePrivateWorkDirectory() throws -> URL {
+        let prepared: (url: URL, removedEntries: [String])
+        do {
+            prepared = try HelperPrivateWorkDirectory.prepare(attempt: monitor.target.attempt)
+        } catch {
+            HelperDiagnosticLogging.error("Private work directory could not be prepared: \(error)", stage: .usb)
+            throw HelperExecutionError.failed(
+                stage: "prepare_source",
+                exitCode: -1,
+                description: "Nie udało się przygotować prywatnego folderu roboczego helpera: \(error)"
+            )
+        }
+        privateWorkDirectoryURL = prepared.url
+        if !prepared.removedEntries.isEmpty {
+            emitPrivateWorkDirectoryLog(
+                "Private work directory: removed entries left by earlier attempts: \(prepared.removedEntries.joined(separator: ", ")).",
+                stageKey: "prepare_source",
+                titleKey: HelperWorkflowLocalizationKeys.prepareSourceTitle,
+                statusKey: HelperWorkflowLocalizationKeys.prepareSourceStatus,
+                percent: latestPercent
+            )
+        }
+        emitPrivateWorkDirectoryLog(
+            "Private work directory ready: \(prepared.url.path) (owner-only, not accessible to other users).",
+            stageKey: "prepare_source",
+            titleKey: HelperWorkflowLocalizationKeys.prepareSourceTitle,
+            statusKey: HelperWorkflowLocalizationKeys.prepareSourceStatus,
+            percent: latestPercent
+        )
+        return prepared.url
+    }
+
+    /// Removes this attempt's private folder as part of the temp cleanup stage.
+    /// Returns `false` only when the folder existed and could not be removed.
+    func removePrivateWorkDirectoryIfNeeded(stageKey: String, titleKey: String, statusKey: String, percent: Double) -> Bool {
+        guard let url = privateWorkDirectoryURL else { return true }
+        do {
+            try HelperPrivateWorkDirectory.remove(attempt: monitor.target.attempt)
+            privateWorkDirectoryURL = nil
+            emitPrivateWorkDirectoryLog(
+                "Private work directory removed: \(url.path).",
+                stageKey: stageKey,
+                titleKey: titleKey,
+                statusKey: statusKey,
+                percent: percent
+            )
+            return true
+        } catch {
+            emitPrivateWorkDirectoryLog(
+                "Cleanup private work directory failed: \(error.localizedDescription)",
+                stageKey: stageKey,
+                titleKey: titleKey,
+                statusKey: statusKey,
+                percent: percent
+            )
+            return false
+        }
+    }
+
+    private func emitPrivateWorkDirectoryLog(_ message: String, stageKey: String, titleKey: String, statusKey: String, percent: Double) {
+        HelperDiagnosticLogging.info(message, stage: .usb)
+        emitProgress(
+            stageKey: stageKey,
+            titleKey: titleKey,
+            percent: percent,
+            statusKey: statusKey,
+            logLine: message,
+            shouldAdvancePercent: false
+        )
+    }
+}

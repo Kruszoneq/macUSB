@@ -120,7 +120,7 @@ extension HelperWorkflowExecutor {
             try verifyCreateInstallMediaSource(appURL: sourceAppURL)
 
             if request.isSierra {
-                let destinationAppURL = URL(fileURLWithPath: request.tempWorkPath)
+                let destinationAppURL = try preparePrivateWorkDirectory()
                     .appendingPathComponent(sourceAppURL.lastPathComponent)
                 try copyReplacingItem(at: sourceAppURL, to: destinationAppURL)
                 try verifyCreateInstallMediaCopy(appURL: destinationAppURL, willBeModified: true)
@@ -149,7 +149,7 @@ extension HelperWorkflowExecutor {
 
                 effectiveAppURL = destinationAppURL
             } else if sourceIsMountedVolume || request.isCatalina || request.needsCodesign {
-                let destinationAppURL = URL(fileURLWithPath: request.tempWorkPath)
+                let destinationAppURL = try preparePrivateWorkDirectory()
                     .appendingPathComponent(sourceAppURL.lastPathComponent)
                 try copyReplacingItem(at: sourceAppURL, to: destinationAppURL)
                 try verifyCreateInstallMediaCopy(
