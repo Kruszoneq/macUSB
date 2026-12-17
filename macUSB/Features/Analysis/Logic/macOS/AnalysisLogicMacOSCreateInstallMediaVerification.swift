@@ -8,8 +8,6 @@ struct MacOSCreateInstallMediaAnalysisHandoff: Equatable {
     let signatureRule: CreateInstallMediaSignatureRule?
     /// First SHA-256 computed successfully during analysis; `nil` when both reads failed.
     let sha256: String?
-    /// The integrity of the file was confirmed by two matching reads.
-    let sha256Confirmed: Bool
     /// The user explicitly accepted running a file whose Apple signature was not recognized.
     let consentToUnrecognizedSignature: Bool
 }
@@ -146,7 +144,6 @@ extension AnalysisLogic {
             sourceAppPath: appURL.path,
             signatureRule: report.signature.rule,
             sha256: report.firstAvailableSHA256,
-            sha256Confirmed: report.confirmedSHA256 != nil,
             consentToUnrecognizedSignature: false
         )
 
@@ -196,7 +193,6 @@ extension AnalysisLogic {
             sourceAppPath: handoff.sourceAppPath,
             signatureRule: handoff.signatureRule,
             sha256: handoff.sha256,
-            sha256Confirmed: handoff.sha256Confirmed,
             consentToUnrecognizedSignature: consent
         )
         macOSCreateInstallMediaVerification = .accepted(accepted)

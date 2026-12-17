@@ -61,7 +61,12 @@ final class HelperCreateInstallMediaVerificationSession {
         }
     }
 
-    var hasSignatureConsent: Bool { analysis?.consentToUnverifiedSignature == true }
+    /// Consent counts only when it is bound to the same SHA-256 that analysis reported
+    /// (or to none, when analysis had no value). The reference check then covers it.
+    var hasSignatureConsent: Bool {
+        guard let analysis, analysis.consentToUnverifiedSignature else { return false }
+        return analysis.consentSHA256 == analysis.analysisSHA256
+    }
 
     func establishReference(_ value: String, origin: String) {
         referenceSHA256 = value
@@ -161,16 +166,6 @@ extension HelperWorkflowExecutor {
                 stage: stage
             )
         }
-        if session.hasSignatureConsent,
-           let consentSHA256 = session.analysis?.consentSHA256,
-           report.availableSHA256Values.contains(where: { $0 != consentSHA256 }),
-           !reasons.contains("sha256_mismatch") {
-            reasons.append("sha256_mismatch")
-            emitCreateInstallMediaVerificationLog(
-                "\(tag): SHA-256 differs from the value the analysis consent was bound to (\(consentSHA256)).",
-                stage: stage
-            )
-        }
         if let confirmed = session.confirmedRule, report.signature.rule != confirmed {
             reasons.append("signature_lost")
             emitCreateInstallMediaVerificationLog(
@@ -184,6 +179,14 @@ extension HelperWorkflowExecutor {
                 reasons.append("signature_not_recognized")
             }
             throw makeCreateInstallMediaVerificationStop(.failed, stage: stage, reasons: reasons)
+        }
+
+        guard report.signature.rule != nil || session.hasSignatureConsent else {
+            throw makeCreateInstallMediaVerificationStop(
+                .autoCancelled,
+                stage: stage,
+                reasons: ["signature_not_recognized", "no_analysis_consent"]
+            )
         }
 
         if session.referenceSHA256 == nil, let value = report.confirmedSHA256 {
@@ -208,14 +211,6 @@ extension HelperWorkflowExecutor {
             }
             emitCreateInstallMediaVerificationLog("\(tag): passed.", stage: stage)
             return
-        }
-
-        guard session.hasSignatureConsent else {
-            throw makeCreateInstallMediaVerificationStop(
-                .autoCancelled,
-                stage: stage,
-                reasons: ["signature_not_recognized", "no_analysis_consent"]
-            )
         }
 
         if let consentSHA256 = session.analysis?.consentSHA256 {

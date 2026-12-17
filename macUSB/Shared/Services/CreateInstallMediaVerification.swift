@@ -57,7 +57,6 @@ enum CreateInstallMediaSignatureOutcome: Equatable {
 
 /// Result of one verification pass: SHA-256, signature, SHA-256 again.
 struct CreateInstallMediaCheckReport {
-    let fileURL: URL
     let firstSHA256: String?
     let signature: CreateInstallMediaSignatureOutcome
     let secondSHA256: String?
@@ -87,7 +86,7 @@ struct CreateInstallMediaCheckReport {
 }
 
 enum CreateInstallMediaVerifier {
-    static let relativePath = "Contents/Resources/createinstallmedia"
+    private static let relativePath = "Contents/Resources/createinstallmedia"
 
     static func executableURL(inApplicationAt appURL: URL) -> URL {
         appURL.appendingPathComponent(relativePath)
@@ -101,7 +100,6 @@ enum CreateInstallMediaVerifier {
         let signature = signatureWithRetry(of: fileURL, diagnostics: &diagnostics)
         let second = sha256WithRetry(of: fileURL, readLabel: "second read", diagnostics: &diagnostics)
         return CreateInstallMediaCheckReport(
-            fileURL: fileURL,
             firstSHA256: first,
             signature: signature,
             secondSHA256: second,
@@ -122,7 +120,7 @@ enum CreateInstallMediaVerifier {
         return nil
     }
 
-    static func sha256(of fileURL: URL) throws -> String {
+    private static func sha256(of fileURL: URL) throws -> String {
         let values = try fileURL.resourceValues(forKeys: [.isRegularFileKey])
         guard values.isRegularFile == true else {
             throw CocoaError(.fileReadUnknown, userInfo: [NSFilePathErrorKey: fileURL.path, NSLocalizedDescriptionKey: "Not a regular file: \(fileURL.path)"])
