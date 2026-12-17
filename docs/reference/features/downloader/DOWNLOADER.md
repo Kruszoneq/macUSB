@@ -369,8 +369,14 @@ When enabled:
 When disabled:
 - normal final cleanup stage executes.
 
+Debug-only prerequisite bypass:
+- when a download is started and Full Disk Access is the only missing prerequisite (helper ready), the Full Disk Access alert adds a third button, `Continue Anyway (Debug)`, an untranslated English literal.
+- choosing it logs `DEBUG: Continuing download without confirmed Full Disk Access.` and continues with the usual confirmations and download start.
+- the button is not offered from the prerequisite warning action or when the helper also needs attention.
+
 Release:
 - no DEBUG controls in downloader options UI.
+- the Full Disk Access alert offers only its settings and `Not Now` actions, and missing prerequisites always block the download.
 - `shouldRetainSessionFilesForDebugMode()` always returns `false`, so retention-specific text cannot be displayed.
 
 ---

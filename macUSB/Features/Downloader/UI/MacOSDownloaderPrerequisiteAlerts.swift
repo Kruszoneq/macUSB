@@ -17,8 +17,11 @@ extension MacOSDownloaderWindowShellView {
         }
     }
 
+    /// `continueAnyway` is offered only in DEBUG builds, only when Full Disk Access is the sole
+    /// missing prerequisite.
     func presentDownloaderPrerequisiteAlert(
-        for snapshot: MacOSDownloaderPrerequisiteSnapshot
+        for snapshot: MacOSDownloaderPrerequisiteSnapshot,
+        continueAnyway: (() -> Void)? = nil
     ) {
         let missingFullDiskAccess = !snapshot.hasFullDiskAccess
 
@@ -28,7 +31,7 @@ extension MacOSDownloaderWindowShellView {
         case (true, .unavailable):
             presentFullDiskAccessAndUnavailableHelperAlert()
         case (true, .ready):
-            presentFullDiskAccessAlert()
+            presentFullDiskAccessAlert(continueAnyway: continueAnyway)
         case (false, .requiresBackgroundApproval):
             presentBackgroundActivityAlert()
         case (false, .unavailable):
@@ -38,7 +41,7 @@ extension MacOSDownloaderWindowShellView {
         }
     }
 
-    private func presentFullDiskAccessAlert() {
+    private func presentFullDiskAccessAlert(continueAnyway: (() -> Void)?) {
         let alert = makePrerequisiteAlert(
             titleKey: "downloader.prerequisites.full_disk_access.title",
             messageKey: "downloader.prerequisites.full_disk_access.message"
@@ -47,7 +50,22 @@ extension MacOSDownloaderWindowShellView {
             withTitle: String(localized: "downloader.prerequisites.full_disk_access.open", table: "Downloader")
         )
         alert.addButton(withTitle: String(localized: "downloader.action.not_now", table: "Downloader"))
+        #if DEBUG
+        if continueAnyway != nil {
+            alert.addButton(withTitle: "Continue Anyway (Debug)")
+        }
+        #endif
         presentPrerequisiteAlert(alert) { response in
+            #if DEBUG
+            if response == .alertThirdButtonReturn, let continueAnyway {
+                AppLogging.info(
+                    "DEBUG: Continuing download without confirmed Full Disk Access.",
+                    stage: .downloader
+                )
+                continueAnyway()
+                return
+            }
+            #endif
             guard response == .alertFirstButtonReturn else { return }
             _ = FullDiskAccessPermissionManager.shared.openFullDiskAccessSettings(
                 showFallbackAlertIfNeeded: false
