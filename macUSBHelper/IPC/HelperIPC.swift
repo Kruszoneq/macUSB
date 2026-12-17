@@ -240,6 +240,9 @@ struct DownloaderAssemblyResultPayload: Codable {
     let cleanupRequested: Bool
     let cleanupSucceeded: Bool
     let cleanupErrorMessage: String?
+    /// Localization key (`HelperDownloaderErrorLocalizationKey`) for a failure the app presents
+    /// with its own text. Absent for other failures and from older helpers.
+    var errorKey: String? = nil
 }
 
 struct DownloaderCleanupRequestPayload: Codable {

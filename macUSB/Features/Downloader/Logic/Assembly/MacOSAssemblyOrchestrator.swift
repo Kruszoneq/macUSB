@@ -109,9 +109,7 @@ extension MontereyDownloadFlowModel {
         }
 
         guard result.success else {
-            throw DownloadFailureReason.assemblyFailed(
-                result.errorMessage ?? String(localized: "downloader.assembly.error.helper_failed", table: "Downloader")
-            )
+            throw DownloadFailureReason.assemblyFailed(helperAssemblyFailureDetails(result))
         }
         guard let outputAppPath = result.outputAppPath else {
             throw DownloadFailureReason.assemblyFailed(String(localized: "downloader.assembly.error.helper_missing_installer_path", table: "Downloader"))
@@ -158,9 +156,7 @@ extension MontereyDownloadFlowModel {
         }
 
         guard result.success else {
-            throw DownloadFailureReason.assemblyFailed(
-                result.errorMessage ?? String(localized: "downloader.assembly.error.helper_failed", table: "Downloader")
-            )
+            throw DownloadFailureReason.assemblyFailed(helperAssemblyFailureDetails(result))
         }
         guard let outputAppPath = result.outputAppPath else {
             throw DownloadFailureReason.assemblyFailed(String(localized: "downloader.assembly.error.helper_missing_installer_path", table: "Downloader"))
@@ -181,6 +177,19 @@ extension MontereyDownloadFlowModel {
         )
         let baseName = normalized.isEmpty ? "macOS \(entry.version)" : normalized
         return "Install \(baseName).app"
+    }
+
+    /// Failure text for a helper assembly result. A failure the helper reports with a
+    /// localization key uses the app's own text; others keep the helper's description.
+    private func helperAssemblyFailureDetails(_ result: DownloaderAssemblyResultPayload) -> String {
+        if let errorKey = result.errorKey,
+           let knownKey = HelperDownloaderErrorLocalizationKey(rawValue: errorKey) {
+            switch knownKey {
+            case .securityCheckFailed:
+                return String(localized: "downloader.assembly.error.security_check_failed", table: "Downloader")
+            }
+        }
+        return result.errorMessage ?? String(localized: "downloader.assembly.error.helper_failed", table: "Downloader")
     }
 
     private func resolveAssemblyInput(

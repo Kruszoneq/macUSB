@@ -51,6 +51,7 @@ final class DownloaderAssemblyExecutor {
         var flowSuccess = false
         var outputAppPath: String?
         var flowErrorMessage: String?
+        var flowErrorKey: String?
 
         do {
             try throwIfCancelled()
@@ -123,6 +124,9 @@ final class DownloaderAssemblyExecutor {
         } catch {
             flowSuccess = false
             flowErrorMessage = (error as NSError).localizedDescription
+            if error is DownloaderAssemblySecurityRejection {
+                flowErrorKey = HelperDownloaderErrorLocalizationKey.securityCheckFailed.rawValue
+            }
         }
 
         removePrivateStagingIfNeeded()
@@ -150,7 +154,8 @@ final class DownloaderAssemblyExecutor {
             errorMessage: flowErrorMessage,
             cleanupRequested: cleanupRequested,
             cleanupSucceeded: cleanupSucceeded,
-            cleanupErrorMessage: cleanupErrorMessage
+            cleanupErrorMessage: cleanupErrorMessage,
+            errorKey: flowErrorKey
         )
     }
 
