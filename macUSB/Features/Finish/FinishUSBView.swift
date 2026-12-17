@@ -277,6 +277,8 @@ struct FinishUSBView: View {
                                     Group {
                                         if let wimErrorKey = HelperWindowsWimErrorLocalizationKey(rawValue: resultDetailMessage) {
                                             Text(LocalizedStringKey(wimErrorKey.rawValue), tableName: "FinishUSB")
+                                        } else if let verificationKey = CreatorMacOSCreateInstallMediaVerificationFinishKey(rawValue: resultDetailMessage) {
+                                            Text(LocalizedStringKey(verificationKey.rawValue), tableName: "FinishUSB")
                                         } else {
                                             Text(resultDetailMessage)
                                         }

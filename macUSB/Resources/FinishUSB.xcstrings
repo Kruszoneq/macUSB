@@ -3421,6 +3421,386 @@
         }
       }
     },
+    "finish.macos.createinstallmedia.verification.auto_cancelled.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Erstellung des Installationsprogramms wurde automatisch abgebrochen, da die Apple-Signatur von createinstallmedia nicht erkannt wurde und während der Analyse keine Zustimmung zum Fortfahren erteilt wurde."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installer creation was canceled automatically because the Apple signature of createinstallmedia wasn’t recognized and consent to continue wasn’t given during analysis."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La creación del instalador se canceló automáticamente porque no se reconoció la firma de Apple de createinstallmedia y no se dio el consentimiento para continuar durante el análisis."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ایجاد نصب‌کننده به‌طور خودکار لغو شد، زیرا امضای Apple ابزار createinstallmedia شناسایی نشد و در حین تحلیل اجازهٔ ادامه داده نشده بود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La création du programme d’installation a été annulée automatiquement, car la signature Apple de createinstallmedia n’a pas été reconnue et aucun consentement pour continuer n’a été donné pendant l’analyse."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La creazione del programma di installazione è stata annullata automaticamente perché la firma Apple di createinstallmedia non è stata riconosciuta e durante l’analisi non è stato dato il consenso a continuare."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmediaのAppleの署名を認識できず、解析中に続行への同意も得られていなかったため、インストーラの作成は自動的にキャンセルされました。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het aanmaken van het installatieprogramma is automatisch geannuleerd, omdat de Apple-handtekening van createinstallmedia niet werd herkend en tijdens de analyse geen toestemming is gegeven om door te gaan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tworzenie instalatora anulowano automatycznie, ponieważ nie rozpoznano podpisu Apple narzędzia createinstallmedia, a podczas analizy nie udzielono zgody na kontynuację."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A criação do instalador foi cancelada automaticamente porque a assinatura da Apple do createinstallmedia não foi reconhecida e o consentimento para continuar não foi concedido durante a análise."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создание установщика отменено автоматически, так как подпись Apple инструмента createinstallmedia не распознана, а во время анализа согласие на продолжение не было получено."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmedia aracının Apple imzası tanınmadığı ve analiz sırasında devam etmek için onay verilmediği için yükleyici oluşturma otomatik olarak iptal edildi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Створення інсталятора скасовано автоматично, оскільки підпис Apple засобу createinstallmedia не розпізнано, а під час аналізу згоду на продовження не надано."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quá trình tạo trình cài đặt đã tự động bị hủy vì không nhận dạng được chữ ký Apple của createinstallmedia và chưa có sự đồng ý tiếp tục trong quá trình phân tích."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由于未识别 createinstallmedia 的 Apple 签名，且在分析期间未同意继续，安装器创建已自动取消。"
+          }
+        }
+      }
+    },
+    "finish.macos.createinstallmedia.verification.changed.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Überprüfung von createinstallmedia hat ergeben, dass die Datei geändert wurde (abweichende SHA-256-Prüfsumme). Eine erneute Analyse ist erforderlich."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verification of createinstallmedia found that the file has changed (different SHA-256 checksum). A new analysis is required."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La verificación de createinstallmedia detectó que el archivo ha cambiado (suma de comprobación SHA-256 distinta). Es necesario realizar un nuevo análisis."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بررسی createinstallmedia نشان داد که فایل تغییر کرده است (چک‌سام SHA-256 متفاوت). تحلیل دوباره لازم است."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La vérification de createinstallmedia a révélé que le fichier a été modifié (somme de contrôle SHA-256 différente). Une nouvelle analyse est nécessaire."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La verifica di createinstallmedia ha rilevato che il file è stato modificato (checksum SHA-256 diverso). È necessaria una nuova analisi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmediaの検証で、ファイルが変更されていることが判明しました（SHA-256チェックサムが異なります）。もう一度解析する必要があります。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bij de controle van createinstallmedia is vastgesteld dat het bestand is gewijzigd (afwijkende SHA-256-checksum). Een nieuwe analyse is vereist."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weryfikacja narzędzia createinstallmedia wykazała, że plik uległ zmianie (inna suma SHA-256). Wymagana jest ponowna analiza."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A verificação do createinstallmedia constatou que o arquivo foi alterado (soma de verificação SHA-256 diferente). É necessária uma nova análise."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверка createinstallmedia показала, что файл изменён (другая контрольная сумма SHA-256). Требуется повторный анализ."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmedia doğrulaması dosyanın değiştiğini gösterdi (farklı SHA-256 sağlama toplamı). Yeniden analiz gerekiyor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірка createinstallmedia показала, що файл змінено (інша контрольна сума SHA-256). Потрібен повторний аналіз."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quá trình xác minh createinstallmedia cho thấy tệp đã thay đổi (checksum SHA-256 khác). Cần phân tích lại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmedia 验证发现文件已更改（SHA-256 校验和不同）。需要重新分析。"
+          }
+        }
+      }
+    },
+    "finish.macos.createinstallmedia.verification.sha256_unavailable.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Überprüfung von createinstallmedia ist fehlgeschlagen, da die SHA-256-Prüfsumme nicht berechnet werden konnte."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verification of createinstallmedia failed because its SHA-256 checksum couldn’t be calculated."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La verificación de createinstallmedia falló porque no se pudo calcular su suma de comprobación SHA-256."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بررسی createinstallmedia ناموفق بود، زیرا چک‌سام SHA-256 آن محاسبه نشد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La vérification de createinstallmedia a échoué, car sa somme de contrôle SHA-256 n’a pas pu être calculée."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La verifica di createinstallmedia non è riuscita perché non è stato possibile calcolarne il checksum SHA-256."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SHA-256チェックサムを計算できなかったため、createinstallmediaの検証に失敗しました。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De controle van createinstallmedia is mislukt, omdat de SHA-256-checksum niet kon worden berekend."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weryfikacja narzędzia createinstallmedia nie powiodła się, ponieważ nie udało się obliczyć sumy SHA-256."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A verificação do createinstallmedia falhou porque não foi possível calcular sua soma de verificação SHA-256."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверка createinstallmedia не выполнена, так как не удалось вычислить контрольную сумму SHA-256."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SHA-256 sağlama toplamı hesaplanamadığı için createinstallmedia doğrulaması başarısız oldu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірка createinstallmedia не вдалася, оскільки не вдалося обчислити контрольну суму SHA-256."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xác minh createinstallmedia thất bại vì không thể tính checksum SHA-256 của công cụ này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由于无法计算 SHA-256 校验和，createinstallmedia 验证失败。"
+          }
+        }
+      }
+    },
+    "finish.macos.createinstallmedia.verification.signature_lost.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Überprüfung von createinstallmedia konnte die zuvor erkannte Apple-Signatur nicht bestätigen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verification of createinstallmedia couldn’t confirm the previously recognized Apple signature."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La verificación de createinstallmedia no pudo confirmar la firma de Apple reconocida anteriormente."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بررسی createinstallmedia نتوانست امضای Apple را که پیش‌تر شناسایی شده بود تأیید کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La vérification de createinstallmedia n’a pas pu confirmer la signature Apple reconnue précédemment."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La verifica di createinstallmedia non ha confermato la firma Apple riconosciuta in precedenza."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmediaの検証で、以前に認識されたAppleの署名を確認できませんでした。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bij de controle van createinstallmedia kon de eerder herkende Apple-handtekening niet worden bevestigd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weryfikacja narzędzia createinstallmedia nie potwierdziła wcześniej rozpoznanego podpisu Apple."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A verificação do createinstallmedia não conseguiu confirmar a assinatura da Apple reconhecida anteriormente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверка createinstallmedia не подтвердила ранее распознанную подпись Apple."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmedia doğrulaması daha önce tanınan Apple imzasını doğrulayamadı."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірка createinstallmedia не підтвердила раніше розпізнаний підпис Apple."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quá trình xác minh createinstallmedia không thể xác nhận chữ ký Apple đã được nhận dạng trước đó."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmedia 验证无法确认先前识别的 Apple 签名。"
+          }
+        }
+      }
+    },
     "finish.macos.nextsteps.point1" : {
       "extractionState" : "manual",
       "localizations" : {

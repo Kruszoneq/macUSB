@@ -34,6 +34,7 @@ struct SystemAnalysisView: View {
     @State private var windowsBootCapabilitiesSnapshot: WindowsBootCapabilities? = nil
     @State private var windowsWillSplitWIMSnapshot: Bool = false
     @State private var macOSRosettaRequirementSnapshot: MacOSRosettaRequirement = .notRequired
+    @State private var createInstallMediaAnalysisHandoffSnapshot: MacOSCreateInstallMediaAnalysisHandoff? = nil
     @State private var navigateToInstall: Bool = false
     @State private var isDragTargeted: Bool = false
     @State private var checksumSheetPresentation: AnalysisChecksumSheetPresentation?
@@ -217,6 +218,7 @@ struct SystemAnalysisView: View {
         windowsBootCapabilitiesSnapshot = nil
         windowsWillSplitWIMSnapshot = false
         macOSRosettaRequirementSnapshot = .notRequired
+        createInstallMediaAnalysisHandoffSnapshot = nil
         MenuState.shared.skipAnalysisEnabled = false
         updateMenuState()
     }
@@ -564,6 +566,7 @@ struct SystemAnalysisView: View {
                         isSierra: logic.isSierra,
                         isMavericks: logic.isMavericks,
                         isPPC: logic.isPPC,
+                        createInstallMediaAnalysisHandoff: createInstallMediaAnalysisHandoffSnapshot,
                         rootIsActive: $navigateToInstall,
                         isTabLocked: $isTabLocked
                     ),
@@ -624,6 +627,7 @@ struct SystemAnalysisView: View {
         windowsBootCapabilitiesSnapshot = logic.windowsBootCapabilities
         windowsWillSplitWIMSnapshot = logic.windowsWillSplitWIM
         macOSRosettaRequirementSnapshot = logic.macOSRosettaRequirement
+        createInstallMediaAnalysisHandoffSnapshot = logic.macOSCreateInstallMediaAnalysisHandoff
         isTabLocked = true
         if logic.isWindowsWorkflowSupported {
             DispatchQueue.main.async {

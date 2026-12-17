@@ -72,6 +72,10 @@ extension HelperWorkflowExecutor {
         }
         process.standardError = pipe
 
+        if stage.key == "createinstallmedia" {
+            try verifyCreateInstallMediaBeforeLaunchIfNeeded(executablePath: stage.executable)
+        }
+
         stateQueue.sync {
             activeProcess = process
         }

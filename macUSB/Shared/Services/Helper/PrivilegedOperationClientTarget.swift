@@ -49,6 +49,7 @@ extension PrivilegedOperationClient {
                       let caps = try? HelperXPCCodec.decode(HelperCapabilitiesPayload.self, from: data as Data),
                       caps.capabilities.contains(HelperTargetRequest.capability),
                       request.windowsBootMode != .bios || caps.capabilities.contains(Self.windowsMacUSBootCapability),
+                      request.workflowKind != .standard || caps.capabilities.contains(HelperCreateInstallMediaVerificationPayload.capability),
                       let payload = try? HelperXPCCodec.encode(envelope),
                       monitor.check(original: true) else { failPreflight(); return }
                 self.lock.lock()

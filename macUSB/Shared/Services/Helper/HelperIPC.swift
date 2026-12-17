@@ -98,6 +98,32 @@ struct HelperTargetStatus: Codable {
     let result: HelperWorkflowResultPayload?
 }
 
+/// Analysis evidence for `createinstallmedia`, sent only for the standard macOS workflow.
+/// Helpers advertise support with `capability`.
+struct HelperCreateInstallMediaVerificationPayload: Codable {
+    static let capability = "createinstallmedia-verification-v1"
+    /// Raw value of the Apple requirement rule recognized during analysis, if any.
+    let analysisSignatureRule: String?
+    /// First SHA-256 computed during analysis, if any.
+    let analysisSHA256: String?
+    /// The user accepted running a file whose Apple signature was not recognized.
+    let consentToUnverifiedSignature: Bool
+    /// SHA-256 the consent is bound to; `nil` when the consent also covered a missing SHA-256.
+    let consentSHA256: String?
+}
+
+/// Reported by the helper when `createinstallmedia` verification stopped a standard workflow.
+struct HelperCreateInstallMediaVerificationResultPayload: Codable {
+    /// `failed` for a verification error, `auto_cancelled` for a missing analysis consent.
+    let outcome: String
+    /// `source`, `copy`, or `pre_launch`.
+    let stage: String
+    /// Stable reason identifiers, for example `sha256_mismatch` or `signature_lost`.
+    let reasons: [String]
+    /// The target had already been formatted by the workflow when the check stopped it.
+    let afterFormatting: Bool
+}
+
 struct HelperWorkflowRequestPayload: Codable {
     let workflowKind: HelperWorkflowKind
     let systemName: String
@@ -118,6 +144,7 @@ struct HelperWorkflowRequestPayload: Codable {
     let windowsMountedSourcePath: String?
     let windowsAutounattendConfiguration: WindowsAutounattendConfigurationPayload?
     let windowsBootMode: HelperWindowsBootMode?
+    let createInstallMediaVerification: HelperCreateInstallMediaVerificationPayload?
 
     init(
         workflowKind: HelperWorkflowKind,
@@ -138,7 +165,8 @@ struct HelperWorkflowRequestPayload: Codable {
         windowsForceUnmount: Bool,
         windowsMountedSourcePath: String?,
         windowsAutounattendConfiguration: WindowsAutounattendConfigurationPayload? = nil,
-        windowsBootMode: HelperWindowsBootMode? = nil
+        windowsBootMode: HelperWindowsBootMode? = nil,
+        createInstallMediaVerification: HelperCreateInstallMediaVerificationPayload? = nil
     ) {
         self.workflowKind = workflowKind
         self.systemName = systemName
@@ -159,6 +187,7 @@ struct HelperWorkflowRequestPayload: Codable {
         self.windowsMountedSourcePath = windowsMountedSourcePath
         self.windowsAutounattendConfiguration = windowsAutounattendConfiguration
         self.windowsBootMode = windowsBootMode
+        self.createInstallMediaVerification = createInstallMediaVerification
     }
 }
 
@@ -256,6 +285,7 @@ struct HelperWorkflowResultPayload: Codable {
     let errorCode: Int?
     var errorMessage: String?
     let isUserCancelled: Bool
+    var createInstallMediaVerification: HelperCreateInstallMediaVerificationResultPayload? = nil
 }
 
 struct DownloaderAssemblyRequestPayload: Codable {

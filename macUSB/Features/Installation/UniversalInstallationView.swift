@@ -34,6 +34,7 @@ struct UniversalInstallationView: View {
     let isSierra: Bool
     let isMavericks: Bool
     let isPPC: Bool
+    var createInstallMediaAnalysisHandoff: MacOSCreateInstallMediaAnalysisHandoff? = nil
     
     @Binding var rootIsActive: Bool
     @Binding var isTabLocked: Bool

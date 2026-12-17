@@ -278,6 +278,9 @@ extension UniversalInstallationView {
                                         completeCancellationFlow()
                                         return
                                     }
+                                    if handleMacOSCreateInstallMediaVerificationResult(result) {
+                                        return
+                                    }
 
                                     if shouldPromptLinuxForceUnmountAlert(for: result) {
                                         showLinuxForceUnmountAlert(
@@ -592,7 +595,8 @@ extension UniversalInstallationView {
             requesterUID: requesterUID,
             linuxForceUnmount: false,
             windowsForceUnmount: false,
-            windowsMountedSourcePath: nil
+            windowsMountedSourcePath: nil,
+            createInstallMediaVerification: createInstallMediaVerificationRequestPayload
         )
     }
 
