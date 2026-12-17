@@ -10,6 +10,10 @@ final class DownloaderAssemblyExecutor {
     var activeProcess: Process?
     var isCancelled = false
     var assemblyPackageName: String = "InstallAssistant.pkg"
+    /// Attempt of the private work directory that holds this assembly's copies.
+    var privateStagingAttempt: UUID?
+    /// Status text of the latest progress event, repeated by diagnostic-only events.
+    var lastStatusText = "Przygotowywanie aplikacji instalatora..."
 
     init(
         request: DownloaderAssemblyRequestPayload,
@@ -76,15 +80,21 @@ final class DownloaderAssemblyExecutor {
                         userInfo: [NSLocalizedDescriptionKey: "Obraz .dmg jest wspierany tylko dla assembly Yosemite/El Capitan/Sierra w downloaderze."]
                     )
                 }
+                let privateWorkDirectory = try preparePrivateStaging()
+                let stagedDiskImageURL = try stagePrivateCopy(of: packageURL, into: privateWorkDirectory)
                 emit(percent: 0.10, status: "Otwieranie obrazu instalatora...")
                 assembledAppURL = try runInstallerBasedOldestDiskImageAssemblyAndLocateApp(
-                    diskImageURL: packageURL,
-                    sessionRootDirectory: sessionRootDirectory
+                    diskImageURL: stagedDiskImageURL,
+                    sessionRootDirectory: privateWorkDirectory
                 )
             } else {
+                let privateWorkDirectory = try preparePrivateStaging()
+                let stagedPackageURL = try stagePrivateCopy(of: packageURL, into: privateWorkDirectory)
+                try verifyApplePackageSignature(at: stagedPackageURL)
+                emitSecurityLog("Installer input: \(stagedPackageURL.path).")
                 emit(percent: 0.10, status: "Instalowanie składników systemu...")
                 assembledAppURL = try runInstallerAndLocateApp(
-                    packageURL: packageURL,
+                    packageURL: stagedPackageURL,
                     applyLegacyCompatibilityEnvironment: assemblyPackageName.caseInsensitiveCompare("InstallAssistantAuto.pkg") == .orderedSame
                 )
             }
@@ -109,6 +119,8 @@ final class DownloaderAssemblyExecutor {
             flowSuccess = false
             flowErrorMessage = (error as NSError).localizedDescription
         }
+
+        removePrivateStagingIfNeeded()
 
         var cleanupSucceeded = false
         var cleanupErrorMessage: String?

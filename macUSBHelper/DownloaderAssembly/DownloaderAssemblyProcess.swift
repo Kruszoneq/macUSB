@@ -79,6 +79,7 @@ extension DownloaderAssemblyExecutor {
             status: "Kopiowanie pakietu instalatora...",
             logLine: "sierra-assembly package-resolved path=\(installerPackageURL.path)"
         )
+        try verifyApplePackageSignature(at: installerPackageURL)
 
         let imageSizeGB = calculateLegacyImageSizeGB(from: sourceMountURL)
         emit(
@@ -800,6 +801,7 @@ extension DownloaderAssemblyExecutor {
         }
     }
     func emit(percent: Double?, status: String, logLine: String? = nil) {
+        stateQueue.sync { lastStatusText = status }
         let payload = DownloaderAssemblyProgressPayload(
             workflowID: workflowID,
             percent: percent ?? 0,
