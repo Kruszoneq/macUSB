@@ -210,6 +210,7 @@ Contract invariants:
 - Daemon runs installer-based assembly and file operations.
 - Daemon normalizes ownership of the final installer `.app` to requester UID.
 - Progress and final result are reported over dedicated downloader assembly IPC methods. A refusal sets `errorKey` to `downloader.assembly.error.security_check_failed`.
+- The daemon starts assembly as soon as it replies with the workflow ID, so progress events and even the final result can reach the app before the app has handled that reply. The app keeps such early events and results per workflow ID (`PrivilegedOperationClientDownloaderEarlyDelivery.swift`, at most 256 events per workflow and 8 workflows) and delivers them in arrival order right after registering the workflow; connection resets discard them.
 - Rules, copy modes, and log lines are defined in [Helper-side package verification](../downloader/DOWNLOADER.md#helper-side-package-verification).
 
 ### Downloader Final Cleanup Flow
@@ -240,6 +241,8 @@ App-side helper integration:
   - XPC connection handling, app-side helper trust requirement setup, and app-facing helper calls.
 - `macUSB/Shared/Services/Helper/PrivilegedOperationClientActivity.swift`
   - app-side lifecycle tokens for accepted long-running USB and downloader helper tasks.
+- `macUSB/Shared/Services/Helper/PrivilegedOperationClientDownloaderEarlyDelivery.swift`
+  - downloader assembly events and results received before their workflow is registered.
 - `macUSB/Shared/Services/Helper/PrivilegedOperationClientCapabilities.swift`
   - bounded helper capability query for the Windows BIOS preflight.
 - `macUSB/Shared/Services/Helper/HelperServiceManager.swift`

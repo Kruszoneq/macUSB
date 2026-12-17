@@ -265,6 +265,7 @@ The helper's `.dist` assembly branch, which the app does not request, exists onl
 
 App-side operation tracking:
 - accepted assembly workflow IDs own a long-helper token through final result or XPC invalidation,
+- helper progress and results that arrive before the start reply is handled are kept and delivered in order after registration, so the first helper log lines (request check, private work directory, clone) and an immediate refusal are not lost,
 - final and fallback cleanup own cleanup tokens,
 - privileged final cleanup also owns a nested long-helper token.
 

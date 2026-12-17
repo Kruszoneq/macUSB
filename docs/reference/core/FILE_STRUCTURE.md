@@ -171,6 +171,7 @@
 - `macUSB/Shared/Services/Helper/PrivilegedOperationClientCapabilities.swift` — helper capability query used by BIOS preflight.
 - `macUSB/Shared/Services/Helper/PrivilegedOperationClientRosetta.swift` — app-side Rosetta installation IPC wrapper.
 - `macUSB/Shared/Services/Helper/PrivilegedOperationClientActivity.swift` — lifecycle tokens for long USB and downloader helper tasks.
+- `macUSB/Shared/Services/Helper/PrivilegedOperationClientDownloaderEarlyDelivery.swift` — downloader helper events and results that arrive before their workflow is registered.
 - `macUSB/Shared/Services/Helper/HelperConnectionSecurityPolicy.swift` — app-side XPC code-signing requirement, trust-failure detection, and diagnostics.
 - `macUSB/Shared/Services/Helper/HelperServiceManager.swift`
 - `macUSB/Shared/Services/Helper/HelperService/*`

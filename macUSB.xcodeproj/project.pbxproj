@@ -22,10 +22,6 @@
 		A10000012F00000100000038 /* Workflow/HelperWorkflowFileOperations.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000012F00000100000028 /* Workflow/HelperWorkflowFileOperations.swift */; };
 		A10000012F00000100000039 /* DownloaderAssembly/DownloaderAssemblyExecutor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000012F00000100000029 /* DownloaderAssembly/DownloaderAssemblyExecutor.swift */; };
 		A10000012F0000010000003A /* DownloaderAssembly/DownloaderAssemblyProcess.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000012F0000010000002A /* DownloaderAssembly/DownloaderAssemblyProcess.swift */; };
-		DD00000D2F00000100000001 /* DownloaderAssembly/DownloaderSessionRemoval.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000D2F00000100000002 /* DownloaderAssembly/DownloaderSessionRemoval.swift */; };
-		DD00000C2F00000100000001 /* DownloaderAssembly/DownloaderSessionPathPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000C2F00000100000002 /* DownloaderAssembly/DownloaderSessionPathPolicy.swift */; };
-		DD00000B2F00000100000001 /* DownloaderAssembly/DownloaderAssemblyPackageVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000B2F00000100000002 /* DownloaderAssembly/DownloaderAssemblyPackageVerification.swift */; };
-		DD00000A2F00000100000001 /* DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000A2F00000100000002 /* DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift */; };
 		A10000012F0000010000003E /* Workflow/Linux/HelperWorkflowLinuxStages.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000012F0000010000003B /* Workflow/Linux/HelperWorkflowLinuxStages.swift */; };
 		A10000012F0000010000003F /* Workflow/Linux/HelperWorkflowLinuxProgressParsing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000012F0000010000003C /* Workflow/Linux/HelperWorkflowLinuxProgressParsing.swift */; };
 		A10000012F00000100000040 /* Workflow/Linux/HelperWorkflowLinuxDiskOps.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000012F0000010000003D /* Workflow/Linux/HelperWorkflowLinuxDiskOps.swift */; };
@@ -53,6 +49,10 @@
 		DD0000072F00000100000001 /* ../macUSB/Shared/Services/CreateInstallMediaVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000072F00000100000002 /* ../macUSB/Shared/Services/CreateInstallMediaVerification.swift */; };
 		DD0000082F00000100000001 /* Workflow/HelperWorkflowCreateInstallMediaVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000082F00000100000002 /* Workflow/HelperWorkflowCreateInstallMediaVerification.swift */; };
 		DD0000092F00000100000001 /* Workflow/HelperPrivateWorkDirectory.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000092F00000100000002 /* Workflow/HelperPrivateWorkDirectory.swift */; };
+		DD00000A2F00000100000001 /* DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000A2F00000100000002 /* DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift */; };
+		DD00000B2F00000100000001 /* DownloaderAssembly/DownloaderAssemblyPackageVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000B2F00000100000002 /* DownloaderAssembly/DownloaderAssemblyPackageVerification.swift */; };
+		DD00000C2F00000100000001 /* DownloaderAssembly/DownloaderSessionPathPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000C2F00000100000002 /* DownloaderAssembly/DownloaderSessionPathPolicy.swift */; };
+		DD00000D2F00000100000001 /* DownloaderAssembly/DownloaderSessionRemoval.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000D2F00000100000002 /* DownloaderAssembly/DownloaderSessionRemoval.swift */; };
 		E10000012F00000100000003 /* manifest.json in CopyFiles */ = {isa = PBXBuildFile; fileRef = E10000012F00000100000006 /* manifest.json */; };
 		E10000012F00000100000004 /* macUSBoot-v1.0.bin in CopyFiles */ = {isa = PBXBuildFile; fileRef = E10000012F00000100000007 /* macUSBoot-v1.0.bin */; };
 		E10000012F00000100000005 /* macUSBoot-v1.0.bin.sha256 in CopyFiles */ = {isa = PBXBuildFile; fileRef = E10000012F00000100000008 /* macUSBoot-v1.0.bin.sha256 */; };
@@ -154,10 +154,6 @@
 		A10000012F00000100000028 /* Workflow/HelperWorkflowFileOperations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/HelperWorkflowFileOperations.swift; sourceTree = "<group>"; };
 		A10000012F00000100000029 /* DownloaderAssembly/DownloaderAssemblyExecutor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderAssemblyExecutor.swift; sourceTree = "<group>"; };
 		A10000012F0000010000002A /* DownloaderAssembly/DownloaderAssemblyProcess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderAssemblyProcess.swift; sourceTree = "<group>"; };
-		DD00000D2F00000100000002 /* DownloaderAssembly/DownloaderSessionRemoval.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderSessionRemoval.swift; sourceTree = "<group>"; };
-		DD00000C2F00000100000002 /* DownloaderAssembly/DownloaderSessionPathPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderSessionPathPolicy.swift; sourceTree = "<group>"; };
-		DD00000B2F00000100000002 /* DownloaderAssembly/DownloaderAssemblyPackageVerification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderAssemblyPackageVerification.swift; sourceTree = "<group>"; };
-		DD00000A2F00000100000002 /* DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift; sourceTree = "<group>"; };
 		A10000012F0000010000003B /* Workflow/Linux/HelperWorkflowLinuxStages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/Linux/HelperWorkflowLinuxStages.swift; sourceTree = "<group>"; };
 		A10000012F0000010000003C /* Workflow/Linux/HelperWorkflowLinuxProgressParsing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/Linux/HelperWorkflowLinuxProgressParsing.swift; sourceTree = "<group>"; };
 		A10000012F0000010000003D /* Workflow/Linux/HelperWorkflowLinuxDiskOps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/Linux/HelperWorkflowLinuxDiskOps.swift; sourceTree = "<group>"; };
@@ -185,6 +181,10 @@
 		DD0000072F00000100000002 /* ../macUSB/Shared/Services/CreateInstallMediaVerification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../macUSB/Shared/Services/CreateInstallMediaVerification.swift; sourceTree = "<group>"; };
 		DD0000082F00000100000002 /* Workflow/HelperWorkflowCreateInstallMediaVerification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/HelperWorkflowCreateInstallMediaVerification.swift; sourceTree = "<group>"; };
 		DD0000092F00000100000002 /* Workflow/HelperPrivateWorkDirectory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/HelperPrivateWorkDirectory.swift; sourceTree = "<group>"; };
+		DD00000A2F00000100000002 /* DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift; sourceTree = "<group>"; };
+		DD00000B2F00000100000002 /* DownloaderAssembly/DownloaderAssemblyPackageVerification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderAssemblyPackageVerification.swift; sourceTree = "<group>"; };
+		DD00000C2F00000100000002 /* DownloaderAssembly/DownloaderSessionPathPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderSessionPathPolicy.swift; sourceTree = "<group>"; };
+		DD00000D2F00000100000002 /* DownloaderAssembly/DownloaderSessionRemoval.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderSessionRemoval.swift; sourceTree = "<group>"; };
 		E10000012F00000100000006 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
 		E10000012F00000100000007 /* macUSBoot-v1.0.bin */ = {isa = PBXFileReference; explicitFileType = file; path = "macUSBoot-v1.0.bin"; sourceTree = "<group>"; };
 		E10000012F00000100000008 /* macUSBoot-v1.0.bin.sha256 */ = {isa = PBXFileReference; lastKnownFileType = text; path = "macUSBoot-v1.0.bin.sha256"; sourceTree = "<group>"; };
@@ -388,6 +388,7 @@
 				Shared/Services/Helper/PrivilegedOperationClient.swift,
 				Shared/Services/Helper/PrivilegedOperationClientActivity.swift,
 				Shared/Services/Helper/PrivilegedOperationClientCapabilities.swift,
+				Shared/Services/Helper/PrivilegedOperationClientDownloaderEarlyDelivery.swift,
 				Shared/Services/Helper/PrivilegedOperationClientRosetta.swift,
 				Shared/Services/Helper/PrivilegedOperationClientTarget.swift,
 				Shared/Services/InstallerSourceImageUnmountRegistry.swift,
