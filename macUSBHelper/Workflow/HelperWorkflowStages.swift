@@ -117,12 +117,16 @@ extension HelperWorkflowExecutor {
             let sourceAppURL = URL(fileURLWithPath: request.sourceAppPath)
             var effectiveAppURL = sourceAppURL
             let sourceIsMountedVolume = request.sourceAppPath.hasPrefix("/Volumes/")
+            // A copy is made from the real application folder, so a selected application that
+            // is itself a symbolic link is copied as a folder instead of as a link.
+            let copySourceAppURL = physicalApplicationURL(for: sourceAppURL)
             try verifyCreateInstallMediaSource(appURL: sourceAppURL)
 
             if request.isSierra {
                 let destinationAppURL = try preparePrivateWorkDirectory()
                     .appendingPathComponent(sourceAppURL.lastPathComponent)
-                try copyReplacingItem(at: sourceAppURL, to: destinationAppURL)
+                try copyReplacingItem(at: copySourceAppURL, to: destinationAppURL)
+                try verifyCopiedInstallerLinks(appURL: destinationAppURL)
                 try verifyCreateInstallMediaCopy(appURL: destinationAppURL, willBeModified: true)
 
                 try runSimpleCommand(
@@ -151,7 +155,8 @@ extension HelperWorkflowExecutor {
             } else if sourceIsMountedVolume || request.isCatalina || request.needsCodesign {
                 let destinationAppURL = try preparePrivateWorkDirectory()
                     .appendingPathComponent(sourceAppURL.lastPathComponent)
-                try copyReplacingItem(at: sourceAppURL, to: destinationAppURL)
+                try copyReplacingItem(at: copySourceAppURL, to: destinationAppURL)
+                try verifyCopiedInstallerLinks(appURL: destinationAppURL)
                 try verifyCreateInstallMediaCopy(
                     appURL: destinationAppURL,
                     willBeModified: request.isCatalina || request.needsCodesign

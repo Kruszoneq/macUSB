@@ -6,6 +6,7 @@ import SwiftUI
 enum CreatorMacOSCreateInstallMediaVerificationFinishKey: String {
     case autoCancelled = "finish.macos.createinstallmedia.verification.auto_cancelled.description"
     case changed = "finish.macos.createinstallmedia.verification.changed.description"
+    case linkOutsideBundle = "finish.macos.createinstallmedia.verification.link_outside_bundle.description"
     case signatureLost = "finish.macos.createinstallmedia.verification.signature_lost.description"
     case sha256Unavailable = "finish.macos.createinstallmedia.verification.sha256_unavailable.description"
 }
@@ -15,6 +16,7 @@ enum CreatorMacOSCreateInstallMediaVerificationStop: Equatable {
     case autoCancelled
     case changed
     case signatureLost
+    case linkOutsideBundle
     case sha256Unavailable
 
     init(_ payload: HelperCreateInstallMediaVerificationResultPayload) {
@@ -24,6 +26,8 @@ enum CreatorMacOSCreateInstallMediaVerificationStop: Equatable {
             self = .changed
         } else if payload.reasons.contains("signature_lost") {
             self = .signatureLost
+        } else if payload.reasons.contains("link_outside_bundle") {
+            self = .linkOutsideBundle
         } else {
             self = .sha256Unavailable
         }
@@ -36,6 +40,7 @@ enum CreatorMacOSCreateInstallMediaVerificationStop: Equatable {
         case .autoCancelled: .autoCancelled
         case .changed: .changed
         case .signatureLost: .signatureLost
+        case .linkOutsideBundle: .linkOutsideBundle
         case .sha256Unavailable: .sha256Unavailable
         }
     }
@@ -48,6 +53,8 @@ enum CreatorMacOSCreateInstallMediaVerificationStop: Equatable {
             String(localized: "creator.macos.createinstallmedia.verification.changed.title", table: "Creator")
         case .signatureLost:
             String(localized: "creator.macos.createinstallmedia.verification.signature_lost.title", table: "Creator")
+        case .linkOutsideBundle:
+            String(localized: "creator.macos.createinstallmedia.verification.link_outside_bundle.title", table: "Creator")
         case .sha256Unavailable:
             String(localized: "creator.macos.createinstallmedia.verification.sha256_unavailable.title", table: "Creator")
         }
@@ -61,6 +68,8 @@ enum CreatorMacOSCreateInstallMediaVerificationStop: Equatable {
             String(localized: "creator.macos.createinstallmedia.verification.changed.message", table: "Creator")
         case .signatureLost:
             String(localized: "creator.macos.createinstallmedia.verification.signature_lost.message", table: "Creator")
+        case .linkOutsideBundle:
+            String(localized: "creator.macos.createinstallmedia.verification.link_outside_bundle.message", table: "Creator")
         case .sha256Unavailable:
             String(localized: "creator.macos.createinstallmedia.verification.sha256_unavailable.message", table: "Creator")
         }

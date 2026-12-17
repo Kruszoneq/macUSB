@@ -2376,6 +2376,196 @@
         }
       }
     },
+    "creator.macos.createinstallmedia.verification.link_outside_bundle.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein symbolischer Link in der Kopie des Installationsprogramms verweist auf einen Ort außerhalb der App. Die Erstellung des Installationsprogramms wurde abgebrochen, bevor das Laufwerk verändert wurde."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A symbolic link in the installer copy points to a location outside the app. Installer creation was stopped before any changes were made to the drive."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un enlace simbólico de la copia del instalador apunta a una ubicación fuera de la app. Se detuvo la creación del instalador antes de realizar cambios en la unidad."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "یک پیوند نمادین در نسخهٔ کپی نصب‌کننده به مکانی خارج از برنامه اشاره می‌کند. ایجاد نصب‌کننده پیش از اعمال هرگونه تغییر در درایو متوقف شد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un lien symbolique de la copie du programme d’installation pointe vers un emplacement situé hors de l’app. La création du programme d’installation a été interrompue avant toute modification du support."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un link simbolico nella copia del programma di installazione punta a una posizione esterna all’app. La creazione del programma di installazione è stata interrotta prima di apportare modifiche all’unità."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インストーラのコピー内のシンボリックリンクが、App の外部の場所を指しています。ドライブに変更が加えられる前にインストーラの作成を中止しました。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een symbolische link in de kopie van het installatieprogramma verwijst naar een locatie buiten de app. Het aanmaken van het installatieprogramma is gestopt voordat de schijf werd gewijzigd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dowiązanie symboliczne w kopii instalatora wskazuje lokalizację poza aplikacją. Przerwano tworzenie instalatora przed wprowadzeniem zmian na nośniku."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um link simbólico na cópia do instalador aponta para um local fora do app. A criação do instalador foi interrompida antes de qualquer alteração na unidade."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Символическая ссылка в копии установщика указывает на расположение за пределами приложения. Создание установщика прервано до внесения изменений на носитель."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yükleyici kopyasındaki bir sembolik bağ, uygulamanın dışındaki bir konumu gösteriyor. Yükleyici oluşturma, sürücüde değişiklik yapılmadan önce durduruldu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Символічне посилання в копії інсталятора вказує на розташування поза програмою. Створення інсталятора перервано до внесення змін на носій."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một liên kết tượng trưng trong bản sao trình cài đặt trỏ đến vị trí bên ngoài ứng dụng. Quá trình tạo trình cài đặt đã dừng trước khi có bất kỳ thay đổi nào trên ổ đĩa."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安装器副本中的符号链接指向 App 之外的位置。安装器创建已在对驱动器进行任何更改之前停止。"
+          }
+        }
+      }
+    },
+    "creator.macos.createinstallmedia.verification.link_outside_bundle.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Installationsprogramm enthält einen ungültigen Link"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The installer contains an invalid link"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El instalador contiene un enlace no válido"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نصب‌کننده دارای پیوند نامعتبر است"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le programme d’installation contient un lien non valide"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il programma di installazione contiene un link non valido"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インストーラに無効なリンクが含まれています"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het installatieprogramma bevat een ongeldige link"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instalator zawiera nieprawidłowe dowiązanie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O instalador contém um link inválido"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установщик содержит недопустимую ссылку"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yükleyici geçersiz bir bağ içeriyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Інсталятор містить недійсне посилання"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trình cài đặt chứa liên kết không hợp lệ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安装器包含无效链接"
+          }
+        }
+      }
+    },
     "creator.macos.createinstallmedia.verification.sha256_unavailable.message" : {
       "extractionState" : "manual",
       "localizations" : {

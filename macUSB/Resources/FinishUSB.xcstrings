@@ -3611,6 +3611,101 @@
         }
       }
     },
+    "finish.macos.createinstallmedia.verification.link_outside_bundle.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Kopie des Installationsprogramms enthielt einen symbolischen Link, der auf einen Ort außerhalb der App verweist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The installer copy contained a symbolic link that points outside the app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La copia del instalador contenía un enlace simbólico que apunta fuera de la app."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسخهٔ کپی نصب‌کننده شامل پیوند نمادینی بود که به بیرون از برنامه اشاره می‌کند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La copie du programme d’installation contenait un lien symbolique pointant hors de l’app."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La copia del programma di installazione conteneva un link simbolico che punta all’esterno dell’app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インストーラのコピーに、App の外部を指すシンボリックリンクが含まれていました。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De kopie van het installatieprogramma bevatte een symbolische link die buiten de app verwijst."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopia instalatora zawierała dowiązanie symboliczne wskazujące poza aplikację."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A cópia do instalador continha um link simbólico que aponta para fora do app."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Копия установщика содержала символическую ссылку, указывающую за пределы приложения."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yükleyici kopyası, uygulamanın dışını gösteren bir sembolik bağ içeriyordu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Копія інсталятора містила символічне посилання, що вказує за межі програми."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản sao trình cài đặt chứa một liên kết tượng trưng trỏ ra bên ngoài ứng dụng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安装器副本包含指向 App 之外的符号链接。"
+          }
+        }
+      }
+    },
     "finish.macos.createinstallmedia.verification.sha256_unavailable.description" : {
       "extractionState" : "manual",
       "localizations" : {

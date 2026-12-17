@@ -122,7 +122,7 @@ Contract invariants:
 - USB workflow presentation identifiers are `creator.*` keys shared through `HelperWorkflowLocalizationKeys.swift` and rendered from `Creator.xcstrings` by the app. The app decoder normalizes older `helper.workflow.*` identifiers, including macUSBoot phase statuses, into their current catalog keys. Stage identifiers retain their existing shape.
 - IPC shape changes are major helper changes and require explicit confirmation before implementation.
 - `queryCapabilities` returns `HelperCapabilitiesPayload`; a macUSBoot-compatible helper advertises `windows.macusboot.v1` only after the signed bundle resource set passes full artifact validation against names, sizes, and SHA-256 values compiled into the helper executable. The manifest and checksum file are consistency metadata and cannot authorize a different artifact. Capability versions describe functional contract compatibility; app version/build fingerprint changes remain responsible for helper re-registration.
-- Every helper advertises `createinstallmedia-verification-v1`. The app requires it in the USB start preflight only for `workflowKind: .standard`; a missing value uses the existing `failPreflight` / helper reload path. The new request and result fields are optional additions.
+- Every helper advertises `createinstallmedia-verification-v3`; the value changes whenever the verified scope grows (bundled frameworks and copy links, then `Resources` code), so an older helper takes the reload path instead of running a standard workflow without those checks. The app requires it in the USB start preflight only for `workflowKind: .standard`; a missing value uses the existing `failPreflight` / helper reload path. The new request and result fields are optional additions.
 
 ---
 
@@ -294,6 +294,8 @@ Daemon helper runtime:
   - helper-side file operations and command wrappers.
 - `macUSBHelper/Workflow/HelperWorkflowCreateInstallMediaVerification.swift`
   - standard-workflow `createinstallmedia` verification session, decisions, and stop error.
+- `macUSBHelper/Workflow/HelperWorkflowInstallerLinkPolicy.swift`
+  - containment rule for symbolic links in an installer copy in the private work directory.
 - `macUSBHelper/Workflow/HelperPrivateWorkDirectory.swift`
   - private work directory for standard-workflow installer copies (`macUSB_work`) and, with its own folder name, downloader assembly copies (`macUSB_downloader_work`): location checks, leftover removal, and per-attempt cleanup.
 - `macUSBHelper/DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift`
@@ -306,6 +308,10 @@ Daemon helper runtime:
   - requester user and download session path rules for assembly and cleanup.
 - `macUSB/Shared/Services/CreateInstallMediaVerification.swift` (compiled into app and helper)
   - shared Apple signature rules, Security framework evaluation, and streamed SHA-256 for `createinstallmedia`.
+- `macUSB/Shared/Services/CreateInstallMediaFrameworkVerification.swift` (compiled into app and helper)
+  - Apple requirements and Security framework evaluation for the installer's bundled frameworks and loose libraries.
+- `macUSB/Shared/Services/CreateInstallMediaResourceCodeVerification.swift` (compiled into app and helper)
+  - Mach-O detection and Apple signature check for executable code in the installer's `Contents/Resources`.
 - `macUSBHelper/Workflow/Linux/HelperWorkflowLinuxStages.swift`
   - Linux-specific stage graph (`linux_unmount_target`, `linux_raw_copy`).
 - `macUSBHelper/Workflow/Linux/HelperWorkflowLinuxProgressParsing.swift`

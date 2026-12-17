@@ -101,7 +101,7 @@ struct HelperTargetStatus: Codable {
 /// Analysis evidence for `createinstallmedia`, sent only for the standard macOS workflow.
 /// Helpers advertise support with `capability`.
 struct HelperCreateInstallMediaVerificationPayload: Codable {
-    static let capability = "createinstallmedia-verification-v1"
+    static let capability = "createinstallmedia-verification-v3"
     /// Raw value of the Apple requirement rule recognized during analysis, if any.
     let analysisSignatureRule: String?
     /// First SHA-256 computed during analysis, if any.

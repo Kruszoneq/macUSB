@@ -2661,6 +2661,101 @@
         }
       }
     },
+    "analysis.macos.createinstallmedia.bundled_code_unrecognized.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Herkunft des Codes des Installationsprogramms, den createinstallmedia verwendet, konnte nicht überprüft werden. Beim Fortfahren wird er mit Administratorrechten ausgeführt, was die Sicherheit dieses Mac gefährden kann."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The origin of the installer code used by createinstallmedia couldn’t be verified. Continuing will run it with administrator privileges, which may put this Mac at risk."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido verificar el origen del código del instalador que usa createinstallmedia. Si se continúa, se ejecutará con privilegios de administrador, lo que puede poner en riesgo este Mac."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منشأ کد نصب‌کننده که createinstallmedia از آن استفاده می‌کند تأیید نشد. ادامه دادن باعث می‌شود این کد با امتیازات مدیر اجرا شود که ممکن است این Mac را در معرض خطر قرار دهد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’origine du code du programme d’installation utilisé par createinstallmedia n’a pas pu être vérifiée. Continuer l’exécutera avec les privilèges d’administrateur, ce qui peut mettre ce Mac en danger."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non è stato possibile verificare l’origine del codice del programma di installazione usato da createinstallmedia. Continuando, verrà eseguito con privilegi di amministratore, il che può mettere a rischio questo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmediaが使用するインストーラのコードの出所を確認できませんでした。続行すると管理者権限で実行され、このMacが危険にさらされる可能性があります。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De herkomst van de code van het installatieprogramma die createinstallmedia gebruikt, kon niet worden gecontroleerd. Bij doorgaan wordt deze met beheerdersrechten uitgevoerd, wat deze Mac in gevaar kan brengen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się potwierdzić pochodzenia kodu instalatora, z którego korzysta narzędzie createinstallmedia. Kontynuowanie spowoduje jego uruchomienie z uprawnieniami administratora, co może zagrozić bezpieczeństwu tego Maca."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível verificar a origem do código do instalador usado pelo createinstallmedia. Ao continuar, ele será executado com privilégios de administrador, o que pode colocar este Mac em risco."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось подтвердить происхождение кода установщика, который использует createinstallmedia. При продолжении он будет запущен с правами администратора, что может поставить под угрозу этот Mac."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmedia aracının kullandığı yükleyici kodunun kaynağı doğrulanamadı. Devam edilirse kod yönetici ayrıcalıklarıyla çalıştırılır ve bu durum bu Mac’i riske atabilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося підтвердити походження коду інсталятора, який використовує createinstallmedia. У разі продовження його буде запущено з правами адміністратора, що може загрожувати безпеці цього Mac."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể xác minh nguồn gốc của mã trong trình cài đặt mà createinstallmedia sử dụng. Nếu tiếp tục, mã này sẽ chạy với quyền quản trị viên, điều này có thể gây rủi ro cho máy Mac này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法验证 createinstallmedia 所使用的安装器代码的来源。继续操作将以管理员权限运行这些代码，这可能会给这台 Mac 带来风险。"
+          }
+        }
+      }
+    },
     "analysis.macos.createinstallmedia.changed.message" : {
       "extractionState" : "manual",
       "localizations" : {
