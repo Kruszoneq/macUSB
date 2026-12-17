@@ -54,6 +54,7 @@
 		DD00000C2F00000100000001 /* DownloaderAssembly/DownloaderSessionPathPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000C2F00000100000002 /* DownloaderAssembly/DownloaderSessionPathPolicy.swift */; };
 		DD00000D2F00000100000001 /* DownloaderAssembly/DownloaderSessionRemoval.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000D2F00000100000002 /* DownloaderAssembly/DownloaderSessionRemoval.swift */; };
 		DD00000E2F00000100000001 /* ../macUSB/Shared/Services/CreateInstallMediaFrameworkVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000E2F00000100000002 /* ../macUSB/Shared/Services/CreateInstallMediaFrameworkVerification.swift */; };
+		DD00000F2F00000100000001 /* Workflow/HelperWorkflowInstallerLinkPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000F2F00000100000002 /* Workflow/HelperWorkflowInstallerLinkPolicy.swift */; };
 		E10000012F00000100000003 /* manifest.json in CopyFiles */ = {isa = PBXBuildFile; fileRef = E10000012F00000100000006 /* manifest.json */; };
 		E10000012F00000100000004 /* macUSBoot-v1.0.bin in CopyFiles */ = {isa = PBXBuildFile; fileRef = E10000012F00000100000007 /* macUSBoot-v1.0.bin */; };
 		E10000012F00000100000005 /* macUSBoot-v1.0.bin.sha256 in CopyFiles */ = {isa = PBXBuildFile; fileRef = E10000012F00000100000008 /* macUSBoot-v1.0.bin.sha256 */; };
@@ -187,6 +188,7 @@
 		DD00000C2F00000100000002 /* DownloaderAssembly/DownloaderSessionPathPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderSessionPathPolicy.swift; sourceTree = "<group>"; };
 		DD00000D2F00000100000002 /* DownloaderAssembly/DownloaderSessionRemoval.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderSessionRemoval.swift; sourceTree = "<group>"; };
 		DD00000E2F00000100000002 /* ../macUSB/Shared/Services/CreateInstallMediaFrameworkVerification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../macUSB/Shared/Services/CreateInstallMediaFrameworkVerification.swift; sourceTree = "<group>"; };
+		DD00000F2F00000100000002 /* Workflow/HelperWorkflowInstallerLinkPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/HelperWorkflowInstallerLinkPolicy.swift; sourceTree = "<group>"; };
 		E10000012F00000100000006 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
 		E10000012F00000100000007 /* macUSBoot-v1.0.bin */ = {isa = PBXFileReference; explicitFileType = file; path = "macUSBoot-v1.0.bin"; sourceTree = "<group>"; };
 		E10000012F00000100000008 /* macUSBoot-v1.0.bin.sha256 */ = {isa = PBXFileReference; lastKnownFileType = text; path = "macUSBoot-v1.0.bin.sha256"; sourceTree = "<group>"; };
@@ -699,6 +701,7 @@
 				DD00000E2F00000100000002 /* ../macUSB/Shared/Services/CreateInstallMediaFrameworkVerification.swift */,
 				DD0000082F00000100000002 /* Workflow/HelperWorkflowCreateInstallMediaVerification.swift */,
 				DD0000092F00000100000002 /* Workflow/HelperPrivateWorkDirectory.swift */,
+				DD00000F2F00000100000002 /* Workflow/HelperWorkflowInstallerLinkPolicy.swift */,
 				A10000012F00000100000013 /* macUSBHelper.debug.entitlements */,
 				A10000012F00000100000014 /* macUSBHelper.release.entitlements */,
 			);
@@ -936,6 +939,7 @@
 				DD0000082F00000100000001 /* Workflow/HelperWorkflowCreateInstallMediaVerification.swift in Sources */,
 				DD0000092F00000100000001 /* Workflow/HelperPrivateWorkDirectory.swift in Sources */,
 				DD00000E2F00000100000001 /* ../macUSB/Shared/Services/CreateInstallMediaFrameworkVerification.swift in Sources */,
+				DD00000F2F00000100000001 /* Workflow/HelperWorkflowInstallerLinkPolicy.swift in Sources */,
 				A10000012F00000100000001 /* main.swift in Sources */,
 				A10000012F0000010000005C /* Security/HelperConnectionSecurityPolicy.swift in Sources */,
 				A10000012F00000100000031 /* IPC/HelperIPC.swift in Sources */,

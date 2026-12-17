@@ -88,6 +88,44 @@ extension HelperWorkflowExecutor {
         )
     }
 
+    /// The real folder of the selected application, with every symbolic link in its path
+    /// resolved. Falls back to `appURL` when it cannot be resolved, so the existing copy step
+    /// reports a missing source as before.
+    func physicalApplicationURL(for appURL: URL) -> URL {
+        guard let resolved = realpath(appURL.path, nil) else { return appURL }
+        defer { free(resolved) }
+        let physical = URL(fileURLWithPath: String(cString: resolved), isDirectory: true)
+        if physical.path != appURL.standardizedFileURL.path {
+            emitCreateInstallMediaVerificationLog(
+                "createinstallmedia verification [copy]: the selected application resolves to \(physical.path); the copy is made from that folder.",
+                stageKey: "prepare_source"
+            )
+        }
+        return physical
+    }
+
+    /// Stops the workflow when a symbolic link in the copy in the private work directory
+    /// resolves outside the copied application. Runs right after the copy, before any check
+    /// or modification of it. A failure to inspect the copy is reported like a failed copy.
+    func verifyCopiedInstallerLinks(appURL: URL) throws {
+        guard request.workflowKind == .standard else { return }
+        let violations = try HelperWorkflowInstallerLinkPolicy.violations(inBundleAt: appURL)
+        guard !violations.isEmpty else {
+            emitCreateInstallMediaVerificationLog(
+                "createinstallmedia verification [copy]: every symbolic link in the copy stays inside the application.",
+                stageKey: "prepare_source"
+            )
+            return
+        }
+        for violation in violations {
+            emitCreateInstallMediaVerificationLog(
+                "createinstallmedia verification [copy]: symbolic link rejected: \(violation).",
+                stageKey: "prepare_source"
+            )
+        }
+        throw makeCreateInstallMediaVerificationStop(.failed, stage: .copy, reasons: ["link_outside_bundle"])
+    }
+
     /// Checks the copied `createinstallmedia` before any local modification is applied.
     func verifyCreateInstallMediaCopy(appURL: URL, willBeModified: Bool) throws {
         try verifyCreateInstallMedia(
@@ -140,7 +178,7 @@ extension HelperWorkflowExecutor {
             emitCreateInstallMediaVerificationLog("\(tag): \(line)", stage: stage)
         }
         emitCreateInstallMediaVerificationLog(
-            "\(tag): SHA-256 first=\(report.firstSHA256 ?? "unavailable"), second=\(report.secondSHA256 ?? "unavailable"); signature \(report.signature.diagnosticLabel).",
+            "\(tag): SHA-256 first=\(report.firstSHA256 ?? "unavailable"), second=\(report.secondSHA256 ?? "unavailable"); signature \(report.signature.diagnosticLabel) (createinstallmedia \(report.executableSignature.diagnosticLabel); bundled frameworks \(report.frameworks.diagnosticLabel)).",
             stage: stage
         )
 
