@@ -83,8 +83,6 @@ struct UniversalInstallationView: View {
     @State var helperOperationFailed: Bool = false
     @State var workflowResultDetailMessage: String? = nil
     @State var workflowResultErrorPresentation: LinuxWorkflowErrorPresentation? = nil
-    @State var windowsPrerequisiteToolchainPresence: WindowsToolchainPresence? = WindowsToolchainProbeService.shared.detectPresence()
-    @State var windowsPrerequisiteProbeInProgress: Bool = false
     @State var windowsAutounattendConfiguration: CreatorWindowsAutounattendConfiguration = CreatorWindowsAutounattendConfiguration()
     @State var windowsAutounattendOptionsPresented: Bool = false
     @State var selectedWindowsBootMode: WindowsBootMode? = nil
@@ -166,8 +164,7 @@ struct UniversalInstallationView: View {
         return true
     }
     private var shouldBlockStartAction: Bool {
-        windowsPrerequisiteShouldBlockStart
-            || windowsAutounattendShouldBlockStart
+        windowsAutounattendShouldBlockStart
             || windowsMacUSBootPreflightInProgress
             || macOSRosettaShouldBlockStart
     }
@@ -176,16 +173,9 @@ struct UniversalInstallationView: View {
             Capsule()
                 .fill(Color.secondary.opacity(0.20))
                 .frame(height: 1)
-            if windowsPrerequisiteShouldBlockStart {
-                Text(String(localized: "summary.windows.wimlib.divider.warning", table: "Summary"))
-                    .font(.caption)
-                    .foregroundColor(.orange)
-                    .fontWeight(.semibold)
-            } else {
-                Text(LocalizedStringKey(isRawImageWorkflow ? "summary.raw_image.title" : "summary.title"), tableName: "Summary")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
+            Text(LocalizedStringKey(isRawImageWorkflow ? "summary.raw_image.title" : "summary.title"), tableName: "Summary")
+                .font(.caption)
+                .foregroundColor(.secondary)
             Capsule()
                 .fill(Color.secondary.opacity(0.20))
                 .frame(height: 1)
@@ -282,8 +272,7 @@ struct UniversalInstallationView: View {
                         .transition(.opacity)
                     }
 
-                    if !windowsPrerequisiteShouldBlockStart,
-                       let windowsBootModeCardStyle {
+                    if let windowsBootModeCardStyle {
                         CreatorWindowsBootModeCardView(
                             style: windowsBootModeCardStyle,
                             eligibleModes: windowsBootCapabilities?.eligibleModes ?? [],
@@ -292,8 +281,7 @@ struct UniversalInstallationView: View {
                         .transition(.opacity)
                     }
 
-                    if !windowsPrerequisiteShouldBlockStart,
-                       let windowsAutounattendVersion {
+                    if let windowsAutounattendVersion {
                         CreatorWindowsAutounattendCardView(
                             windowsVersion: windowsAutounattendVersion,
                             configuration: $windowsAutounattendConfiguration,
@@ -350,68 +338,59 @@ struct UniversalInstallationView: View {
 
                     processSectionDivider
 
-                    if windowsPrerequisiteShouldBlockStart {
-                        CreatorWindowsPrerequisiteCardView(
-                            hasHomebrew: windowsPrerequisiteHasHomebrew,
-                            isRefreshing: windowsPrerequisiteProbeInProgress,
-                            onOpenHomebrewWebsite: openHomebrewWebsite,
-                            onRefreshProbe: refreshWindowsPrerequisiteToolchainPresence
-                        )
-                    } else {
-                        StatusCard(tone: .neutral, density: .compact) {
-                            HStack(alignment: .top) {
-                                Image(systemName: "gearshape.2").font(sectionIconFont).foregroundColor(.secondary).frame(width: MacUSBDesignTokens.iconColumnWidth)
-                                VStack(alignment: .leading, spacing: 8) {
-                                    Text(LocalizedStringKey("summary.process.title"), tableName: "Summary").font(.headline)
-                                    VStack(alignment: .leading, spacing: 4) {
-                                        if isRawImageWorkflow {
-                                            Text(LocalizedStringKey("summary.raw_image.process.prepare"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.process.unmount"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.raw_image.process.copy"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.raw_image.process.verify"), tableName: "Summary")
-                                        } else if isLinuxWorkflow {
-                                            Text(LocalizedStringKey("summary.linux.process.prepare"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.process.unmount"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.linux.process.copy"), tableName: "Summary")
-                                        } else if isWindowsWorkflow {
-                                            Text(LocalizedStringKey("summary.windows.process.prepare_source"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.windows.process.prepare_target"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.windows.process.create_and_verify"), tableName: "Summary")
-                                            if resolvedWindowsBootMode == .bios {
-                                                Text(LocalizedStringKey("summary.windows.macusboot"), tableName: "Summary")
-                                            }
-                                        } else if isRestoreLegacy {
-                                            Text(LocalizedStringKey("summary.macos.process.verify"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.macos.process.format"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.macos.process.restore"), tableName: "Summary")
-                                        } else if isPPC {
-                                            Text(LocalizedStringKey("summary.macos.ppc.process.format"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.macos.ppc.process.restore"), tableName: "Summary")
-                                        } else {
-                                            Text(LocalizedStringKey("summary.macos.process.prepare"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.macos.process.format"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.macos.process.copy"), tableName: "Summary")
-                                            if isCatalina {
-                                                Text(LocalizedStringKey("summary.macos.catalina.process.finalize"), tableName: "Summary")
-                                            }
+                    StatusCard(tone: .neutral, density: .compact) {
+                        HStack(alignment: .top) {
+                            Image(systemName: "gearshape.2").font(sectionIconFont).foregroundColor(.secondary).frame(width: MacUSBDesignTokens.iconColumnWidth)
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(LocalizedStringKey("summary.process.title"), tableName: "Summary").font(.headline)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    if isRawImageWorkflow {
+                                        Text(LocalizedStringKey("summary.raw_image.process.prepare"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.process.unmount"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.raw_image.process.copy"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.raw_image.process.verify"), tableName: "Summary")
+                                    } else if isLinuxWorkflow {
+                                        Text(LocalizedStringKey("summary.linux.process.prepare"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.process.unmount"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.linux.process.copy"), tableName: "Summary")
+                                    } else if isWindowsWorkflow {
+                                        Text(LocalizedStringKey("summary.windows.process.prepare_source"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.windows.process.prepare_target"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.windows.process.create_and_verify"), tableName: "Summary")
+                                        if resolvedWindowsBootMode == .bios {
+                                            Text(LocalizedStringKey("summary.windows.macusboot"), tableName: "Summary")
                                         }
-                                        if !isRawImageWorkflow {
-                                            Text(LocalizedStringKey("summary.process.cleanup_temp"), tableName: "Summary")
+                                    } else if isRestoreLegacy {
+                                        Text(LocalizedStringKey("summary.macos.process.verify"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.macos.process.format"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.macos.process.restore"), tableName: "Summary")
+                                    } else if isPPC {
+                                        Text(LocalizedStringKey("summary.macos.ppc.process.format"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.macos.ppc.process.restore"), tableName: "Summary")
+                                    } else {
+                                        Text(LocalizedStringKey("summary.macos.process.prepare"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.macos.process.format"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.macos.process.copy"), tableName: "Summary")
+                                        if isCatalina {
+                                            Text(LocalizedStringKey("summary.macos.catalina.process.finalize"), tableName: "Summary")
                                         }
                                     }
-                                    .font(.subheadline).foregroundColor(.secondary)
+                                    if !isRawImageWorkflow {
+                                        Text(LocalizedStringKey("summary.process.cleanup_temp"), tableName: "Summary")
+                                    }
                                 }
-                                Spacer()
+                                .font(.subheadline).foregroundColor(.secondary)
                             }
+                            Spacer()
                         }
+                    }
 
-                        if shouldShowProcessDurationCard {
-                            StatusCard(tone: .neutral, density: .compact) {
-                                HStack(alignment: .center, spacing: 15) {
-                                    Image(systemName: "clock").font(sectionIconFont).foregroundColor(.secondary).frame(width: MacUSBDesignTokens.iconColumnWidth)
-                                    Text(LocalizedStringKey("summary.duration.description"), tableName: "Summary").font(.subheadline).foregroundColor(.secondary)
-                                    Spacer()
-                                }
+                    if shouldShowProcessDurationCard {
+                        StatusCard(tone: .neutral, density: .compact) {
+                            HStack(alignment: .center, spacing: 15) {
+                                Image(systemName: "clock").font(sectionIconFont).foregroundColor(.secondary).frame(width: MacUSBDesignTokens.iconColumnWidth)
+                                Text(LocalizedStringKey("summary.duration.description"), tableName: "Summary").font(.subheadline).foregroundColor(.secondary)
+                                Spacer()
                             }
                         }
                     }
@@ -618,9 +597,6 @@ struct UniversalInstallationView: View {
             menuState.setDownloaderAccessBlocked(true, reason: downloaderBlockReason)
             AppLogging.info("Entered USB creation summary.", stage: .usb, workflow: creationLogWorkflow)
             refreshRequiredPermissionsState()
-            if isWindowsWorkflow {
-                refreshWindowsPrerequisiteToolchainPresence()
-            }
             if !isProcessing && !isHelperWorking && !isCancelled && !isUSBDisconnectedLock && !navigateToCreationProgress {
                 startUSBMonitoring()
             }

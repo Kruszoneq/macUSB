@@ -176,11 +176,9 @@ Current workflow gating:
 - `11` and `Server 2025` retain the UEFI-only informational card,
 - the selected boot mode is session-only and logged in the installation summary,
 - the resolved boot mode is sent to the helper as required `windowsBootMode`; BIOS selection triggers a `windows.macusboot.v1` capability preflight before destructive confirmation, including at most one controlled helper reload, while UEFI keeps the existing media-creation path,
-- the helper advertises the BIOS capability only when its bundled macUSBoot resource set validates against artifact identity and SHA-256 pins compiled into the helper; persistent preflight failure blocks start with helper-repair guidance,
-- analysis also computes Windows toolchain probe (`brew`, `wimlib-imagex`) for installation-summary pre-start gating.
-- when Windows summary expects `install.wim` split and `wimlib-imagex` is missing, start is blocked in summary until probe refresh confirms `wimlib-imagex` presence.
+- the helper advertises the BIOS capability only when its bundled macUSBoot resource set validates against artifact identity and SHA-256 pins compiled into the helper; persistent preflight failure blocks start with helper-repair guidance.
 
-The split expectation is based only on the size of the resolved `install.wim`; analysis does not classify solid resources, check the wimlib version, or preflight temporary export space. Helper preparation makes the execution decision and performs its conversion-space check before target formatting. Input cases and limitations are defined in [Windows WIM Splitting](../windows/WINDOWS_WIM_SPLITTING.md#split-decision-and-input-scope).
+The split expectation is based only on the size of the resolved `install.wim`; analysis does not classify solid resources, probe for wimlib, or preflight temporary export space. The split uses the `wimlib-imagex` bundled with the app, so a required split does not block start in the summary. Helper preparation makes the execution decision and performs its conversion-space check before target formatting. Input cases and limitations are defined in [Windows WIM Splitting](../windows/WINDOWS_WIM_SPLITTING.md#split-decision-and-input-scope).
 
 Windows target selection uses physical external USB or positively identified removable SD whole disks (`diskX`) from the shared discovery snapshot. Identified SD cards use `diskX - <size> - SD CARD` in selection and summary. Built-in readers may report `Internal=true`; identified removable SD cards do not require enabling `AllowExternalDrives`. Windows does not enable the macOS Option-volume override. Media identification and current registry verification before handoff are defined in [USB Validation and Capacity](../usb/USB_VALIDATION_AND_CAPACITY.md#sd-identification-and-built-in-readers). The selected BIOS/UEFI mode controls the existing Windows workflow for either target kind; it does not guarantee that the destination firmware can boot from the selected card slot or reader.
 
@@ -201,10 +199,6 @@ When Windows fallback runs, logs include:
 - source file size in bytes with resolution source when available,
 - selected USB threshold in GB,
 - explicit fallback log when source size is unavailable.
-- Windows toolchain presence probe:
-  - `brew=true|false`,
-  - `wimlib=true|false`,
-  - resolved executable paths (`not_found` when unavailable).
 
 ## Non-goals
 

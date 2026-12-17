@@ -84,14 +84,6 @@ extension AnalysisLogic {
         self.legacyArchInfo = nil
         self.userSkippedAnalysis = false
 
-        let windowsToolchainPresence = detectWindowsToolchainPresence()
-        self.logWindows(
-            "Windows toolchain presence: brew=\(windowsToolchainPresence.hasHomebrew), wimlib=\(windowsToolchainPresence.hasWimlib)"
-        )
-        self.logWindows(
-            "Windows toolchain paths: brew=\(windowsToolchainPresence.homebrewPath ?? "not_found"), wimlib=\(windowsToolchainPresence.wimlibPath ?? "not_found")"
-        )
-
         if result.isSupported {
             applySourceCapacityRequirement(
                 try? USBTargetCapacityRequirement.forSource(at: sourceURL),

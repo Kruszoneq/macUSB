@@ -20,7 +20,13 @@ The split lookup uses `sources` / `Sources` and `install.wim` / `INSTALL.WIM`; i
 
 The helper scans regular, non-hidden source files for FAT32 violations and exempts only the resolved `install.wim`. Conversion support does not provide a general solution for oversized `boot.wim`, ESD, or other payload files.
 
-Both the app prerequisite probe and the helper resolve an executable `wimlib-imagex`; the helper checks again when a split is required. These checks establish executable presence, not tool version or successful command execution. No minimum tested wimlib version is recorded in the runtime references.
+## Bundled wimlib-imagex
+
+The split uses wimlib-imagex 1.14.5 bundled at `Contents/Library/Helpers/wimlib-imagex`. It is built without modifications from the pinned upstream source in `ThirdParty/wimlib`, linked statically, and signed during the app build with Hardened Runtime and the code identifier `com.kruszoneq.macusb.thirdparty.wimlib-imagex`. The app performs no tool probe and does not block start for a split.
+
+When a split is required, `windows_prepare_source` clones or copies the bundled program into the helper's private `root:wheel` 0700 work directory, restricts it to owner execution, and verifies the copy with `SecStaticCodeCheckValidity` (all architectures, strict validation) against `anchor apple generic`, the team identifier, and the code identifier. Only the path of the verified copy is passed to `windows_split_wim`. The helper never searches `PATH`, Homebrew, or MacPorts. A missing, uncopyable, or rejected program stops the workflow before target formatting with `finish.windows.error.wimlib_bundle.description`.
+
+The verified copy runs through the existing streaming command path, which keeps the helper's root credentials. Verification establishes the program's origin; it does not verify successful command execution. Builds without a team signature give the program an ad hoc signature, which the helper rejects.
 
 ## Solid-Format Classification
 
@@ -81,7 +87,7 @@ After a split, `windows_verify_media` checks the presence of `sources/install.sw
 
 ## Manual Verification Coverage to Record
 
-This table describes useful manual coverage, not completed test results. Record the app build, macOS/architecture, `wimlib-imagex --version`, source identity and provenance, source/converted sizes, temporary free space, target capacity, command outcomes, and whether Windows Setup sees the expected editions.
+This table describes useful manual coverage, not completed test results. Record the app build, macOS/architecture, source identity and provenance, source/converted sizes, temporary free space, target capacity, command outcomes, and whether Windows Setup sees the expected editions.
 
 | Scenario | Behavior to verify |
 | --- | --- |
@@ -99,7 +105,8 @@ Solid/UUP fixtures outside the original-Microsoft-ISO contract must be identifie
 ## Implementation and External References
 
 - `macUSB/Features/Analysis/Logic/Windows/AnalysisLogicWindowsLifecycle.swift` — app split expectation.
-- `macUSB/Shared/Services/Windows/WindowsToolchainProbeService.swift` — app executable probe.
+- `macUSBHelper/Workflow/Windows/HelperWorkflowWindowsBundledWimlib.swift` — private copy and code-signature verification of the bundled program.
+- `ThirdParty/wimlib/README.md` — pinned version, build configuration, embedding, and signing.
 - `macUSBHelper/Workflow/Windows/HelperWorkflowWindowsSourceLogic.swift` — helper split decision, header classification, and temporary-space preflight.
 - `macUSBHelper/Workflow/Windows/HelperWorkflowWindowsStages.swift` — copy exclusion, export, split, and export-directory preparation.
 - `macUSBHelper/Workflow/Windows/HelperWorkflowWindowsWimSplitProgressParsing.swift` — command progress parsing.
@@ -111,4 +118,4 @@ Solid/UUP fixtures outside the original-Microsoft-ISO contract must be identifie
 
 ## Update Trigger
 
-Update this reference when split thresholds, input lookup, solid-format classification, export-space policy, commands, progress weights, or WIM verification change.
+Update this reference when split thresholds, input lookup, solid-format classification, export-space policy, commands, progress weights, WIM verification, the bundled wimlib version, or its signing requirement change.
