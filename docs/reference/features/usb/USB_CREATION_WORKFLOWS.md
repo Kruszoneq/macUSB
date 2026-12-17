@@ -69,7 +69,7 @@ On a stop the helper returns `failedStage: "createinstallmedia_verification"` wi
 
 With a recognized signature and confirmed SHA-256 the stage order, progress percentages, existing messages, logs, and result are unchanged; only verification log lines are added. Verification lines are emitted as diagnostic-only progress events of the current stage (`prepare_source` or `createinstallmedia`) with `shouldAdvancePercent: false`.
 
-Remaining limits: the copy that the existing workflow modifies is not re-verified after modification; a time-of-check/time-of-use window remains between the pre-launch check and the process start; bundle resources other than `createinstallmedia` are not verified. Big Sur and later load `Contents/Resources/createinstallmedia.dylib`, which the system's library validation restricts to Apple-signed code. Catalina links `Contents/Frameworks/IAESD.framework`; for High Sierra, Mojave, and Catalina the existing workflow re-signs those bundle frameworks ad hoc together with `createinstallmedia`, so library validation no longer protects them and their contents are executed with root privileges without verification.
+Remaining limits: the copy that the existing workflow modifies is not re-verified after modification; a time-of-check/time-of-use window remains between the pre-launch check and the process start; bundle resources other than `createinstallmedia` are not verified.
 
 Linux raw-copy stages:
 - `linux_unmount_target` — target USB unmount (indeterminate stage),

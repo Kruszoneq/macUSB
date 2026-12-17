@@ -183,7 +183,7 @@ Applies only when the analysis result routes to the standard `createinstallmedia
 - Different SHA-256 values within the check: informational alert; the source is blocked until it is selected or analyzed again.
 - Declining keeps the analysis screen, clears the USB selection, disables USB selection and Continue for that source, and shows an orange card until the source is selected again or another file is chosen.
 - `Continue` remains disabled while the check is pending or a decision is outstanding. Other workflows are never gated.
-- Accepted evidence (`MacOSCreateInstallMediaAnalysisHandoff`: source path, recognized rule, first available SHA-256, whether it was confirmed, and whether the unrecognized signature was explicitly accepted) is snapshotted when the summary opens. It is valid only for that source and attempt; starting analysis, changing the source, or resetting invalidates it, and late results for an older source are ignored.
+- Accepted evidence (`MacOSCreateInstallMediaAnalysisHandoff`: source path, recognized rule, first available SHA-256, and whether the unrecognized signature was explicitly accepted) is snapshotted when the summary opens. It is valid only for that source and attempt; starting analysis, changing the source, or resetting invalidates it, and late results for an older source are ignored.
 - The helper repeats the check during USB creation; see `../usb/USB_CREATION_WORKFLOWS.md#createinstallmedia-verification-during-creation`.
 
 ## Logging and Diagnostics
