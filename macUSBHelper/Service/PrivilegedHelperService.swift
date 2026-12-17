@@ -176,6 +176,7 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
             let executor = DownloaderAssemblyExecutor(
                 request: request,
                 workflowID: workflowID,
+                connectionUID: self.connection?.effectiveUserIdentifier,
                 sendProgress: { [weak self] event in
                     self?.sendDownloaderAssemblyProgress(event)
                 }
@@ -248,6 +249,7 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
             let result: DownloaderCleanupResultPayload
             do {
                 if FileManager.default.fileExists(atPath: sessionRootURL.path) {
+                    try self.validateDownloaderCleanupPath(sessionRootURL)
                     try FileManager.default.removeItem(at: sessionRootURL)
                 }
                 if FileManager.default.fileExists(atPath: sessionRootURL.path) {
@@ -273,6 +275,29 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
                 )
                 reply(nil, err)
             }
+        }
+    }
+
+    /// Allows the root removal of a download session only for the connection user's own
+    /// session folder.
+    private func validateDownloaderCleanupPath(_ sessionRootURL: URL) throws {
+        guard let connectionUID = connection?.effectiveUserIdentifier else {
+            HelperDiagnosticLogging.error("Downloader cleanup rejected: the XPC connection did not report its user.", stage: .downloader)
+            throw NSError(
+                domain: "macUSBHelper",
+                code: 403,
+                userInfo: [NSLocalizedDescriptionKey: "Downloader cleanup rejected: the requesting user could not be confirmed."]
+            )
+        }
+        do {
+            try DownloaderSessionPathPolicy.validateSessionRoot(sessionRootURL, ownerUID: connectionUID)
+        } catch {
+            HelperDiagnosticLogging.error("Downloader cleanup rejected: \(error).", stage: .downloader)
+            throw NSError(
+                domain: "macUSBHelper",
+                code: 403,
+                userInfo: [NSLocalizedDescriptionKey: "Downloader cleanup rejected: \(error)."]
+            )
         }
     }
 

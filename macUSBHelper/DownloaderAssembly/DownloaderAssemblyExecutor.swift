@@ -4,6 +4,8 @@ import Darwin
 final class DownloaderAssemblyExecutor {
     let request: DownloaderAssemblyRequestPayload
     let workflowID: String
+    /// Effective user of the XPC connection that sent the request.
+    let connectionUID: uid_t?
     let sendProgress: (DownloaderAssemblyProgressPayload) -> Void
 
     let stateQueue = DispatchQueue(label: "macUSB.helper.downloaderAssembly.state")
@@ -18,10 +20,12 @@ final class DownloaderAssemblyExecutor {
     init(
         request: DownloaderAssemblyRequestPayload,
         workflowID: String,
+        connectionUID: uid_t?,
         sendProgress: @escaping (DownloaderAssemblyProgressPayload) -> Void
     ) {
         self.request = request
         self.workflowID = workflowID
+        self.connectionUID = connectionUID
         self.sendProgress = sendProgress
     }
 
@@ -51,6 +55,7 @@ final class DownloaderAssemblyExecutor {
         do {
             try throwIfCancelled()
             emit(percent: 0.02, status: "Przygotowywanie aplikacji instalatora...")
+            try validateRequestOrigin()
 
             let packageURL = URL(fileURLWithPath: request.packagePath)
             guard FileManager.default.fileExists(atPath: packageURL.path) else {
