@@ -1411,6 +1411,100 @@
         }
       }
     },
+    "downloader.assembly.error.security_check_failed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Dateien des geladenen Installationsprogramms haben die Sicherheitsprüfung vor der Installation nicht bestanden. Das Installationsprogramm muss erneut geladen werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The downloaded installer files did not pass the security check before installation. The installer needs to be downloaded again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los archivos del instalador descargado no superaron la comprobación de seguridad antes de la instalación. Es necesario volver a descargar el instalador."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فایل‌های نصب‌کنندهٔ دانلودشده بررسی امنیتی پیش از نصب را با موفقیت پشت سر نگذاشتند. لازم است نصب‌کننده دوباره دانلود شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les fichiers du programme d’installation téléchargé ont échoué au contrôle de sécurité effectué avant l’installation. Le programme d’installation doit être téléchargé à nouveau."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I file dell’installer scaricato non hanno superato il controllo di sicurezza prima dell’installazione. È necessario scaricare di nuovo l’installer."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロードしたインストーラーのファイルが、インストール前のセキュリティチェックに合格しませんでした。インストーラーを再度ダウンロードする必要があります。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De bestanden van het gedownloade installatieprogramma hebben de beveiligingscontrole vóór de installatie niet doorstaan. Het installatieprogramma moet opnieuw worden gedownload."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pliki pobranego instalatora nie przeszły kontroli bezpieczeństwa przed instalacją. Należy ponownie pobrać instalator."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os arquivos do instalador baixado não passaram na verificação de segurança antes da instalação. É necessário baixar o instalador novamente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файлы загруженного установщика не прошли проверку безопасности перед установкой. Установщик необходимо загрузить заново"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İndirilen yükleyicinin dosyaları kurulumdan önceki güvenlik denetimini geçemedi. Yükleyicinin yeniden indirilmesi gerekiyor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файли завантаженого інсталятора не пройшли перевірку безпеки перед інсталяцією. Інсталятор потрібно завантажити повторно."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các tệp của trình cài đặt đã tải về không vượt qua bước kiểm tra bảo mật trước khi cài đặt. Cần tải lại trình cài đặt."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下载的安装程序文件未通过安装前的安全检查。需要重新下载安装程序。"
+          }
+        }
+      }
+    },
     "downloader.assembly.stage.title" : {
       "localizations" : {
         "de" : {

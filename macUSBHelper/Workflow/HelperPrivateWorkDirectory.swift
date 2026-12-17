@@ -17,17 +17,23 @@ enum HelperPrivateWorkDirectory {
 
     /// Folder that holds one subfolder per workflow attempt.
     static var baseURL: URL {
+        baseURL(folderName: folderName)
+    }
+
+    /// Base folder with the given name in the helper's own temporary directory. The standard
+    /// workflow uses `folderName`; other helper operations pass their own name.
+    static func baseURL(folderName: String) -> URL {
         FileManager.default.temporaryDirectory.appendingPathComponent(folderName, isDirectory: true)
     }
 
     /// Validates the location, removes everything left by earlier attempts, and creates an
     /// empty folder for this attempt. Returns the folder and the names of removed entries.
     /// The helper runs one workflow at a time, so no other attempt can be using the base folder.
-    static func prepare(attempt: UUID) throws -> (url: URL, removedEntries: [String]) {
+    static func prepare(attempt: UUID, folderName: String = HelperPrivateWorkDirectory.folderName) throws -> (url: URL, removedEntries: [String]) {
         let fileManager = FileManager.default
         try validate(fileManager.temporaryDirectory, rejectsGroupAndOtherAccess: false)
 
-        let base = baseURL
+        let base = baseURL(folderName: folderName)
         if !entryExists(at: base) {
             try createDirectory(at: base)
         }
@@ -38,21 +44,21 @@ enum HelperPrivateWorkDirectory {
             try fileManager.removeItem(at: base.appendingPathComponent(name))
         }
 
-        let url = folderURL(for: attempt)
+        let url = folderURL(for: attempt, folderName: folderName)
         try createDirectory(at: url)
         try validate(url, rejectsGroupAndOtherAccess: true)
         return (url, removedEntries)
     }
 
     /// Removes the folder of one attempt. Does nothing when it does not exist.
-    static func remove(attempt: UUID) throws {
-        let url = folderURL(for: attempt)
+    static func remove(attempt: UUID, folderName: String = HelperPrivateWorkDirectory.folderName) throws {
+        let url = folderURL(for: attempt, folderName: folderName)
         guard entryExists(at: url) else { return }
         try FileManager.default.removeItem(at: url)
     }
 
-    static func folderURL(for attempt: UUID) -> URL {
-        baseURL.appendingPathComponent(attempt.uuidString, isDirectory: true)
+    static func folderURL(for attempt: UUID, folderName: String = HelperPrivateWorkDirectory.folderName) -> URL {
+        baseURL(folderName: folderName).appendingPathComponent(attempt.uuidString, isDirectory: true)
     }
 
     // MARK: - File system checks

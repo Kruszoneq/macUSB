@@ -11,6 +11,12 @@ enum HelperWindowsWimErrorLocalizationKey: String {
     case directoryOwnership = "finish.windows.error.wim_export.directory_ownership.description"
 }
 
+/// Keys the helper returns in `DownloaderAssemblyResultPayload.errorKey`; the app shows the
+/// matching `Downloader` catalog text.
+enum HelperDownloaderErrorLocalizationKey: String {
+    case securityCheckFailed = "downloader.assembly.error.security_check_failed"
+}
+
 enum HelperWorkflowLocalizationKeys {
     static let prepareSourceTitle = "creator.workflow.prepare_source.title"
     static let prepareSourceStatus = "creator.workflow.prepare_source.status"

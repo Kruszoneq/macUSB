@@ -4,20 +4,28 @@ import Darwin
 final class DownloaderAssemblyExecutor {
     let request: DownloaderAssemblyRequestPayload
     let workflowID: String
+    /// Effective user of the XPC connection that sent the request.
+    let connectionUID: uid_t?
     let sendProgress: (DownloaderAssemblyProgressPayload) -> Void
 
     let stateQueue = DispatchQueue(label: "macUSB.helper.downloaderAssembly.state")
     var activeProcess: Process?
     var isCancelled = false
     var assemblyPackageName: String = "InstallAssistant.pkg"
+    /// Attempt of the private work directory that holds this assembly's copies.
+    var privateStagingAttempt: UUID?
+    /// Status text of the latest progress event, repeated by diagnostic-only events.
+    var lastStatusText = "Przygotowywanie aplikacji instalatora..."
 
     init(
         request: DownloaderAssemblyRequestPayload,
         workflowID: String,
+        connectionUID: uid_t?,
         sendProgress: @escaping (DownloaderAssemblyProgressPayload) -> Void
     ) {
         self.request = request
         self.workflowID = workflowID
+        self.connectionUID = connectionUID
         self.sendProgress = sendProgress
     }
 
@@ -43,10 +51,12 @@ final class DownloaderAssemblyExecutor {
         var flowSuccess = false
         var outputAppPath: String?
         var flowErrorMessage: String?
+        var flowErrorKey: String?
 
         do {
             try throwIfCancelled()
             emit(percent: 0.02, status: "Przygotowywanie aplikacji instalatora...")
+            try validateRequestOrigin()
 
             let packageURL = URL(fileURLWithPath: request.packagePath)
             guard FileManager.default.fileExists(atPath: packageURL.path) else {
@@ -62,12 +72,19 @@ final class DownloaderAssemblyExecutor {
 
             let assembledAppURL: URL
             if packageURL.pathExtension.caseInsensitiveCompare("dist") == .orderedSame {
+                #if DEBUG
                 emit(percent: 0.10, status: "Instalowanie składników systemu...")
                 assembledAppURL = try runLegacyDistributionAndLocateApp(
                     distributionURL: packageURL,
                     sessionRootDirectory: sessionRootDirectory,
                     patchLegacyDistribution: request.patchLegacyDistributionInDebug
                 )
+                #else
+                // The app never requests .dist assembly, and this path has no private copy or
+                // signature check, so Release helpers refuse it.
+                emitSecurityLog("Request rejected: .dist assembly is available only in Debug builds.", isError: true)
+                throw DownloaderAssemblySecurityRejection(reason: "the requested assembly input is not supported")
+                #endif
             } else if packageURL.pathExtension.caseInsensitiveCompare("dmg") == .orderedSame {
                 guard isInstallerBasedOldestAssemblyRequest else {
                     throw NSError(
@@ -76,15 +93,21 @@ final class DownloaderAssemblyExecutor {
                         userInfo: [NSLocalizedDescriptionKey: "Obraz .dmg jest wspierany tylko dla assembly Yosemite/El Capitan/Sierra w downloaderze."]
                     )
                 }
+                let privateWorkDirectory = try preparePrivateStaging()
+                let stagedDiskImageURL = try stagePrivateCopy(of: packageURL, into: privateWorkDirectory)
                 emit(percent: 0.10, status: "Otwieranie obrazu instalatora...")
                 assembledAppURL = try runInstallerBasedOldestDiskImageAssemblyAndLocateApp(
-                    diskImageURL: packageURL,
-                    sessionRootDirectory: sessionRootDirectory
+                    diskImageURL: stagedDiskImageURL,
+                    sessionRootDirectory: privateWorkDirectory
                 )
             } else {
+                let privateWorkDirectory = try preparePrivateStaging()
+                let stagedPackageURL = try stagePrivateCopy(of: packageURL, into: privateWorkDirectory)
+                try verifyApplePackageSignature(at: stagedPackageURL)
+                emitSecurityLog("Installer input: \(stagedPackageURL.path).")
                 emit(percent: 0.10, status: "Instalowanie składników systemu...")
                 assembledAppURL = try runInstallerAndLocateApp(
-                    packageURL: packageURL,
+                    packageURL: stagedPackageURL,
                     applyLegacyCompatibilityEnvironment: assemblyPackageName.caseInsensitiveCompare("InstallAssistantAuto.pkg") == .orderedSame
                 )
             }
@@ -108,7 +131,12 @@ final class DownloaderAssemblyExecutor {
         } catch {
             flowSuccess = false
             flowErrorMessage = (error as NSError).localizedDescription
+            if error is DownloaderAssemblySecurityRejection {
+                flowErrorKey = HelperDownloaderErrorLocalizationKey.securityCheckFailed.rawValue
+            }
         }
+
+        removePrivateStagingIfNeeded()
 
         var cleanupSucceeded = false
         var cleanupErrorMessage: String?
@@ -133,7 +161,8 @@ final class DownloaderAssemblyExecutor {
             errorMessage: flowErrorMessage,
             cleanupRequested: cleanupRequested,
             cleanupSucceeded: cleanupSucceeded,
-            cleanupErrorMessage: cleanupErrorMessage
+            cleanupErrorMessage: cleanupErrorMessage,
+            errorKey: flowErrorKey
         )
     }
 

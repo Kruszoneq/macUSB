@@ -176,6 +176,7 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
             let executor = DownloaderAssemblyExecutor(
                 request: request,
                 workflowID: workflowID,
+                connectionUID: self.connection?.effectiveUserIdentifier,
                 sendProgress: { [weak self] event in
                     self?.sendDownloaderAssemblyProgress(event)
                 }
@@ -248,7 +249,7 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
             let result: DownloaderCleanupResultPayload
             do {
                 if FileManager.default.fileExists(atPath: sessionRootURL.path) {
-                    try FileManager.default.removeItem(at: sessionRootURL)
+                    try self.removeDownloaderSession(sessionRootURL)
                 }
                 if FileManager.default.fileExists(atPath: sessionRootURL.path) {
                     throw NSError(
@@ -274,6 +275,41 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
                 reply(nil, err)
             }
         }
+    }
+
+    /// Removes a download session as root only when it is the connection user's own session
+    /// folder, through descriptors that do not follow symbolic links.
+    private func removeDownloaderSession(_ sessionRootURL: URL) throws {
+        guard let connectionUID = connection?.effectiveUserIdentifier else {
+            HelperDiagnosticLogging.error("Downloader cleanup rejected: the XPC connection did not report its user.", stage: .downloader)
+            throw NSError(
+                domain: "macUSBHelper",
+                code: 403,
+                userInfo: [NSLocalizedDescriptionKey: "Downloader cleanup rejected: the requesting user could not be confirmed."]
+            )
+        }
+        let canonicalSession: String
+        do {
+            canonicalSession = try DownloaderSessionPathPolicy.validateSessionRoot(sessionRootURL, ownerUID: connectionUID)
+        } catch {
+            HelperDiagnosticLogging.error("Downloader cleanup rejected: \(error).", stage: .downloader)
+            throw NSError(
+                domain: "macUSBHelper",
+                code: 403,
+                userInfo: [NSLocalizedDescriptionKey: "Downloader cleanup rejected: \(error)."]
+            )
+        }
+        do {
+            try DownloaderSessionRemoval.removeSession(canonicalPath: canonicalSession, ownerUID: connectionUID)
+        } catch {
+            HelperDiagnosticLogging.error("Downloader cleanup stopped: \(error).", stage: .downloader)
+            throw NSError(
+                domain: "macUSBHelper",
+                code: 500,
+                userInfo: [NSLocalizedDescriptionKey: "Downloader cleanup stopped: \(error)."]
+            )
+        }
+        HelperDiagnosticLogging.info("Downloader session removed without following links: \(canonicalSession).", stage: .downloader)
     }
 
     func installRosetta(_ reply: @escaping (NSData?, NSError?) -> Void) {

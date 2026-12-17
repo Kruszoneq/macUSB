@@ -243,6 +243,7 @@ Standard macOS workflows that copy the installer (mounted image source, Sierra, 
 - The copy check, `plutil`/`xattr`/ad hoc `codesign`, the pre-launch check, and the `createinstallmedia` launch all use the copy in that folder. Catalina post-install stages still read the original source.
 - The existing `cleanup_temp` stage removes the attempt folder on success, failure, verification stop, and cancellation, before the app-owned directory. A failed removal is logged and reported as an unsuccessful cleanup. The app's own cleanup paths still remove only `macUSB_temp`.
 - Workflows without a copy (a local `.app`) do not create the folder.
+- Downloader assembly uses the same mechanism with its own folder name, `macUSB_downloader_work`, so its leftovers never affect `macUSB_work`; see [Helper-side package verification](../downloader/DOWNLOADER.md#helper-side-package-verification).
 
 ## Update Trigger
 

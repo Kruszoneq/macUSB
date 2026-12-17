@@ -24,6 +24,7 @@ final class PrivilegedOperationClient: NSObject {
     private var downloaderAssemblyCompletionHandlers: [String: DownloaderAssemblyCompletionHandler] = [:]
     var workflowActivityTokens: [String: AppActiveOperationToken] = [:]
     var downloaderAssemblyActivityTokens: [String: AppActiveOperationToken] = [:]
+    private var downloaderAssemblyEarlyDelivery = DownloaderAssemblyEarlyDelivery()
     private let startReplyTimeout: TimeInterval = 10
     private let healthReplyTimeout: TimeInterval = 5
 
@@ -133,9 +134,16 @@ final class PrivilegedOperationClient: NSObject {
                     self?.downloaderAssemblyEventHandlers[workflowID] = onEvent
                     self?.downloaderAssemblyCompletionHandlers[workflowID] = onCompletion
                     self?.registerDownloaderAssemblyActivityLocked(workflowID: workflowID)
+                    let early = self?.downloaderAssemblyEarlyDelivery.take(workflowID)
                     self?.lock.unlock()
 
                     onStarted(workflowID)
+
+                    // Deliver what the helper sent before this reply was handled, in order.
+                    early?.events.forEach { onEvent($0) }
+                    if let result = early?.result {
+                        self?.deliverDownloaderAssemblyResult(result)
+                    }
                 }
             }
         }
@@ -290,6 +298,7 @@ final class PrivilegedOperationClient: NSObject {
         workflowLogWorkflows.removeValue(forKey: workflowID)
         downloaderAssemblyEventHandlers.removeValue(forKey: workflowID)
         downloaderAssemblyCompletionHandlers.removeValue(forKey: workflowID)
+        _ = downloaderAssemblyEarlyDelivery.take(workflowID)
         lock.unlock()
     }
 
@@ -304,6 +313,7 @@ final class PrivilegedOperationClient: NSObject {
         pendingWorkflowLogWorkflow = nil
         downloaderAssemblyEventHandlers.removeAll()
         downloaderAssemblyCompletionHandlers.removeAll()
+        downloaderAssemblyEarlyDelivery.removeAll()
         let activityTokens = removeAllActivityTokensLocked()
         lock.unlock()
         activityTokens.forEach { $0.finish() }
@@ -320,6 +330,7 @@ final class PrivilegedOperationClient: NSObject {
         pendingWorkflowLogWorkflow = nil
         downloaderAssemblyEventHandlers.removeAll()
         downloaderAssemblyCompletionHandlers.removeAll()
+        downloaderAssemblyEarlyDelivery.removeAll()
         let activityTokens = removeAllActivityTokensLocked()
         lock.unlock()
 
@@ -412,6 +423,7 @@ final class PrivilegedOperationClient: NSObject {
         let downloaderAssemblyCompletionSnapshot = downloaderAssemblyCompletionHandlers
         downloaderAssemblyEventHandlers.removeAll()
         downloaderAssemblyCompletionHandlers.removeAll()
+        downloaderAssemblyEarlyDelivery.removeAll()
         let activityTokens = Array(downloaderAssemblyActivityTokens.values)
         downloaderAssemblyActivityTokens.removeAll()
         connection = nil
@@ -559,6 +571,9 @@ extension PrivilegedOperationClient: PrivilegedHelperClientXPCProtocol {
 
         lock.lock()
         let handler = downloaderAssemblyEventHandlers[event.workflowID]
+        if handler == nil {
+            downloaderAssemblyEarlyDelivery.add(event)
+        }
         lock.unlock()
 
         if let handler {
@@ -580,19 +595,25 @@ extension PrivilegedOperationClient: PrivilegedHelperClientXPCProtocol {
             finishAllDownloaderAssemblyActivityAfterDecodeFailure()
             return
         }
+        deliverDownloaderAssemblyResult(result)
+    }
 
+    /// Completes a registered assembly, or keeps the result until its start reply registers it.
+    private func deliverDownloaderAssemblyResult(_ result: DownloaderAssemblyResultPayload) {
         lock.lock()
-        let completion = downloaderAssemblyCompletionHandlers[result.workflowID]
+        guard let completion = downloaderAssemblyCompletionHandlers[result.workflowID] else {
+            downloaderAssemblyEarlyDelivery.add(result)
+            lock.unlock()
+            return
+        }
         downloaderAssemblyEventHandlers.removeValue(forKey: result.workflowID)
         downloaderAssemblyCompletionHandlers.removeValue(forKey: result.workflowID)
         let activityToken = downloaderAssemblyActivityTokens.removeValue(forKey: result.workflowID)
         lock.unlock()
         activityToken?.finish()
 
-        if let completion {
-            DispatchQueue.main.async {
-                completion(result)
-            }
+        DispatchQueue.main.async {
+            completion(result)
         }
     }
 }

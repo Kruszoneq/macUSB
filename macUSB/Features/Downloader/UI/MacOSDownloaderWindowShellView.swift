@@ -337,7 +337,13 @@ struct MacOSDownloaderWindowShellView: View {
                     "Download start blocked because downloader prerequisites are not met.",
                     stage: .downloader
                 )
+                #if DEBUG
+                presentDownloaderPrerequisiteAlert(for: snapshot) {
+                    continueDownloadTap(for: entry)
+                }
+                #else
                 presentDownloaderPrerequisiteAlert(for: snapshot)
+                #endif
                 return
             }
 

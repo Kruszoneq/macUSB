@@ -5,6 +5,7 @@ enum HelperDiagnosticLogging {
     enum Stage: String {
         case helper = "HELPER"
         case usb = "USB"
+        case downloader = "DOWNLOADER"
     }
 
     private static let defaultLog = OSLog(subsystem: "com.kruszoneq.macusb.helper", category: "Diagnostics")
