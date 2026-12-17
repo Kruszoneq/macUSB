@@ -108,7 +108,7 @@ Primary progress/result types:
 - `HelperProgressEventPayload`
 - `HelperWorkflowResultPayload`, with optional `createInstallMediaVerification` (`HelperCreateInstallMediaVerificationResultPayload`: `outcome`, `stage`, `reasons`, `afterFormatting`) when verification stopped a standard workflow.
 - `DownloaderAssemblyProgressPayload`
-- `DownloaderAssemblyResultPayload`
+- `DownloaderAssemblyResultPayload`, with optional `errorKey` (`HelperDownloaderErrorLocalizationKey`) when the helper refused a downloaded file or request.
 - `DownloaderCleanupResultPayload`
 - `RosettaInstallationResultPayload` (`success`, termination status, and a bounded diagnostic tail).
 
@@ -205,13 +205,16 @@ Contract invariants:
 
 ### Downloader Assembly Flow
 - App sends `DownloaderAssemblyRequestPayload`.
+- Daemon requires `requesterUID` to match the XPC connection's effective user and the package and output paths to lie in that user's download session (`DownloaderSessionPathPolicy.swift`).
+- For `InstallAssistant.pkg` and Yosemite–Sierra `.dmg` inputs, daemon clones the file (or copies it where cloning is unsupported) into its private work directory `macUSB_downloader_work/<attempt UUID>`, checks the Apple installer signature (`signed Apple Software`) on the copy or on the package inside the mounted copy, and installs only from it. Mount points and the working image of the `.dmg` path also live there; the folder is removed after every result.
 - Daemon runs installer-based assembly and file operations.
 - Daemon normalizes ownership of the final installer `.app` to requester UID.
-- Progress and final result are reported over dedicated downloader assembly IPC methods.
+- Progress and final result are reported over dedicated downloader assembly IPC methods. A refusal sets `errorKey` to `downloader.assembly.error.security_check_failed`.
+- Rules, copy modes, and log lines are defined in [Helper-side package verification](../downloader/DOWNLOADER.md#helper-side-package-verification).
 
 ### Downloader Final Cleanup Flow
 - App sends `DownloaderCleanupRequestPayload` in the final cleanup stage.
-- Daemon removes the session temp directory and returns `DownloaderCleanupResultPayload`.
+- Daemon removes the session temp directory only when it is a real directory of the connection user inside `/private/var/folders/…/macUSB_temp/downloads/<session UUID>`, and returns `DownloaderCleanupResultPayload`. A refused path returns `success=false`; a missing folder is reported as cleaned.
 - Cleanup is executed as the last downloader stage before summary (not inside assembly stage).
 
 ### Rosetta Installation Flow
@@ -289,7 +292,13 @@ Daemon helper runtime:
 - `macUSBHelper/Workflow/HelperWorkflowCreateInstallMediaVerification.swift`
   - standard-workflow `createinstallmedia` verification session, decisions, and stop error.
 - `macUSBHelper/Workflow/HelperPrivateWorkDirectory.swift`
-  - private work directory for standard-workflow installer copies: location checks, leftover removal, and per-attempt cleanup.
+  - private work directory for standard-workflow installer copies (`macUSB_work`) and, with its own folder name, downloader assembly copies (`macUSB_downloader_work`): location checks, leftover removal, and per-attempt cleanup.
+- `macUSBHelper/DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift`
+  - downloader private work directory, clone or data copy of downloaded files, and detach of images left mounted by an interrupted assembly.
+- `macUSBHelper/DownloaderAssembly/DownloaderAssemblyPackageVerification.swift`
+  - Apple installer signature rule (`signed Apple Software`) and `pkgutil` check for downloader packages.
+- `macUSBHelper/DownloaderAssembly/DownloaderSessionPathPolicy.swift`
+  - requester user and download session path rules for assembly and cleanup.
 - `macUSB/Shared/Services/CreateInstallMediaVerification.swift` (compiled into app and helper)
   - shared Apple signature rules, Security framework evaluation, and streamed SHA-256 for `createinstallmedia`.
 - `macUSBHelper/Workflow/Linux/HelperWorkflowLinuxStages.swift`
@@ -347,7 +356,7 @@ Rules:
 - Ensure-ready XPC health check lines use the same prefix. Successful checks include `uid`, `euid`, and `pid` when the helper supplies them; localized health details remain available to presentation flows.
 - Ensure-ready and IPC reload lifecycle lines also use English `[HELPER]` diagnostics, including interactive mode and English `SMAppService` status values. Localized completion messages and alerts remain presentation data.
 - Manual and automatic full repair write English `[HELPER_REPAIR]` operational logs through `AppLogging`; the repair-details alert uses the same label. Service status names in diagnostics are English, while repair alerts remain localized.
-- Direct daemon system logs carry an operation stage and the separate `[HELPER]` source tag. XPC trust and process lifecycle use `[HELPER] [HELPER]`; Rosetta and Linux post-mount use `[USB] [HELPER]` before app-side workflow selection is available.
+- Direct daemon system logs carry an operation stage and the separate `[HELPER]` source tag. XPC trust and process lifecycle use `[HELPER] [HELPER]`; Rosetta and Linux post-mount use `[USB] [HELPER]` before app-side workflow selection is available; downloader request, private-copy, signature, and cleanup refusals use `[DOWNLOADER] [HELPER]`.
 - Helper live tool output is diagnostic and must not become the UI source of truth for stage semantics.
 - Forwarded USB workflow progress diagnostics, including raw tool output, are recorded by app-side `AppLogging` with the operation's `USB` workflow label and a separate `[HELPER]` source tag. The app wraps a failed workflow result's `errorMessage` in a `[USB_WORKFLOW]` error line without that extra tag. App-side XPC diagnostics retain the base `HELPER` stage without the source tag; app-side repair uses `HELPER_REPAIR` without that source tag.
 - Forwarded downloader assembly diagnostics, including helper tool output, are recorded by app-side `AppLogging` with the selected `DOWNLOADER_MODERN` or `DOWNLOADER_OLDEST` workflow label and a separate `[HELPER]` source tag. Helper-authored downloader messages are English; localized progress status remains presentation data.

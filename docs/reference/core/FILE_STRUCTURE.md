@@ -186,11 +186,14 @@
 - `macUSBHelper/Service/HelperProcessLifecycle.swift` — tracks XPC connections and privileged operations so the launch-on-demand helper exits safely after normal app termination, crash, or Force Quit.
 - `macUSBHelper/Workflow/*`
 - `macUSBHelper/Workflow/HelperWorkflowCreateInstallMediaVerification.swift` — `source`/`copy`/`pre_launch` checks and stop decisions for standard workflows.
-- `macUSBHelper/Workflow/HelperPrivateWorkDirectory.swift` — private work directory for standard-workflow installer copies.
+- `macUSBHelper/Workflow/HelperPrivateWorkDirectory.swift` — private work directory for standard-workflow installer copies and, under its own folder name, downloader assembly copies.
 - `macUSBHelper/Workflow/Linux/*` — Linux raw-copy stage builder, parser, and disk ops.
 - `macUSBHelper/Workflow/Windows/*` — Windows ISO-copy stage builder, exact formatted-target partition and mount-point resolution, boot-mode-aware source/target validation, progress parsing, and verification.
 - `macUSBHelper/Workflow/Windows/MacUSBoot/*` — BIOS-only macUSBoot artifact validation, Disk Arbitration guard, raw-disk layout validation, transaction, disk operations, and orchestration.
 - `macUSBHelper/DownloaderAssembly/*`
+- `macUSBHelper/DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift` — private clone or copy of downloaded installer files.
+- `macUSBHelper/DownloaderAssembly/DownloaderAssemblyPackageVerification.swift` — Apple installer signature check of downloaded packages.
+- `macUSBHelper/DownloaderAssembly/DownloaderSessionPathPolicy.swift` — requester user and download session path rules.
 - `macUSBHelper/Rosetta/HelperRosettaInstaller.swift` — fixed-command, root-only Rosetta installer with bounded diagnostics.
 - `macUSBHelper/Service/HelperDiagnosticLogging.swift` — shared stage and source-tag formatting for daemon system logs.
 

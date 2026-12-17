@@ -166,8 +166,8 @@ Both modes share the same staged UI and runtime skeleton:
   - package signature verification (`pkgutil`) for downloaded `.pkg` files.
 4. Installer build and move
   - `Legacy`: in-app assembly (without root) using `pkgutil --expand-full` + `hdiutil attach` and SharedSupport composition,
-  - `Modern`: helper-based `InstallAssistant.pkg -> .app` plus final reassignment of installer `.app` ownership to the requesting user before cleanup,
-  - `Oldest` (`10.10 Yosemite`, `10.11 El Capitan`, `10.12 Sierra`): helper mounts source `.dmg`, resolves embedded installer `.pkg`, installs with Apple `installer` on temporary writable HFS+ target using `CM_BUILD=CM_BUILD`, and copies final `.app` to `/Applications`,
+  - `Modern`: helper-based `InstallAssistant.pkg -> .app` from the helper's private copy of the package after a helper-side Apple signature check (see [Helper-side package verification](#helper-side-package-verification)), plus final reassignment of installer `.app` ownership to the requesting user before cleanup,
+  - `Oldest` (`10.10 Yosemite`, `10.11 El Capitan`, `10.12 Sierra`): helper mounts its private copy of the source `.dmg`, resolves the embedded installer `.pkg`, checks its Apple signature, installs it with Apple `installer` on a temporary writable HFS+ target using `CM_BUILD=CM_BUILD`, and copies final `.app` to `/Applications`,
   - `Oldest` (`10.7` to `10.9`): in-app path mounts `.dmg`, extracts installer `.pkg`, expands package (`pkgutil --expand`), extracts `Payload` (`cpio` with compression fallback), and moves final `.app` to `/Applications`,
   - final installer is placed in `/Applications`.
 5. Optional disk image creation
@@ -217,6 +217,21 @@ Design intent:
 - package-signature confirmation for package payloads,
 - no final `.app` build validation step.
 
+### Helper-side package verification
+
+The checks above run in the app, without privileges, on files in the user-writable session folder. Before the helper installs anything as root, it works only with its own copy, which processes of the logged-in user cannot change, and checks that copy again. This applies to the two helper assembly paths: `Modern` and `Oldest` 10.10 to 10.12. The in-app paths (`Legacy`, `Oldest` 10.7 to 10.9) run without root and are unchanged.
+
+1. Request check: the request must come from the session owner and name only files of that session (see [Request and path rules](#request-and-path-rules)).
+2. Private work directory: the helper prepares `macUSB_downloader_work/<attempt UUID>` inside its own temporary directory (for the root daemon a `root:wheel` 0700 folder under `/private/var/folders`) through `HelperPrivateWorkDirectory`, with the same location checks as the standard USB workflow. Entries left by an interrupted earlier assembly are removed at that point; disk images still mounted there are detached with `hdiutil detach -force` first.
+3. Private copy: the downloaded `InstallAssistant.pkg` or `.dmg` is opened without following symbolic links and must be a regular file. On APFS the helper clones it (`fclonefileat`): the clone is created instantly, shares data blocks with the original and uses no extra space, and later writes to the original through its path, an open descriptor or a hard link do not reach it. Where cloning is not supported (`ENOTSUP` or `EXDEV`), the helper copies the data from the same open descriptor into a new file instead, which uses extra space equal to the file size. The copy keeps the file name, belongs to the helper's user with mode 0600, has a single link, and must have the size of the source.
+4. Signature check: the helper runs `pkgutil --check-signature` and accepts only exit status 0 with `Status: signed Apple Software`. Developer ID packages of other vendors and unsigned packages are refused. `Modern` checks the copied `InstallAssistant.pkg`; `Oldest` checks the installer package inside the mounted copy of the image. The expired Apple certificate exception (10.7 and 10.8) belongs to the in-app path only.
+5. Use of the copy: `installer -pkg` receives only the private copy (`Modern`) or the package on the mounted private copy (`Oldest`). The `Oldest` source mount point, working image, and its mount point also live in the private work directory.
+6. Removal: the private work directory is removed after every assembly result (success, failure, cancellation). A failed removal is logged, and the next assembly removes what is left.
+
+The checks run within the existing first assembly status (`Przygotowywanie aplikacji instalatora...`); progress statuses and the stage sequence are unchanged.
+
+A refused file or request ends assembly with `success=false`, an English technical `errorMessage`, and `errorKey` set to `downloader.assembly.error.security_check_failed`. Ordinary I/O failures, such as missing free space for a copy, keep the regular assembly failure description and no `errorKey`.
+
 ---
 
 ## 8. Helper Integration
@@ -231,9 +246,21 @@ Downloader uses dedicated helper operations:
   - result: `DownloaderCleanupResultPayload`.
 
 Helper responsibilities in downloader flow:
-- build installer `.app` from `InstallAssistant.pkg` for `Modern` workflow,
-- build installer `.app` from Yosemite/El Capitan/Sierra `.dmg` by running Apple `installer` with `CM_BUILD=CM_BUILD` on helper-owned staging volume,
-- perform final privileged cleanup of session temp directory.
+- check the request origin and paths before any work,
+- build installer `.app` from its private, signature-checked copy of `InstallAssistant.pkg` for `Modern` workflow,
+- build installer `.app` from its private copy of the Yosemite/El Capitan/Sierra `.dmg` by running Apple `installer` with `CM_BUILD=CM_BUILD` on a helper-owned staging volume,
+- perform final privileged cleanup of the session temp directory, limited to the connection user's own session folder.
+
+The helper's `.dist` assembly branch, which the app does not request, has no private copy or helper-side signature check.
+
+### Request and path rules
+
+- `requesterUID` must equal the effective user of the XPC connection (`NSXPCConnection.effectiveUserIdentifier`).
+- The output folder must be `<session>/output`. The session folder must have a lowercase UUID name inside `macUSB_temp/downloads`, be a real directory (not a symbolic link) owned by the connection user, and resolve under `/private/var/folders/`. An existing output folder must be a real directory.
+- The package's folder must resolve to `<session>/payload` or a folder inside it.
+- Final cleanup applies the same session-folder rule before removing an existing folder. A refused cleanup returns `success=false` with `Downloader cleanup rejected: <reason>`; a missing folder is still reported as cleaned.
+
+`DownloaderAssemblyResultPayload.errorKey` is optional. Results without it, including those of older helpers, keep the previous presentation.
 
 App-side operation tracking:
 - accepted assembly workflow IDs own a long-helper token through final result or XPC invalidation,
@@ -325,6 +352,7 @@ User-facing messaging:
 - declining an existing-name collision or dismissing a DMG preflight failure returns to the installer list without creating a download session,
 - an unreadable local installer identity is reported in a non-blocking aggregate `NSAlert` after discovery,
 - all local-installer alerts include the macUSB icon, localized title, localized description, and task-specific buttons,
+- a file or request refused by the helper's security checks is shown as `downloader.assembly.error.security_check_failed` inside the existing assembly failure message (`downloader.assembly.error.failed`),
 - technical detail remains in logs.
 
 ---
@@ -365,6 +393,7 @@ Logging contract:
 - app-side downloader event diagnostics are written through `AppLogging` with the `DOWNLOADER` stage and English messages. Exported lines use `[HH:MM:SS] [DOWNLOADER] Message` for window and prerequisite events without an identified workflow.
 - discovery uses `DOWNLOADER_DISCOVERY`; a selected download uses `DOWNLOADER_MODERN`, `DOWNLOADER_LEGACY`, or `DOWNLOADER_OLDEST` across manifest lookup, transfer, verification, assembly, disk-image work, and cleanup. Event and error logs keep the selected workflow label, except helper assembly progress and result decode failures, which use the base `[DOWNLOADER]` label. Protected-operation token logs for the downloader window, helper assembly, and cleanup currently use the registry's default `[APP]` label.
 - helper assembly progress and tool output forwarded into the app use the same selected downloader workflow label followed by the separate `[HELPER]` source tag. The app's legacy assembly process combines stdout and stderr with a newline and trims surrounding whitespace before logging; other forwarded output and system error descriptions retain their source text.
+- helper-side package verification forwards English lines with the selected workflow label and `[HELPER]`: `Request check passed: …` or `Request rejected: …`, `Private work directory ready: …`, removed leftovers and detached images, `Package clone created: <source> -> <copy> (mode clone, inode …, … bytes).` or, without clone support, `Package clone not supported (<reason>); data copied instead.` followed by `Package copy created: … (mode copy, …)`, `Package signature check started: …`, `Package signature check passed: <name> (signed Apple Software; chain: …).` or `Package signature check failed: <name> (status: …, exit …, chain: …); required status: signed Apple Software.`, `Installer input: <copy>.` (`Modern`), and `Private work directory removed: …`. These lines repeat the latest status text, so the displayed status does not change. Refusals and private-copy failures are also written to the daemon system log as `[DOWNLOADER] [HELPER]`, as are refused cleanups.
 - an unconfirmed helper cleanup writes an English app error with the selected downloader workflow label. If the helper supplied an error description, a separate line carries that raw description with the same workflow label and `[HELPER]` source tag.
 - capacity diagnostics retain exact bytes and decimal GB, and verification logs retain expected and actual sizes or hashes. Localized status text and alerts remain presentation data.
 
@@ -404,6 +433,10 @@ Helper touchpoints:
 - `macUSBHelper/Service/PrivilegedHelperService.swift`
 - `macUSBHelper/DownloaderAssembly/DownloaderAssemblyExecutor.swift`
 - `macUSBHelper/DownloaderAssembly/DownloaderAssemblyProcess.swift`
+- `macUSBHelper/DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift` — private work directory, clone or copy of downloaded files, and leftover-mount detach.
+- `macUSBHelper/DownloaderAssembly/DownloaderAssemblyPackageVerification.swift` — Apple installer signature rule and `pkgutil` check.
+- `macUSBHelper/DownloaderAssembly/DownloaderSessionPathPolicy.swift` — request user and session path rules for assembly and cleanup.
+- `macUSB/Shared/Localization/HelperWorkflowLocalizationKeys.swift` — `HelperDownloaderErrorLocalizationKey`, shared by app and helper.
 
 ---
 
