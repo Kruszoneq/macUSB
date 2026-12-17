@@ -58,10 +58,25 @@ enum CreateInstallMediaSignatureOutcome: Equatable {
 /// Result of one verification pass: SHA-256, signature, SHA-256 again.
 struct CreateInstallMediaCheckReport {
     let firstSHA256: String?
-    let signature: CreateInstallMediaSignatureOutcome
+    /// Apple signature of `createinstallmedia` itself.
+    let executableSignature: CreateInstallMediaSignatureOutcome
+    /// Apple signatures of the frameworks bundled in the installer's `Contents/Frameworks`.
+    let frameworks: CreateInstallMediaFrameworksOutcome
     let secondSHA256: String?
     /// English diagnostic lines, including retry attempts and error causes.
     let diagnostics: [String]
+
+    /// The signature decision used by analysis and the helper. The installer counts as
+    /// recognized only when `createinstallmedia` and every bundled framework satisfy an
+    /// accepted Apple requirement.
+    var signature: CreateInstallMediaSignatureOutcome {
+        frameworks.isRecognized ? executableSignature : .notRecognized
+    }
+
+    /// `createinstallmedia` was recognized, but at least one bundled framework was not.
+    var frameworksAloneNotRecognized: Bool {
+        executableSignature.rule != nil && !frameworks.isRecognized
+    }
 
     /// Both reads succeeded and produced the same value.
     var confirmedSHA256: String? {
@@ -92,19 +107,38 @@ enum CreateInstallMediaVerifier {
         appURL.appendingPathComponent(relativePath)
     }
 
-    /// Computes SHA-256, checks the Apple signature and computes SHA-256 again.
+    /// Computes SHA-256, checks the Apple signature of `createinstallmedia` and of the
+    /// installer's bundled frameworks, and computes SHA-256 again.
     /// Each step is retried once after a technical failure.
     static func check(fileAt fileURL: URL) -> CreateInstallMediaCheckReport {
         var diagnostics: [String] = []
         let first = sha256WithRetry(of: fileURL, readLabel: "first read", diagnostics: &diagnostics)
         let signature = signatureWithRetry(of: fileURL, diagnostics: &diagnostics)
+        let frameworks = CreateInstallMediaFrameworkVerifier.check(
+            applicationAt: applicationURL(containingExecutableAt: fileURL),
+            diagnostics: &diagnostics
+        )
         let second = sha256WithRetry(of: fileURL, readLabel: "second read", diagnostics: &diagnostics)
         return CreateInstallMediaCheckReport(
             firstSHA256: first,
-            signature: signature,
+            executableSignature: signature,
+            frameworks: frameworks,
             secondSHA256: second,
             diagnostics: diagnostics
         )
+    }
+
+    /// The installer application that contains `fileURL`, when `fileURL` is its
+    /// `Contents/Resources/createinstallmedia`.
+    static func applicationURL(containingExecutableAt fileURL: URL) -> URL? {
+        let components = fileURL.standardizedFileURL.pathComponents
+        let suffix = relativePath.split(separator: "/").map(String.init)
+        guard components.count > suffix.count + 1,
+              Array(components.suffix(suffix.count)) == suffix else { return nil }
+        return fileURL.standardizedFileURL
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
     }
 
     // MARK: - SHA-256
@@ -200,7 +234,7 @@ enum CreateInstallMediaVerifier {
 
     /// Status codes that describe a failure to read or evaluate the file rather than a
     /// signature that does not satisfy the requirement.
-    private static func isTechnicalFailure(_ status: OSStatus) -> Bool {
+    static func isTechnicalFailure(_ status: OSStatus) -> Bool {
         switch status {
         case errSecCSStaticCodeNotFound,
              errSecCSInternalError,
@@ -214,7 +248,7 @@ enum CreateInstallMediaVerifier {
         }
     }
 
-    private static func statusDescription(_ status: OSStatus) -> String {
+    static func statusDescription(_ status: OSStatus) -> String {
         (SecCopyErrorMessageString(status, nil) as String?) ?? "unknown error"
     }
 }
