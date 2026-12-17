@@ -127,6 +127,7 @@
 - `macUSB/Shared/Services/MacHardwareArchitecture.swift` — physical Mac architecture detection independent of the current process architecture.
 - `macUSB/Shared/Services/RosettaAvailabilityProbe.swift` — execution-based Rosetta availability probe.
 - `macUSB/Shared/Services/CreateInstallMediaFrameworkVerification.swift` — Apple requirement check for the installer's bundled frameworks and loose libraries, compiled into both the app and the helper.
+- `macUSB/Shared/Services/CreateInstallMediaResourceCodeVerification.swift` — Apple signature check for every Mach-O file in the installer's `Contents/Resources`, compiled into both the app and the helper.
 - `macUSB/Shared/Services/CreateInstallMediaVerification.swift` — Apple signature rules and SHA-256 check for `createinstallmedia`, compiled into both the app and the helper.
 
 - `macUSB/Shared/Services/USBDiscoveryModels.swift` — structured scan outcomes, per-target verification, discovery activity and selected-target readiness.

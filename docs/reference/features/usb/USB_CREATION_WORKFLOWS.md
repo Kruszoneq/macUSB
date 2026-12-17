@@ -69,7 +69,7 @@ On a stop the helper returns `failedStage: "createinstallmedia_verification"` wi
 
 With a recognized signature and confirmed SHA-256 the stage order, progress percentages, existing messages, logs, and result are unchanged; only verification log lines are added. Verification lines are emitted as diagnostic-only progress events of the current stage (`prepare_source` or `createinstallmedia`) with `shouldAdvancePercent: false`.
 
-Every check point also verifies the installer's bundled code in `Contents/Frameworks` with the shared verifier described in [createinstallmedia Verification](../analysis/ANALYSIS_COMPATIBILITY.md#createinstallmedia-verification). The signature counts as recognized only when `createinstallmedia` and all bundled code pass, so a framework that fails at a later point is reported as `signature_lost`, and a framework that failed during analysis is covered by the existing consent. The `copy` check runs before `plutil`/`xattr`/ad hoc `codesign`, so frameworks that the Catalina and `needsCodesign` paths re-sign ad hoc are verified with their Apple signatures first.
+Every check point also verifies the installer's bundled code in `Contents/Frameworks` and the Mach-O files in `Contents/Resources` (including `createinstallmedia.dylib`, which the Big Sur and later launcher loads) with the shared verifiers described in [createinstallmedia Verification](../analysis/ANALYSIS_COMPATIBILITY.md#createinstallmedia-verification). The signature counts as recognized only when `createinstallmedia` and all bundled code pass, so a framework that fails at a later point is reported as `signature_lost`, and a framework that failed during analysis is covered by the existing consent. The `copy` check runs before `plutil`/`xattr`/ad hoc `codesign`, so frameworks that the Catalina and `needsCodesign` paths re-sign ad hoc are verified with their Apple signatures first.
 
 Copy flows (mounted image source, Sierra, Catalina, `needsCodesign`) also apply two link rules:
 
@@ -78,7 +78,7 @@ Copy flows (mounted image source, Sierra, Catalina, `needsCodesign`) also apply 
 
 Because every link in the copy stays inside the private work directory, the skipped pre-launch check for a modified copy no longer leaves a path the user can change.
 
-Remaining limits: a time-of-check/time-of-use window remains between the pre-launch check and the process start for a local `.app` launched without a copy; bundle files outside `Contents/Resources/createinstallmedia` and `Contents/Frameworks` are not verified.
+Remaining limits: a time-of-check/time-of-use window remains between the pre-launch check and the process start for a local `.app` launched without a copy; non-Mach-O bundle files and code outside `Contents/Resources` and `Contents/Frameworks` are not verified.
 
 Linux raw-copy stages:
 - `linux_unmount_target` — target USB unmount (indeterminate stage),
@@ -173,7 +173,7 @@ The complete pre-start summary, start confirmation, prerequisites, Windows confi
 - Stage progression shown in UI must remain deterministic.
 - Pending and completed progress cards remain at `0.98` scale, while the active card uses `1.0`. Each helper-reported stage change animates the completed and newly active cards together with the shared stage-transition motion. The animation is presentation-only and does not delay or reorder helper events.
 - Every Windows helper request must contain `windowsBootMode`; a missing mode is rejected before stage execution.
-- Standard `createinstallmedia` workflows require the `createinstallmedia-verification-v2` helper capability in the existing start preflight; a helper without it takes the existing incompatible-helper reload path. Other workflows do not require it.
+- Standard `createinstallmedia` workflows require the `createinstallmedia-verification-v3` helper capability in the existing start preflight; a helper without it takes the existing incompatible-helper reload path. Other workflows do not require it.
 - Linux raw-copy must target whole-disk device, never a partition node.
 - Windows file copy uses the ISO payload without UEFI fallback file synthesis. An oversized `install.wim` is excluded from copy and replaced by SWM parts through the documented WIM preparation path; explicitly enabled automatic configuration can also generate or replace the selected answer-file location.
 - Windows ISO copy must use only the system-provided `/usr/bin/rsync`; the privileged helper must not execute user-managed Homebrew or MacPorts `rsync` binaries.
