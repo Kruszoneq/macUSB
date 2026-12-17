@@ -214,7 +214,7 @@ Contract invariants:
 
 ### Downloader Final Cleanup Flow
 - App sends `DownloaderCleanupRequestPayload` in the final cleanup stage.
-- Daemon removes the session temp directory only when it is a real directory of the connection user inside `/private/var/folders/…/macUSB_temp/downloads/<session UUID>`, and returns `DownloaderCleanupResultPayload`. A refused path returns `success=false`; a missing folder is reported as cleaned.
+- Daemon removes the session temp directory only when it is a real directory of the connection user inside `/private/var/folders/…/macUSB_temp/downloads/<session UUID>`, and returns `DownloaderCleanupResultPayload`. Removal opens every path component with `O_NOFOLLOW` and deletes through descriptors (`DownloaderSessionRemoval.swift`), so a folder swapped for a link after the check, or a mount point inside the session, stops it. A refused or stopped cleanup returns `success=false`; a missing folder is reported as cleaned.
 - Cleanup is executed as the last downloader stage before summary (not inside assembly stage).
 
 ### Rosetta Installation Flow
@@ -297,6 +297,8 @@ Daemon helper runtime:
   - downloader private work directory, clone or data copy of downloaded files, and detach of images left mounted by an interrupted assembly.
 - `macUSBHelper/DownloaderAssembly/DownloaderAssemblyPackageVerification.swift`
   - Apple installer signature rule (`signed Apple Software`) and `pkgutil` check for downloader packages.
+- `macUSBHelper/DownloaderAssembly/DownloaderSessionRemoval.swift`
+  - descriptor-based removal of a checked download session without following symbolic links.
 - `macUSBHelper/DownloaderAssembly/DownloaderSessionPathPolicy.swift`
   - requester user and download session path rules for assembly and cleanup.
 - `macUSB/Shared/Services/CreateInstallMediaVerification.swift` (compiled into app and helper)

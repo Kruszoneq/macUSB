@@ -228,7 +228,19 @@ extension DownloaderAssemblyExecutor {
 
     func cleanupSessionDirectory(_ sessionRootDirectory: URL) throws {
         guard FileManager.default.fileExists(atPath: sessionRootDirectory.path) else { return }
-        try FileManager.default.removeItem(at: sessionRootDirectory)
+        guard let connectionUID else {
+            emitSecurityLog("Session cleanup rejected: the XPC connection did not report its user.", isError: true)
+            throw DownloaderAssemblySecurityRejection(reason: "the requesting user could not be confirmed")
+        }
+        let canonicalSession: String
+        do {
+            canonicalSession = try DownloaderSessionPathPolicy.validateSessionRoot(sessionRootDirectory, ownerUID: connectionUID)
+        } catch {
+            emitSecurityLog("Session cleanup rejected: \(error).", isError: true)
+            throw DownloaderAssemblySecurityRejection(reason: "the session folder is not the requesting user's download session")
+        }
+        try DownloaderSessionRemoval.removeSession(canonicalPath: canonicalSession, ownerUID: connectionUID)
+        emitSecurityLog("Session folder removed without following links: \(canonicalSession).")
 
         if FileManager.default.fileExists(atPath: sessionRootDirectory.path) {
             throw NSError(

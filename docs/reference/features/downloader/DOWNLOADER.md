@@ -251,7 +251,7 @@ Helper responsibilities in downloader flow:
 - build installer `.app` from its private copy of the Yosemite/El Capitan/Sierra `.dmg` by running Apple `installer` with `CM_BUILD=CM_BUILD` on a helper-owned staging volume,
 - perform final privileged cleanup of the session temp directory, limited to the connection user's own session folder.
 
-The helper's `.dist` assembly branch, which the app does not request, has no private copy or helper-side signature check.
+The helper's `.dist` assembly branch, which the app does not request, exists only in Debug helper builds and has no private copy or helper-side signature check. A Release helper refuses a `.dist` request as a rejected request (`Request rejected: .dist assembly is available only in Debug builds.`).
 
 ### Request and path rules
 
@@ -259,6 +259,7 @@ The helper's `.dist` assembly branch, which the app does not request, has no pri
 - The output folder must be `<session>/output`. The session folder must have a lowercase UUID name inside `macUSB_temp/downloads`, be a real directory (not a symbolic link) owned by the connection user, and resolve under `/private/var/folders/`. An existing output folder must be a real directory.
 - The package's folder must resolve to `<session>/payload` or a folder inside it.
 - Final cleanup applies the same session-folder rule before removing an existing folder. A refused cleanup returns `success=false` with `Downloader cleanup rejected: <reason>`; a missing folder is still reported as cleaned.
+- Removal (final cleanup and the optional assembly-time `cleanupSessionFiles` path, which applies the same rule) walks the checked canonical path from `/` with `O_NOFOLLOW` on every component and deletes the tree only through directory descriptors (`DownloaderSessionRemoval`). Symbolic links inside the session are removed as links. A parent folder replaced by a link after the check, a session folder of another owner, or a mount point inside the session stops the removal with `Downloader cleanup stopped: <reason>` and `success=false`; nothing outside the session is touched. A completed removal is logged as `Downloader session removed without following links: <path>.`
 
 `DownloaderAssemblyResultPayload.errorKey` is optional. Results without it, including those of older helpers, keep the previous presentation.
 
@@ -442,6 +443,7 @@ Helper touchpoints:
 - `macUSBHelper/DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift` — private work directory, clone or copy of downloaded files, and leftover-mount detach.
 - `macUSBHelper/DownloaderAssembly/DownloaderAssemblyPackageVerification.swift` — Apple installer signature rule and `pkgutil` check.
 - `macUSBHelper/DownloaderAssembly/DownloaderSessionPathPolicy.swift` — request user and session path rules for assembly and cleanup.
+- `macUSBHelper/DownloaderAssembly/DownloaderSessionRemoval.swift` — session removal through descriptors that do not follow symbolic links.
 - `macUSB/Shared/Localization/HelperWorkflowLocalizationKeys.swift` — `HelperDownloaderErrorLocalizationKey`, shared by app and helper.
 
 ---

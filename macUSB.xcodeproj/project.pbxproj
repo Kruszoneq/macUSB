@@ -22,6 +22,7 @@
 		A10000012F00000100000038 /* Workflow/HelperWorkflowFileOperations.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000012F00000100000028 /* Workflow/HelperWorkflowFileOperations.swift */; };
 		A10000012F00000100000039 /* DownloaderAssembly/DownloaderAssemblyExecutor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000012F00000100000029 /* DownloaderAssembly/DownloaderAssemblyExecutor.swift */; };
 		A10000012F0000010000003A /* DownloaderAssembly/DownloaderAssemblyProcess.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000012F0000010000002A /* DownloaderAssembly/DownloaderAssemblyProcess.swift */; };
+		DD00000D2F00000100000001 /* DownloaderAssembly/DownloaderSessionRemoval.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000D2F00000100000002 /* DownloaderAssembly/DownloaderSessionRemoval.swift */; };
 		DD00000C2F00000100000001 /* DownloaderAssembly/DownloaderSessionPathPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000C2F00000100000002 /* DownloaderAssembly/DownloaderSessionPathPolicy.swift */; };
 		DD00000B2F00000100000001 /* DownloaderAssembly/DownloaderAssemblyPackageVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000B2F00000100000002 /* DownloaderAssembly/DownloaderAssemblyPackageVerification.swift */; };
 		DD00000A2F00000100000001 /* DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000A2F00000100000002 /* DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift */; };
@@ -153,6 +154,7 @@
 		A10000012F00000100000028 /* Workflow/HelperWorkflowFileOperations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/HelperWorkflowFileOperations.swift; sourceTree = "<group>"; };
 		A10000012F00000100000029 /* DownloaderAssembly/DownloaderAssemblyExecutor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderAssemblyExecutor.swift; sourceTree = "<group>"; };
 		A10000012F0000010000002A /* DownloaderAssembly/DownloaderAssemblyProcess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderAssemblyProcess.swift; sourceTree = "<group>"; };
+		DD00000D2F00000100000002 /* DownloaderAssembly/DownloaderSessionRemoval.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderSessionRemoval.swift; sourceTree = "<group>"; };
 		DD00000C2F00000100000002 /* DownloaderAssembly/DownloaderSessionPathPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderSessionPathPolicy.swift; sourceTree = "<group>"; };
 		DD00000B2F00000100000002 /* DownloaderAssembly/DownloaderAssemblyPackageVerification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderAssemblyPackageVerification.swift; sourceTree = "<group>"; };
 		DD00000A2F00000100000002 /* DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift; sourceTree = "<group>"; };
@@ -680,6 +682,7 @@
 				A10000012F0000010000005A /* Workflow/Windows/Autounattend/HelperWorkflowWindowsAutounattendValidation.swift */,
 				A10000012F00000100000029 /* DownloaderAssembly/DownloaderAssemblyExecutor.swift */,
 				A10000012F0000010000002A /* DownloaderAssembly/DownloaderAssemblyProcess.swift */,
+				DD00000D2F00000100000002 /* DownloaderAssembly/DownloaderSessionRemoval.swift */,
 				DD00000C2F00000100000002 /* DownloaderAssembly/DownloaderSessionPathPolicy.swift */,
 				DD00000B2F00000100000002 /* DownloaderAssembly/DownloaderAssemblyPackageVerification.swift */,
 				DD00000A2F00000100000002 /* DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift */,
@@ -967,6 +970,7 @@
 				A10000012F00000100000059 /* Workflow/Windows/Autounattend/HelperWorkflowWindowsAutounattendValidation.swift in Sources */,
 				A10000012F00000100000039 /* DownloaderAssembly/DownloaderAssemblyExecutor.swift in Sources */,
 				A10000012F0000010000003A /* DownloaderAssembly/DownloaderAssemblyProcess.swift in Sources */,
+				DD00000D2F00000100000001 /* DownloaderAssembly/DownloaderSessionRemoval.swift in Sources */,
 				DD00000C2F00000100000001 /* DownloaderAssembly/DownloaderSessionPathPolicy.swift in Sources */,
 				DD00000B2F00000100000001 /* DownloaderAssembly/DownloaderAssemblyPackageVerification.swift in Sources */,
 				DD00000A2F00000100000001 /* DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift in Sources */,

@@ -194,6 +194,7 @@
 - `macUSBHelper/DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift` — private clone or copy of downloaded installer files.
 - `macUSBHelper/DownloaderAssembly/DownloaderAssemblyPackageVerification.swift` — Apple installer signature check of downloaded packages.
 - `macUSBHelper/DownloaderAssembly/DownloaderSessionPathPolicy.swift` — requester user and download session path rules.
+- `macUSBHelper/DownloaderAssembly/DownloaderSessionRemoval.swift` — session removal that does not follow symbolic links.
 - `macUSBHelper/Rosetta/HelperRosettaInstaller.swift` — fixed-command, root-only Rosetta installer with bounded diagnostics.
 - `macUSBHelper/Service/HelperDiagnosticLogging.swift` — shared stage and source-tag formatting for daemon system logs.
 

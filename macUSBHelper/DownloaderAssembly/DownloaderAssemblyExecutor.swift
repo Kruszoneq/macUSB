@@ -72,12 +72,19 @@ final class DownloaderAssemblyExecutor {
 
             let assembledAppURL: URL
             if packageURL.pathExtension.caseInsensitiveCompare("dist") == .orderedSame {
+                #if DEBUG
                 emit(percent: 0.10, status: "Instalowanie składników systemu...")
                 assembledAppURL = try runLegacyDistributionAndLocateApp(
                     distributionURL: packageURL,
                     sessionRootDirectory: sessionRootDirectory,
                     patchLegacyDistribution: request.patchLegacyDistributionInDebug
                 )
+                #else
+                // The app never requests .dist assembly, and this path has no private copy or
+                // signature check, so Release helpers refuse it.
+                emitSecurityLog("Request rejected: .dist assembly is available only in Debug builds.", isError: true)
+                throw DownloaderAssemblySecurityRejection(reason: "the requested assembly input is not supported")
+                #endif
             } else if packageURL.pathExtension.caseInsensitiveCompare("dmg") == .orderedSame {
                 guard isInstallerBasedOldestAssemblyRequest else {
                     throw NSError(
