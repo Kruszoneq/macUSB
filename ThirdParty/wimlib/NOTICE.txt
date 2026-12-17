@@ -1,0 +1,21 @@
+wimlib-imagex 1.14.5
+
+macUSB includes the wimlib-imagex program from the wimlib project
+(https://wimlib.net/), Copyright 2012-2023 Eric Biggers.
+
+wimlib-imagex is a separate program included without source modifications.
+It is licensed under the GNU General Public License, version 3 or later.
+See COPYING and COPYING.GPLv3. COPYING.LGPL is part of the upstream license
+notice for the libwim library.
+
+wimlib-imagex is distributed WITHOUT ANY WARRANTY, to the extent permitted
+by law.
+
+Corresponding source code, including the unmodified upstream source archive
+(wimlib-1.14.5.tar.gz, SHA-256
+84221a3abd5b91228f15f8e6065c335a336237b5738197b75bf419eea561a194) and the
+scripts used to build and embed the program, is available at:
+https://github.com/Kruszoneq/macUSB/tree/main/ThirdParty/wimlib
+
+The upstream source archive is also available at:
+https://wimlib.net/downloads/wimlib-1.14.5.tar.gz

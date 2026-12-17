@@ -59,6 +59,10 @@
 		E10000012F00000100000003 /* manifest.json in CopyFiles */ = {isa = PBXBuildFile; fileRef = E10000012F00000100000006 /* manifest.json */; };
 		E10000012F00000100000004 /* macUSBoot-v1.0.bin in CopyFiles */ = {isa = PBXBuildFile; fileRef = E10000012F00000100000007 /* macUSBoot-v1.0.bin */; };
 		E10000012F00000100000005 /* macUSBoot-v1.0.bin.sha256 in CopyFiles */ = {isa = PBXBuildFile; fileRef = E10000012F00000100000008 /* macUSBoot-v1.0.bin.sha256 */; };
+		EE0000022F00000100000001 /* NOTICE.txt in CopyFiles */ = {isa = PBXBuildFile; fileRef = EE0000022F00000100000002 /* NOTICE.txt */; };
+		EE0000052F00000100000001 /* COPYING in CopyFiles */ = {isa = PBXBuildFile; fileRef = EE0000052F00000100000002 /* COPYING */; };
+		EE0000062F00000100000001 /* COPYING.GPLv3 in CopyFiles */ = {isa = PBXBuildFile; fileRef = EE0000062F00000100000002 /* COPYING.GPLv3 */; };
+		EE0000072F00000100000001 /* COPYING.LGPL in CopyFiles */ = {isa = PBXBuildFile; fileRef = EE0000072F00000100000002 /* COPYING.LGPL */; };
 		F10000012F00000100000001 /* Service/PrivilegedHelperServiceCapabilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000012F00000100000011 /* Service/PrivilegedHelperServiceCapabilities.swift */; };
 		F10000012F00000100000002 /* Workflow/Windows/HelperWorkflowWindowsBootValidation.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000012F00000100000012 /* Workflow/Windows/HelperWorkflowWindowsBootValidation.swift */; };
 		F10000012F00000100000003 /* Workflow/Windows/MacUSBoot/HelperWorkflowWindowsMacUSBootTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000012F00000100000013 /* Workflow/Windows/MacUSBoot/HelperWorkflowWindowsMacUSBootTypes.swift */; };
@@ -132,6 +136,19 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		EE0000092F00000100000001 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = ThirdPartyLicenses/wimlib;
+			dstSubfolderSpec = 7;
+			files = (
+				EE0000052F00000100000001 /* COPYING in CopyFiles */,
+				EE0000062F00000100000001 /* COPYING.GPLv3 in CopyFiles */,
+				EE0000072F00000100000001 /* COPYING.LGPL in CopyFiles */,
+				EE0000022F00000100000001 /* NOTICE.txt in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -195,6 +212,14 @@
 		E10000012F00000100000007 /* macUSBoot-v1.0.bin */ = {isa = PBXFileReference; explicitFileType = file; path = "macUSBoot-v1.0.bin"; sourceTree = "<group>"; };
 		E10000012F00000100000008 /* macUSBoot-v1.0.bin.sha256 */ = {isa = PBXFileReference; lastKnownFileType = text; path = "macUSBoot-v1.0.bin.sha256"; sourceTree = "<group>"; };
 		E10000012F00000100000009 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		EE0000012F00000100000002 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		EE0000022F00000100000002 /* NOTICE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = NOTICE.txt; sourceTree = "<group>"; };
+		EE0000032F00000100000002 /* BuildWimlib.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = BuildWimlib.sh; sourceTree = "<group>"; };
+		EE0000042F00000100000002 /* EmbedWimlib.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = EmbedWimlib.sh; sourceTree = "<group>"; };
+		EE0000052F00000100000002 /* COPYING */ = {isa = PBXFileReference; lastKnownFileType = text; path = COPYING; sourceTree = "<group>"; };
+		EE0000062F00000100000002 /* COPYING.GPLv3 */ = {isa = PBXFileReference; lastKnownFileType = text; path = COPYING.GPLv3; sourceTree = "<group>"; };
+		EE0000072F00000100000002 /* COPYING.LGPL */ = {isa = PBXFileReference; lastKnownFileType = text; path = COPYING.LGPL; sourceTree = "<group>"; };
+		EE0000082F00000100000002 /* bin/wimlib-imagex */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; path = "bin/wimlib-imagex"; sourceTree = "<group>"; };
 		F10000012F00000100000011 /* Service/PrivilegedHelperServiceCapabilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Service/PrivilegedHelperServiceCapabilities.swift; sourceTree = "<group>"; };
 		F10000012F00000100000012 /* Workflow/Windows/HelperWorkflowWindowsBootValidation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/Windows/HelperWorkflowWindowsBootValidation.swift; sourceTree = "<group>"; };
 		F10000012F00000100000013 /* Workflow/Windows/MacUSBoot/HelperWorkflowWindowsMacUSBootTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/Windows/MacUSBoot/HelperWorkflowWindowsMacUSBootTypes.swift; sourceTree = "<group>"; };
@@ -621,6 +646,7 @@
 				0FB1C3AC2EEC7C8D00A86E0F /* .gitignore */,
 				0FA4D68E2EE4D133006211FD /* macUSB */,
 				A10000012F0000010000000B /* macUSBHelper */,
+				EE0000002F00000100000001 /* ThirdParty/wimlib */,
 				0F94F4A62EDE3E510019F69A /* Products */,
 				0FC49EED2F3E823C00F847B1 /* Recovered References */,
 			);
@@ -724,6 +750,21 @@
 			path = macUSB/Resources/Bootloaders/macUSBoot;
 			sourceTree = "<group>";
 		};
+		EE0000002F00000100000001 /* ThirdParty/wimlib */ = {
+			isa = PBXGroup;
+			children = (
+				EE0000012F00000100000002 /* README.md */,
+				EE0000022F00000100000002 /* NOTICE.txt */,
+				EE0000032F00000100000002 /* BuildWimlib.sh */,
+				EE0000042F00000100000002 /* EmbedWimlib.sh */,
+				EE0000052F00000100000002 /* COPYING */,
+				EE0000062F00000100000002 /* COPYING.GPLv3 */,
+				EE0000072F00000100000002 /* COPYING.LGPL */,
+				EE0000082F00000100000002 /* bin/wimlib-imagex */,
+			);
+			path = ThirdParty/wimlib;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -737,6 +778,8 @@
 				E10000012F0000010000000A /* CopyFiles */,
 				A10000012F00000100000008 /* CopyFiles */,
 				A10000012F00000100000009 /* CopyFiles */,
+				EE0000092F00000100000001 /* CopyFiles */,
+				EE00000A2F00000100000001 /* Embed wimlib-imagex */,
 			);
 			buildRules = (
 			);
@@ -909,6 +952,30 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		EE00000A2F00000100000001 /* Embed wimlib-imagex */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/ThirdParty/wimlib/EmbedWimlib.sh",
+				"$(SRCROOT)/ThirdParty/wimlib/bin/wimlib-imagex",
+			);
+			name = "Embed wimlib-imagex";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Library/Helpers/wimlib-imagex",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/ThirdParty/wimlib/EmbedWimlib.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		0F94F4A12EDE3E510019F69A /* Sources */ = {

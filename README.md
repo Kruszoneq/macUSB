@@ -314,3 +314,9 @@ If you encounter a problem or have a question, please [open an issue](https://gi
 Licensed under the **MIT License**.
 
 Copyright © 2025-2026 Krystian Pierz
+
+---
+
+## 📄 Third Party Notices
+
+macUSB includes `wimlib-imagex` 1.14.5 from [wimlib](https://wimlib.net/), Copyright © 2012-2023 Eric Biggers, as a separate, unmodified program. It is licensed under the [GNU General Public License v3.0 or later](ThirdParty/wimlib/COPYING.GPLv3), not under the MIT License. Its license files, source code, and build scripts are in [`ThirdParty/wimlib`](ThirdParty/wimlib).
