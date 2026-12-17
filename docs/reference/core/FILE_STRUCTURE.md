@@ -126,6 +126,7 @@
 - `macUSB/Shared/Services/AppWindowCloseGuard.swift` — main-window delegate forwarding close requests to the termination coordinator.
 - `macUSB/Shared/Services/MacHardwareArchitecture.swift` — physical Mac architecture detection independent of the current process architecture.
 - `macUSB/Shared/Services/RosettaAvailabilityProbe.swift` — execution-based Rosetta availability probe.
+- `macUSB/Shared/Services/CreateInstallMediaFrameworkVerification.swift` — Apple requirement check for the installer's bundled frameworks and loose libraries, compiled into both the app and the helper.
 - `macUSB/Shared/Services/CreateInstallMediaVerification.swift` — Apple signature rules and SHA-256 check for `createinstallmedia`, compiled into both the app and the helper.
 
 - `macUSB/Shared/Services/USBDiscoveryModels.swift` — structured scan outcomes, per-target verification, discovery activity and selected-target readiness.
@@ -187,6 +188,7 @@
 - `macUSBHelper/Service/HelperProcessLifecycle.swift` — tracks XPC connections and privileged operations so the launch-on-demand helper exits safely after normal app termination, crash, or Force Quit.
 - `macUSBHelper/Workflow/*`
 - `macUSBHelper/Workflow/HelperWorkflowCreateInstallMediaVerification.swift` — `source`/`copy`/`pre_launch` checks and stop decisions for standard workflows.
+- `macUSBHelper/Workflow/HelperWorkflowInstallerLinkPolicy.swift` — rejects symbolic links that resolve outside an installer copy in the private work directory.
 - `macUSBHelper/Workflow/HelperPrivateWorkDirectory.swift` — private work directory for standard-workflow installer copies and, under its own folder name, downloader assembly copies.
 - `macUSBHelper/Workflow/Linux/*` — Linux raw-copy stage builder, parser, and disk ops.
 - `macUSBHelper/Workflow/Windows/*` — Windows ISO-copy stage builder, exact formatted-target partition and mount-point resolution, boot-mode-aware source/target validation, progress parsing, and verification.
