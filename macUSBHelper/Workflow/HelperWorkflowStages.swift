@@ -117,11 +117,13 @@ extension HelperWorkflowExecutor {
             let sourceAppURL = URL(fileURLWithPath: request.sourceAppPath)
             var effectiveAppURL = sourceAppURL
             let sourceIsMountedVolume = request.sourceAppPath.hasPrefix("/Volumes/")
+            try verifyCreateInstallMediaSource(appURL: sourceAppURL)
 
             if request.isSierra {
-                let destinationAppURL = URL(fileURLWithPath: request.tempWorkPath)
+                let destinationAppURL = try preparePrivateWorkDirectory()
                     .appendingPathComponent(sourceAppURL.lastPathComponent)
                 try copyReplacingItem(at: sourceAppURL, to: destinationAppURL)
+                try verifyCreateInstallMediaCopy(appURL: destinationAppURL, willBeModified: true)
 
                 try runSimpleCommand(
                     executable: "/usr/bin/plutil",
@@ -147,9 +149,13 @@ extension HelperWorkflowExecutor {
 
                 effectiveAppURL = destinationAppURL
             } else if sourceIsMountedVolume || request.isCatalina || request.needsCodesign {
-                let destinationAppURL = URL(fileURLWithPath: request.tempWorkPath)
+                let destinationAppURL = try preparePrivateWorkDirectory()
                     .appendingPathComponent(sourceAppURL.lastPathComponent)
                 try copyReplacingItem(at: sourceAppURL, to: destinationAppURL)
+                try verifyCreateInstallMediaCopy(
+                    appURL: destinationAppURL,
+                    willBeModified: request.isCatalina || request.needsCodesign
+                )
 
                 if request.isCatalina || request.needsCodesign {
                     try performLocalCodesign(

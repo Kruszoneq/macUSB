@@ -58,6 +58,8 @@ final class HelperWorkflowExecutor {
     var windowsLegacyRsyncCompletedBytes: Int64 = 0
     var windowsLegacyRsyncToCheckUsesProcessedCount: Bool?
     var currentStageKey: String?
+    var createInstallMediaVerificationSession: HelperCreateInstallMediaVerificationSession?
+    var privateWorkDirectoryURL: URL?
 
     init(monitor: USBTargetMonitor, request: HelperWorkflowRequestPayload, workflowID: String, sendEvent: @escaping (HelperProgressEventPayload) -> Void) {
         self.monitor = monitor
@@ -184,6 +186,19 @@ final class HelperWorkflowExecutor {
                 errorMessage: description,
                 isUserCancelled: false
             )
+        } catch let stop as HelperCreateInstallMediaVerificationStop {
+            linuxMountGuardReleaseReason = "workflow_failed_pre_verify"
+            runBestEffortTempCleanupStage()
+            var result = HelperWorkflowResultPayload(
+                workflowID: workflowID,
+                success: false,
+                failedStage: "createinstallmedia_verification",
+                errorCode: nil,
+                errorMessage: stop.diagnosticMessage,
+                isUserCancelled: false
+            )
+            result.createInstallMediaVerification = stop.payload
+            return result
         } catch HelperExecutionError.invalidRequest(let message) {
             linuxMountGuardReleaseReason = "workflow_failed_pre_verify"
             runBestEffortTempCleanupStage()

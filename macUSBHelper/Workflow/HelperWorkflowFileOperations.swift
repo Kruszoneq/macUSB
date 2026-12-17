@@ -72,6 +72,10 @@ extension HelperWorkflowExecutor {
         }
         process.standardError = pipe
 
+        if stage.key == "createinstallmedia" {
+            try verifyCreateInstallMediaBeforeLaunchIfNeeded(executablePath: stage.executable)
+        }
+
         stateQueue.sync {
             activeProcess = process
         }
@@ -157,6 +161,15 @@ extension HelperWorkflowExecutor {
 
         if request.workflowKind == .windows {
             detachWindowsMountedSourceIfNeeded()
+        }
+
+        if !removePrivateWorkDirectoryIfNeeded(
+            stageKey: stageKey,
+            titleKey: stageTitleKey,
+            statusKey: statusKey,
+            percent: stageStart
+        ) {
+            cleanupSucceeded = false
         }
 
         guard !request.tempWorkPath.isEmpty else {

@@ -34,6 +34,7 @@ struct SystemAnalysisView: View {
     @State private var windowsBootCapabilitiesSnapshot: WindowsBootCapabilities? = nil
     @State private var windowsWillSplitWIMSnapshot: Bool = false
     @State private var macOSRosettaRequirementSnapshot: MacOSRosettaRequirement = .notRequired
+    @State private var createInstallMediaAnalysisHandoffSnapshot: MacOSCreateInstallMediaAnalysisHandoff? = nil
     @State private var navigateToInstall: Bool = false
     @State private var isDragTargeted: Bool = false
     @State private var checksumSheetPresentation: AnalysisChecksumSheetPresentation?
@@ -150,6 +151,17 @@ struct SystemAnalysisView: View {
         }
     }
 
+    private func presentCreateInstallMediaVerificationAlert(_ request: MacOSCreateInstallMediaAnalysisAlertRequest) {
+        AnalysisCreateInstallMediaAlertPresenter.present(
+            request,
+            window: hostingWindow,
+            isCurrent: { logic.macOSCreateInstallMediaAlertRequest == request },
+            completion: { continueAnyway in
+                logic.resolveMacOSCreateInstallMediaAlert(request, continueAnyway: continueAnyway)
+            }
+        )
+    }
+
     private func updateOptionModifierState(_ isPressed: Bool) {
         guard isOptionModifierPressed != isPressed else { return }
         isOptionModifierPressed = isPressed
@@ -206,6 +218,7 @@ struct SystemAnalysisView: View {
         windowsBootCapabilitiesSnapshot = nil
         windowsWillSplitWIMSnapshot = false
         macOSRosettaRequirementSnapshot = .notRequired
+        createInstallMediaAnalysisHandoffSnapshot = nil
         MenuState.shared.skipAnalysisEnabled = false
         updateMenuState()
     }
@@ -511,6 +524,13 @@ struct SystemAnalysisView: View {
                 }
                 .transition(.opacity)
             }
+
+            if logic.macOSCreateInstallMediaVerificationBlocksSource {
+                AnalysisCreateInstallMediaVerificationCard(
+                    changedDuringCheck: logic.macOSCreateInstallMediaVerificationChangedDuringCheck,
+                    iconFont: sectionIconFont
+                )
+            }
         }
         .transition(.opacity)
     }
@@ -546,6 +566,7 @@ struct SystemAnalysisView: View {
                         isSierra: logic.isSierra,
                         isMavericks: logic.isMavericks,
                         isPPC: logic.isPPC,
+                        createInstallMediaAnalysisHandoff: createInstallMediaAnalysisHandoffSnapshot,
                         rootIsActive: $navigateToInstall,
                         isTabLocked: $isTabLocked
                     ),
@@ -571,6 +592,7 @@ struct SystemAnalysisView: View {
     private var canUseUSBSelection: Bool {
         ((logic.sourceAppURL != nil) || logic.isPPC || logic.isLinuxDetected || logic.isWindowsWorkflowSupported)
             && (logic.isSystemDetected || logic.isPPC || logic.isMavericks || logic.isLinuxDetected || logic.isWindowsWorkflowSupported)
+            && !logic.macOSCreateInstallMediaVerificationBlocksSource
     }
 
     private var canProceedToInstall: Bool {
@@ -580,6 +602,7 @@ struct SystemAnalysisView: View {
             && logic.capacityCheckFinished
             && logic.isCapacitySufficient
             && (!logic.isWindowsWorkflowSupported || logic.selectedFileUrl != nil)
+            && logic.macOSCreateInstallMediaVerificationAllowsProceed
     }
 
     private func handleProceedToInstall() {
@@ -604,6 +627,7 @@ struct SystemAnalysisView: View {
         windowsBootCapabilitiesSnapshot = logic.windowsBootCapabilities
         windowsWillSplitWIMSnapshot = logic.windowsWillSplitWIM
         macOSRosettaRequirementSnapshot = logic.macOSRosettaRequirement
+        createInstallMediaAnalysisHandoffSnapshot = logic.macOSCreateInstallMediaAnalysisHandoff
         isTabLocked = true
         if logic.isWindowsWorkflowSupported {
             DispatchQueue.main.async {
@@ -735,6 +759,9 @@ struct SystemAnalysisView: View {
                 }
                 .onChange(of: logic.shouldShowSourceSizeUnavailableAlert) { show in
                     if show { presentSourceSizeUnavailableDialog() }
+                }
+                .onChange(of: logic.macOSCreateInstallMediaAlertRequest) { request in
+                    if let request { presentCreateInstallMediaVerificationAlert(request) }
                 }
         )
     }

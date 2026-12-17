@@ -42,10 +42,13 @@
 		A10000012F0000010000005D /* Workflow/Windows/HelperWorkflowWindowsTargetResolution.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000012F0000010000005E /* Workflow/Windows/HelperWorkflowWindowsTargetResolution.swift */; };
 		B10000012F00000100000001 /* macUSB/Resources/Sounds/burn_complete.aif in Resources */ = {isa = PBXBuildFile; fileRef = B10000012F00000100000002 /* macUSB/Resources/Sounds/burn_complete.aif */; };
 		C10000012F00000100000001 /* ../macUSB/Shared/Localization/HelperWorkflowLocalizationKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000012F00000100000002 /* ../macUSB/Shared/Localization/HelperWorkflowLocalizationKeys.swift */; };
-		DD0000052F00000100000001 /* Workflow/HelperWorkflowTargetGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000052F00000100000002 /* Workflow/HelperWorkflowTargetGuard.swift */; };
-		DD0000032F00000100000001 /* Service/HelperTargetRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000032F00000100000002 /* Service/HelperTargetRegistry.swift */; };
-		DD0000012F00000100000001 /* ../macUSB/Shared/Services/USBTargetMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000012F00000100000002 /* ../macUSB/Shared/Services/USBTargetMonitor.swift */; };
 		D10000012F00000100000001 /* macUSB/Resources/Icons/Linux/Distros in Resources */ = {isa = PBXBuildFile; fileRef = D10000012F00000100000002 /* macUSB/Resources/Icons/Linux/Distros */; };
+		DD0000012F00000100000001 /* ../macUSB/Shared/Services/USBTargetMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000012F00000100000002 /* ../macUSB/Shared/Services/USBTargetMonitor.swift */; };
+		DD0000032F00000100000001 /* Service/HelperTargetRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000032F00000100000002 /* Service/HelperTargetRegistry.swift */; };
+		DD0000052F00000100000001 /* Workflow/HelperWorkflowTargetGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000052F00000100000002 /* Workflow/HelperWorkflowTargetGuard.swift */; };
+		DD0000072F00000100000001 /* ../macUSB/Shared/Services/CreateInstallMediaVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000072F00000100000002 /* ../macUSB/Shared/Services/CreateInstallMediaVerification.swift */; };
+		DD0000082F00000100000001 /* Workflow/HelperWorkflowCreateInstallMediaVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000082F00000100000002 /* Workflow/HelperWorkflowCreateInstallMediaVerification.swift */; };
+		DD0000092F00000100000001 /* Workflow/HelperPrivateWorkDirectory.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000092F00000100000002 /* Workflow/HelperPrivateWorkDirectory.swift */; };
 		E10000012F00000100000003 /* manifest.json in CopyFiles */ = {isa = PBXBuildFile; fileRef = E10000012F00000100000006 /* manifest.json */; };
 		E10000012F00000100000004 /* macUSBoot-v1.0.bin in CopyFiles */ = {isa = PBXBuildFile; fileRef = E10000012F00000100000007 /* macUSBoot-v1.0.bin */; };
 		E10000012F00000100000005 /* macUSBoot-v1.0.bin.sha256 in CopyFiles */ = {isa = PBXBuildFile; fileRef = E10000012F00000100000008 /* macUSBoot-v1.0.bin.sha256 */; };
@@ -167,10 +170,13 @@
 		A10000012F0000010000005E /* Workflow/Windows/HelperWorkflowWindowsTargetResolution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/Windows/HelperWorkflowWindowsTargetResolution.swift; sourceTree = "<group>"; };
 		B10000012F00000100000002 /* macUSB/Resources/Sounds/burn_complete.aif */ = {isa = PBXFileReference; lastKnownFileType = audio.aiff; path = macUSB/Resources/Sounds/burn_complete.aif; sourceTree = "<group>"; };
 		C10000012F00000100000002 /* ../macUSB/Shared/Localization/HelperWorkflowLocalizationKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../macUSB/Shared/Localization/HelperWorkflowLocalizationKeys.swift; sourceTree = "<group>"; };
-		DD0000052F00000100000002 /* Workflow/HelperWorkflowTargetGuard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/HelperWorkflowTargetGuard.swift; sourceTree = "<group>"; };
-		DD0000032F00000100000002 /* Service/HelperTargetRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Service/HelperTargetRegistry.swift; sourceTree = "<group>"; };
-		DD0000012F00000100000002 /* ../macUSB/Shared/Services/USBTargetMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../macUSB/Shared/Services/USBTargetMonitor.swift; sourceTree = "<group>"; };
 		D10000012F00000100000002 /* macUSB/Resources/Icons/Linux/Distros */ = {isa = PBXFileReference; lastKnownFileType = folder; path = macUSB/Resources/Icons/Linux/Distros; sourceTree = "<group>"; };
+		DD0000012F00000100000002 /* ../macUSB/Shared/Services/USBTargetMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../macUSB/Shared/Services/USBTargetMonitor.swift; sourceTree = "<group>"; };
+		DD0000032F00000100000002 /* Service/HelperTargetRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Service/HelperTargetRegistry.swift; sourceTree = "<group>"; };
+		DD0000052F00000100000002 /* Workflow/HelperWorkflowTargetGuard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/HelperWorkflowTargetGuard.swift; sourceTree = "<group>"; };
+		DD0000072F00000100000002 /* ../macUSB/Shared/Services/CreateInstallMediaVerification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../macUSB/Shared/Services/CreateInstallMediaVerification.swift; sourceTree = "<group>"; };
+		DD0000082F00000100000002 /* Workflow/HelperWorkflowCreateInstallMediaVerification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/HelperWorkflowCreateInstallMediaVerification.swift; sourceTree = "<group>"; };
+		DD0000092F00000100000002 /* Workflow/HelperPrivateWorkDirectory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/HelperPrivateWorkDirectory.swift; sourceTree = "<group>"; };
 		E10000012F00000100000006 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
 		E10000012F00000100000007 /* macUSBoot-v1.0.bin */ = {isa = PBXFileReference; explicitFileType = file; path = "macUSBoot-v1.0.bin"; sourceTree = "<group>"; };
 		E10000012F00000100000008 /* macUSBoot-v1.0.bin.sha256 */ = {isa = PBXFileReference; lastKnownFileType = text; path = "macUSBoot-v1.0.bin.sha256"; sourceTree = "<group>"; };
@@ -196,6 +202,7 @@
 			membershipExceptions = (
 				App/ContentView.swift,
 				App/macUSBApp.swift,
+				Features/Analysis/AnalysisCreateInstallMediaVerificationPresentation.swift,
 				Features/Analysis/AnalysisLogic.swift,
 				Features/Analysis/AnalysisNotifications.swift,
 				Features/Analysis/AnalysisSelectionHandoff.swift,
@@ -221,6 +228,7 @@
 				Features/Analysis/Logic/Linux/AnalysisLogicRawLinuxImageLifecycle.swift,
 				Features/Analysis/Logic/macOS/AnalysisLogicMacOSArchitectureCompatibility.swift,
 				Features/Analysis/Logic/macOS/AnalysisLogicMacOSCompatibility.swift,
+				Features/Analysis/Logic/macOS/AnalysisLogicMacOSCreateInstallMediaVerification.swift,
 				Features/Analysis/Logic/macOS/AnalysisLogicMacOSImageMounting.swift,
 				Features/Analysis/Logic/macOS/AnalysisLogicMacOSInstallerIcon.swift,
 				Features/Analysis/Logic/macOS/AnalysisLogicMacOSInstallerMetadata.swift,
@@ -290,12 +298,15 @@
 				Features/Installation/CreatorHelperLogic.swift,
 				Features/Installation/CreatorLogic.swift,
 				Features/Installation/CreatorOperationActivity.swift,
+				Features/Installation/CreatorTargetAlert.swift,
+				Features/Installation/CreatorTargetMonitoring.swift,
 				Features/Installation/Linux/CreationProgressLinuxMapping.swift,
 				Features/Installation/Linux/CreatorLinuxHelperLogic.swift,
 				Features/Installation/Linux/CreatorLinuxLogic.swift,
 				Features/Installation/Linux/CreatorLinuxUnmountRecoveryLogic.swift,
 				Features/Installation/Linux/LinuxInstallationFlowContext.swift,
 				Features/Installation/Linux/LinuxWorkflowErrorPresentation.swift,
+				Features/Installation/macOS/CreatorMacOSCreateInstallMediaVerificationLogic.swift,
 				Features/Installation/macOS/CreatorMacOSRosettaCardView.swift,
 				Features/Installation/macOS/CreatorMacOSRosettaLogic.swift,
 				Features/Installation/UniversalInstallationView.swift,
@@ -346,15 +357,12 @@
 				Resources/Localizable.xcstrings,
 				Resources/Summary.xcstrings,
 				Shared/Localization/HelperWorkflowLocalizationKeys.swift,
-				Features/Installation/CreatorTargetAlert.swift,
-				Shared/Services/Helper/PrivilegedOperationClientTarget.swift,
-				Features/Installation/CreatorTargetMonitoring.swift,
-				Shared/Services/USBTargetMonitor.swift,
 				Shared/Models/Models.swift,
 				Shared/Services/AppActiveOperationRegistry.swift,
 				Shared/Services/AppTerminationCleanup.swift,
 				Shared/Services/AppTerminationCoordinator.swift,
 				Shared/Services/AppWindowCloseGuard.swift,
+				Shared/Services/CreateInstallMediaVerification.swift,
 				Shared/Services/FullDiskAccessPermissionManager.swift,
 				Shared/Services/FullDiskAccessProbe.swift,
 				Shared/Services/FullDiskAccessTypes.swift,
@@ -373,6 +381,7 @@
 				Shared/Services/Helper/PrivilegedOperationClientActivity.swift,
 				Shared/Services/Helper/PrivilegedOperationClientCapabilities.swift,
 				Shared/Services/Helper/PrivilegedOperationClientRosetta.swift,
+				Shared/Services/Helper/PrivilegedOperationClientTarget.swift,
 				Shared/Services/InstallerSourceImageUnmountRegistry.swift,
 				Shared/Services/LanguageManager.swift,
 				Shared/Services/Logging.swift,
@@ -391,6 +400,7 @@
 				Shared/Services/USBDriveRefreshPolicy.swift,
 				Shared/Services/USBRegistryTraversal.swift,
 				Shared/Services/USBTargetDiscoveryService.swift,
+				Shared/Services/USBTargetMonitor.swift,
 				Shared/Services/Windows/WindowsToolchainProbeService.swift,
 				Shared/UI/AppToastCenter.swift,
 				Shared/UI/BottomActionBar.swift,
@@ -406,6 +416,8 @@
 			membershipExceptions = (
 				App/ContentView.swift,
 				App/macUSBApp.swift,
+				Features/Analysis/AnalysisCreateInstallMediaVerificationPresentation.swift,
+				Features/Analysis/Logic/macOS/AnalysisLogicMacOSCreateInstallMediaVerification.swift,
 				Features/Downloader/Logic/Assembly/MacOSAssemblyFileUtils.swift,
 				Features/Downloader/Logic/Assembly/MacOSAssemblyLegacyFlow.swift,
 				Features/Downloader/Logic/Assembly/MacOSAssemblyLegacyProgress.swift,
@@ -449,12 +461,15 @@
 				Features/Installation/CreationProgressView.swift,
 				Features/Installation/CreatorHelperLogic.swift,
 				Features/Installation/CreatorLogic.swift,
+				Features/Installation/CreatorTargetAlert.swift,
+				Features/Installation/CreatorTargetMonitoring.swift,
 				Features/Installation/Linux/CreationProgressLinuxMapping.swift,
 				Features/Installation/Linux/CreatorLinuxHelperLogic.swift,
 				Features/Installation/Linux/CreatorLinuxLogic.swift,
 				Features/Installation/Linux/CreatorLinuxUnmountRecoveryLogic.swift,
 				Features/Installation/Linux/LinuxInstallationFlowContext.swift,
 				Features/Installation/Linux/LinuxWorkflowErrorPresentation.swift,
+				Features/Installation/macOS/CreatorMacOSCreateInstallMediaVerificationLogic.swift,
 				Features/Installation/UniversalInstallationView.swift,
 				Features/Installation/Windows/Autounattend/CreatorWindowsAutounattendAlertLogic.swift,
 				Features/Installation/Windows/Autounattend/CreatorWindowsAutounattendCardView.swift,
@@ -483,11 +498,8 @@
 				Resources/Localizable.xcstrings,
 				Resources/Summary.xcstrings,
 				Shared/Localization/HelperWorkflowLocalizationKeys.swift,
-				Features/Installation/CreatorTargetAlert.swift,
-				Shared/Services/Helper/PrivilegedOperationClientTarget.swift,
-				Features/Installation/CreatorTargetMonitoring.swift,
-				Shared/Services/USBTargetMonitor.swift,
 				Shared/Models/Models.swift,
+				Shared/Services/CreateInstallMediaVerification.swift,
 				Shared/Services/FullDiskAccessPermissionManager.swift,
 				Shared/Services/FullDiskAccessProbe.swift,
 				Shared/Services/FullDiskAccessTypes.swift,
@@ -504,6 +516,7 @@
 				Shared/Services/Helper/HelperServiceManager.swift,
 				Shared/Services/Helper/PrivilegedOperationClient.swift,
 				Shared/Services/Helper/PrivilegedOperationClientCapabilities.swift,
+				Shared/Services/Helper/PrivilegedOperationClientTarget.swift,
 				Shared/Services/InstallerSourceImageUnmountRegistry.swift,
 				Shared/Services/LanguageManager.swift,
 				Shared/Services/Logging.swift,
@@ -511,6 +524,7 @@
 				Shared/Services/NotificationPermissionManager.swift,
 				Shared/Services/SystemSleepBlocker.swift,
 				Shared/Services/UpdateChecker.swift,
+				Shared/Services/USBTargetMonitor.swift,
 				Shared/Services/Windows/WindowsToolchainProbeService.swift,
 				Shared/UI/AppToastCenter.swift,
 				Shared/UI/BottomActionBar.swift,
@@ -664,6 +678,9 @@
 				DD0000052F00000100000002 /* Workflow/HelperWorkflowTargetGuard.swift */,
 				DD0000032F00000100000002 /* Service/HelperTargetRegistry.swift */,
 				DD0000012F00000100000002 /* ../macUSB/Shared/Services/USBTargetMonitor.swift */,
+				DD0000072F00000100000002 /* ../macUSB/Shared/Services/CreateInstallMediaVerification.swift */,
+				DD0000082F00000100000002 /* Workflow/HelperWorkflowCreateInstallMediaVerification.swift */,
+				DD0000092F00000100000002 /* Workflow/HelperPrivateWorkDirectory.swift */,
 				A10000012F00000100000013 /* macUSBHelper.debug.entitlements */,
 				A10000012F00000100000014 /* macUSBHelper.release.entitlements */,
 			);
@@ -897,6 +914,9 @@
 				DD0000052F00000100000001 /* Workflow/HelperWorkflowTargetGuard.swift in Sources */,
 				DD0000032F00000100000001 /* Service/HelperTargetRegistry.swift in Sources */,
 				DD0000012F00000100000001 /* ../macUSB/Shared/Services/USBTargetMonitor.swift in Sources */,
+				DD0000072F00000100000001 /* ../macUSB/Shared/Services/CreateInstallMediaVerification.swift in Sources */,
+				DD0000082F00000100000001 /* Workflow/HelperWorkflowCreateInstallMediaVerification.swift in Sources */,
+				DD0000092F00000100000001 /* Workflow/HelperPrivateWorkDirectory.swift in Sources */,
 				A10000012F00000100000001 /* main.swift in Sources */,
 				A10000012F0000010000005C /* Security/HelperConnectionSecurityPolicy.swift in Sources */,
 				A10000012F00000100000031 /* IPC/HelperIPC.swift in Sources */,

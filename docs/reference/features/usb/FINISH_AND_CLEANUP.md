@@ -9,6 +9,7 @@ Finish screen must report:
 - for a macOS installer classified as prerelease during analysis, keep the separate `BETA` badge visible beside the normalized system name; its tint follows the finish result card tone.
 - for Linux workflow failures, show a localized warning card (orange tone) with localized title + localized error description mapped from helper failure context (not raw helper error text).
 - Windows WIM conversion preflight/export-directory failures use the localized presentation defined in [Windows WIM Failure and Cleanup](#windows-wim-failure-and-cleanup).
+- a standard macOS workflow stopped by `createinstallmedia` verification opens the finish screen only after its alert is closed. A verification error is a failure; automatic cancellation (unrecognized signature without analysis consent) is a cancelled result. The details card resolves `finish.macos.createinstallmedia.verification.{changed,signature_lost,sha256_unavailable,auto_cancelled}.description` from `FinishUSB.xcstrings`; helper reasons stay in logs.
 - after successful creation, show a localized eject-action card for safe ejection of the selected target whole-disk (`diskX`).
 - eject card behavior:
   - use accent tone and an eject symbol,

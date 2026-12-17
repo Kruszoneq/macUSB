@@ -47,6 +47,30 @@ macOS architecture preflight:
 - restore-legacy, Mavericks, and PPC workflow routing remains unchanged,
 - Rosetta installation is a separate helper task before workflow start and does not change destructive workflow stages or cancellation semantics.
 
+### createinstallmedia verification during creation
+
+The standard workflow (`workflowKind: .standard`) carries the analysis evidence in the optional `createInstallMediaVerification` request field. The helper checks `Contents/Resources/createinstallmedia` with the shared `CreateInstallMediaVerifier` (SHA-256, signature, SHA-256) at these points; restore-legacy, Mavericks, PPC, Linux, and Windows workflows are unchanged:
+
+| Source | `source` (before copy) | `copy` (right after `copyReplacingItem`) | `pre_launch` (in `runStage`, before launch) |
+| --- | --- | --- | --- |
+| Local `.app`, no copy | yes | – | yes (same file) |
+| Unmodified copy, e.g. from a mounted DMG | yes | yes | yes (copy) |
+| Copy modified by the existing workflow (Sierra, Catalina, `needsCodesign`) | yes | yes, before `plutil`/`xattr`/`codesign` | skipped and logged |
+| Restore paths | – | – | – |
+
+Helper decisions (no prompts in the helper):
+
+- A SHA-256 that differs from the reference (analysis value, or the helper's first confirmed value), a change during one check, a SHA-256 still unavailable after the retry, or the loss of a previously confirmed signature rule (including a different rule) is a non-skippable error. All reasons are recorded.
+- A recognized signature is stored as the confirmed rule, and the first confirmed SHA-256 becomes the reference when analysis had none. Neither is reported as a comparison.
+- An unrecognized signature without analysis consent cancels the workflow automatically.
+- An unrecognized signature with consent continues when the SHA-256 matches the value the consent was bound to. Consent bound to a SHA-256 other than the analysis value is treated as absent. Consent given without a SHA-256 makes the helper's first value the reference, and the log states that the consent covered a file without confirmed integrity.
+
+On a stop the helper returns `failedStage: "createinstallmedia_verification"` with `createInstallMediaVerification` (`outcome` `failed` or `auto_cancelled`, `stage`, stable `reasons`, `afterFormatting`), runs the existing best-effort temp cleanup, and never launches `createinstallmedia`. `afterFormatting` is true for a `pre_launch` stop after `preformat` ran; the alert then adds that the drive was already formatted. The app shows one alert (`creator.macos.createinstallmedia.verification.*`, button `Show Summary`) and, after it closes, opens the finish screen as a failure or, for automatic cancellation, as a cancelled result. A user cancellation or target loss reported for the same result keeps precedence.
+
+With a recognized signature and confirmed SHA-256 the stage order, progress percentages, existing messages, logs, and result are unchanged; only verification log lines are added. Verification lines are emitted as diagnostic-only progress events of the current stage (`prepare_source` or `createinstallmedia`) with `shouldAdvancePercent: false`.
+
+Remaining limits: the copy that the existing workflow modifies is not re-verified after modification; a time-of-check/time-of-use window remains between the pre-launch check and the process start; bundle resources other than `createinstallmedia` are not verified.
+
 Linux raw-copy stages:
 - `linux_unmount_target` — target USB unmount (indeterminate stage),
 - `linux_raw_copy` — raw image copy to whole disk (`/dev/rdiskX`) with progress + write speed,
@@ -140,6 +164,7 @@ The complete pre-start summary, start confirmation, prerequisites, Windows confi
 - Stage progression shown in UI must remain deterministic.
 - Pending and completed progress cards remain at `0.98` scale, while the active card uses `1.0`. Each helper-reported stage change animates the completed and newly active cards together with the shared stage-transition motion. The animation is presentation-only and does not delay or reorder helper events.
 - Every Windows helper request must contain `windowsBootMode`; a missing mode is rejected before stage execution.
+- Standard `createinstallmedia` workflows require the `createinstallmedia-verification-v1` helper capability in the existing start preflight; a helper without it takes the existing incompatible-helper reload path. Other workflows do not require it.
 - Linux raw-copy must target whole-disk device, never a partition node.
 - Windows file copy uses the ISO payload without UEFI fallback file synthesis. An oversized `install.wim` is excluded from copy and replaced by SWM parts through the documented WIM preparation path; explicitly enabled automatic configuration can also generate or replace the selected answer-file location.
 - Windows ISO copy must use only the system-provided `/usr/bin/rsync`; the privileged helper must not execute user-managed Homebrew or MacPorts `rsync` binaries.
@@ -184,6 +209,10 @@ A failed terminal helper result is logged by the app as `Helper workflow failed:
 
 From summary entry through helper completion, macOS creation diagnostics use English `AppLogging` lines labeled `[USB_MACOS]`, `[USB_SIERRA]`, `[USB_CATALINA]`, `[USB_LEGACYRESTORE]`, `[USB_MAVERICKS]`, or `[USB_PPC]` according to the selected branch. Forwarded helper progress events and tool output append `[HELPER]` after that label. Logging labels do not alter helper workflow kinds, stage keys, or localized presentation keys.
 
+Standard macOS workflows additionally log `createinstallmedia verification [source|copy|pre_launch]` helper lines (file path, SHA-256 values, signature rule or `not recognized`, reference and consent handling, skip reasons, stop outcome) with `[HELPER]`, and app lines for the stop outcome, reasons, `afterFormatting`, and alert closing.
+
+Copy-based standard workflows also log `Private work directory` helper lines: the prepared folder path, removed leftover entries, the removal during `cleanup_temp`, and a failed removal.
+
 Windows summary logs additionally include boot-mode initialization, user selection changes, helper capability preflight/reload outcomes, and the boot mode sent in the request.
 Windows creation diagnostics use English `[USB_WINDOWS]` lines from summary entry through the finish screen. They include the resolved BIOS/UEFI mode, WIM-split decision, generated answer-file option flags without account names, conflict resolution for a source answer file, force-unmount decision, stage transitions, and the terminal result. Forwarded helper progress diagnostics and raw tool output use `[USB_WINDOWS] [HELPER]`. The diagnostic labels and option summaries do not change the selected mode, answer-file payload, stage graph, or localized UI.
 
@@ -206,6 +235,14 @@ Recognized Linux creation uses English `[USB_LINUX]` diagnostics; the manually s
 ## Attempt ownership
 
 The application creates macUSB_temp/<attempt UUID> for USB work. The helper validates the directory name, owner and physical location using Darwin realpath so /var and /private/var resolve consistently. A rejected work directory is logged separately from target identity failures and does not invalidate the media monitor. A confirmed busy result allows a new execution ID for the same attempt. An uncertain reply allows status queries only. A lost session cannot be revived by a delayed Start, Rosetta or unmount response.
+
+Standard macOS workflows that copy the installer (mounted image source, Sierra, Catalina, `needsCodesign`) do not use that directory for the copy. The helper places it in its private work directory, `macUSB_work/<attempt UUID>` inside the helper's own temporary directory (for the root daemon a `root:wheel` 0700 folder under `/private/var/folders`), through `HelperPrivateWorkDirectory`:
+
+- Before the copy, the temporary directory must be a real directory owned by the helper's user and not writable by others; `macUSB_work` and the attempt folder must be real directories owned by that user with mode 0700. Symbolic links are rejected. Any violation fails `prepare_source` before anything is copied.
+- Entries left in `macUSB_work` by earlier attempts (for example after a helper crash) are removed when the next copy-based attempt starts. The helper runs one workflow at a time, so no active attempt is affected.
+- The copy check, `plutil`/`xattr`/ad hoc `codesign`, the pre-launch check, and the `createinstallmedia` launch all use the copy in that folder. Catalina post-install stages still read the original source.
+- The existing `cleanup_temp` stage removes the attempt folder on success, failure, verification stop, and cancellation, before the app-owned directory. A failed removal is logged and reported as an unsuccessful cleanup. The app's own cleanup paths still remove only `macUSB_temp`.
+- Workflows without a copy (a local `.app`) do not create the folder.
 
 ## Update Trigger
 

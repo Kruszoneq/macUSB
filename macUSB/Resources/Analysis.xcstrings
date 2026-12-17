@@ -2566,6 +2566,956 @@
         }
       }
     },
+    "analysis.macos.createinstallmedia.action.continue_anyway" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trotzdem fortfahren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue Anyway"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar de todos modos"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "با این حال ادامه بده"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer quand même"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continua comunque"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このまま続ける"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toch doorgaan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontynuuj mimo to"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar mesmo assim"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Всё равно продолжить"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yine de devam et"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усе одно продовжити"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vẫn tiếp tục"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仍然继续"
+          }
+        }
+      }
+    },
+    "analysis.macos.createinstallmedia.changed.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die SHA-256-Prüfsumme hat sich während der Überprüfung geändert. Eine erneute Analyse ist erforderlich."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The SHA-256 checksum changed during verification. A new analysis is required."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La suma de comprobación SHA-256 cambió durante la verificación. Es necesario realizar un nuevo análisis."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "چک‌سام SHA-256 در حین بررسی تغییر کرد. تحلیل دوباره لازم است."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La somme de contrôle SHA-256 a changé pendant la vérification. Une nouvelle analyse est nécessaire."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il checksum SHA-256 è cambiato durante la verifica. È necessaria una nuova analisi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "検証中にSHA-256チェックサムが変化しました。もう一度解析する必要があります。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De SHA-256-checksum is tijdens de controle gewijzigd. Een nieuwe analyse is vereist."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suma SHA-256 zmieniła się podczas sprawdzania. Wymagana jest ponowna analiza."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A soma de verificação SHA-256 mudou durante a verificação. É necessária uma nova análise."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контрольная сумма SHA-256 изменилась во время проверки. Требуется повторный анализ."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SHA-256 sağlama toplamı doğrulama sırasında değişti. Yeniden analiz gerekiyor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контрольна сума SHA-256 змінилася під час перевірки. Потрібен повторний аналіз."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checksum SHA-256 đã thay đổi trong quá trình xác minh. Cần phân tích lại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SHA-256 校验和在验证期间发生了变化。需要重新分析。"
+          }
+        }
+      }
+    },
+    "analysis.macos.createinstallmedia.changed.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei createinstallmedia wurde geändert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The createinstallmedia file has changed"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El archivo createinstallmedia ha cambiado"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فایل createinstallmedia تغییر کرده است"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fichier createinstallmedia a été modifié"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il file createinstallmedia è stato modificato"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmediaファイルが変更されました"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het bestand createinstallmedia is gewijzigd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plik createinstallmedia uległ zmianie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O arquivo createinstallmedia foi alterado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл createinstallmedia изменён"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmedia dosyası değişti"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл createinstallmedia змінено"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tệp createinstallmedia đã thay đổi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmedia 文件已更改"
+          }
+        }
+      }
+    },
+    "analysis.macos.createinstallmedia.declined.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Warnung zum Tool createinstallmedia wurde nicht akzeptiert. Zum Fortfahren muss diese Datei erneut ausgewählt oder ein anderes Installationsprogramm gewählt werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The createinstallmedia warning was not accepted. Continuing requires selecting this file again or choosing a different installer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se aceptó la advertencia sobre la herramienta createinstallmedia. Para continuar, es necesario volver a seleccionar este archivo o elegir otro instalador."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هشدار مربوط به ابزار createinstallmedia پذیرفته نشد. برای ادامه، باید این فایل دوباره انتخاب شود یا نصب‌کنندهٔ دیگری انتخاب شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’avertissement concernant l’outil createinstallmedia n’a pas été accepté. Pour continuer, il faut sélectionner de nouveau ce fichier ou choisir un autre programme d’installation."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’avviso relativo allo strumento createinstallmedia non è stato accettato. Per continuare è necessario selezionare di nuovo questo file o scegliere un altro programma di installazione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmediaツールに関する警告は承認されませんでした。続行するには、このファイルをもう一度選択するか、別のインストーラを選択する必要があります。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De waarschuwing over het hulpprogramma createinstallmedia is niet geaccepteerd. Om door te gaan moet dit bestand opnieuw worden geselecteerd of moet een ander installatieprogramma worden gekozen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostrzeżenie dotyczące narzędzia createinstallmedia nie zostało zaakceptowane. Kontynuacja wymaga ponownego wybrania tego pliku lub wskazania innego instalatora."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O aviso sobre a ferramenta createinstallmedia não foi aceito. Para continuar, é necessário selecionar este arquivo novamente ou escolher outro instalador."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Предупреждение об инструменте createinstallmedia не было принято. Для продолжения необходимо снова выбрать этот файл или выбрать другой установщик."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmedia aracıyla ilgili uyarı kabul edilmedi. Devam etmek için bu dosyanın yeniden seçilmesi veya başka bir yükleyicinin seçilmesi gerekir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попередження щодо засобу createinstallmedia не прийнято. Щоб продовжити, потрібно знову вибрати цей файл або вибрати інший інсталятор."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cảnh báo về công cụ createinstallmedia chưa được chấp nhận. Để tiếp tục, cần chọn lại tệp này hoặc chọn một trình cài đặt khác."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未接受有关 createinstallmedia 工具的警告。要继续，需要重新选择此文件或选择其他安装器。"
+          }
+        }
+      }
+    },
+    "analysis.macos.createinstallmedia.declined.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Zustimmung zum Fortfahren erteilt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consent to continue was not given"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se dio el consentimiento para continuar"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اجازهٔ ادامه داده نشد"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le consentement pour continuer n’a pas été donné"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il consenso a continuare non è stato concesso"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "続行への同意が得られませんでした"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er is geen toestemming gegeven om door te gaan"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udzielono zgody na kontynuację"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O consentimento para continuar não foi concedido"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Согласие на продолжение не получено"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devam etmek için onay verilmedi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Згоду на продовження не надано"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa có sự đồng ý để tiếp tục"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未同意继续"
+          }
+        }
+      }
+    },
+    "analysis.macos.createinstallmedia.sha256_unavailable.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beide Versuche sind fehlgeschlagen. Beim Fortfahren kann die Integrität von createinstallmedia in diesem Schritt nicht bestätigt werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Both attempts failed. Continuing means the integrity of createinstallmedia can’t be confirmed at this stage."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los dos intentos han fallado. Si se continúa, no se podrá confirmar la integridad de createinstallmedia en esta fase."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هر دو تلاش ناموفق بود. در صورت ادامه، یکپارچگی createinstallmedia در این مرحله قابل تأیید نخواهد بود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les deux tentatives ont échoué. En continuant, l’intégrité de createinstallmedia ne pourra pas être confirmée à cette étape."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrambi i tentativi non sono riusciti. Continuando, non sarà possibile confermare l’integrità di createinstallmedia in questa fase."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2回とも失敗しました。続行すると、この段階ではcreateinstallmediaの完全性を確認できません。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beide pogingen zijn mislukt. Bij doorgaan kan de integriteit van createinstallmedia in deze fase niet worden bevestigd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dwie próby zakończyły się niepowodzeniem. Kontynuowanie uniemożliwi potwierdzenie integralności pliku createinstallmedia na tym etapie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As duas tentativas falharam. Ao continuar, não será possível confirmar a integridade do createinstallmedia nesta etapa."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обе попытки завершились неудачей. При продолжении целостность createinstallmedia на этом этапе подтвердить не удастся."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İki deneme de başarısız oldu. Devam edilirse createinstallmedia dosyasının bütünlüğü bu aşamada doğrulanamaz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обидві спроби завершилися невдало. У разі продовження цілісність createinstallmedia на цьому етапі підтвердити не вдасться."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cả hai lần thử đều thất bại. Nếu tiếp tục, không thể xác nhận tính toàn vẹn của createinstallmedia ở giai đoạn này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "两次尝试均失败。如果继续，将无法在此阶段确认 createinstallmedia 的完整性。"
+          }
+        }
+      }
+    },
+    "analysis.macos.createinstallmedia.sha256_unavailable.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SHA-256 kann nicht berechnet werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to calculate SHA-256"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede calcular SHA-256"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محاسبهٔ SHA-256 ممکن نیست"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de calculer SHA-256"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile calcolare SHA-256"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SHA-256を計算できません"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan SHA-256 niet berekenen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można obliczyć sumy SHA-256"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não é possível calcular o SHA-256"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удаётся вычислить SHA-256"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SHA-256 hesaplanamıyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдається обчислити SHA-256"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể tính SHA-256"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法计算 SHA-256"
+          }
+        }
+      }
+    },
+    "analysis.macos.createinstallmedia.signature_and_sha256_unavailable.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Herkunft von createinstallmedia konnte nicht überprüft und die SHA-256-Prüfsumme nicht berechnet werden. Beim Fortfahren wird das Tool ohne bestätigte Integrität mit Administratorrechten ausgeführt, was die Sicherheit dieses Mac gefährden kann."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The origin of createinstallmedia couldn’t be verified, and its SHA-256 checksum couldn’t be calculated. Continuing will run it with administrator privileges without confirming its integrity, which may put this Mac at risk."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido verificar el origen de createinstallmedia ni calcular su suma de comprobación SHA-256. Si se continúa, se ejecutará con privilegios de administrador sin confirmar su integridad, lo que puede poner en riesgo este Mac."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منشأ createinstallmedia تأیید نشد و چک‌سام SHA-256 آن نیز محاسبه نشد. ادامه دادن باعث می‌شود این ابزار بدون تأیید یکپارچگی و با امتیازات مدیر اجرا شود که ممکن است این Mac را در معرض خطر قرار دهد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’origine de createinstallmedia n’a pas pu être vérifiée et sa somme de contrôle SHA-256 n’a pas pu être calculée. Continuer l’exécutera avec les privilèges d’administrateur sans confirmation de son intégrité, ce qui peut mettre ce Mac en danger."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non è stato possibile verificare l’origine di createinstallmedia né calcolarne il checksum SHA-256. Continuando, verrà eseguito con privilegi di amministratore senza conferma dell’integrità, il che può mettere a rischio questo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmediaの出所を確認できず、SHA-256チェックサムも計算できませんでした。続行すると、完全性を確認しないまま管理者権限で実行され、このMacが危険にさらされる可能性があります。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De herkomst van createinstallmedia kon niet worden gecontroleerd en de SHA-256-checksum kon niet worden berekend. Bij doorgaan wordt het zonder bevestigde integriteit met beheerdersrechten uitgevoerd, wat deze Mac in gevaar kan brengen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się potwierdzić pochodzenia narzędzia createinstallmedia ani obliczyć jego sumy SHA-256. Kontynuowanie spowoduje uruchomienie go z uprawnieniami administratora bez potwierdzenia integralności, co może zagrozić bezpieczeństwu tego Maca."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível verificar a origem do createinstallmedia nem calcular sua soma de verificação SHA-256. Ao continuar, ele será executado com privilégios de administrador sem confirmação de integridade, o que pode colocar este Mac em risco."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось подтвердить происхождение createinstallmedia и вычислить его контрольную сумму SHA-256. При продолжении он будет запущен с правами администратора без подтверждения целостности, что может поставить под угрозу этот Mac."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmedia aracının kaynağı doğrulanamadı ve SHA-256 sağlama toplamı hesaplanamadı. Devam edilirse bütünlüğü doğrulanmadan yönetici ayrıcalıklarıyla çalıştırılır ve bu durum bu Mac’i riske atabilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося підтвердити походження createinstallmedia та обчислити його контрольну суму SHA-256. У разі продовження його буде запущено з правами адміністратора без підтвердження цілісності, що може загрожувати безпеці цього Mac."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể xác minh nguồn gốc của createinstallmedia và không thể tính checksum SHA-256 của công cụ này. Nếu tiếp tục, công cụ sẽ chạy với quyền quản trị viên mà không xác nhận tính toàn vẹn, điều này có thể gây rủi ro cho máy Mac này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法验证 createinstallmedia 的来源，也无法计算其 SHA-256 校验和。继续操作将在未确认完整性的情况下以管理员权限运行它，这可能会给这台 Mac 带来风险。"
+          }
+        }
+      }
+    },
+    "analysis.macos.createinstallmedia.signature_unrecognized.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Herkunft von createinstallmedia konnte nicht überprüft werden. Beim Fortfahren wird das Tool mit Administratorrechten ausgeführt, was die Sicherheit dieses Mac gefährden kann."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The origin of createinstallmedia couldn’t be verified. Continuing will run it with administrator privileges, which may put this Mac at risk."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido verificar el origen de createinstallmedia. Si se continúa, se ejecutará con privilegios de administrador, lo que puede poner en riesgo este Mac."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منشأ createinstallmedia تأیید نشد. ادامه دادن باعث می‌شود این ابزار با امتیازات مدیر اجرا شود که ممکن است این Mac را در معرض خطر قرار دهد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’origine de createinstallmedia n’a pas pu être vérifiée. Continuer l’exécutera avec les privilèges d’administrateur, ce qui peut mettre ce Mac en danger."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non è stato possibile verificare l’origine di createinstallmedia. Continuando, verrà eseguito con privilegi di amministratore, il che può mettere a rischio questo Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmediaの出所を確認できませんでした。続行すると管理者権限で実行され、このMacが危険にさらされる可能性があります。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De herkomst van createinstallmedia kon niet worden gecontroleerd. Bij doorgaan wordt het met beheerdersrechten uitgevoerd, wat deze Mac in gevaar kan brengen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się potwierdzić pochodzenia narzędzia createinstallmedia. Kontynuowanie spowoduje uruchomienie go z uprawnieniami administratora, co może zagrozić bezpieczeństwu tego Maca."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível verificar a origem do createinstallmedia. Ao continuar, ele será executado com privilégios de administrador, o que pode colocar este Mac em risco."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось подтвердить происхождение createinstallmedia. При продолжении он будет запущен с правами администратора, что может поставить под угрозу этот Mac."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "createinstallmedia aracının kaynağı doğrulanamadı. Devam edilirse yönetici ayrıcalıklarıyla çalıştırılır ve bu durum bu Mac’i riske atabilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося підтвердити походження createinstallmedia. У разі продовження його буде запущено з правами адміністратора, що може загрожувати безпеці цього Mac."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể xác minh nguồn gốc của createinstallmedia. Nếu tiếp tục, công cụ này sẽ chạy với quyền quản trị viên, điều này có thể gây rủi ro cho máy Mac này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法验证 createinstallmedia 的来源。继续操作将以管理员权限运行它，这可能会给这台 Mac 带来风险。"
+          }
+        }
+      }
+    },
+    "analysis.macos.createinstallmedia.signature_unrecognized.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple-Signatur nicht erkannt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple signature not recognized"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha reconocido la firma de Apple"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "امضای Apple شناسایی نشد"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signature Apple non reconnue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Firma Apple non riconosciuta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleの署名を認識できません"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple-handtekening niet herkend"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie rozpoznano podpisu Apple"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assinatura da Apple não reconhecida"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подпись Apple не распознана"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple imzası tanınmadı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підпис Apple не розпізнано"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không nhận dạng được chữ ký của Apple"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未识别 Apple 签名"
+          }
+        }
+      }
+    },
     "analysis.macos.mavericks.detected.message" : {
       "comment" : "Mavericks detected alert description",
       "extractionState" : "manual",
