@@ -185,6 +185,7 @@ Contract invariants:
 - Daemon executes staged workflow (`prepare`, format/restore/createinstallmedia/copy/finalize patterns by workflow kind, plus Linux raw-copy branch).
 - macOS legacy restore and Mavericks can reuse the existing `needsPreformat=false` execution branch for an analysis-selected GPT/HFS+ Option volume. The app sends its mount point as `targetVolumePath`; helper skips whole-disk `partitionDisk` and passes that path to `asr restore --target ... --erase`. Source staging, image scanning, restore arguments, IPC fields, stage keys, cancellation and cleanup remain the existing pipeline. Whole-disk targets still request preformat, and PPC retains its dedicated format/restore stages. Target eligibility and admission are defined in `../usb/USB_VALIDATION_AND_CAPACITY.md`.
 - Progress events are emitted with stage/status keys and percent updates.
+- Standard workflows that copy the installer copy it into the helper's private work directory (`HelperPrivateWorkDirectory.swift`) and remove that folder in `cleanup_temp`; see `../usb/USB_CREATION_WORKFLOWS.md#attempt-ownership`.
 - Standard workflows verify `createinstallmedia` at `source`, `copy`, and `pre_launch` through `HelperWorkflowCreateInstallMediaVerification.swift`; points, decisions, and the stop result are defined in `../usb/USB_CREATION_WORKFLOWS.md#createinstallmedia-verification-during-creation`.
 - Cancellation and failure return deterministic result payloads.
 - Linux raw-copy branch uses helper-side Disk Arbitration mount guard for target USB (`diskX` and `diskXsY`) from `linux_unmount_target` start until `linux_verify_write` terminal outcome, then always releases guard immediately after verify.
@@ -287,6 +288,8 @@ Daemon helper runtime:
   - helper-side file operations and command wrappers.
 - `macUSBHelper/Workflow/HelperWorkflowCreateInstallMediaVerification.swift`
   - standard-workflow `createinstallmedia` verification session, decisions, and stop error.
+- `macUSBHelper/Workflow/HelperPrivateWorkDirectory.swift`
+  - private work directory for standard-workflow installer copies: location checks, leftover removal, and per-attempt cleanup.
 - `macUSB/Shared/Services/CreateInstallMediaVerification.swift` (compiled into app and helper)
   - shared Apple signature rules, Security framework evaluation, and streamed SHA-256 for `createinstallmedia`.
 - `macUSBHelper/Workflow/Linux/HelperWorkflowLinuxStages.swift`

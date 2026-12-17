@@ -211,6 +211,8 @@ From summary entry through helper completion, macOS creation diagnostics use Eng
 
 Standard macOS workflows additionally log `createinstallmedia verification [source|copy|pre_launch]` helper lines (file path, SHA-256 values, signature rule or `not recognized`, reference and consent handling, skip reasons, stop outcome) with `[HELPER]`, and app lines for the stop outcome, reasons, `afterFormatting`, and alert closing.
 
+Copy-based standard workflows also log `Private work directory` helper lines: the prepared folder path, removed leftover entries, the removal during `cleanup_temp`, and a failed removal.
+
 Windows summary logs additionally include boot-mode initialization, user selection changes, helper capability preflight/reload outcomes, and the boot mode sent in the request.
 Windows creation diagnostics use English `[USB_WINDOWS]` lines from summary entry through the finish screen. They include the resolved BIOS/UEFI mode, WIM-split decision, generated answer-file option flags without account names, conflict resolution for a source answer file, force-unmount decision, stage transitions, and the terminal result. Forwarded helper progress diagnostics and raw tool output use `[USB_WINDOWS] [HELPER]`. The diagnostic labels and option summaries do not change the selected mode, answer-file payload, stage graph, or localized UI.
 
@@ -233,6 +235,14 @@ Recognized Linux creation uses English `[USB_LINUX]` diagnostics; the manually s
 ## Attempt ownership
 
 The application creates macUSB_temp/<attempt UUID> for USB work. The helper validates the directory name, owner and physical location using Darwin realpath so /var and /private/var resolve consistently. A rejected work directory is logged separately from target identity failures and does not invalidate the media monitor. A confirmed busy result allows a new execution ID for the same attempt. An uncertain reply allows status queries only. A lost session cannot be revived by a delayed Start, Rosetta or unmount response.
+
+Standard macOS workflows that copy the installer (mounted image source, Sierra, Catalina, `needsCodesign`) do not use that directory for the copy. The helper places it in its private work directory, `macUSB_work/<attempt UUID>` inside the helper's own temporary directory (for the root daemon a `root:wheel` 0700 folder under `/private/var/folders`), through `HelperPrivateWorkDirectory`:
+
+- Before the copy, the temporary directory must be a real directory owned by the helper's user and not writable by others; `macUSB_work` and the attempt folder must be real directories owned by that user with mode 0700. Symbolic links are rejected. Any violation fails `prepare_source` before anything is copied.
+- Entries left in `macUSB_work` by earlier attempts (for example after a helper crash) are removed when the next copy-based attempt starts. The helper runs one workflow at a time, so no active attempt is affected.
+- The copy check, `plutil`/`xattr`/ad hoc `codesign`, the pre-launch check, and the `createinstallmedia` launch all use the copy in that folder. Catalina post-install stages still read the original source.
+- The existing `cleanup_temp` stage removes the attempt folder on success, failure, verification stop, and cancellation, before the app-owned directory. A failed removal is logged and reported as an unsuccessful cleanup. The app's own cleanup paths still remove only `macUSB_temp`.
+- Workflows without a copy (a local `.app`) do not create the folder.
 
 ## Update Trigger
 
