@@ -136,8 +136,9 @@ extension MontereyDownloadFlowModel {
         let fileSize: Int64 = try await withTaskCancellationHandler(operation: {
             try await delegate.run(task: task)
         }, onCancel: {
-            // Cancel this attempt's own transfer, never one started by a newer workflow.
-            task.cancel()
+            // Cancel this attempt's own transfer, never one started by a newer workflow. Producing resume data
+            // puts the partial file name in the cancellation error, so the retry loop can remove that file.
+            task.cancel(byProducingResumeData: { _ in })
             session.invalidateAndCancel()
         })
 
@@ -204,6 +205,8 @@ final class FileDownloadTaskDelegate: NSObject, URLSessionDownloadDelegate {
             let response = downloadTask.response as? HTTPURLResponse,
             (200...299).contains(response.statusCode)
         else {
+            // URLSession leaves the received file in the temporary directory unless it is moved here.
+            try? FileManager.default.removeItem(at: location)
             continuation?.resume(
                 throwing: DownloadFailureReason.downloadFailed(
                     String(
@@ -234,6 +237,7 @@ final class FileDownloadTaskDelegate: NSObject, URLSessionDownloadDelegate {
                 .int64Value ?? expectedBytesFallback
             continuation?.resume(returning: max(0, fileSize))
         } catch {
+            try? FileManager.default.removeItem(at: location)
             continuation?.resume(
                 throwing: DownloadFailureReason.downloadFailed(
                     String(

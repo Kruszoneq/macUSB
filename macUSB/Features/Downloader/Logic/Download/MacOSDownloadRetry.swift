@@ -14,13 +14,16 @@ extension MontereyDownloadFlowModel {
         var attempt = 0
         var lastError: Error?
         var resumeData: Data?
+        // URLSession keeps the partial file named by resume data until it is resumed; remove it on every exit
+        // other than a completed transfer, which moves that file to the destination.
+        defer { discardPartialDownloadFile(of: resumeData, itemName: item.name) }
 
         while failuresWithoutProgress < failureLimit {
             attempt += 1
             progressBaseline(0)
             let furthestBeforeAttempt = furthestReceivedBytes
             do {
-                return try await downloadItem(
+                let bytesDownloaded = try await downloadItem(
                     item,
                     to: destinationURL,
                     resumeData: resumeData,
@@ -29,13 +32,18 @@ extension MontereyDownloadFlowModel {
                     furthestReceivedBytes = max(furthestReceivedBytes, receivedBytes)
                     progress(receivedBytes, expectedBytes)
                 }
+                resumeData = nil
+                return bytesDownloaded
             } catch is CancellationError {
                 throw CancellationError()
             } catch {
+                // Errors without resume data, such as HTTP or file failures, restart the file.
+                // Read before the cancellation check: a stopped transfer also carries resume data naming its partial file.
+                let attemptResumeData = (error as? URLError)?.downloadTaskResumeData
+                discardPartialDownloadFile(of: resumeData, keeping: attemptResumeData, itemName: item.name)
+                resumeData = attemptResumeData
                 // Stopping the workflow cancels the transfer, which surfaces as URLError.cancelled.
                 try Task.checkCancellation()
-                // Errors without resume data, such as HTTP or file failures, restart the file.
-                resumeData = (error as? URLError)?.downloadTaskResumeData
                 lastError = error
 
                 // A failed attempt counts only when the file did not get past the furthest byte received so far,

@@ -224,7 +224,7 @@ final class MontereyDownloadFlowModel: ObservableObject {
         workflowTask?.cancel()
         workflowTask = nil
 
-        activeDownloadTask?.cancel()
+        activeDownloadTask?.cancel(byProducingResumeData: { _ in })
         activeDownloadTask = nil
         activeDownloadSession?.invalidateAndCancel()
         activeDownloadSession = nil
