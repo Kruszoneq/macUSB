@@ -362,7 +362,8 @@ extension HelperWorkflowExecutor {
 
     private func validateWindowsSolidWimExportSpace(installWimSizeBytes: Int64, stage: WorkflowStage) throws {
         let requiredBytes = Int64(Double(installWimSizeBytes) * 1.6)
-        let tempVolumeURL = URL(fileURLWithPath: request.tempWorkPath).deletingLastPathComponent()
+        // The export is written to the helper's private work directory, so measure its volume.
+        let tempVolumeURL = privateWorkDirectoryURL ?? HelperPrivateWorkDirectory.baseURL
         let values = try? tempVolumeURL.resourceValues(forKeys: [
             .volumeAvailableCapacityForImportantUsageKey,
             .volumeAvailableCapacityKey

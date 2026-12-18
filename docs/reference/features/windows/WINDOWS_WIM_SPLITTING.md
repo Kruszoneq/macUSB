@@ -6,7 +6,7 @@ This reference describes the current `install.wim` preparation path, including c
 
 The FAT32 per-file limit used by both app analysis and helper preparation is `4_294_967_295` bytes (`2^32 - 1`). Splitting is required only when the resolved `install.wim` is strictly larger than that limit.
 
-Analysis checks file size and computes `windowsWillSplitWIM` for summary presentation and the tool prerequisite gate. It does not inspect WIM compression or check temporary export space. The helper resolves the source again in `windows_prepare_source` and makes the execution decision before target formatting.
+Analysis checks file size and computes `windowsWillSplitWIM` for summary presentation. It does not inspect WIM compression or check temporary export space. The helper resolves the source again in `windows_prepare_source` and makes the execution decision before target formatting.
 
 The split lookup uses `sources` / `Sources` and `install.wim` / `INSTALL.WIM`; it does not implement an arbitrary case-insensitive filename index.
 
@@ -42,9 +42,9 @@ The tested source contract remains original Microsoft Windows ISO images. UUP-ge
 
 For an oversized WIM classified as solid-format, `windows_prepare_source` estimates required export space as `Int64(Double(installWimSizeBytes) * 1.6)`. This truncates the positive estimate to whole bytes; it does not measure the eventual LZX output size.
 
-The helper queries the parent of `request.tempWorkPath`, preferring `volumeAvailableCapacityForImportantUsage` and falling back to `volumeAvailableCapacity`. Known available capacity below the estimate stops the workflow before `windows_prepare_target`. An unavailable capacity value is logged as `-1` and does not block execution. Equality with the estimate passes.
+The helper queries the volume of its private work directory for this attempt (the directory that already holds the verified wimlib copy), preferring `volumeAvailableCapacityForImportantUsage` and falling back to `volumeAvailableCapacity`. Known available capacity below the estimate stops the workflow before `windows_prepare_target`. An unavailable capacity value is logged as `-1` and does not block execution. Equality with the estimate passes.
 
-The app supplies `FileManager.default.temporaryDirectory/macUSB_temp/<attempt UUID>` as the work directory. Export space is needed on that temporary volume, independently of free space on USB. The check reserves no space and is not repeated immediately before export, which occurs after formatting and file copy. The `1.6` factor is a heuristic, so a passing check does not guarantee that conversion will fit or that space will remain available.
+The export is written to the helper's private `root:wheel` 0700 work directory, which lives in the root daemon's temporary directory under `/private/var/folders`. Export space is needed on that volume, independently of free space on USB. The check reserves no space and is not repeated immediately before export, which occurs after formatting and file copy. The `1.6` factor is a heuristic, so a passing check does not guarantee that conversion will fit or that space will remain available.
 
 USB admission continues to use the source ISO size plus 5%. It does not account for expansion when converting solid resources to non-solid LZX. The resulting SWM payload can therefore exceed the admitted target capacity; see [Windows WIM Capacity Limits](../usb/USB_VALIDATION_AND_CAPACITY.md#windows-wim-capacity-limits).
 
@@ -59,13 +59,13 @@ wimlib-imagex split <source-install.wim> <USB-sources>/install.swm 3800
 For a WIM classified as solid-format, the commands are:
 
 ```text
-wimlib-imagex export <source-install.wim> all <tempWorkPath>/windows_wim_export/install-nonsolid.wim --compress=LZX
-wimlib-imagex split <tempWorkPath>/windows_wim_export/install-nonsolid.wim <USB-sources>/install.swm 3800
+wimlib-imagex export <source-install.wim> all <private-work-dir>/windows_wim_export/install-nonsolid.wim --compress=LZX
+wimlib-imagex split <private-work-dir>/windows_wim_export/install-nonsolid.wim <USB-sources>/install.swm 3800
 ```
 
 The commands above show argument structure; angle-bracket values are placeholders. `all` exports every image index, retaining the multi-edition payload rather than selecting a single edition. `--compress=LZX` explicitly creates a non-solid destination. The source ISO is not rewritten.
 
-The helper removes any existing `windows_wim_export` directory, creates a fresh one, and assigns its owner/group to the requester when a positive requester UID is supplied. SWM output goes directly to the verified target volume's source subdirectory, with names `install.swm`, `install2.swm`, `install3.swm`, and so on. The converted WIM remains on the temporary volume during splitting.
+The helper creates `windows_wim_export` as an owner-only (0700) subfolder of its private work directory for this attempt. Any existing entry with that name is removed first without following links. The folder stays owned by root; the helper does not change its ownership, so processes of the logged-in user cannot replace or redirect the converted WIM. SWM output goes directly to the verified target volume's source subdirectory, with names `install.swm`, `install2.swm`, `install3.swm`, and so on. The converted WIM remains in the private work directory during splitting.
 
 `3800` is a requested part size in MiB (`3_984_588_800` bytes), not decimal MB. wimlib cannot divide an individual file resource between parts, so a sufficiently large resource can make a part exceed the requested size. This parameter alone does not guarantee that every possible input produces FAT32-compatible parts.
 
