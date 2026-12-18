@@ -14,8 +14,13 @@ by law.
 Corresponding source code, including the unmodified upstream source archive
 (wimlib-1.14.5.tar.gz, SHA-256
 84221a3abd5b91228f15f8e6065c335a336237b5738197b75bf419eea561a194) and the
-scripts used to build and embed the program, is available at:
-https://github.com/Kruszoneq/macUSB/tree/main/ThirdParty/wimlib
+scripts used to build and embed the program, is available in the
+ThirdParty/wimlib folder of the macUSB release tag that matches this copy of
+macUSB (the version is shown in About macUSB):
+https://github.com/Kruszoneq/macUSB/tree/v<version>/ThirdParty/wimlib
+
+The same folder is included in the source code archives attached to each
+macUSB release on GitHub.
 
 The upstream source archive is also available at:
 https://wimlib.net/downloads/wimlib-1.14.5.tar.gz
