@@ -159,7 +159,14 @@ Both modes share the same staged UI and runtime skeleton:
 2. Sequential file download
   - one file at a time,
   - progress %, speed sampling, transferred bytes text,
-  - staged under `macUSB_temp/downloads/<session_id>/payload`.
+  - staged under `macUSB_temp/downloads/<session_id>/payload`,
+  - a transfer that fails with a `URLError` carrying `downloadTaskResumeData` continues on the next attempt (after a reconnect wait or a backoff retry) through `downloadTask(withResumeData:)` from the transferred offset,
+  - errors without resume data (such as an HTTP status or file write failure) restart the file from the beginning; speed sampling restarts after a reconnect or resume; verification is unchanged.
+  - each file allows three failed attempts without progress: a failed attempt counts only when the file did not get past the furthest byte received in earlier attempts, so interruptions after which the transfer moved forward (for example repeated network changes during one large file) do not end the download; reaching the limit ends the download with the last attempt's error, and a reconnect wait longer than 60 seconds still fails immediately.
+  - URLSession keeps the transferred part of a file stopped with resume data as `CFNetworkDownload_*.tmp` directly in the user's temporary directory, outside the session folder; the file name is read from the `NSURLSessionResumeInfoTempFileName` entry of the resume data (a keyed archive stored under the literal `NSKeyedArchiveRootObjectKey` key, or a plain property list on older systems),
+  - stopping the workflow cancels the transfer with `cancel(byProducingResumeData:)`, so the cancellation error also names its partial file,
+  - the retry loop (`MacOSDownloadPartialFileCleanup.swift`) removes the partial file on every exit other than a completed transfer (cancellation, including during a reconnect wait or backoff, reconnect timeout, the failure limit) and removes an earlier partial file when the next attempt does not continue it; only a regular file whose name starts with `CFNetworkDownload_` and which lies directly in the temporary directory is removed, because that directory is shared with the user's other apps; a transfer stopped without resume data (for example cancelled before the server responds, or from a server without range support) leaves a partial file that cannot be identified,
+  - URLSession does not remove the received file after `didFinishDownloadingTo` returns, so the transfer delegate removes it when the response status is outside 2xx or moving it to the session payload folder fails.
 3. File verification
   - size validation for each file,
   - IntegrityData/chunklist verification when available,
@@ -394,6 +401,8 @@ Downloader logs should include:
 - verification step outputs (expected vs actual),
 - helper assembly progress and movement logs,
 - disk-space preflight results for every checked volume, including required and available capacity as exact bytes and decimal GB,
+- transfer reconnects and retries, stating whether resume data was used (with its byte size) or the file restarted from the beginning, the next attempt number with the count of failures without progress (`failures without progress N/3`), the resumed offset reported by the session (`resumed at offset N of M bytes`), and the stop after the limit (`stopped after 3 failed attempts without progress`),
+- partial download file removal (`Partial download file of <name> removed: CFNetworkDownload_<id>.tmp (N bytes).`), and as errors a skipped or failed removal and resume data that names no partial file,
 - disk-image creation start and terminal result, including technical error details when creation fails,
 - cleanup result and final destination status.
 
