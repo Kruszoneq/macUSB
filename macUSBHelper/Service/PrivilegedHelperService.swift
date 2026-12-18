@@ -85,6 +85,14 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
                 reply(nil, NSError(domain: "macUSB.target", code: 422))
                 return
             }
+            do {
+                let evidence = try HelperTargetEligibility.validate(envelope.target)
+                HelperDiagnosticLogging.info("USB target eligibility confirmed: \(evidence), execution=\(workflowID).", stage: .usb)
+            } catch {
+                HelperDiagnosticLogging.error("USB admission rejected: target not eligible: \(error), execution=\(workflowID).", stage: .usb)
+                reply(nil, NSError(domain: "macUSB.target", code: 406))
+                return
+            }
             let monitor = USBTargetMonitor(envelope.target)
             guard HelperTargetRegistry.accepts(envelope), monitor.start() else {
                 HelperDiagnosticLogging.error("USB admission rejected: target scope or monitor, execution=\(workflowID).", stage: .usb)

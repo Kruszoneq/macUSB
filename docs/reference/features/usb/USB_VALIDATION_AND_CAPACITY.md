@@ -135,6 +135,17 @@ UI rules:
 
 In PPC flow, specialized target formatting behavior must not be forced through standard assumptions.
 
+## Helper Target Eligibility
+
+The app-side discovery and handoff above decide which disks are offered. Independently, the privileged helper checks the requested whole disk in `HelperTargetEligibility.swift` before USB admission creates the target monitor; a rejected request reaches no formatting or write step. The helper check:
+
+- binds the request to the whole-disk IOMedia with the request's registry entry ID and BSD name,
+- rejects any whole disk that the running system depends on: every whole IOMedia above the devices mounted at `/` and `/System/Volumes/Data`, including the physical store of the APFS container. This also blocks an external USB disk from which macOS is running,
+- accepts external physical USB media and removable SD media using the same evidence as discovery: the nearest block storage device in the I/O Registry (`USB` with `External` location, or SD identification with `Removable=true`), or, when the registry does not confirm the type, `diskutil info` for the same whole disk (`BusProtocol` `USB` with `Internal=false`, or `Secure Digital` with removable media, and `VirtualOrPhysical=physical`), re-reading the registry identity afterwards,
+- rejects internal fixed disks, synthesized APFS containers, disk images and other virtual media.
+
+The `AllowExternalDrives` preference remains an app policy; the helper accepts any external physical USB disk that discovery could offer. A rejection is logged by the helper with its evidence and answered with `macUSB.target` code `406`; the app reports its existing incompatible-request error.
+
 ## Logging and Diagnostics
 
 Analysis-screen target discovery, selection, and capacity-validation diagnostics use English `AppLogging` lines with the `USB` stage and the recognized workflow suffix (`MACOS`, `PPC`, `WINDOWS`, `LINUX`, or `RAW`). Before a workflow is known, the base `USB` stage is used.
