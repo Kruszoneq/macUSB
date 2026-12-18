@@ -35,7 +35,7 @@ extension MontereyDownloadFlowModel {
             let bytesDownloaded = try await downloadItemWithRetry(
                 item,
                 destinationURL: itemDestinationURL,
-                maxAttempts: 3,
+                maxFailuresWithoutProgress: 3,
                 progressBaseline: { startBytes in
                     // Keep the reconnect wait and the resumed offset out of the speed samples.
                     lastSampleDate = Date()

@@ -4,24 +4,31 @@ extension MontereyDownloadFlowModel {
     func downloadItemWithRetry(
         _ item: DownloadManifestItem,
         destinationURL: URL,
-        maxAttempts: Int,
+        maxFailuresWithoutProgress: Int,
         progressBaseline: @escaping @MainActor (_ startBytes: Int64) -> Void,
         progress: @escaping @MainActor (_ receivedBytes: Int64, _ expectedBytes: Int64) -> Void
     ) async throws -> Int64 {
-        let attempts = max(1, maxAttempts)
+        let failureLimit = max(1, maxFailuresWithoutProgress)
+        var failuresWithoutProgress = 0
+        var furthestReceivedBytes: Int64 = 0
+        var attempt = 0
         var lastError: Error?
         var resumeData: Data?
 
-        for attempt in 1...attempts {
+        while failuresWithoutProgress < failureLimit {
+            attempt += 1
             progressBaseline(0)
+            let furthestBeforeAttempt = furthestReceivedBytes
             do {
                 return try await downloadItem(
                     item,
                     to: destinationURL,
                     resumeData: resumeData,
-                    progressBaseline: progressBaseline,
-                    progress: progress
-                )
+                    progressBaseline: progressBaseline
+                ) { receivedBytes, expectedBytes in
+                    furthestReceivedBytes = max(furthestReceivedBytes, receivedBytes)
+                    progress(receivedBytes, expectedBytes)
+                }
             } catch is CancellationError {
                 throw CancellationError()
             } catch {
@@ -29,6 +36,16 @@ extension MontereyDownloadFlowModel {
                 try Task.checkCancellation()
                 // Errors without resume data, such as HTTP or file failures, restart the file.
                 resumeData = (error as? URLError)?.downloadTaskResumeData
+                lastError = error
+
+                // A failed attempt counts only when the file did not get past the furthest byte received so far,
+                // so restarts from the beginning that never get further still end the download.
+                if furthestReceivedBytes <= furthestBeforeAttempt {
+                    failuresWithoutProgress += 1
+                }
+                if failuresWithoutProgress >= failureLimit {
+                    break
+                }
 
                 if isOfflineDownloadError(error) {
                     AppLogging.error(
@@ -43,7 +60,7 @@ extension MontereyDownloadFlowModel {
                             item.name
                         )
                         AppLogging.info(
-                            "Internet connection restored. Continuing download of \(item.name) \(retryStartDescription(resumeData)).",
+                            "Internet connection restored. Continuing download of \(item.name) \(retryStartDescription(resumeData)): attempt \(attempt + 1), failures without progress \(failuresWithoutProgress)/\(failureLimit).",
                             stage: .downloader, workflow: loggingWorkflow
                         )
                         continue
@@ -52,19 +69,20 @@ extension MontereyDownloadFlowModel {
                     throw DownloadFailureReason.downloadFailed(String(localized: "downloader.network.error.reconnect_timeout", table: "Downloader"))
                 }
 
-                lastError = error
-                if attempt < attempts {
-                    let delayNanoseconds = UInt64(500_000_000 * attempt * attempt)
-                    AppLogging.info(
-                        "Retrying file download \(item.name) \(retryStartDescription(resumeData)): attempt \(attempt + 1)/\(attempts), delay \(delayNanoseconds / 1_000_000) ms.",
-                        stage: .downloader, workflow: loggingWorkflow
-                    )
-                    try await Task.sleep(nanoseconds: delayNanoseconds)
-                    continue
-                }
+                let backoffStep = UInt64(max(1, failuresWithoutProgress))
+                let delayNanoseconds = 500_000_000 * backoffStep * backoffStep
+                AppLogging.info(
+                    "Retrying file download \(item.name) \(retryStartDescription(resumeData)): attempt \(attempt + 1), failures without progress \(failuresWithoutProgress)/\(failureLimit), delay \(delayNanoseconds / 1_000_000) ms.",
+                    stage: .downloader, workflow: loggingWorkflow
+                )
+                try await Task.sleep(nanoseconds: delayNanoseconds)
             }
         }
 
+        AppLogging.error(
+            "Download of \(item.name) stopped after \(failureLimit) failed attempts without progress (\(attempt) attempts in total).",
+            stage: .downloader, workflow: loggingWorkflow
+        )
         throw lastError ?? DownloadFailureReason.downloadFailed(String(localized: "downloader.transfer.error.unknown", table: "Downloader"))
     }
 
