@@ -71,7 +71,7 @@ Thanks to user feedback, macUSB has grown beyond legacy macOS installer creation
 > [!IMPORTANT]
 > Enable **Full Disk Access** and **Background App Activity** for macUSB in System Settings. These are required by the app’s current installer download and media creation workflows.
 
-- **Full Disk Access:** macUSB requires this permission to write to the selected external drive and build installers in the Downloader. On Macs with the Apple T2 Security Chip and on Apple silicon Macs, Removable Volumes access alone was insufficient for all required write operations, even with administrator privileges.
+- **Full Disk Access:** macUSB requires this permission to read the selected source and write to the selected USB drive. Without it, some workflows may fail. For details, see [Why macUSB Requires Full Disk Access](docs/FULL_DISK_ACCESS.md).
 - **Background App Activity:** macUSB uses a helper registered through Apple’s `SMAppService`. This setting is required for the helper to run and perform privileged operations, such as preparing installers, formatting media, and writing data.
 
 <table align="center">
