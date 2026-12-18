@@ -69,6 +69,17 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
             }
 
             let workflowID = envelope.id
+            // The requester UID decides whose session and work directory the helper uses. Accept it
+            // only when it matches the user of the XPC connection, which the system reports.
+            let connectionUID = self.connection?.effectiveUserIdentifier
+            guard let connectionUID, request.requesterUID == Int(connectionUID) else {
+                HelperDiagnosticLogging.error(
+                    "USB admission rejected: requester uid \(request.requesterUID.map(String.init) ?? "missing") does not match the XPC connection uid \(connectionUID.map(String.init) ?? "unavailable"), execution=\(workflowID).",
+                    stage: .usb
+                )
+                reply(nil, NSError(domain: "macUSB.target", code: 403))
+                return
+            }
             guard HelperTargetRegistry.acceptsWorkDirectory(envelope) else {
                 HelperDiagnosticLogging.error("USB admission rejected: invalid work directory, execution=\(workflowID).", stage: .usb)
                 reply(nil, NSError(domain: "macUSB.target", code: 422))
