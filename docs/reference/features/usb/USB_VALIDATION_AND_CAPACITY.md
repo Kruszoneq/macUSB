@@ -52,9 +52,10 @@ Linux, Windows, and manual raw-image workflows keep their existing physical whol
 The shared physical target snapshot is built as follows:
 
 - use `diskutil list -plist physical` to obtain physical whole-disk identifiers, including cards in built-in SD readers,
+- exclude every whole disk that the running system depends on (`USBSystemDiskProbe`: whole IOMedia above the devices mounted at `/` and `/System/Volumes/Data`, including an external disk macOS was started from); if that disk cannot be identified, the scan logs it and continues, and the helper still rejects such a target at start,
 - read `diskutil info -plist /dev/diskX` for each candidate,
 - bind info metadata to the requested `DeviceIdentifier` and require `WholeDisk=true` (the diskutil plist key, distinct from IOMedia's `Whole` registry property),
-- include only external physical USB devices or confirmed removable SD cards; both native SD and USB-connected built-in readers may report `Internal=true`,
+- include only external physical USB devices or confirmed removable SD cards, using the `USBTargetQualification` rules shared with the helper; both native SD and USB-connected built-in readers may report `Internal=true`,
 - when `AllowExternalDrives` is disabled, exclude non-removable external USB disks,
 - retain per-target identity and capacity evidence from the same scan for admission,
 - sort targets by their `diskX` identifier.
@@ -137,14 +138,14 @@ In PPC flow, specialized target formatting behavior must not be forced through s
 
 ## Helper Target Eligibility
 
-The app-side discovery and handoff above decide which disks are offered. Independently, the privileged helper checks the requested whole disk in `HelperTargetEligibility.swift` before USB admission creates the target monitor; a rejected request reaches no formatting or write step. The helper check:
+The privileged helper repeats the target qualification in `HelperTargetEligibility.swift` before USB admission creates the target monitor; a rejected request reaches no formatting or write step. It uses the same shared code as discovery (`USBSystemDiskProbe`, `USBDiscoveryRegistryProbe`, `USBTargetQualification`), so it accepts exactly the disk types discovery can offer. The helper:
 
 - binds the request to the whole-disk IOMedia with the request's registry entry ID and BSD name,
-- rejects any whole disk that the running system depends on: every whole IOMedia above the devices mounted at `/` and `/System/Volumes/Data`, including the physical store of the APFS container. This also blocks an external USB disk from which macOS is running,
-- accepts external physical USB media and removable SD media using the same evidence as discovery: the nearest block storage device in the I/O Registry (`USB` with `External` location, or SD identification with `Removable=true`), or, when the registry does not confirm the type, `diskutil info` for the same whole disk (`BusProtocol` `USB` with `Internal=false`, or `Secure Digital` with removable media, and `VirtualOrPhysical=physical`), re-reading the registry identity afterwards,
+- rejects any whole disk that the running system depends on, and fails closed when that disk cannot be identified,
+- accepts the disk when current registry evidence confirms external USB or removable SD media; otherwise it reads `diskutil info` for the same whole disk (bounded to 10 s), re-reads the registry identity, and applies the same `diskutil` confirmation and SD removable policy as discovery,
 - rejects internal fixed disks, synthesized APFS containers, disk images and other virtual media.
 
-The `AllowExternalDrives` preference remains an app policy; the helper accepts any external physical USB disk that discovery could offer. A rejection is logged by the helper with its evidence and answered with `macUSB.target` code `406`; the app reports its existing incompatible-request error.
+The `AllowExternalDrives` preference remains an app policy. A rejection is logged by the helper with its evidence and answered with `macUSB.target` code `406`; the app reports its existing incompatible-request error.
 
 ## Logging and Diagnostics
 

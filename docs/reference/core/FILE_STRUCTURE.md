@@ -105,7 +105,8 @@
 
 ### Shared models
 
-- `macUSB/Shared/Models/Models.swift` — sidebar items and USB drive, port speed, media kind, partition scheme, and file-system models.
+- `macUSB/Shared/Models/Models.swift` — sidebar items and USB drive, port speed, partition scheme, and file-system models.
+- `macUSB/Shared/Models/USBTargetMediaKind.swift` — physical target kind (USB or SD card); shared with the helper.
 
 ### Shared platform services
 
@@ -128,8 +129,10 @@
 
 - `macUSB/Shared/Services/USBDiscoveryModels.swift` — structured scan outcomes, per-target verification, discovery activity and selected-target readiness.
 - `macUSB/Shared/Services/USBTargetDiscoveryService.swift` — analysis-only physical USB/SD qualification and prepared Option snapshots.
-- `macUSB/Shared/Services/USBDiscoveryRegistryProbe.swift` — balanced IOKit ownership, current media identity and independent physical USB/SD evidence.
+- `macUSB/Shared/Services/USBDiscoveryRegistryProbe.swift` — balanced IOKit ownership, current media identity and independent physical USB/SD evidence; shared with the helper.
 - `macUSB/Shared/Services/USBRegistryTraversal.swift` — IORegistry parent traversal without consuming the caller's reference.
+- `macUSB/Shared/Services/USBSystemDiskProbe.swift` — whole disks the running system depends on; shared with the helper.
+- `macUSB/Shared/Services/USBTargetQualification.swift` — external USB / removable SD qualification rules shared by discovery and the helper.
 - `macUSB/Shared/Services/USBDiscoveryVolumeCollector.swift` — current GPT/HFS+ Option-volume metadata, identity and capacity collection.
 - `macUSB/Shared/Services/USBDiscoveryDiagnostics.swift` — bounded, coalesced discovery diagnostics.
 - `macUSB/Shared/Services/USBDiscoveryProcessRunner.swift` — shared read-only subprocess exclusion, bounded I/O/cancellation/cleanup and query reports.
@@ -224,4 +227,5 @@ CreatorTargetAlert.swift presents asynchronous loss and transport alerts. Helper
 
 Update when file responsibilities move, module boundaries change, or new runtime modules are introduced.
 - USBTargetMonitor.swift in macUSB/Shared/Services is compiled into both the app and daemon for physical identity checks and IOKit termination events.
+- USBTargetMediaKind.swift (macUSB/Shared/Models) and USBRegistryTraversal.swift, USBDiscoveryRegistryProbe.swift, USBSystemDiskProbe.swift, and USBTargetQualification.swift (macUSB/Shared/Services) are compiled into both the app and daemon, so discovery and helper target eligibility apply the same rules.
 - CreatorTargetMonitoring.swift handles interruption in installation. PrivilegedOperationClientTarget.swift manages monitored submission and status recovery. HelperTargetRegistry.swift owns cross-connection admission and terminal evidence. HelperTargetEligibility.swift confirms at admission that the requested whole disk is external USB or removable SD media and does not hold the running system.
