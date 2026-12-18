@@ -8,7 +8,6 @@ struct HelperWorkflowStageLocalization {
 enum HelperWindowsWimErrorLocalizationKey: String {
     case insufficientSpace = "finish.windows.error.wim_export.insufficient_space.description"
     case directoryCreation = "finish.windows.error.wim_export.directory_creation.description"
-    case directoryOwnership = "finish.windows.error.wim_export.directory_ownership.description"
     case bundledToolUnavailable = "finish.windows.error.wimlib_bundle.description"
 }
 
