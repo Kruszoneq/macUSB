@@ -2,7 +2,7 @@ import Foundation
 import os.log
 
 enum HelperConnectionSecurityPolicy {
-    private static let teamIdentifier = "27NC66L8P2"
+    static let teamIdentifier = "27NC66L8P2"
 
     #if DEBUG
     static let expectedClientBundleIdentifier = "com.kruszoneq.macUSB.debug"

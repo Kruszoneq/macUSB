@@ -61,6 +61,20 @@ enum HelperPrivateWorkDirectory {
         baseURL(folderName: folderName).appendingPathComponent(attempt.uuidString, isDirectory: true)
     }
 
+    /// Creates an empty owner-only subfolder inside an already validated attempt folder.
+    /// An existing entry with the same name is removed first; a symbolic link is removed as a
+    /// link and never followed.
+    static func prepareSubdirectory(named name: String, in parent: URL) throws -> URL {
+        try validate(parent, rejectsGroupAndOtherAccess: true)
+        let url = parent.appendingPathComponent(name, isDirectory: true)
+        if entryExists(at: url) {
+            try FileManager.default.removeItem(at: url)
+        }
+        try createDirectory(at: url)
+        try validate(url, rejectsGroupAndOtherAccess: true)
+        return url
+    }
+
     // MARK: - File system checks
 
     /// True when any entry, including a symbolic link, exists at the path.

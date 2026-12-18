@@ -235,14 +235,8 @@ For 64-bit Windows 10 and Windows 11 images, macUSB can optionally prepare an `A
 
 Regardless of the selected boot mode, macUSB formats the target as **MBR** with **FAT32**. Because FAT32 has a **4 GB limit per file**, some modern Windows images may require extra preparation. If `install.wim` exceeds that limit, macUSB automatically splits it into smaller `.swm` parts using `wimlib`.
 
-> [!IMPORTANT]
-> [`wimlib`](https://wimlib.net/) is required only when the selected Windows image contains an `install.wim` file that must be split. It is not bundled with macUSB and must be installed separately by the user. The simplest way to install it is with Homebrew:
->
-> ```bash
-> brew install wimlib
-> ```
->
-> macUSB automatically checks whether `wimlib-imagex` is available when this step is required.
+> [!NOTE]
+> [`wimlib`](https://wimlib.net/) is included with macUSB, so no separate installation is required. It is distributed under its own license; see [Third Party Notices](#-third-party-notices).
 
 ---
 
@@ -314,3 +308,9 @@ If you encounter a problem or have a question, please [open an issue](https://gi
 Licensed under the **MIT License**.
 
 Copyright © 2025-2026 Krystian Pierz
+
+---
+
+## 📄 Third Party Notices
+
+macUSB includes `wimlib-imagex` 1.14.5 from [wimlib](https://wimlib.net/), Copyright © 2012-2023 Eric Biggers, as a separate, unmodified program. It is licensed under the [GNU General Public License v3.0 or later](ThirdParty/wimlib/COPYING.GPLv3), not under the MIT License. Its license files, source code, and build scripts are in [`ThirdParty/wimlib`](ThirdParty/wimlib).

@@ -43,17 +43,18 @@ Downloader-specific cleanup behavior is detailed in `docs/reference/features/dow
 
 ### Windows WIM Failure and Cleanup
 
-The helper uses shared `HelperWindowsWimErrorLocalizationKey` identifiers in the existing workflow-result `errorMessage` field for three conversion preparation failures:
+The helper uses shared `HelperWindowsWimErrorLocalizationKey` identifiers in the existing workflow-result `errorMessage` field for two conversion preparation failures and one bundled-tool failure:
 
 | Error key under `finish.windows.error.wim_export` | Failure point |
 | --- | --- |
 | `insufficient_space.description` | `windows_prepare_source`, before target formatting, when known temporary capacity is below the estimate |
 | `directory_creation.description` | `windows_split_wim`, after formatting and file copy, when export-directory preparation fails |
-| `directory_ownership.description` | `windows_split_wim`, after formatting and file copy, when assignment to the requester's UID/group fails |
 
-The finish screen resolves these keys from `FinishUSB.xcstrings`. Required/available bytes, system errors, paths, and requester UID remain English diagnostic context. Failures from the export or split command itself use the generic stage-aware command error, including its exit status, last output line when available, and arguments; they are not mapped to these three localized preparation errors.
+`finish.windows.error.wimlib_bundle.description` is returned from `windows_prepare_source`, before target formatting, when the bundled `wimlib-imagex` is missing, cannot be copied into the helper's private work directory, or fails code-signature verification. The USB drive is not changed in that case.
 
-Once export-directory preparation succeeds, a `defer` attempts to remove the directory when the split stage returns or throws, including on command failure or observed cancellation. This removal ignores its own error. Normal success, WIM failure, and cancellation also reach helper best-effort cleanup of the overall work directory; a removal failure there is logged and does not independently change the workflow result. Cleanup ordering is deterministic, but successful removal is not guaranteed.
+The finish screen resolves these keys from `FinishUSB.xcstrings`. Required/available bytes, system errors, paths, and signature-check details remain English diagnostic context. Failures from the export or split command itself use the generic stage-aware command error, including its exit status, last output line when available, and arguments; they are not mapped to these localized preparation errors.
+
+Once export-directory preparation in the helper's private work directory succeeds, a `defer` attempts to remove the directory when the split stage returns or throws, including on command failure or observed cancellation. This removal ignores its own error. Normal success, WIM failure, and cancellation also reach helper best-effort cleanup of the overall work directory and of the private work directory in `windows_cleanup_temp`; a removal failure there is logged and does not independently change the workflow result. Cleanup ordering is deterministic, but successful removal is not guaranteed.
 
 Export and splitting use the existing cancellable command path. Cancellation returns the cancelled result after the command terminates and the helper observes cancellation. Temporary cleanup does not roll back USB formatting or remove partially copied files/SWM parts. A failed or cancelled target must therefore be treated as incomplete media.
 

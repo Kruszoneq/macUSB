@@ -155,14 +155,7 @@ Windows automatic configuration card:
 
 Windows summary pre-start prerequisites:
 - BIOS selection queries helper capability `windows.macusboot.v1` before destructive confirmation; the helper exposes it only when the bundled macUSBoot artifact resolves and validates successfully. App version/build fingerprint changes re-register updated helper builds. A missing artifact or stale/incompatible helper is reloaded once and queried again, then start remains blocked with the existing helper-repair guidance if capability validation still fails.
-- if Windows workflow requires `install.wim` split and `wimlib-imagex` is not detected, start action is blocked before workflow start.
-- in blocked state, summary hides the BIOS/UEFI presentation and automatic-configuration card, keeps a divider with warning label, and replaces process/time cards with an orange prerequisites card.
-- prerequisites card includes:
-  - required `wimlib` message,
-  - split-specific context,
-  - Homebrew-guided path (with Homebrew website action only when Homebrew is not detected),
-  - refresh action to re-probe `brew`/`wimlib-imagex`.
-- when refresh detects `wimlib-imagex`, start unblocks immediately and standard process/time cards are restored.
+- an `install.wim` split does not require any user-installed tool; the summary shows no wimlib prerequisite and does not block start for it.
 
 ## Helper and Privilege Invariants
 
@@ -177,6 +170,7 @@ The complete pre-start summary, start confirmation, prerequisites, Windows confi
 - Linux raw-copy must target whole-disk device, never a partition node.
 - Windows file copy uses the ISO payload without UEFI fallback file synthesis. An oversized `install.wim` is excluded from copy and replaced by SWM parts through the documented WIM preparation path; explicitly enabled automatic configuration can also generate or replace the selected answer-file location.
 - Windows ISO copy must use only the system-provided `/usr/bin/rsync`; the privileged helper must not execute user-managed Homebrew or MacPorts `rsync` binaries.
+- Windows `install.wim` export and split must use only the `wimlib-imagex` bundled in `Contents/Library/Helpers`. The helper runs it only from a private copy that passed code-signature verification; it never searches `PATH`, Homebrew, or MacPorts. Details are in [Windows WIM Splitting](../windows/WINDOWS_WIM_SPLITTING.md#bundled-wimlib-imagex).
 - Windows ISO copy uses explicit recursive/link/time preservation (`-rlt`) instead of archive mode so POSIX ownership, group, permissions, device, and special-file metadata are not requested for the FAT32 target.
 - Windows BIOS source and target verification require case-insensitive `BOOTMGR`, `boot/BCD`, and `sources/boot.wim`. UEFI verification retains the EFI-directory plus accepted EFI-loader-marker contract and also requires `sources/boot.wim` on target media.
 - `windows_install_macusboot` is appended only for BIOS after `windows_verify_media` and before `windows_cleanup_temp`; the UEFI stage graph and media contents remain unchanged.

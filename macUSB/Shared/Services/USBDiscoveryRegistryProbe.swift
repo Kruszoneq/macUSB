@@ -4,7 +4,7 @@ import IOKit.storage
 
 /// Independent, current evidence for physical USB and SD media. A BSD name
 /// or a previous UI snapshot alone is never enough to classify a candidate.
-enum USBDiscoveryRegistryProbe {
+nonisolated enum USBDiscoveryRegistryProbe {
     struct Media {
         let identity: UInt64
         let removable: Bool?

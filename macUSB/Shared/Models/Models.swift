@@ -19,20 +19,6 @@ enum USBPortSpeed: String, Equatable {
     var isUSB2: Bool { self == .usb2 }
 }
 
-/// Physical target kind, independent of the reader's USB port speed.
-enum USBTargetMediaKind: String, Hashable {
-    case usb = "USB"
-    case sdCard = "SD CARD"
-
-    static func from(busProtocol: String?) -> Self? {
-        switch busProtocol?.trimmingCharacters(in: .whitespacesAndNewlines).uppercased() {
-        case "USB": return .usb
-        case "SECURE DIGITAL": return .sdCard
-        default: return nil
-        }
-    }
-}
-
 /// Wykryty schemat partycji dla nośnika
 enum PartitionScheme: String, Equatable {
     case gpt = "GPT"

@@ -58,7 +58,6 @@
 - `macUSB/Features/Analysis/Logic/Windows/AnalysisLogicWindowsMetadata.swift` — Windows metadata reads from mounted image sources.
 - `macUSB/Features/Analysis/Logic/Windows/AnalysisLogicWindowsClassification.swift` — Windows family, version, and architecture classification from metadata.
 - `macUSB/Features/Analysis/Logic/Windows/AnalysisLogicWindowsLifecycle.swift` — Windows detection state reset/apply and system icon selection.
-- `macUSB/Features/Analysis/Logic/Windows/AnalysisLogicWindowsToolchainProbe.swift` — analysis-side Homebrew/wimlib toolchain presence lookup.
 - `macUSB/Features/Analysis/Logic/Linux/AnalysisLogicLinuxDetection.swift` — Linux fallback entrypoint and result shaping.
 - `macUSB/Features/Analysis/Logic/Linux/AnalysisLogicLinuxMetadata.swift` — bounded Linux metadata reads from mounted ISO/CDR.
 - `macUSB/Features/Analysis/Logic/Linux/AnalysisLogicLinuxArchiveReader.swift` — timeout-bounded Linux image archive indexing and text-file reads.
@@ -89,8 +88,6 @@
 - `macUSB/Features/Installation/Windows/CreatorWindowsLabelLogic.swift` — Windows target volume-label mapping policy.
 - `macUSB/Features/Installation/Windows/CreatorWindowsBootModeCardView.swift` — Windows summary BIOS/UEFI presentation, session selection, and logging.
 - `macUSB/Features/Installation/Windows/CreatorWindowsHelperLogic.swift` — Windows helper request construction and workflow start routing.
-- `macUSB/Features/Installation/Windows/CreatorWindowsPrerequisiteGateLogic.swift` — Homebrew/wimlib toolchain refresh and Homebrew website action.
-- `macUSB/Features/Installation/Windows/CreatorWindowsPrerequisiteCardView.swift` — summary card for the missing wimlib prerequisite.
 - `macUSB/Features/Installation/Windows/Autounattend/*` — unattended-setup configuration and persistence, existing-file decision, source language inspection, summary card, and options sheet.
 - `macUSB/Features/Installation/Windows/CreatorWindowsMacUSBootPreflightLogic.swift` — BIOS-only helper capability preflight and one-shot helper reload recovery before destructive confirmation.
 - `macUSB/Features/Installation/Windows/CreatorWindowsMacUSBootErrorLogic.swift` — localized macUSBoot stage-failure presentation.
@@ -108,7 +105,8 @@
 
 ### Shared models
 
-- `macUSB/Shared/Models/Models.swift` — sidebar items and USB drive, port speed, media kind, partition scheme, and file-system models.
+- `macUSB/Shared/Models/Models.swift` — sidebar items and USB drive, port speed, partition scheme, and file-system models.
+- `macUSB/Shared/Models/USBTargetMediaKind.swift` — physical target kind (USB or SD card); shared with the helper.
 
 ### Shared platform services
 
@@ -118,7 +116,6 @@
 - `macUSB/Shared/Services/NotificationPermissionManager.swift` — notification authorization state, menu-initiated permission prompt, and delivery gating.
 - `macUSB/Shared/Services/SystemSleepBlocker.swift` — token-counted idle-sleep prevention for long operations.
 - `macUSB/Shared/Services/UpdateChecker.swift` — menu-initiated update check against `version.json`.
-- `macUSB/Shared/Services/Windows/WindowsToolchainProbeService.swift` — Homebrew and wimlib presence probe.
 
 - `macUSB/Shared/Services/AppActiveOperationRegistry.swift` — thread-safe token registry and diagnostic snapshots for protected runtime work.
 - `macUSB/Shared/Services/AppTerminationCoordinator.swift` — shared quit and main-window close decision, blocked-exit alert, and diagnostic reporting.
@@ -132,8 +129,10 @@
 
 - `macUSB/Shared/Services/USBDiscoveryModels.swift` — structured scan outcomes, per-target verification, discovery activity and selected-target readiness.
 - `macUSB/Shared/Services/USBTargetDiscoveryService.swift` — analysis-only physical USB/SD qualification and prepared Option snapshots.
-- `macUSB/Shared/Services/USBDiscoveryRegistryProbe.swift` — balanced IOKit ownership, current media identity and independent physical USB/SD evidence.
+- `macUSB/Shared/Services/USBDiscoveryRegistryProbe.swift` — balanced IOKit ownership, current media identity and independent physical USB/SD evidence; shared with the helper.
 - `macUSB/Shared/Services/USBRegistryTraversal.swift` — IORegistry parent traversal without consuming the caller's reference.
+- `macUSB/Shared/Services/USBSystemDiskProbe.swift` — whole disks the running system depends on; shared with the helper.
+- `macUSB/Shared/Services/USBTargetQualification.swift` — external USB / removable SD qualification rules shared by discovery and the helper.
 - `macUSB/Shared/Services/USBDiscoveryVolumeCollector.swift` — current GPT/HFS+ Option-volume metadata, identity and capacity collection.
 - `macUSB/Shared/Services/USBDiscoveryDiagnostics.swift` — bounded, coalesced discovery diagnostics.
 - `macUSB/Shared/Services/USBDiscoveryProcessRunner.swift` — shared read-only subprocess exclusion, bounded I/O/cancellation/cleanup and query reports.
@@ -190,12 +189,13 @@
 - `macUSBHelper/Workflow/*`
 - `macUSBHelper/Workflow/HelperWorkflowCreateInstallMediaVerification.swift` — `source`/`copy`/`pre_launch` checks and stop decisions for standard workflows.
 - `macUSBHelper/Workflow/HelperWorkflowInstallerLinkPolicy.swift` — rejects symbolic links that resolve outside an installer copy in the private work directory.
-- `macUSBHelper/Workflow/HelperPrivateWorkDirectory.swift` — private work directory for standard-workflow installer copies and, under its own folder name, downloader assembly copies.
+- `macUSBHelper/Workflow/HelperPrivateWorkDirectory.swift` — private work directory for standard-workflow installer copies and the Windows bundled `wimlib-imagex` copy and, under its own folder name, downloader assembly copies.
 - `macUSBHelper/Workflow/Linux/*` — Linux raw-copy stage builder, parser, and disk ops.
 - `macUSBHelper/Workflow/Windows/*` — Windows ISO-copy stage builder, exact formatted-target partition and mount-point resolution, boot-mode-aware source/target validation, progress parsing, and verification.
+- `macUSBHelper/Workflow/Windows/HelperWorkflowWindowsBundledWimlib.swift` — private copy and code-signature verification of the bundled `wimlib-imagex` before a WIM split.
 - `macUSBHelper/Workflow/Windows/MacUSBoot/*` — BIOS-only macUSBoot artifact validation, Disk Arbitration guard, raw-disk layout validation, transaction, disk operations, and orchestration.
 - `macUSBHelper/DownloaderAssembly/*`
-- `macUSBHelper/DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift` — private clone or copy of downloaded installer files.
+- `macUSBHelper/DownloaderAssembly/DownloaderAssemblyPrivateStaging.swift` — private clone or copy of downloaded installer files, also used for the bundled `wimlib-imagex`.
 - `macUSBHelper/DownloaderAssembly/DownloaderAssemblyPackageVerification.swift` — Apple installer signature check of downloaded packages.
 - `macUSBHelper/DownloaderAssembly/DownloaderSessionPathPolicy.swift` — requester user and download session path rules.
 - `macUSBHelper/DownloaderAssembly/DownloaderSessionRemoval.swift` — session removal that does not follow symbolic links.
@@ -217,10 +217,15 @@
 
 - `macUSB/Resources/Bootloaders/macUSBoot/*` — pinned macUSBoot binary, manifest, and SHA-256 checksum bundled at `Contents/Resources/macUSBoot`.
 
+## Third-party components
+
+- `ThirdParty/wimlib/*` — unmodified wimlib source archive, upstream license files, notice, prebuilt universal `wimlib-imagex`, and its build and embed scripts. The `Embed wimlib-imagex` build phase signs the program into `Contents/Library/Helpers`; the license files and notice are copied to `Contents/Resources/ThirdPartyLicenses/wimlib`. Module details are in `ThirdParty/wimlib/README.md`.
+
 CreatorTargetAlert.swift presents asynchronous loss and transport alerts. HelperWorkflowTargetGuard.swift checks command targets and raw descriptors and waits for interrupted child groups.
 
 ## Update Trigger
 
 Update when file responsibilities move, module boundaries change, or new runtime modules are introduced.
 - USBTargetMonitor.swift in macUSB/Shared/Services is compiled into both the app and daemon for physical identity checks and IOKit termination events.
-- CreatorTargetMonitoring.swift handles interruption in installation. PrivilegedOperationClientTarget.swift manages monitored submission and status recovery. HelperTargetRegistry.swift owns cross-connection admission and terminal evidence.
+- USBTargetMediaKind.swift (macUSB/Shared/Models) and USBRegistryTraversal.swift, USBDiscoveryRegistryProbe.swift, USBSystemDiskProbe.swift, and USBTargetQualification.swift (macUSB/Shared/Services) are compiled into both the app and daemon, so discovery and helper target eligibility apply the same rules.
+- CreatorTargetMonitoring.swift handles interruption in installation. PrivilegedOperationClientTarget.swift manages monitored submission and status recovery. HelperTargetRegistry.swift owns cross-connection admission and terminal evidence. HelperTargetEligibility.swift confirms at admission that the requested whole disk is external USB or removable SD media and does not hold the running system.

@@ -1,5 +1,5 @@
 /// Traverses acquired parent references without consuming the caller's reference.
-enum USBRegistryTraversal {
+nonisolated enum USBRegistryTraversal {
     static func firstValue<Entry, Value>(
         from entry: Entry,
         retain: (Entry) -> Bool,

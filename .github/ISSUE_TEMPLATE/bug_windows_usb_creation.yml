@@ -83,17 +83,6 @@ body:
       required: true
 
   - type: dropdown
-    id: wimlib_installed
-    attributes:
-      label: "Is `wimlib` installed on your system?"
-      options:
-        - "Yes"
-        - "No"
-        - "Not applicable"
-    validations:
-      required: true
-
-  - type: dropdown
     id: failure_stage
     attributes:
       label: "Failure stage"

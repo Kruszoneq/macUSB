@@ -240,24 +240,38 @@ extension HelperWorkflowExecutor {
         )
     }
 
+    /// Creates the export folder inside the helper's private `root:wheel` 0700 work directory of
+    /// this attempt. Processes of the logged-in user cannot reach it, so the converted WIM cannot
+    /// be redirected or replaced, and no ownership change is needed.
     private func prepareWindowsWimExportDirectory(stage: WorkflowStage) throws -> String {
-        let exportDirectoryPath = URL(fileURLWithPath: request.tempWorkPath)
-            .appendingPathComponent("windows_wim_export")
-            .path
-
+        let exportDirectoryName = "windows_wim_export"
         do {
-            try ensureTempWorkDirectoryExists()
-            if fileManager.fileExists(atPath: exportDirectoryPath) {
-                try fileManager.removeItem(atPath: exportDirectoryPath)
+            guard let workDirectory = privateWorkDirectoryURL else {
+                throw HelperPrivateWorkDirectory.InvalidLocation(
+                    path: exportDirectoryName,
+                    reason: "private work directory was not prepared"
+                )
             }
-            try fileManager.createDirectory(atPath: exportDirectoryPath, withIntermediateDirectories: false)
+            let exportDirectory = try HelperPrivateWorkDirectory.prepareSubdirectory(
+                named: exportDirectoryName,
+                in: workDirectory
+            )
+            emitProgress(
+                stageKey: stage.key,
+                titleKey: stage.titleKey,
+                percent: latestPercent,
+                statusKey: stage.statusKey,
+                logLine: "WIM export directory ready in the private work directory: \(exportDirectory.path) (owner-only).",
+                shouldAdvancePercent: false
+            )
+            return exportDirectory.path
         } catch {
             emitProgress(
                 stageKey: stage.key,
                 titleKey: stage.titleKey,
                 percent: latestPercent,
                 statusKey: stage.statusKey,
-                logLine: "WIM export temporary directory preparation failed: path=\(exportDirectoryPath), error=\(error.localizedDescription)",
+                logLine: "WIM export temporary directory preparation failed: name=\(exportDirectoryName), error=\(error)",
                 shouldAdvancePercent: false
             )
             throw HelperExecutionError.failed(
@@ -266,28 +280,6 @@ extension HelperWorkflowExecutor {
                 description: HelperWindowsWimErrorLocalizationKey.directoryCreation.rawValue
             )
         }
-
-        if let requesterUID = request.requesterUID, requesterUID > 0 {
-            let uid = uid_t(requesterUID)
-            guard let userRecord = getpwuid(uid),
-                  chown(exportDirectoryPath, uid, userRecord.pointee.pw_gid) == 0 else {
-                emitProgress(
-                    stageKey: stage.key,
-                    titleKey: stage.titleKey,
-                    percent: latestPercent,
-                    statusKey: stage.statusKey,
-                    logLine: "WIM export temporary directory ownership assignment failed: path=\(exportDirectoryPath), requesterUID=\(requesterUID)",
-                    shouldAdvancePercent: false
-                )
-                throw HelperExecutionError.failed(
-                    stage: stage.key,
-                    exitCode: -1,
-                    description: HelperWindowsWimErrorLocalizationKey.directoryOwnership.rawValue
-                )
-            }
-        }
-
-        return exportDirectoryPath
     }
 
     private func windowsSplitWimSubstage(of stage: WorkflowStage, startPercent: Double, endPercent: Double) -> WorkflowStage {
