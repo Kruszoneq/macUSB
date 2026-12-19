@@ -44,7 +44,7 @@ These are the non-negotiable runtime contracts. If a task touches any of them, p
 
 - App operation depends on both:
   - Full Disk Access for `macUSB`
-  - Allow in the Background approval for helper operation
+  - App Background Activity approval for helper operation
 - Startup/activation flow must refresh and surface permission/helper readiness state.
 - Missing required permissions must be visible in UI and may block reliable helper execution.
 - External drive support must default to disabled on launch/termination unless the user explicitly enables it in app options.

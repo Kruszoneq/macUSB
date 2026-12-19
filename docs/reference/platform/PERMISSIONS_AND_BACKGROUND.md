@@ -4,7 +4,7 @@
 
 The app requires:
 - Full Disk Access for `macUSB`,
-- Allow in the Background approval for helper operation.
+- App Background Activity approval for helper operation (System Settings → Login Items & Extensions).
 
 Startup and helper readiness flows must surface missing prerequisites.
 
@@ -32,11 +32,12 @@ Startup and helper readiness flows must surface missing prerequisites.
 - Downloader prerequisite alerts use the current System Settings terminology `Aktywność aplikacji w tle` / `App Background Activity` and open the corresponding settings panel directly.
 - Missing prerequisites are visible and can block reliable helper operations.
 - External drive support defaults to disabled on launch/termination unless explicitly enabled.
+- `Options → Turn On External Hard Drive Support` presents a confirmation NSAlert; only `Turn On` enables the support for the current session, while `Cancel` leaves it disabled.
 
 ## Optional Automatic Welcome Transition
 
-- `Options → Automatically skip the welcome screen` is disabled by default. `MenuState.skipWelcomeEnabled` stores the choice under the stable `SkipWelcomeScreenV1` UserDefaults key; startup, termination, and app-version changes do not reset it.
-- Enabling the option first presents an app-icon NSAlert explaining startup checks and the helper-update exception. Only `Enable automatic skipping` saves the enabled state; Cancel leaves it disabled. Once the confirmation closes, the current welcome screen may navigate if all prerequisites are already satisfied. Disabling is immediate and requires no alert.
+- `Options → Skip Welcome Screen Automatically` is disabled by default. `MenuState.skipWelcomeEnabled` stores the choice under the stable `SkipWelcomeScreenV1` UserDefaults key; startup, termination, and app-version changes do not reset it.
+- Enabling the option first presents an app-icon NSAlert explaining startup checks and the helper-update exception. Only `Skip Automatically` saves the enabled state; Cancel leaves it disabled. Once the confirmation closes, the current welcome screen may navigate if all prerequisites are already satisfied. Disabling is immediate and requires no alert.
 - Confirming the option on analysis, USB creation, or any other non-Welcome screen only saves the preference for a later launch. It consumes any pending automatic transition in the current session and never navigates back to Welcome or replaces the current screen. Both the screen when the alert was opened and the screen at confirmation must be Welcome for immediate application. Returning to Welcome later in that session does not trigger automatic navigation.
 - Welcome publishes its active/inactive lifecycle state to the coordinator. Prerequisite checks and automatic navigation both require active Welcome; results from checks started before a visibility change are discarded and refreshed only if Welcome is active again.
 - `WelcomeStartupCoordinator` owns one startup sequence per app session, independently of Welcome view recreation: Full Disk Access prompt, helper bootstrap including any version/build-driven auto-repair, notification-state refresh without prompting, and app-update check.

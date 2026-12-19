@@ -9,7 +9,7 @@ Destructive start requires explicit confirmation.
 
 ## Current Runtime Behavior
 
-- Welcome optionally navigates to analysis automatically after successful startup checks when `Options → Automatically skip the welcome screen` is enabled. Enabling requires confirmation in an explanatory NSAlert before the preference is saved or navigation occurs. Enabling from any screen other than Welcome only saves the preference for the next launch and never changes the current screen. The preference persists across launches and updates, defaults to disabled, and is consumed at most once per app session. Required startup helper auto-repair/update (even if successful), failed helper preparation, unavailable permission/readiness, failed update checks, and available app updates block the automatic transition; manual Start remains available. Detailed gating is defined in `platform/PERMISSIONS_AND_BACKGROUND.md`.
+- Welcome optionally navigates to analysis automatically after successful startup checks when `Options → Skip Welcome Screen Automatically` is enabled. Enabling requires confirmation in an explanatory NSAlert before the preference is saved or navigation occurs. Enabling from any screen other than Welcome only saves the preference for the next launch and never changes the current screen. The preference persists across launches and updates, defaults to disabled, and is consumed at most once per app session. Required startup helper auto-repair/update (even if successful), failed helper preparation, unavailable permission/readiness, failed update checks, and available app updates block the automatic transition; manual Start remains available. Detailed gating is defined in `platform/PERMISSIONS_AND_BACKGROUND.md`.
 - User selects source and runs analysis.
 - Analysis resolves compatibility flags and workflow branch.
 - Supported-source analysis computes an exact USB capacity requirement from source size plus 5% and presents the smallest fitting drive class; unreadable source size triggers a fallback alert.
@@ -35,7 +35,7 @@ Apple Silicon and Rosetta behavior:
 
 Linux-specific runtime behavior:
 - recognized Linux image (`.iso`) unlocks the same shared install flow,
-- `Tools -> Write a Raw Image to a Drive...` accepts `.iso` and `.img` from Welcome or an empty analysis screen after a warning and dedicated picker,
+- `Tools → Write Raw Image to USB Drive…` accepts `.iso` and `.img` from Welcome or an empty analysis screen after a warning and dedicated picker,
 - manual raw-image selection skips content analysis and source mounting, displays the selected filename with neutral image wording, and enters the existing Linux raw-copy flow through app-only presentation state,
 - USB/SD validation keeps capacity gating and Linux and manual raw images use physical `diskX` targets independently of the macOS preformat and Option-override policy,
 - creation branch uses unchanged Linux raw-copy helper stages and hides Linux-specific post-write guidance for manual raw images.
@@ -51,11 +51,11 @@ Windows-specific runtime behavior:
 
 ## Tools Flow: Downloader
 
-- `Tools -> Download macOS installer...` opens downloader window.
+- `Tools → Download macOS Installer…` opens downloader window.
 - The downloader window owns an active-operation token from presentation until the window is fully closed, including discovery, list, process, and summary states.
-- `Tools -> Write a Raw Image to a Drive...` is placed under the downloader action, separated by a divider, and is enabled only on Welcome or on `SystemAnalysisView` before any source file is selected.
+- `Tools → Write Raw Image to USB Drive…` is placed under the downloader action, separated by a divider, and is enabled only on Welcome or on `SystemAnalysisView` before any source file is selected.
 - `SystemAnalysisView` also exposes `Pobierz` between `Wybierz` and `Analizuj` for direct downloader access.
-- Downloader opening is blocked during USB creation operation stages (`UniversalInstallationView`, `CreationProgressView`, `FinishUSBView`), and `Tools -> Pobierz instalator macOS...` is disabled there.
+- Downloader opening is blocked during USB creation operation stages (`UniversalInstallationView`, `CreationProgressView`, `FinishUSBView`), and `Tools → Download macOS Installer…` is disabled there.
 - Discovery starts on entering downloader window (never on app startup).
 - Downloader also passively checks Full Disk Access and helper XPC readiness on entry and app activation. Missing prerequisites do not block discovery or selection, but they surface an orange warning action and block `Download` before any session begins.
 - Selecting the prerequisite warning or attempting a blocked download presents an actionable app-icon alert. Returning from System Settings refreshes the state without rerunning discovery or clearing selection.

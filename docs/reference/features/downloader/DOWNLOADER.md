@@ -294,7 +294,7 @@ Localization:
 Window:
 - fixed-width sheet from coordinator,
 - app-like liquid/glass-compatible surfaces and tokens.
-- can be opened from `Tools -> Pobierz instalator macOS...` and from the analysis screen button `Pobierz`.
+- can be opened from `Tools → Download macOS Installer…` and from the analysis screen button `Pobierz`.
 - opening is blocked while USB creation flow is in operation screens (`UniversalInstallationView`, `CreationProgressView`, `FinishUSBView`), and the Tools menu item is disabled in those stages.
 - the window-level active-operation token remains held across list, process, failure, cancellation, and summary UI until the window is fully closed.
 
