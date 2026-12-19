@@ -10178,7 +10178,7 @@
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نصب‌کنندهٔ انتخاب‌شده از قبل در پوشهٔ برنامه‌ها است. می‌خواهید آن را دوباره دانلود کنید؟"
+            "value" : "نصب‌کنندهٔ انتخاب‌شده از قبل در پوشهٔ «برنامه‌ها» است. می‌خواهید آن را دوباره دانلود کنید؟"
           }
         },
         "fr" : {
@@ -10366,7 +10366,7 @@
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نصب‌کننده‌های macOS با نسخه یا شمارهٔ ساخت ناخوانا در پوشهٔ برنامه‌ها پیدا شد. تعداد: ⁨%@⁩."
+            "value" : "نصب‌کننده‌های macOS با نسخه یا شمارهٔ ساخت ناخوانا در پوشهٔ «برنامه‌ها» پیدا شد. تعداد: ⁨%@⁩."
           }
         },
         "fr" : {
@@ -12407,7 +12407,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开“App后台活动”"
+            "value" : "打开 App后台活动"
           }
         }
       }
@@ -12502,7 +12502,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要“App后台活动”"
+            "value" : "需要 App后台活动"
           }
         }
       }
@@ -12596,7 +12596,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开“App后台活动”"
+            "value" : "打开 App后台活动"
           }
         }
       }
@@ -12690,7 +12690,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开“完全磁盘访问权限”"
+            "value" : "打开完全磁盘访问权限"
           }
         }
       }
@@ -12785,7 +12785,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "若要下载并准备 macOS 安装器，请在“系统设置”中为 macUSB 打开完全磁盘访问权限和“App后台活动”。"
+            "value" : "若要下载并准备 macOS 安装器，请在“系统设置”中为 macUSB 打开“完全磁盘访问权限”和“App后台活动”。"
           }
         }
       }
@@ -12975,7 +12975,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "若要下载并准备 macOS 安装器，请在“系统设置”中为 macUSB 打开完全磁盘访问权限。"
+            "value" : "若要下载并准备 macOS 安装器，请在“系统设置”中为 macUSB 打开“完全磁盘访问权限”。"
           }
         }
       }
@@ -13069,7 +13069,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开“完全磁盘访问权限”"
+            "value" : "打开完全磁盘访问权限"
           }
         }
       }
@@ -13259,7 +13259,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "若要下载并准备 macOS 安装器，请在“系统设置”中为 macUSB 打开完全磁盘访问权限。macUSB 辅助工具也不可用。请选取“工具”→“修复辅助工具”，然后重试。"
+            "value" : "若要下载并准备 macOS 安装器，请在“系统设置”中为 macUSB 打开“完全磁盘访问权限”。macUSB 辅助工具也不可用。请选取“工具”→“修复辅助工具”，然后重试。"
           }
         }
       }

@@ -2276,7 +2276,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macUSB 辅助工具需要 App后台活动才能管理驱动器。请在“系统设置”中为 macUSB 打开 App后台活动。"
+            "value" : "macUSB 辅助工具需要 App后台活动才能管理驱动器。请在“系统设置”中为 macUSB 打开“App后台活动”。"
           }
         }
       }
@@ -6076,7 +6076,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要让辅助工具正常运行，请在“系统设置”中为 macUSB 打开 App后台活动。"
+            "value" : "要让辅助工具正常运行，请在“系统设置”中为 macUSB 打开“App后台活动”。"
           }
         }
       }

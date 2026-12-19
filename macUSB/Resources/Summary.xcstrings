@@ -3986,7 +3986,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "辅助工具未获得所需的 App后台活动批准。请在“系统设置”中为 macUSB 打开 App后台活动。"
+            "value" : "辅助工具未获得所需的 App后台活动批准。请在“系统设置”中为 macUSB 打开“App后台活动”。"
           }
         }
       }
@@ -4176,7 +4176,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macUSB 没有完全磁盘访问权限。请在“系统设置”中为 macUSB 打开完全磁盘访问权限。"
+            "value" : "macUSB 没有完全磁盘访问权限。请在“系统设置”中为 macUSB 打开“完全磁盘访问权限”。"
           }
         }
       }
