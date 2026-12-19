@@ -123,6 +123,7 @@ All localized UI text follows the Apple Human Interface Guidelines for [Writing]
 - English uses title-style capitalization for buttons, menu titles, menu items, window and section titles, stage names, field labels, badges, and alert or banner titles that are sentence fragments. English uses sentence-style capitalization for alert or banner titles that are complete sentences, messages, descriptions, statuses, list items, checkbox and toggle descriptions, placeholders, and help tags. Brazilian Portuguese and Turkish follow macOS title-style capitalization for buttons and menu items. Other languages use their own sentence-style rules.
 - Uppercase text appears only in design-defined badges.
 - Format specifiers keep their type and meaning. Use positional specifiers (`%1$@`) whenever a language reorders them. Check every text after substitution of long drive names, paths, and version names.
+- In Persian, wrap every substituted value (`%@`, `%1$@`, `%d`) in First Strong Isolate (U+2068) and Pop Directional Isolate (U+2069), so left-to-right names, paths, versions, and numbers keep their order inside right-to-left text.
 
 ### Forms of address
 

@@ -1266,7 +1266,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pendant la création du support de démarrage Linux, macOS peut afficher le message « Le disque que vous avez connecté n’est pas lisible par cet ordinateur. » C’est normal. Pour continuer, cliquez sur Ignorer dans cette fenêtre."
+            "value" : "Pendant la création du support de démarrage Linux, macOS peut afficher le message « Le disque que vous avez connecté n’est pas lisible par cet ordinateur. » C’est normal. Pour continuer, cliquez sur Ignorer dans cette fenêtre."
           }
         },
         "it" : {
@@ -5066,7 +5066,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pendant l’écriture, macOS peut afficher le message « Le disque que vous avez connecté n’est pas lisible par cet ordinateur. » C’est normal. Pour continuer, cliquez sur Ignorer dans cette fenêtre."
+            "value" : "Pendant l’écriture, macOS peut afficher le message « Le disque que vous avez connecté n’est pas lisible par cet ordinateur. » C’est normal. Pour continuer, cliquez sur Ignorer dans cette fenêtre."
           }
         },
         "it" : {

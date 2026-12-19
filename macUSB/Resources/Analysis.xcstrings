@@ -1640,7 +1640,7 @@
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%d%% کامل شد"
+            "value" : "⁨%d%%⁩ کامل شد"
           }
         },
         "fr" : {
