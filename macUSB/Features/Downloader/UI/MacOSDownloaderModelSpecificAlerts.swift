@@ -16,9 +16,10 @@ extension MacOSDownloaderWindowShellView {
         alert.addButton(
             withTitle: String(localized: "downloader.model_specific.warning.confirm", table: "Downloader")
         )
-        alert.addButton(
+        let cancelButton = alert.addButton(
             withTitle: String(localized: "downloader.model_specific.warning.cancel", table: "Downloader")
         )
+        cancelButton.keyEquivalent = "\u{1b}"
         return alert.runModal() == .alertFirstButtonReturn
     }
 }
