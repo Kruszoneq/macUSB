@@ -179,7 +179,7 @@ Use this sequence unless the user explicitly requests a narrower scope that does
 3. Implement the required change.
 4. Validate behavior (project policy in this file applies).
 5. Update documentation in `docs/reference/` when behavior, contracts, or workflows changed.
-6. When the user explicitly requests a changelog, prepare Polish and English versions and provide them in the response without editing `docs/CHANGELOG.md`.
+6. When the user explicitly requests a changelog, prepare it according to `Changelog rules` and provide it in the response without editing `docs/CHANGELOG.md`.
 7. Follow the commit cadence defined in the implementation plan. For unplanned but genuinely staged work, announce each stage-ending commit before creating it. For ordinary small changes, do not create commits automatically; suggest one after implementation instead.
 
 ## Definition of done
@@ -190,7 +190,7 @@ A change is done when all applicable conditions are met:
 - Requested behavior is implemented.
 - Validation was run (or explicitly reported if not possible).
 - relevant file(s) in `docs/reference/` reflect current behavior when relevant.
-- Requested changelog text is delivered in Polish and English in the response, without editing `docs/CHANGELOG.md`.
+- Requested changelog text is delivered in the response in the form required by `Changelog rules`, without editing `docs/CHANGELOG.md`.
 - No stale documentation links remain.
 - Commits listed in an implementation plan and announced commits for genuinely staged work are created at the applicable stages. Ordinary small changes receive a commit suggestion instead, and all commits actually created are included in the post-implementation report.
 
@@ -218,7 +218,7 @@ Use these rules to decide required documentation updates:
 - Code or runtime behavior changed:
   - update relevant file(s) from `docs/reference/README.md`.
 - User-facing behavior changed and should appear in release notes:
-  - prepare a bilingual Polish and English changelog entry only when the user explicitly requests it, and provide it in the response without editing `docs/CHANGELOG.md`.
+  - prepare a changelog entry only when the user explicitly requests it, and provide it in the response without editing `docs/CHANGELOG.md`.
 - Internal-only refactor with no user-facing impact:
   - no changelog entry is needed unless the user explicitly requests one.
 - Documentation-only change:
@@ -249,7 +249,7 @@ Minor helper changes that do not alter behavior may proceed, but must still be r
 
 - The root `README.md` is protected documentation and must never be edited automatically, including as part of a general documentation update. Any README change requires a separate explicit user request that names `README.md` as in scope.
 - If runtime behavior changed, update relevant file(s) from `docs/reference/README.md`.
-- Do not edit `docs/CHANGELOG.md`. When the user explicitly requests a changelog, provide its Polish and English versions in the response only.
+- Do not edit `docs/CHANGELOG.md`. When the user explicitly requests a changelog, provide it in the response only.
 - Keep process rules only in `docs/AGENTS.md`.
 - Keep app behavior and technical reference only in `docs/reference/`.
 - Avoid duplicating the same rule in multiple files.
@@ -416,27 +416,43 @@ When branch creation is requested:
 
 ## Changelog rules
 
+### Changelog types
+
+There are two kinds of changelog requests. Identify which one the user means; if unclear, ask.
+
+- Change entry: the user asks for a changelog entry for a single change, PR, or deployment.
+  - Provide only the bullet or bullets describing the change for the user, in the response.
+  - Do not add a version heading, summary paragraph, or category sections.
+  - Use one bullet per coherent user-facing topic; use several bullets only when the change contains clearly separate topics.
+  - If the change has no user-facing impact, say that no entry is needed instead of inventing one.
+  - No language is imposed; follow the user's request or the conversation language.
+- Release changelog: the user asks for the complete changelog of a new version.
+  - Filter, edit, and categorize the changes as described in `Release entry format`.
+  - Write it in English by default; use another language only when the user explicitly asks.
+  - `docs/CHANGELOG.md` is written in English.
+
 ### General rules
 
 - Do not prepare a changelog automatically after completing work; prepare it only when the user explicitly requests one.
-- Write every requested changelog in both Polish and English.
-- Provide both language versions directly in the response.
+- Provide the changelog directly in the response.
 - Never save agent-prepared changelog text to `docs/CHANGELOG.md`; the file remains read-only for agents.
 - Verify each entry against shipped behavior and relevant runtime reference files from `docs/reference/README.md`.
 - Keep wording concise and suitable for GitHub Releases.
 - Changes with only marginal product impact do not have to be listed in a release entry.
-- Small copy-only edits can be grouped under generic labels such as `Poprawki tłumaczeń` in Polish and `Translation fixes` in English, or equivalent general text-fix labels.
+- Small copy-only edits can be grouped under a generic label such as `Translation fixes`, or an equivalent general text-fix label.
 - Changelog bullets must stay user-friendly and readable; avoid low-level technical jargon when the change was not significant.
 
 ### Release entry format
 
+This format applies only to a release changelog, not to a change entry.
+
 - Release title must contain only the app version, for example:
   - `## v2.0`
   - `## v2.0.1`
-- In both language versions, start each release with one short summary paragraph describing what the release focuses on.
+- Start each release with one short summary paragraph describing what the release focuses on.
 - Keep the summary as one coherent paragraph.
 - After adding a new bullet for the currently developed version, update that version summary paragraph so it reflects the full accumulated update scope, with emphasis on newly introduced features and/or key improvements.
-- For major releases, the preferred section order is: `DODANO`, `ZMIANY`, `ULEPSZENIA` in Polish and `ADDED`, `CHANGES`, `IMPROVEMENTS` in English.
+- For major releases, the preferred section order is: `ADDED`, `CHANGES`, `IMPROVEMENTS`.
 - For hotfix/patch releases (for example `x.x.1`), sections are optional when change scope is small.
 - Section names are suggestions, not strict requirements; skip unnecessary sections and use better-fitting custom sections when needed.
 
@@ -446,7 +462,7 @@ When branch creation is requested:
 - Do not overdescribe implementation internals unless needed for release clarity.
 - Do not use file-based screen names (for example class/file names); describe screens functionally (for example selection screen, analysis screen, summary screen).
 - When behavior is conditional, state the condition clearly (for example permissions, toggles, runtime state).
-- Use consistent English menu path formatting in both Polish and English changelog entries: `Options → ...`, `Help → ...`, `Tools → ...`.
+- Use consistent English menu path formatting in every changelog entry, regardless of its language: `Options → ...`, `Help → ...`, `Tools → ...`.
 - If a release change is one coherent topic, document it as one bullet; split into multiple bullets only when the release contains clearly separate user-facing topics.
 - Write every bullet as a simple, user-friendly summary suitable for GitHub Releases; avoid implementation details and deep technical breakdowns.
 
