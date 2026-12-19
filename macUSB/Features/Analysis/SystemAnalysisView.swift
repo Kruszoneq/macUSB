@@ -138,7 +138,7 @@ struct SystemAnalysisView: View {
             format: String(localized: "analysis.usb.source_size_unavailable.message", table: "Analysis"),
             String(requirement.displayCapacityGB)
         )
-        alert.addButton(withTitle: String(localized: "analysis.usb.source_size_unavailable.use_fallback", table: "Analysis"))
+        alert.addButton(withTitle: String(localized: "analysis.action.ok", table: "Analysis"))
 
         let handleClose: (NSApplication.ModalResponse) -> Void = { _ in
             isSourceSizeAlertPresented = false

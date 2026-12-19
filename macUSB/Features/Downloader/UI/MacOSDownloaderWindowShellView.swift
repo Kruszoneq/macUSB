@@ -206,7 +206,8 @@ struct MacOSDownloaderWindowShellView: View {
             alert.informativeText = String(localized: "downloader.cancellation.alert.message", table: "Downloader")
         }
         alert.addButton(withTitle: String(localized: "downloader.cancellation.continue.action", table: "Downloader"))
-        alert.addButton(withTitle: String(localized: "downloader.cancellation.confirm.action", table: "Downloader"))
+        let stopButton = alert.addButton(withTitle: String(localized: "downloader.cancellation.confirm.action", table: "Downloader"))
+        stopButton.hasDestructiveAction = true
         return alert.runModal() == .alertSecondButtonReturn
     }
 
@@ -247,15 +248,16 @@ struct MacOSDownloaderWindowShellView: View {
         )
         alert.addButton(
             withTitle: String(
-                localized: "downloader.local_installers.redownload_cancel", table: "Downloader"
-            )
-        )
-        alert.addButton(
-            withTitle: String(
                 localized: "downloader.local_installers.redownload_confirm", table: "Downloader"
             )
         )
-        return alert.runModal() == .alertSecondButtonReturn
+        let cancelButton = alert.addButton(
+            withTitle: String(
+                localized: "downloader.local_installers.redownload_cancel", table: "Downloader"
+            )
+        )
+        cancelButton.keyEquivalent = "\u{1b}"
+        return alert.runModal() == .alertFirstButtonReturn
     }
 
     func presentIntelBootableInstallerWarningAlert() -> Bool {
@@ -273,11 +275,12 @@ struct MacOSDownloaderWindowShellView: View {
                 localized: "downloader.intel_bootable_installer_warning.confirm", table: "Downloader"
             )
         )
-        alert.addButton(
+        let cancelButton = alert.addButton(
             withTitle: String(
                 localized: "downloader.intel_bootable_installer_warning.cancel", table: "Downloader"
             )
         )
+        cancelButton.keyEquivalent = "\u{1b}"
         return alert.runModal() == .alertFirstButtonReturn
     }
 

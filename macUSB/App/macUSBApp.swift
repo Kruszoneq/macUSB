@@ -100,17 +100,18 @@ struct macUSBApp: App {
                         alert.icon = NSApp.applicationIconImage
                         alert.messageText = String(localized: "app.macos.tiger.override.title", table: "App")
                         alert.informativeText = String(localized: "app.macos.tiger.override.message", table: "App")
-                        alert.addButton(withTitle: String(localized: "app.action.no", table: "App"))
-                        alert.addButton(withTitle: String(localized: "app.action.yes", table: "App"))
+                        alert.addButton(withTitle: String(localized: "app.macos.tiger.override.action", table: "App"))
+                        let cancelButton = alert.addButton(withTitle: String(localized: "app.action.cancel", table: "App"))
+                        cancelButton.keyEquivalent = "\u{1b}"
                         if let window = NSApp.keyWindow ?? NSApp.mainWindow {
                             alert.beginSheetModal(for: window) { response in
-                                if response == .alertSecondButtonReturn {
+                                if response == .alertFirstButtonReturn {
                                     NotificationCenter.default.post(name: .macUSBStartTigerMultiDVD, object: nil)
                                 }
                             }
                         } else {
                             let response = alert.runModal()
-                            if response == .alertSecondButtonReturn {
+                            if response == .alertFirstButtonReturn {
                                 NotificationCenter.default.post(name: .macUSBStartTigerMultiDVD, object: nil)
                             }
                         }
@@ -127,16 +128,23 @@ struct macUSBApp: App {
                     alert.icon = NSApp.applicationIconImage
                     alert.messageText = String(localized: "app.external_drives.enable.title", table: "App")
                     alert.informativeText = String(localized: "app.external_drives.enable.message", table: "App")
-                    alert.addButton(withTitle: String(localized: "app.action.ok", table: "App"))
+                    alert.addButton(withTitle: String(localized: "app.external_drives.enable.action", table: "App"))
+                    let cancelButton = alert.addButton(withTitle: String(localized: "app.action.cancel", table: "App"))
+                    cancelButton.keyEquivalent = "\u{1b}"
 
                     if let window = NSApp.keyWindow ?? NSApp.mainWindow {
-                        alert.beginSheetModal(for: window) { _ in menuState.enableExternalDrives() }
+                        alert.beginSheetModal(for: window) { response in
+                            if response == .alertFirstButtonReturn {
+                                menuState.enableExternalDrives()
+                            }
+                        }
                     } else {
-                        _ = alert.runModal()
-                        menuState.enableExternalDrives()
+                        if alert.runModal() == .alertFirstButtonReturn {
+                            menuState.enableExternalDrives()
+                        }
                     }
                 } label: {
-                    Label(String(localized: "app.external_drives.enable.title", table: "App"), systemImage: "externaldrive.badge.plus")
+                    Label(String(localized: "app.external_drives.enable.menu", table: "App"), systemImage: "externaldrive.badge.plus")
                 }
                 Divider()
                 Button {

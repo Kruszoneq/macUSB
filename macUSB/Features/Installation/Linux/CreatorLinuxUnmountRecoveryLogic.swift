@@ -44,12 +44,16 @@ extension UniversalInstallationView {
         alert.informativeText = linuxFlowContext?.isRawImageSelection == true
             ? String(localized: "creator.raw_image.unmount.alert.description", table: "Creator")
             : String(localized: "creator.linux.unmount.alert.description", table: "Creator")
-        alert.addButton(withTitle: String(localized: "creator.action.cancel", table: "Creator"))
-        alert.addButton(withTitle: String(localized: "creator.action.force_unmount", table: "Creator"))
+        // No default button: forcing the unmount may lose data, so it must be chosen deliberately.
+        let forceButton = alert.addButton(withTitle: String(localized: "creator.action.force_unmount", table: "Creator"))
+        forceButton.keyEquivalent = ""
+        forceButton.hasDestructiveAction = true
+        let cancelButton = alert.addButton(withTitle: String(localized: "creator.action.cancel", table: "Creator"))
+        cancelButton.keyEquivalent = "\u{1b}"
 
         let completionHandler = { (response: NSApplication.ModalResponse) in
             guard self.usbMonitor?.check(original: true) == true else { return }
-            if response == .alertSecondButtonReturn {
+            if response == .alertFirstButtonReturn {
                 onForce()
             } else {
                 onCancel()

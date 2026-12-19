@@ -8,7 +8,7 @@ Linux detection is a fallback path in analysis, with install handoff enabled.
 
 - Primary path remains macOS installer detection.
 - Linux path runs when macOS installer metadata is not detected from `.iso` source.
-- Manual raw-image path is available only from `Narzędzia -> Zapisz surowy obraz na nośniku...` and accepts `.iso` or `.img`; standard file selection, drag-and-drop, and Linux fallback detection retain their existing behavior.
+- Manual raw-image path is available only from `Tools → Write Raw Image to USB Drive…` and accepts `.iso` or `.img`; standard file selection, drag-and-drop, and Linux fallback detection retain their existing behavior.
 - Positive Linux detection unlocks USB selection and installer creation flow.
 
 ## Trigger and Entry

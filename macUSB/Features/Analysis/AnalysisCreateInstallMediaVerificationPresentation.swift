@@ -27,24 +27,19 @@ enum AnalysisCreateInstallMediaAlertPresenter {
         alert.informativeText = String(localized: messageResource(for: request.kind))
 
         let isDecision = request.kind != .fileChangedDuringCheck
-        var escapeMonitor: Any?
         if isDecision {
-            let cancelButton = alert.addButton(withTitle: String(localized: "analysis.action.cancel", table: "Analysis"))
-            cancelButton.keyEquivalent = "\r"
+            // No default button: the risky action must be chosen deliberately, and Escape cancels.
             let continueButton = alert.addButton(withTitle: String(localized: "analysis.macos.createinstallmedia.action.continue_anyway", table: "Analysis"))
             continueButton.keyEquivalent = ""
-            escapeMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak alert] event in
-                guard event.keyCode == 53, let alert, event.window === alert.window else { return event }
-                alert.buttons.first?.performClick(nil)
-                return nil
-            }
+            continueButton.hasDestructiveAction = true
+            let cancelButton = alert.addButton(withTitle: String(localized: "analysis.action.cancel", table: "Analysis"))
+            cancelButton.keyEquivalent = "\u{1b}"
         } else {
             alert.addButton(withTitle: String(localized: "analysis.action.ok", table: "Analysis"))
         }
 
         let handleResponse: (NSApplication.ModalResponse) -> Void = { response in
-            if let escapeMonitor { NSEvent.removeMonitor(escapeMonitor) }
-            completion(isDecision && response == .alertSecondButtonReturn)
+            completion(isDecision && response == .alertFirstButtonReturn)
         }
 
         if let window {

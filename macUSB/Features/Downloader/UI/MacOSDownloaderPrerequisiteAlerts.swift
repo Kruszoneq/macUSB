@@ -122,7 +122,7 @@ extension MacOSDownloaderWindowShellView {
         alert.addButton(
             withTitle: String(localized: "downloader.prerequisites.combined.full_disk_access_action", table: "Downloader")
         )
-        alert.addButton(withTitle: String(localized: "downloader.action.close", table: "Downloader"))
+        alert.addButton(withTitle: String(localized: "downloader.action.not_now", table: "Downloader"))
         presentPrerequisiteAlert(alert) { response in
             guard response == .alertFirstButtonReturn else { return }
             _ = FullDiskAccessPermissionManager.shared.openFullDiskAccessSettings(
@@ -136,7 +136,7 @@ extension MacOSDownloaderWindowShellView {
             titleKey: "downloader.prerequisites.helper_unavailable.title",
             messageKey: "downloader.prerequisites.helper_unavailable.message"
         )
-        alert.addButton(withTitle: String(localized: "downloader.action.close", table: "Downloader"))
+        alert.addButton(withTitle: String(localized: "downloader.action.ok", table: "Downloader"))
         presentPrerequisiteAlert(alert, completion: nil)
     }
 

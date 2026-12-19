@@ -69,9 +69,7 @@ The downloader and USB creation process screens share this stage-transition beha
 
 ## Copy and Tone
 
-- User-facing copy should remain concise, calm, and Apple-like.
-- Polish is authored first in localization source.
-- Error messaging should be actionable for users, with deep technical detail in logs.
+User-facing copy follows the Copy Style Contract and terminology rules in `docs/reference/platform/LOCALIZATION_CONTRACT.md`.
 
 ## Future Feature Rule
 

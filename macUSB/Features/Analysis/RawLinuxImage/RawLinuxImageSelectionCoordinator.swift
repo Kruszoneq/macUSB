@@ -25,13 +25,14 @@ final class RawLinuxImageSelectionCoordinator {
         alert.icon = NSApp.applicationIconImage
         alert.messageText = String(localized: "app.raw_image.selection.warning.title", table: "App")
         alert.informativeText = String(localized: "app.raw_image.selection.warning.message", table: "App")
-        alert.addButton(withTitle: String(localized: "app.action.cancel", table: "App"))
         alert.addButton(withTitle: String(localized: "app.raw_image.selection.action.continue", table: "App"))
+        let cancelButton = alert.addButton(withTitle: String(localized: "app.action.cancel", table: "App"))
+        cancelButton.keyEquivalent = "\u{1b}"
         activeAlert = alert
 
         let handleResponse: (NSApplication.ModalResponse) -> Void = { response in
             self.activeAlert = nil
-            completion(response == .alertSecondButtonReturn)
+            completion(response == .alertFirstButtonReturn)
         }
 
         if let window {

@@ -294,7 +294,7 @@ Localization:
 Window:
 - fixed-width sheet from coordinator,
 - app-like liquid/glass-compatible surfaces and tokens.
-- can be opened from `Tools -> Pobierz instalator macOS...` and from the analysis screen button `Pobierz`.
+- can be opened from `Tools → Download macOS Installer…` and from the analysis screen button `Download…`.
 - opening is blocked while USB creation flow is in operation screens (`UniversalInstallationView`, `CreationProgressView`, `FinishUSBView`), and the Tools menu item is disabled in those stages.
 - the window-level active-operation token remains held across list, process, failure, cancellation, and summary UI until the window is fully closed.
 
@@ -302,20 +302,20 @@ List screen:
 - on presentation, app activation, warning selection, and every download attempt, downloader passively refreshes Full Disk Access and helper readiness without registering, repairing, or reloading the helper,
 - discovery remains available when prerequisites are missing, while starting a download requires confirmed Full Disk Access, an enabled helper service, and a successful XPC health check,
 - a missing prerequisite shows an orange warning action immediately to the left of refresh; it remains disabled during discovery or a prerequisite check and opens an app-icon alert after discovery completes,
-- prerequisite alerts provide direct System Settings actions for Full Disk Access and App Background Activity; an unavailable helper without an approval requirement instead directs the user to `Tools -> Repair Helper`,
+- prerequisite alerts provide direct System Settings actions for Full Disk Access and App Background Activity; an unavailable helper without an approval requirement instead directs the user to `Tools → Repair Helper Tool` in an alert with only `OK`; when Full Disk Access is also missing, that alert offers `Open Full Disk Access` and `Not Now`,
 - returning from System Settings refreshes prerequisite state without rerunning discovery or clearing the selected installer,
 - grouped families,
 - default mode hides Public Beta entries and shows the newest general stable entry per family and, for each model set, the newest model-specific stable entry unless that general entry supports those models and supersedes it with a newer version or, for the same version, a numerically newer build, plus every older stable entry detected in `/Applications`,
-- enabling Public Beta visibility immediately adds, with an animated list transition, the newest general beta entry per family and model-specific beta entries selected by the same rule, or every beta entry when `Pokaż wszystkie wersje` is also enabled, without rerunning discovery,
+- enabling Public Beta visibility immediately adds, with an animated list transition, the newest general beta entry per family and model-specific beta entries selected by the same rule, or every beta entry when `Show all versions` is also enabled, without rerunning discovery,
 - overlapping Public Beta catalogs are deduplicated by system identity, version, and build,
-- `Pokaż wszystkie wersje` shows every available stable version and, when beta visibility is enabled, every available Public Beta version; enabling or disabling it uses the same animated list transition as Public Beta visibility without rerunning discovery,
-- locally detected entries use a localized, accent-colored `POBRANY` badge in the selection list only,
-- model-specific entries use a localized, orange `DLA WYBRANYCH MODELI` badge after the other badges in the selection list; selecting such an entry expands the row with an extra line below size and build listing its supported model identifiers, using the symmetric top-edge move and opacity transition,
+- `Show all versions` shows every available stable version and, when beta visibility is enabled, every available Public Beta version; enabling or disabling it uses the same animated list transition as Public Beta visibility without rerunning discovery,
+- locally detected entries use a localized, accent-colored `Downloaded` badge in the selection list only,
+- model-specific entries use a localized, orange `Select Models` badge after the other badges in the selection list; selecting such an entry expands the row with an extra line below size and build listing its supported model identifiers, using the symmetric top-edge move and opacity transition,
 - beta entries use a neutral `BETA` badge by default; the badge becomes accent-colored only in a selected list row and stays neutral in the active download view,
-- starting a download for a model-specific entry requires confirmation in an app-icon alert that lists its supported model identifiers; cancelling keeps the list and selection unchanged, while `Pobierz` continues with the remaining confirmations and the unchanged download workflow; this confirmation is presented before the Intel compatibility warning and the redownload confirmation,
+- starting a download for a model-specific entry requires confirmation in an app-icon alert that lists its supported model identifiers; cancelling keeps the list and selection unchanged, while `Download` continues with the remaining confirmations and the unchanged download workflow; this confirmation is presented before the Intel compatibility warning and the redownload confirmation,
 - on a physical Intel Mac, starting a download for Golden Gate or any newer system (major version `>= 27`) requires confirmation in an app-icon alert explaining that the installer can be downloaded and built, but cannot be used on that Mac to create bootable USB media,
 - when the selected Golden Gate-or-newer entry is also marked as downloaded, the Intel compatibility warning is presented first; after confirmation, the existing redownload confirmation remains required,
-- starting a download for an entry marked as downloaded requires confirmation in an app-icon alert; cancelling keeps the selection unchanged, while `Pobierz ponownie` starts the unchanged download workflow,
+- starting a download for an entry marked as downloaded requires confirmation in an app-icon alert; `Download Again` is the default button and starts the unchanged download workflow, while `Cancel` (also Escape) keeps the selection unchanged,
 - options sheet includes:
   - show all versions,
   - show macOS Public Beta versions (session-only and off by default),
@@ -334,14 +334,14 @@ Process screen:
   - percent above progress bar,
   - speed label and transfer,
   - inline manifest file list with status icons,
-  - verification stage text in state form (`Weryfikowanie pliku …`).
+  - verification stage text in progress form (`Verifying %@…`).
 - the optional disk-image stage uses an outlined pending and filled active external-drive symbol, a generic status without the output file name, and an indeterminate progress bar.
-- close confirmation alert is shown only during active running download; summary close action is immediate.
+- close confirmation alert is shown only during active running download; `Keep Downloading` is the default button and `Stop Download` uses the destructive style; summary close action is immediate.
 
 Summary screen:
 - success / partial / failure card tones,
 - metrics rows and detailed status section for failures or partial outcomes,
-- `Pokaż w Finderze` reveals and selects the final `.app` or `.dmg` when available; otherwise opens `/Applications`.
+- `Show in Finder` reveals and selects the final `.app` or `.dmg` when available; otherwise opens `/Applications`.
 - when summary has a ready final output, the icon action next to Finder sends it to analysis and auto-runs analysis; if app is on Welcome screen, flow auto-navigates to analysis first.
 - a DMG/source-removal partial success identifies the DMG as the primary output and reports the retained `.app` path.
 - when an expired-but-trusted Apple package signature is accepted (currently Lion/Mountain Lion path), summary shows an additional neutral informational card with `info` icon explaining that signature trust is valid for this legacy case.

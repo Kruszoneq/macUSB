@@ -142,7 +142,7 @@ extension HelperServiceManager {
         alert.alertStyle = .informational
         alert.messageText = String(localized: "app.helper.status.approval.title", table: "App")
         alert.informativeText = String(localized: "app.helper.status.approval.message", table: "App")
-        alert.addButton(withTitle: String(localized: "app.action.system_settings", table: "App"))
+        alert.addButton(withTitle: String(localized: "app.action.open_system_settings", table: "App"))
         alert.addButton(withTitle: String(localized: "app.action.ok", table: "App"))
         alert.addButton(withTitle: String(localized: "app.action.details", table: "App"))
 
