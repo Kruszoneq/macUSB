@@ -261,12 +261,28 @@ extension MacOSDownloaderWindowShellView {
 
                         betaBadge(for: entry, isSelected: isSelected)
                         downloadedBadge(for: entry)
+                        modelSpecificBadge(for: entry)
                     }
 
                     if let secondaryText = entrySecondaryText(for: entry) {
                         Text(secondaryText)
                             .font(.caption2.italic())
                             .foregroundStyle(.secondary)
+                    }
+
+                    if isSelected, entry.isModelSpecific, !entry.compatibleModelIDs.isEmpty {
+                        Text(String(
+                            format: String(
+                                localized: "downloader.model_specific.supported_models.format",
+                                table: "Downloader"
+                            ),
+                            entry.compatibleModelIDs.joined(separator: ", ")
+                        ))
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.top, 2)
+                            .transition(.move(edge: .top).combined(with: .opacity))
                     }
                 }
                 .textSelection(.disabled)
@@ -490,6 +506,27 @@ extension MacOSDownloaderWindowShellView {
                 .overlay(
                     Capsule(style: .continuous)
                         .stroke(Color.accentColor.opacity(0.46), lineWidth: 0.7)
+                )
+        }
+    }
+
+    @ViewBuilder
+    func modelSpecificBadge(for entry: MacOSInstallerEntry) -> some View {
+        if entry.isModelSpecific {
+            Text(String(localized: "downloader.model_specific.badge", table: "Downloader"))
+                .font(.caption2.weight(.bold))
+                .foregroundStyle(Color.orange)
+                .lineLimit(1)
+                .fixedSize()
+                .padding(.horizontal, 7)
+                .padding(.vertical, 2)
+                .background(
+                    Capsule(style: .continuous)
+                        .fill(Color.orange.opacity(0.14))
+                )
+                .overlay(
+                    Capsule(style: .continuous)
+                        .stroke(Color.orange.opacity(0.46), lineWidth: 0.7)
                 )
         }
     }

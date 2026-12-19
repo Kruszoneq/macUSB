@@ -310,6 +310,7 @@ List screen:
 - overlapping Public Beta catalogs are deduplicated by system identity, version, and build,
 - `Pokaż wszystkie wersje` shows every available stable version and, when beta visibility is enabled, every available Public Beta version; enabling or disabling it uses the same animated list transition as Public Beta visibility without rerunning discovery,
 - locally detected entries use a localized, accent-colored `POBRANY` badge in the selection list only,
+- model-specific entries use a localized, orange `DLA WYBRANYCH MODELI` badge after the other badges in the selection list; selecting such an entry expands the row with an extra line below size and build listing its supported model identifiers, using the symmetric top-edge move and opacity transition,
 - beta entries use a neutral `BETA` badge by default; the badge becomes accent-colored only in a selected list row and stays neutral in the active download view,
 - on a physical Intel Mac, starting a download for Golden Gate or any newer system (major version `>= 27`) requires confirmation in an app-icon alert explaining that the installer can be downloaded and built, but cannot be used on that Mac to create bootable USB media,
 - when the selected Golden Gate-or-newer entry is also marked as downloaded, the Intel compatibility warning is presented first; after confirmation, the existing redownload confirmation remains required,
