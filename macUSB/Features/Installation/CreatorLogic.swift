@@ -156,7 +156,8 @@ extension UniversalInstallationView {
         alert.messageText = String(localized: "creator.cancel.alert.title", table: "Creator")
         alert.informativeText = String(localized: "creator.cancel.alert.description", table: "Creator")
         alert.addButton(withTitle: String(localized: "creator.action.continue", table: "Creator"))
-        alert.addButton(withTitle: String(localized: "creator.action.stop", table: "Creator"))
+        let stopButton = alert.addButton(withTitle: String(localized: "creator.action.stop", table: "Creator"))
+        stopButton.hasDestructiveAction = true
 
         let completionHandler = { (response: NSApplication.ModalResponse) in
             guard response == .alertSecondButtonReturn else { return }

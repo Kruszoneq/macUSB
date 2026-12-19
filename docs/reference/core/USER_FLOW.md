@@ -20,6 +20,8 @@ Destructive start requires explicit confirmation: the start alert offers `Erase`
 - Whole-disk capacity is checked against the exact byte requirement. An Option-selected volume is checked against its own total capacity, and its insufficient-capacity card displays the required decimal GB rounded up to one digit.
 - User selects a USB or SD target and confirms destructive start.
 - Progress screen reflects helper-driven stages.
+- Stopping creation asks for confirmation: `Continue` is the default button and `Stop` uses the destructive style.
+- When a Linux, raw-image, or Windows target is busy, the unmount recovery alert offers `Force Unmount` with the destructive style and `Cancel`; it has no default button, and Escape triggers `Cancel`.
 - Finish screen reports success/failure/cancel plus cleanup status.
 - Language changes are available on Welcome and on the analysis screen before analysis begins. Starting analysis, forcing an analysis result, or opening the downloader locks language changes until the flow returns to Welcome.
 - Any active protected operation also disables language changes, including startup helper repair, cleanup, and USB ejection.
