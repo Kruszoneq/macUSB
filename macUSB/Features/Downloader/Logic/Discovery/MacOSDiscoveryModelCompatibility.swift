@@ -60,8 +60,9 @@ extension MacOSCatalogService {
 
 enum MacOSInstallerListVisibilityPolicy {
     /// Selects the entries shown when every available version is not requested:
-    /// the newest general build of each channel, the newest model-specific build for each
-    /// hardware set that this general build does not support yet, and every downloaded entry.
+    /// the newest general build of each channel; for each hardware set, the newest
+    /// model-specific build unless that general build supports those models and supersedes it
+    /// with a newer version or, for the same version, a newer build; and every downloaded entry.
     /// The input order is preserved.
     static func defaultVisibleEntries(in sortedEntries: [MacOSInstallerEntry]) -> [MacOSInstallerEntry] {
         var visibleEntryIDs: Set<String> = []
@@ -79,7 +80,12 @@ enum MacOSInstallerListVisibilityPolicy {
             for entry in channelEntries where entry.isModelSpecific {
                 let modelIDs = Set(entry.compatibleModelIDs)
                 guard handledModelSets.insert(modelIDs).inserted else { continue }
-                if newestGeneralEntry == nil || !modelIDs.isSubset(of: generalModelIDs) {
+                guard let newestGeneralEntry else {
+                    visibleEntryIDs.insert(entry.id)
+                    continue
+                }
+                if !modelIDs.isSubset(of: generalModelIDs)
+                    || !isSuperseded(entry, by: newestGeneralEntry) {
                     visibleEntryIDs.insert(entry.id)
                 }
             }
@@ -90,5 +96,19 @@ enum MacOSInstallerListVisibilityPolicy {
         }
 
         return sortedEntries.filter { visibleEntryIDs.contains($0.id) }
+    }
+
+    private static func isSuperseded(
+        _ entry: MacOSInstallerEntry,
+        by generalEntry: MacOSInstallerEntry
+    ) -> Bool {
+        switch entry.version.compare(generalEntry.version, options: .numeric) {
+        case .orderedAscending:
+            return true
+        case .orderedDescending:
+            return false
+        case .orderedSame:
+            return entry.build.compare(generalEntry.build, options: .numeric) == .orderedAscending
+        }
     }
 }

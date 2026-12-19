@@ -305,7 +305,7 @@ List screen:
 - prerequisite alerts provide direct System Settings actions for Full Disk Access and App Background Activity; an unavailable helper without an approval requirement instead directs the user to `Tools -> Repair Helper`,
 - returning from System Settings refreshes prerequisite state without rerunning discovery or clearing the selected installer,
 - grouped families,
-- default mode hides Public Beta entries and shows the newest general stable entry per family, the newest model-specific stable entry for each model set that this general entry does not support yet, plus every older stable entry detected in `/Applications`,
+- default mode hides Public Beta entries and shows the newest general stable entry per family and, for each model set, the newest model-specific stable entry unless that general entry supports those models and supersedes it with a newer version or, for the same version, a numerically newer build, plus every older stable entry detected in `/Applications`,
 - enabling Public Beta visibility immediately adds, with an animated list transition, the newest general beta entry per family and model-specific beta entries selected by the same rule, or every beta entry when `Pokaż wszystkie wersje` is also enabled, without rerunning discovery,
 - overlapping Public Beta catalogs are deduplicated by system identity, version, and build,
 - `Pokaż wszystkie wersje` shows every available stable version and, when beta visibility is enabled, every available Public Beta version; enabling or disabling it uses the same animated list transition as Public Beta visibility without rerunning discovery,
