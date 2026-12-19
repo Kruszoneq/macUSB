@@ -353,6 +353,20 @@ struct MacOSDownloaderWindowShellView: View {
 
     private func continueDownloadTap(for entry: MacOSInstallerEntry) {
 
+        if requiresModelSpecificVersionConfirmation(entry) {
+            guard presentModelSpecificVersionAlert(for: entry) else {
+                AppLogging.info(
+                    "Cancelled download of model-specific installer \(entry.name) \(entry.version) (\(entry.build)); models=\(entry.compatibleModelIDs.joined(separator: ", ")).",
+                    stage: .downloader, workflow: loggingWorkflow(for: entry)
+                )
+                return
+            }
+            AppLogging.info(
+                "Confirmed download of model-specific installer \(entry.name) \(entry.version) (\(entry.build)); models=\(entry.compatibleModelIDs.joined(separator: ", ")).",
+                stage: .downloader, workflow: loggingWorkflow(for: entry)
+            )
+        }
+
         if requiresIntelBootableInstallerWarning(entry) {
             guard presentIntelBootableInstallerWarningAlert() else {
                 AppLogging.info(
