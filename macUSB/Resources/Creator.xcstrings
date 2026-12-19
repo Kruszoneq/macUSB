@@ -2103,7 +2103,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Installer creation was cancelled"
+            "value" : "Installer creation was canceled"
           }
         },
         "es" : {

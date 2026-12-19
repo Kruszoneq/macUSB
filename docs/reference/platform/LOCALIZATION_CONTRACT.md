@@ -194,6 +194,8 @@ The current macOS release localizations are the reference. When a supported macO
 | `zh-Hans` | 取消 | 好 | 继续 | 完成 | 重试 | 退出 | 关闭 | 推出 | 抹掉 | 卸载 | 下载 | 在访达中显示 |
 | `fa` | لغو | تأیید | ادامه | انجام شد | تلاش دوباره | خروج | بستن | خارج کردن | پاک کردن | جدا کردن | دانلود | نمایش در Finder |
 
+English uses American spelling, as in macOS ("canceled", "color").
+
 "Quit" ends an app and "Close" closes a window; they are never interchangeable. Related forms of these verbs, such as "Wymuś wysunięcie" or "Odmontowuję nośnik USB…", use the same terms.
 
 ### macUSB terms
