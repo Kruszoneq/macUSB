@@ -69,17 +69,17 @@ Thanks to user feedback, macUSB has grown beyond legacy macOS installer creation
 5. Review the final result and safely eject the media directly from the final screen.
 
 > [!IMPORTANT]
-> Enable **Full Disk Access** and **Background App Activity** for macUSB in System Settings. These are required by the app’s current installer download and media creation workflows.
+> Enable **Full Disk Access** and **App Background Activity** for macUSB in System Settings. These are required by the app’s current installer download and media creation workflows.
 
 - **Full Disk Access:** macUSB requires this permission to read the selected source and write to the selected USB drive. Without it, some workflows may fail. For details, see [Why macUSB Requires Full Disk Access](docs/FULL_DISK_ACCESS.md).
-- **Background App Activity:** macUSB uses a helper registered through Apple’s `SMAppService`. This setting is required for the helper to run and perform privileged operations, such as preparing installers, formatting media, and writing data.
+- **App Background Activity:** macUSB uses a helper registered through Apple’s `SMAppService`. This setting is required for the helper to run and perform privileged operations, such as preparing installers, formatting media, and writing data.
 
 <table align="center">
   <tr>
     <td align="center" valign="top">
-      <strong>Background App Activity</strong><br>
+      <strong>App Background Activity</strong><br>
       <a href="docs/readme-assets/permissions/allow-in-the-background.png">
-        <img src="docs/readme-assets/permissions/allow-in-the-background.png" alt="macOS Login Items settings with macUSB enabled under Background App Activity" width="360">
+        <img src="docs/readme-assets/permissions/allow-in-the-background.png" alt="macOS Login Items settings with macUSB enabled under App Background Activity" width="360">
       </a><br>
       <sub>General → Login Items &amp; Extensions</sub>
     </td>
@@ -167,7 +167,7 @@ The built-in downloader lets you browse and download macOS and older OS X instal
   </tr>
 </table>
 
-By default, the completed installer is saved as an `.app` in `/Applications`. To save it as a disk image, enable **Save installer as a disk image (.dmg)** in Downloader options and choose a destination folder. macUSB creates a read-only DMG containing the installer and removes the source `.app` after the image is successfully created. You can keep the image for later use or use it immediately to create bootable USB media.
+By default, the completed installer is saved as an `.app` in `/Applications`. To save it as a disk image, enable **Save the installer as a disk image (.dmg)** in **Download Options** and choose a destination folder. macUSB creates a read-only DMG containing the installer and removes the source `.app` after the image is successfully created. You can keep the image for later use or use it immediately to create bootable USB media.
 
 ---
 
@@ -188,7 +188,7 @@ By default, the completed installer is saved as an `.app` in `/Applications`. To
 - **Performance:** USB 3.0+ is recommended for USB drives and external readers.
 
 > [!NOTE]
-> External HDD/SSD support is disabled by default each time the app launches to improve safety and reduce the risk of accidental target selection. It can be enabled from **Options → Enable external hard drive support**.
+> External HDD/SSD support is disabled by default each time the app launches to improve safety and reduce the risk of accidental target selection. It can be enabled from **Options → Turn On External Hard Drive Support**.
 
 ### Source Inputs
 
@@ -213,7 +213,7 @@ On Macs running **macOS Golden Gate**, **Rosetta** is not installed by default. 
     - **macOS Golden Gate 27:** Creating its bootable USB installer is supported only on Macs with **Apple silicon**. The Mac used to create the installer does not need to be running macOS Golden Gate.
     - **macOS Sierra 10.12:** Only **10.12.6** is supported.
     - **OS X Mavericks 10.9:** Fully verified with the image from [Mavericks Forever](https://mavericksforever.com/). Other sources may fail.
-    - **Mac OS X Tiger 10.4:** **Single-DVD** images are auto-detected. For **Multi-DVD** images, only the first disc is recognized correctly. Other discs may appear as unrecognized or be identified incorrectly. To use them, force detection manually from **Options** → **Skip file analysis** → **Mac OS X Tiger 10.4 (Multi DVD)**.
+    - **Mac OS X Tiger 10.4:** **Single-DVD** images are auto-detected. For **Multi-DVD** images, only the first disc is recognized correctly. Other discs may appear as unrecognized or be identified incorrectly. To use them, force detection manually from **Options** → **Skip File Analysis** → **Mac OS X Tiger 10.4 (Multi DVD)**.
 
 ---
 
@@ -255,7 +255,7 @@ When a Linux image is recognized, macUSB attempts to detect its distribution, ve
 
 ## 💾 Raw Image Writing
 
-macUSB can write `.iso` and `.img` files directly to external USB drives using **Tools → Write a Raw Image to a Drive…**.
+macUSB can write `.iso` and `.img` files directly to external USB drives using **Tools → Write Raw Image to USB Drive…**.
 
 This method can also be used when a Linux image is not recognized during analysis.
 
