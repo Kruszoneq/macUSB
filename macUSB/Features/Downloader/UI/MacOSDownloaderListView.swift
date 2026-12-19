@@ -346,17 +346,13 @@ extension MacOSDownloaderWindowShellView {
         }
 
         return channelFilteredGroups.compactMap { group in
-            var seenChannels: Set<MacOSInstallerReleaseChannel> = []
-            var seenEntryIDs: Set<String> = []
-            let newestPerChannelAndDownloaded = group.entries.filter { entry in
-                let isNewestInChannel = seenChannels.insert(entry.releaseChannel).inserted
-                let shouldInclude = isNewestInChannel || entry.isDownloaded
-                return shouldInclude && seenEntryIDs.insert(entry.id).inserted
-            }
-            guard !newestPerChannelAndDownloaded.isEmpty else { return nil }
+            let defaultVisibleEntries = MacOSInstallerListVisibilityPolicy.defaultVisibleEntries(
+                in: group.entries
+            )
+            guard !defaultVisibleEntries.isEmpty else { return nil }
             return MacOSInstallerFamilyGroup(
                 family: group.family,
-                entries: newestPerChannelAndDownloaded
+                entries: defaultVisibleEntries
             )
         }
     }

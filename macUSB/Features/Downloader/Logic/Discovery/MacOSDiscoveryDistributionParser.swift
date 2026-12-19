@@ -16,6 +16,7 @@ extension MacOSCatalogService {
         if version.isEmpty { return nil }
         if build.isEmpty { build = "N/A" }
         let family = normalizeFamilyName(from: name)
+        let compatibleModelIDs = compatibleModelIDs(fromDistribution: distText)
         return MacOSInstallerEntry(
             id: "\(candidate.releaseChannel.rawValue)|\(family)|\(name)|\(version)|\(build)",
             family: family,
@@ -26,7 +27,8 @@ extension MacOSCatalogService {
             sourceURL: candidate.sourceURL,
             catalogProductID: candidate.productID,
             releaseChannel: candidate.releaseChannel,
-            catalogURL: candidate.catalogURL
+            catalogURL: candidate.catalogURL,
+            compatibleModelIDs: compatibleModelIDs
         )
     }
 

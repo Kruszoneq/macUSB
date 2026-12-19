@@ -78,7 +78,7 @@ Runtime orchestration:
 
 Core models:
 - `MacOSInstallerEntry`
-  - identity, family, catalog name, version, build, source URL, optional product ID, release channel, source catalog URL, and the `isDownloaded` discovery snapshot.
+  - identity, family, catalog name, version, build, source URL, optional product ID, release channel, source catalog URL, compatible Mac model identifiers, the model-specific flag, and the `isDownloaded` discovery snapshot.
 - `MacOSInstallerReleaseChannel`
   - `stable` or `publicBeta`.
 - `MacOSInstallerFamilyGroup`
@@ -118,14 +118,15 @@ Discovery pipeline (`MacOSCatalogService`, orchestrated by `MacOSDownloaderLogic
   - remove unique temporary mount and metadata-extraction directories only after all owned images are confirmed detached.
 2. Download the merged stable Apple catalog for macOS 27, 26, and 15 and the corresponding Public Beta catalogs from `swscan.apple.com` on every discovery.
 3. Parse InstallAssistant candidates from products metadata.
-4. Parse `.dist` metadata from Apple distribution hosts.
+4. Parse `.dist` metadata from Apple distribution hosts, including the hardware identifiers accepted by the distribution install check: `supportedDeviceIDs` (Apple silicon `hw.target`) and `supportedBoardIDs` in modern distributions, or `boardIds` in older ones.
 5. Treat the source catalog as the release-channel authority: entries from the stable catalog are stable, while entries unique to Public Beta catalogs are Public Beta regardless of prerelease wording in distribution metadata; when the same product ID is present in both channels, the stable catalog takes precedence.
 6. Deduplicate by normalized identity within each release channel and across overlapping Public Beta catalogs.
-7. Enrich legacy official entries from Apple Support list.
-8. Probe installer sizes (catalog-prefill + network probe fallback).
-9. Match the retained local installer identities to catalog entries by normalized exact version and build; when the catalog build is `N/A`, use exact version as the fallback.
-10. Remove prerelease suffixes from family names so beta entries share the stable family section and icon; canonicalize Golden Gate entries under the `macOS Golden Gate` family.
-11. Group by family and sort newest-first, with stable before Public Beta for equal builds.
+7. Mark an entry as model-specific when it lists compatible model identifiers and their count is less than half of the broadest identifier list in the same family; entries without readable identifiers are treated as general.
+8. Enrich legacy official entries from Apple Support list.
+9. Probe installer sizes (catalog-prefill + network probe fallback).
+10. Match the retained local installer identities to catalog entries by normalized exact version and build; when the catalog build is `N/A`, use exact version as the fallback.
+11. Remove prerelease suffixes from family names so beta entries share the stable family section and icon; canonicalize Golden Gate entries under the `macOS Golden Gate` family.
+12. Group by family and sort newest-first; for equal versions, general entries precede model-specific entries, and stable precedes Public Beta for equal builds.
 
 Discovery UX contract:
 - starts automatically on entering downloader window,
@@ -304,8 +305,8 @@ List screen:
 - prerequisite alerts provide direct System Settings actions for Full Disk Access and App Background Activity; an unavailable helper without an approval requirement instead directs the user to `Tools -> Repair Helper`,
 - returning from System Settings refreshes prerequisite state without rerunning discovery or clearing the selected installer,
 - grouped families,
-- default mode hides Public Beta entries and shows the newest stable entry per family, plus every older stable entry detected in `/Applications`,
-- enabling Public Beta visibility immediately adds the newest beta entry per family with an animated list transition, or every beta entry when `Pokaż wszystkie wersje` is also enabled, without rerunning discovery,
+- default mode hides Public Beta entries and shows the newest general stable entry per family, the newest model-specific stable entry for each model set that this general entry does not support yet, plus every older stable entry detected in `/Applications`,
+- enabling Public Beta visibility immediately adds, with an animated list transition, the newest general beta entry per family and model-specific beta entries selected by the same rule, or every beta entry when `Pokaż wszystkie wersje` is also enabled, without rerunning discovery,
 - overlapping Public Beta catalogs are deduplicated by system identity, version, and build,
 - `Pokaż wszystkie wersje` shows every available stable version and, when beta visibility is enabled, every available Public Beta version; enabling or disabling it uses the same animated list transition as Public Beta visibility without rerunning discovery,
 - locally detected entries use a localized, accent-colored `POBRANY` badge in the selection list only,
@@ -425,6 +426,7 @@ Downloader module:
 - `macUSB/Features/Downloader/UI/MacOSDownloaderProcessView.swift`
 - `macUSB/Features/Downloader/UI/MacOSDownloaderSummaryView.swift`
 - `macUSB/Features/Downloader/Logic/Discovery/*`
+  - `MacOSDiscoveryModelCompatibility.swift` reads compatible model identifiers from `.dist` install checks, classifies model-specific entries, and owns the default list visibility policy.
   - `MacOSDiscoveryLocalInstallers.swift` orchestrates `/Applications` scanning, candidate validation, sequential identity reads, and catalog matching.
   - `MacOSLocalInstallerModels.swift` owns local identity normalization, exact version/build matching, and domain results/errors.
   - `MacOSLocalInstallerMetadataReader.swift` owns ordered metadata fallbacks and the single-pass mounted-image inventory.

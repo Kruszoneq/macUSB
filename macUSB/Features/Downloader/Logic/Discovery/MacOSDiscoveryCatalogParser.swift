@@ -65,9 +65,9 @@ extension MacOSCatalogService {
         let legacyEntries = try await fetchLegacySupportEntries()
         entries.append(contentsOf: legacyEntries)
 
-        let uniqueEntries = deduplicated(entries)
+        let uniqueEntries = classifyingModelSpecificEntries(deduplicated(entries))
         AppLogging.info(
-            "After deduplication, \(uniqueEntries.count) entries remain across all active channels.",
+            "After deduplication, \(uniqueEntries.count) entries remain across all active channels; model-specific entries: \(uniqueEntries.filter(\.isModelSpecific).count).",
             stage: .downloader, workflow: .discovery
         )
 
