@@ -270,7 +270,7 @@ extension MacOSDownloaderWindowShellView {
                             .foregroundStyle(.secondary)
                     }
 
-                    if isSelected, entry.isModelSpecific, !entry.compatibleModelIDs.isEmpty {
+                    if isSelected, entry.isModelSpecific {
                         Text(String(
                             format: String(
                                 localized: "downloader.model_specific.supported_models.format",

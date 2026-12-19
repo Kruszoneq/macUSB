@@ -353,7 +353,7 @@ struct MacOSDownloaderWindowShellView: View {
 
     private func continueDownloadTap(for entry: MacOSInstallerEntry) {
 
-        if requiresModelSpecificVersionConfirmation(entry) {
+        if entry.isModelSpecific {
             guard presentModelSpecificVersionAlert(for: entry) else {
                 AppLogging.info(
                     "Cancelled download of model-specific installer \(entry.name) \(entry.version) (\(entry.build)); models=\(entry.compatibleModelIDs.joined(separator: ", ")).",

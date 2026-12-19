@@ -2,10 +2,6 @@ import AppKit
 import SwiftUI
 
 extension MacOSDownloaderWindowShellView {
-    func requiresModelSpecificVersionConfirmation(_ entry: MacOSInstallerEntry) -> Bool {
-        entry.isModelSpecific && !entry.compatibleModelIDs.isEmpty
-    }
-
     func presentModelSpecificVersionAlert(for entry: MacOSInstallerEntry) -> Bool {
         let modelIdentifiers = entry.compatibleModelIDs.joined(separator: ", ")
         let messageFormat = entry.compatibleModelIDs.count == 1
