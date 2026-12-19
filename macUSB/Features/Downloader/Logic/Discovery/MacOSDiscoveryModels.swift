@@ -25,6 +25,8 @@ struct MacOSInstallerEntry: Identifiable, Hashable {
     let catalogProductID: String?
     let releaseChannel: MacOSInstallerReleaseChannel
     let catalogURL: URL?
+    let compatibleModelIDs: [String]
+    let isModelSpecific: Bool
     let isDownloaded: Bool
 
     init(
@@ -38,6 +40,8 @@ struct MacOSInstallerEntry: Identifiable, Hashable {
         catalogProductID: String?,
         releaseChannel: MacOSInstallerReleaseChannel,
         catalogURL: URL?,
+        compatibleModelIDs: [String] = [],
+        isModelSpecific: Bool = false,
         isDownloaded: Bool = false
     ) {
         self.id = id
@@ -50,6 +54,8 @@ struct MacOSInstallerEntry: Identifiable, Hashable {
         self.catalogProductID = catalogProductID
         self.releaseChannel = releaseChannel
         self.catalogURL = catalogURL
+        self.compatibleModelIDs = compatibleModelIDs
+        self.isModelSpecific = isModelSpecific
         self.isDownloaded = isDownloaded
     }
 
@@ -73,6 +79,26 @@ struct MacOSInstallerEntry: Identifiable, Hashable {
             catalogProductID: catalogProductID,
             releaseChannel: releaseChannel,
             catalogURL: catalogURL,
+            compatibleModelIDs: compatibleModelIDs,
+            isModelSpecific: isModelSpecific,
+            isDownloaded: isDownloaded
+        )
+    }
+
+    func with(isModelSpecific: Bool) -> MacOSInstallerEntry {
+        MacOSInstallerEntry(
+            id: id,
+            family: family,
+            name: name,
+            version: version,
+            build: build,
+            installerSizeText: installerSizeText,
+            sourceURL: sourceURL,
+            catalogProductID: catalogProductID,
+            releaseChannel: releaseChannel,
+            catalogURL: catalogURL,
+            compatibleModelIDs: compatibleModelIDs,
+            isModelSpecific: isModelSpecific,
             isDownloaded: isDownloaded
         )
     }
@@ -89,6 +115,8 @@ struct MacOSInstallerEntry: Identifiable, Hashable {
             catalogProductID: catalogProductID,
             releaseChannel: releaseChannel,
             catalogURL: catalogURL,
+            compatibleModelIDs: compatibleModelIDs,
+            isModelSpecific: isModelSpecific,
             isDownloaded: isDownloaded
         )
     }
