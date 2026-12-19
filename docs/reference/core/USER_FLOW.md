@@ -5,7 +5,7 @@
 The primary flow remains:
 - `WelcomeView -> SystemAnalysisView -> UniversalInstallationView -> CreationProgressView -> FinishUSBView`
 
-Destructive start requires explicit confirmation.
+Destructive start requires explicit confirmation: the start alert offers `Erase` with the destructive style and `Cancel`, has no default button, and maps Escape to `Cancel`.
 
 ## Current Runtime Behavior
 

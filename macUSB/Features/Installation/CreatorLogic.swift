@@ -46,12 +46,16 @@ extension UniversalInstallationView {
         alert.alertStyle = .warning
         alert.messageText = String(localized: "summary.start.alert.title", table: "Summary")
         alert.informativeText = String(localized: "summary.start.alert.description", table: "Summary")
-        alert.addButton(withTitle: String(localized: "summary.action.no", table: "Summary"))
-        alert.addButton(withTitle: String(localized: "summary.action.yes", table: "Summary"))
+        // No default button: erasing the drive must be chosen deliberately, and Escape cancels.
+        let eraseButton = alert.addButton(withTitle: String(localized: "summary.start.alert.confirm", table: "Summary"))
+        eraseButton.keyEquivalent = ""
+        eraseButton.hasDestructiveAction = true
+        let cancelButton = alert.addButton(withTitle: String(localized: "summary.action.cancel", table: "Summary"))
+        cancelButton.keyEquivalent = "\u{1b}"
 
         let completionHandler = { (response: NSApplication.ModalResponse) in
             guard !self.isUSBDisconnectedLock else { return }
-            guard response == .alertSecondButtonReturn else {
+            guard response == .alertFirstButtonReturn else {
                 self.abandonConfirmedStart()
                 return
             }
