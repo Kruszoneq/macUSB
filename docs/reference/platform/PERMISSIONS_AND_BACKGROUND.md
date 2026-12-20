@@ -20,7 +20,7 @@ Startup and helper readiness flows must surface missing prerequisites.
   - `unknown` for missing resources, ordinary POSIX access errors, and other inconclusive failures.
 - Only `granted` maps to `MenuState.hasFullDiskAccess = true`; both `denied` and `unknown` keep the existing missing-permission alert and warning behavior.
 - Full Disk Access is checked during startup, app activation, installation-summary refresh, and immediately before opening its System Settings panel.
-- The pre-settings check acts as a best-effort registration probe so macOS can add macUSB to the Full Disk Access list before the user enables it.
+- The pre-settings check acts as a best-effort registration probe so macOS can add macUSB to the Full Disk Access list before the user enables it. Since macOS 27.3 macOS no longer adds apps to the list automatically, so the user may have to add macUSB with `+`; the user-facing procedure is in `docs/FULL_DISK_ACCESS.md`.
 - The Full Disk Access panel uses the current System Settings deep link for supported macOS versions, with the existing general System Settings fallback if the deep link cannot be opened.
 - Helper background approval is checked at startup and in ensure-ready/repair flows.
 - The registered LaunchDaemon runs on demand: startup readiness opens and retains an XPC connection for the lifetime of the app instead of relying on `RunAtLoad`.
@@ -53,9 +53,10 @@ Startup and helper readiness flows must surface missing prerequisites.
 Important startup and helper-approval milestones are logged via `AppLogging`.
 Full Disk Access checks log:
 - the check trigger,
-- every executed probe identifier, operation, and path,
-- success or the captured POSIX `errno` and description,
-- each probe signal and the final aggregate status.
+- one generic line per executed probe with the check trigger, whether the read succeeded or failed, and the probe signal,
+- the final aggregate status.
+
+Probe lines never contain the probed path, the probed resource, or the POSIX `errno`.
 
 These check and probe lines use English messages with the `[HH:MM:SS] [PERMISSIONS]` prefix.
 

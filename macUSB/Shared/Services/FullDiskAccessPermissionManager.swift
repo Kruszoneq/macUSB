@@ -92,17 +92,12 @@ final class FullDiskAccessPermissionManager {
 
         let evaluation = FullDiskAccessProbe.evaluate()
         for result in evaluation.results {
-            var message =
-                "Full Disk Access probe: trigger=\(trigger.rawValue), id=\(result.identifier.rawValue), " +
-                "operation=\(result.operation.rawValue), path=\(result.path)"
-            if let errnoCode = result.errnoCode {
-                let description = result.errorDescription ?? "Unknown error"
-                message += ", errno=\(errnoCode) (\(description))"
-            } else {
-                message += ", errno=none"
-            }
-            message += ", signal=\(result.signal.rawValue)."
-            AppLogging.info(message, stage: .permissions)
+            let outcome = result.signal == .granted ? "succeeded" : "failed"
+            AppLogging.info(
+                "Full Disk Access probe: trigger=\(trigger.rawValue), read=\(outcome), " +
+                "signal=\(result.signal.rawValue).",
+                stage: .permissions
+            )
         }
 
         AppLogging.info(
