@@ -160,6 +160,7 @@ Both modes share the same staged UI and runtime skeleton:
 2. Sequential file download
   - one file at a time,
   - progress %, speed sampling, transferred bytes text,
+  - remaining time: every speed sample (at least 2 seconds apart) adds its interval and transferred bytes to running totals for the whole download stage; once the sampled time reaches 5 seconds, each new sample sets the remaining time to the remaining bytes of all files divided by the average speed of these totals; the estimate is cleared while waiting for a reconnect and returns with the next sample, and reconnect waits and resumed offsets stay outside the totals,
   - staged under `macUSB_temp/downloads/<session_id>/payload`,
   - a transfer that fails with a `URLError` carrying `downloadTaskResumeData` continues on the next attempt (after a reconnect wait or a backoff retry) through `downloadTask(withResumeData:)` from the transferred offset,
   - errors without resume data (such as an HTTP status or file write failure) restart the file from the beginning; speed sampling restarts after a reconnect or resume; verification is unchanged.
@@ -333,6 +334,7 @@ Process screen:
 - active download stage shows:
   - percent above progress bar,
   - speed label and transfer,
+  - remaining time label below the speed label, always visible: the Finder estimating status (`Estimating time remaining…`) until an estimate exists (and again during a reconnect wait), then a Finder-style approximate phrase (`About 5 minutes remaining`) in the largest whole unit (days from 24 hours, hours from 60 minutes, minutes from 60 seconds, otherwise seconds; each rounded, at least 1) from plural-aware `downloader.transfer.remaining_time.*` keys, formatted with the plural rules of the resolved app localization rather than the system region and with Latin digits in every language; the switch between status and estimate uses an opacity content transition,
   - inline manifest file list with status icons,
   - verification stage text in progress form (`Verifying %@…`).
 - the optional disk-image stage uses an outlined pending and filled active external-drive symbol, a generic status without the output file name, and an indeterminate progress bar.

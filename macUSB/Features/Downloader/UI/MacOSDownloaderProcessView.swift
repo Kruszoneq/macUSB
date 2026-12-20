@@ -195,6 +195,15 @@ extension MacOSDownloaderWindowShellView {
                                     .font(.caption.monospacedDigit())
                                     .foregroundStyle(.secondary)
                             }
+
+                            Text(verbatim: downloadRemainingTimeLabelText())
+                                .font(.subheadline.monospacedDigit())
+                                .foregroundStyle(.secondary)
+                                .contentTransition(.opacity)
+                                .animation(
+                                    .easeInOut(duration: 0.24),
+                                    value: downloadFlowModel.downloadRemainingSeconds == nil
+                                )
                         }
                     }
                 }
@@ -366,6 +375,44 @@ extension MacOSDownloaderWindowShellView {
         return String(
             format: String(localized: "downloader.transfer.speed.format", table: "Downloader"),
             speed
+        )
+    }
+
+    private func remainingTimeText(_ format: String, _ count: Int) -> String {
+        let language = Bundle.main.preferredLocalizations.first ?? "en"
+        return String(format: format, locale: Locale(identifier: "\(language)@numbers=latn"), count)
+    }
+
+    func downloadRemainingTimeLabelText() -> String {
+        guard let seconds = downloadFlowModel.downloadRemainingSeconds, seconds.isFinite else {
+            return String(localized: "downloader.transfer.remaining_time.estimating", table: "Downloader")
+        }
+        let bounded = min(max(seconds, 0), 999_999 * 86_400)
+
+        let wholeSeconds = max(1, Int(bounded.rounded()))
+        if wholeSeconds < 60 {
+            return remainingTimeText(
+                String(localized: "downloader.transfer.remaining_time.seconds", table: "Downloader"),
+                wholeSeconds
+            )
+        }
+        let wholeMinutes = max(1, Int((bounded / 60).rounded()))
+        if wholeMinutes < 60 {
+            return remainingTimeText(
+                String(localized: "downloader.transfer.remaining_time.minutes", table: "Downloader"),
+                wholeMinutes
+            )
+        }
+        let wholeHours = max(1, Int((bounded / 3_600).rounded()))
+        if wholeHours < 24 {
+            return remainingTimeText(
+                String(localized: "downloader.transfer.remaining_time.hours", table: "Downloader"),
+                wholeHours
+            )
+        }
+        return remainingTimeText(
+            String(localized: "downloader.transfer.remaining_time.days", table: "Downloader"),
+            max(1, Int((bounded / 86_400).rounded()))
         )
     }
 
