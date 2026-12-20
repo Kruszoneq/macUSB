@@ -141,7 +141,7 @@ final class MontereyDownloadFlowModel: ObservableObject {
     @Published var downloadFileName: String = String(localized: "downloader.transfer.status.waiting", table: "Downloader")
     @Published var downloadProgress: Double = 0
     @Published var downloadSpeedText: String = "0.0 MB/s"
-    @Published var downloadRemainingTimeText: String? = nil
+    @Published var downloadRemainingSeconds: TimeInterval? = nil
     @Published var downloadTransferredText: String = "0.0MB/0.0MB"
     @Published var verifyCurrentIndex: Int = 0
     @Published var verifyTotal: Int = 0
@@ -265,7 +265,7 @@ final class MontereyDownloadFlowModel: ObservableObject {
         downloadFileName = String(localized: "downloader.transfer.status.waiting", table: "Downloader")
         downloadProgress = 0
         downloadSpeedText = "0.0 MB/s"
-        downloadRemainingTimeText = nil
+        downloadRemainingSeconds = nil
         downloadTransferredText = "0.0MB/0.0MB"
         verifyCurrentIndex = 0
         verifyTotal = 0

@@ -1,7 +1,7 @@
 import Foundation
 
 extension MontereyDownloadFlowModel {
-    /// Sampled transfer time required before the remaining time is shown.
+    /// Sampled transfer time required before the remaining time replaces the calculating status.
     static let remainingTimeMinimumSampledSeconds: TimeInterval = 5
 
     func runFileDownloads(manifest: DownloadManifest) async throws {
@@ -11,7 +11,7 @@ extension MontereyDownloadFlowModel {
         downloadProgress = 0
         totalDownloadedBytes = 0
         downloadSpeedText = "0.0 MB/s"
-        downloadRemainingTimeText = nil
+        downloadRemainingSeconds = nil
         downloadTransferredText = "0.0MB/0.0MB"
 
         let totalExpectedBytes = max(manifest.totalExpectedBytes, 1)
@@ -78,9 +78,7 @@ extension MontereyDownloadFlowModel {
                     if sampledTransferSeconds >= Self.remainingTimeMinimumSampledSeconds, sampledTransferBytes > 0 {
                         let averageBytesPerSecond = Double(sampledTransferBytes) / sampledTransferSeconds
                         let remainingBytes = max(0, totalExpectedBytes - combinedReceived)
-                        self.downloadRemainingTimeText = self.formatRemainingTime(
-                            Double(remainingBytes) / averageBytesPerSecond
-                        )
+                        self.downloadRemainingSeconds = Double(remainingBytes) / averageBytesPerSecond
                     }
                 }
             }

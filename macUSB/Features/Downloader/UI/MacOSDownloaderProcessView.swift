@@ -196,18 +196,16 @@ extension MacOSDownloaderWindowShellView {
                                     .foregroundStyle(.secondary)
                             }
 
-                            if let remainingTimeText = downloadRemainingTimeLabelText() {
-                                Text(verbatim: remainingTimeText)
-                                    .font(.subheadline.monospacedDigit())
-                                    .foregroundStyle(.secondary)
-                                    .transition(.move(edge: .top).combined(with: .opacity))
-                            }
+                            Text(verbatim: downloadRemainingTimeLabelText())
+                                .font(.subheadline.monospacedDigit())
+                                .foregroundStyle(.secondary)
+                                .contentTransition(.opacity)
+                                .animation(
+                                    .easeInOut(duration: 0.24),
+                                    value: downloadFlowModel.downloadRemainingSeconds == nil
+                                )
                         }
                     }
-                    .animation(
-                        .easeInOut(duration: 0.24),
-                        value: downloadFlowModel.downloadRemainingTimeText != nil
-                    )
                 }
 
             case .completed:
@@ -380,11 +378,43 @@ extension MacOSDownloaderWindowShellView {
         )
     }
 
-    func downloadRemainingTimeLabelText() -> String? {
-        guard let remainingTime = downloadFlowModel.downloadRemainingTimeText else { return nil }
-        return String(
-            format: String(localized: "downloader.transfer.remaining_time.format", table: "Downloader"),
-            remainingTime
+    /// Applies plural rules of the language the catalog resolved, which can differ from the system region.
+    private func remainingTimeText(_ format: String, _ count: Int) -> String {
+        let language = Bundle.main.preferredLocalizations.first ?? "en"
+        return String(format: format, locale: Locale(identifier: language), count)
+    }
+
+    /// Finder-style remaining time in the largest whole unit, or a calculating status until an estimate exists.
+    func downloadRemainingTimeLabelText() -> String {
+        guard let seconds = downloadFlowModel.downloadRemainingSeconds, seconds.isFinite else {
+            return String(localized: "downloader.transfer.remaining_time.calculating", table: "Downloader")
+        }
+        let bounded = min(max(seconds, 0), 999_999 * 86_400)
+
+        let wholeSeconds = max(1, Int(bounded.rounded()))
+        if wholeSeconds < 60 {
+            return remainingTimeText(
+                String(localized: "downloader.transfer.remaining_time.seconds", table: "Downloader"),
+                wholeSeconds
+            )
+        }
+        let wholeMinutes = max(1, Int((bounded / 60).rounded()))
+        if wholeMinutes < 60 {
+            return remainingTimeText(
+                String(localized: "downloader.transfer.remaining_time.minutes", table: "Downloader"),
+                wholeMinutes
+            )
+        }
+        let wholeHours = max(1, Int((bounded / 3_600).rounded()))
+        if wholeHours < 24 {
+            return remainingTimeText(
+                String(localized: "downloader.transfer.remaining_time.hours", table: "Downloader"),
+                wholeHours
+            )
+        }
+        return remainingTimeText(
+            String(localized: "downloader.transfer.remaining_time.days", table: "Downloader"),
+            max(1, Int((bounded / 86_400).rounded()))
         )
     }
 
