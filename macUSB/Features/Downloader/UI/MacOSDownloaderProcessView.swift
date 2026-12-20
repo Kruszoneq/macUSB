@@ -195,8 +195,19 @@ extension MacOSDownloaderWindowShellView {
                                     .font(.caption.monospacedDigit())
                                     .foregroundStyle(.secondary)
                             }
+
+                            if let remainingTimeText = downloadRemainingTimeLabelText() {
+                                Text(verbatim: remainingTimeText)
+                                    .font(.subheadline.monospacedDigit())
+                                    .foregroundStyle(.secondary)
+                                    .transition(.move(edge: .top).combined(with: .opacity))
+                            }
                         }
                     }
+                    .animation(
+                        .easeInOut(duration: 0.24),
+                        value: downloadFlowModel.downloadRemainingTimeText != nil
+                    )
                 }
 
             case .completed:
@@ -366,6 +377,14 @@ extension MacOSDownloaderWindowShellView {
         return String(
             format: String(localized: "downloader.transfer.speed.format", table: "Downloader"),
             speed
+        )
+    }
+
+    func downloadRemainingTimeLabelText() -> String? {
+        guard let remainingTime = downloadFlowModel.downloadRemainingTimeText else { return nil }
+        return String(
+            format: String(localized: "downloader.transfer.remaining_time.format", table: "Downloader"),
+            remainingTime
         )
     }
 

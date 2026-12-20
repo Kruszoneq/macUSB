@@ -1,6 +1,9 @@
 import Foundation
 
 extension MontereyDownloadFlowModel {
+    /// Sampled transfer time required before the remaining time is shown.
+    static let remainingTimeMinimumSampledSeconds: TimeInterval = 5
+
     func runFileDownloads(manifest: DownloadManifest) async throws {
         currentStage = .downloading
         downloadCurrentIndex = 0
@@ -8,10 +11,14 @@ extension MontereyDownloadFlowModel {
         downloadProgress = 0
         totalDownloadedBytes = 0
         downloadSpeedText = "0.0 MB/s"
+        downloadRemainingTimeText = nil
         downloadTransferredText = "0.0MB/0.0MB"
 
         let totalExpectedBytes = max(manifest.totalExpectedBytes, 1)
         var downloadedOverallBytes: Int64 = 0
+        // Running totals of every speed sample across all files; reconnect waits are excluded by the sample baseline.
+        var sampledTransferSeconds: TimeInterval = 0
+        var sampledTransferBytes: Int64 = 0
 
         for (index, item) in manifest.items.enumerated() {
             try Task.checkCancellation()
@@ -65,6 +72,16 @@ extension MontereyDownloadFlowModel {
                     self.speedSamplesMBps.append(speedMBps)
                     lastSampleDate = now
                     lastSampleBytes = receivedBytes
+
+                    sampledTransferSeconds += elapsed
+                    sampledTransferBytes += deltaBytes
+                    if sampledTransferSeconds >= Self.remainingTimeMinimumSampledSeconds, sampledTransferBytes > 0 {
+                        let averageBytesPerSecond = Double(sampledTransferBytes) / sampledTransferSeconds
+                        let remainingBytes = max(0, totalExpectedBytes - combinedReceived)
+                        self.downloadRemainingTimeText = self.formatRemainingTime(
+                            Double(remainingBytes) / averageBytesPerSecond
+                        )
+                    }
                 }
             }
 

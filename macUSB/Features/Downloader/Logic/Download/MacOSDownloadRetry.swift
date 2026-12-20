@@ -130,6 +130,7 @@ extension MontereyDownloadFlowModel {
                 String(remaining)
             )
             downloadSpeedText = "0.0 MB/s"
+            downloadRemainingTimeText = nil
 
             if await probeReachability(url: probeURL) {
                 return true

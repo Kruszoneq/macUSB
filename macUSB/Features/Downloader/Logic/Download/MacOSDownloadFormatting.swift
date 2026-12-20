@@ -29,6 +29,19 @@ extension MontereyDownloadFlowModel {
         return "\(formatDecimal(downloadedGB, fractionDigits: 1))GB/\(formatDecimal(totalGB, fractionDigits: 1))GB"
     }
 
+    /// Formats a remaining duration as `m:ss`, or `h:mm:ss` from one hour.
+    func formatRemainingTime(_ seconds: TimeInterval) -> String {
+        let totalSeconds = seconds.isFinite ? Int(max(0, seconds).rounded()) : 0
+        let hours = totalSeconds / 3600
+        let minutes = (totalSeconds % 3600) / 60
+        let remainder = totalSeconds % 60
+        let posix = Locale(identifier: "en_US_POSIX")
+        if hours > 0 {
+            return String(format: "%d:%02d:%02d", locale: posix, hours, minutes, remainder)
+        }
+        return String(format: "%d:%02d", locale: posix, minutes, remainder)
+    }
+
     func formatDecimal(_ value: Double, fractionDigits: Int) -> String {
         let formatter = NumberFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
