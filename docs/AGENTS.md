@@ -35,6 +35,7 @@ Before implementation, recommendations, or review:
 - Helper runtime reference: `docs/reference/features/helper/HELPER.md`
 - Existing release history (read-only for agents): `docs/CHANGELOG.md`
 - Agent process rules: `docs/AGENTS.md`
+- User-facing explanation of why the app requires Full Disk Access (linked from the root `README.md`): `docs/FULL_DISK_ACCESS.md`
 
 ## Critical runtime invariants (must preserve)
 
@@ -241,7 +242,8 @@ Minor helper changes that do not alter behavior may proceed, but must still be r
 
 - If requirements are ambiguous and materially affect behavior, ask before implementing.
 - If multiple valid implementations exist, present tradeoffs and request direction.
-- Do not plan fallback paths unless the user explicitly requests a fallback.
+- Do not plan or add fallback paths automatically for implemented behavior unless the user explicitly requests one.
+- A fallback is allowed without a request only when it is strictly required by the supported system or workflow range, for example a method that works only on newer macOS versions with an older equivalent for an older macOS version that macUSB still supports. State every such fallback and its reason explicitly in the post-implementation report.
 - If blocked by environment constraints, report blocker, what was validated, and what remains.
 - If a user request is potentially destructive to code/history or clearly high-risk and unreasonable, pause execution, explain the risk, and ask whether to continue despite the risk or stop.
 
@@ -436,6 +438,7 @@ There are two kinds of changelog requests. Identify which one the user means; if
 - Do not prepare a changelog automatically after completing work; prepare it only when the user explicitly requests one.
 - Provide the changelog directly in the response.
 - Never save agent-prepared changelog text to `docs/CHANGELOG.md`; the file remains read-only for agents.
+- `docs/CHANGELOG.md` is the history of released versions. The maintainer updates it only when a new version is released, not during ongoing work; the running list of changes for the version in development is kept outside the repository. Do not treat a missing entry for the version in development as a documentation gap.
 - Verify each entry against shipped behavior and relevant runtime reference files from `docs/reference/README.md`.
 - Keep wording concise and suitable for GitHub Releases.
 - Changes with only marginal product impact do not have to be listed in a release entry.
@@ -485,4 +488,5 @@ After each task, report:
 - Decisions taken and why.
 - Validation commands executed and outcomes.
 - What was intentionally not executed (for example tests, UI tests, notarization).
+- Any fallback added because the supported system or workflow range requires it, with the reason.
 - Any remaining risk areas, especially around helper and USB-destructive paths.

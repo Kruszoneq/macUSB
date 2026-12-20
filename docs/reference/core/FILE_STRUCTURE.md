@@ -4,7 +4,8 @@
 
 - `docs/AGENTS.md` — process rules for agents.
 - `docs/reference/README.md` — runtime documentation map.
-- `docs/CHANGELOG.md` — release notes.
+- `docs/CHANGELOG.md` — release notes of released versions, updated by the maintainer at release time.
+- `docs/FULL_DISK_ACCESS.md` — user-facing explanation of why macUSB requires Full Disk Access; linked from the root `README.md`.
 
 ## Runtime areas
 
