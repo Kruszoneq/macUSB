@@ -378,13 +378,11 @@ extension MacOSDownloaderWindowShellView {
         )
     }
 
-    /// Applies plural rules of the language the catalog resolved, which can differ from the system region.
     private func remainingTimeText(_ format: String, _ count: Int) -> String {
         let language = Bundle.main.preferredLocalizations.first ?? "en"
-        return String(format: format, locale: Locale(identifier: language), count)
+        return String(format: format, locale: Locale(identifier: "\(language)@numbers=latn"), count)
     }
 
-    /// Finder-style approximate remaining time in the largest whole unit, or an estimating status until an estimate exists.
     func downloadRemainingTimeLabelText() -> String {
         guard let seconds = downloadFlowModel.downloadRemainingSeconds, seconds.isFinite else {
             return String(localized: "downloader.transfer.remaining_time.estimating", table: "Downloader")

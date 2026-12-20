@@ -334,7 +334,7 @@ Process screen:
 - active download stage shows:
   - percent above progress bar,
   - speed label and transfer,
-  - remaining time label below the speed label, always visible: the Finder estimating status (`Estimating time remaining…`) until an estimate exists (and again during a reconnect wait), then a Finder-style approximate phrase (`About 5 minutes remaining`) in the largest whole unit (days from 24 hours, hours from 60 minutes, minutes from 60 seconds, otherwise seconds; each rounded, at least 1) from plural-aware `downloader.transfer.remaining_time.*` keys, formatted with the plural rules of the resolved app localization rather than the system region; the switch between status and estimate uses an opacity content transition,
+  - remaining time label below the speed label, always visible: the Finder estimating status (`Estimating time remaining…`) until an estimate exists (and again during a reconnect wait), then a Finder-style approximate phrase (`About 5 minutes remaining`) in the largest whole unit (days from 24 hours, hours from 60 minutes, minutes from 60 seconds, otherwise seconds; each rounded, at least 1) from plural-aware `downloader.transfer.remaining_time.*` keys, formatted with the plural rules of the resolved app localization rather than the system region and with Latin digits in every language; the switch between status and estimate uses an opacity content transition,
   - inline manifest file list with status icons,
   - verification stage text in progress form (`Verifying %@…`).
 - the optional disk-image stage uses an outlined pending and filled active external-drive symbol, a generic status without the output file name, and an indeterminate progress bar.
