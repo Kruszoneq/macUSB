@@ -16650,42 +16650,334 @@
         }
       }
     },
-    "downloader.transfer.remaining_time.calculating" : {
+    "downloader.transfer.remaining_time.days" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Noch etwa %lld Tag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Noch etwa %lld Tage"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "About %lld day remaining"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "About %lld days remaining"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tiempo restante: %lld día aproximadamente"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tiempo restante: %lld días aproximadamente"
+                }
+              }
+            }
+          }
+        },
+        "fa" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "حدود ⁨%lld⁩ روز باقی‌مانده"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "حدود ⁨%lld⁩ روز باقی‌مانده"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Il reste environ %lld jour"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Il reste environ %lld jours"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tempo rimanente: %lld giorno circa"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tempo rimanente: %lld giorni circa"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "残り約%lld日"
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nog ongeveer %lld dag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nog ongeveer %lld dagen"
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pozostało około %lld dni"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pozostało około %lld dni"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pozostało około %lld dnia"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pozostało około %lld dnia"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Cerca de %lld dia restante"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Cerca de %lld dias restantes"
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Остается примерно %lld дня"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Остается примерно %lld дней"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Остается примерно %lld день"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Остается примерно %lld дня"
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Yaklaşık %lld gün kaldı"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Yaklaşık %lld gün kaldı"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ще приблизно %lld дні"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ще приблизно %lld днів"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ще приблизно %lld день"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ще приблизно %lld дня"
+                }
+              }
+            }
+          }
+        },
+        "vi" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Còn khoảng %lld ngày"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "剩余大约%lld天"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "downloader.transfer.remaining_time.estimating" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verbleibende Zeit wird berechnet …"
+            "value" : "Verbleibende Zeit berechnen …"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calculating time remaining…"
+            "value" : "Estimating time remaining…"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calculando el tiempo restante…"
+            "value" : "Calculando tiempo restante…"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "در حال محاسبهٔ زمان باقی‌مانده…"
+            "value" : "در حال تخمین زمان باقی‌مانده…"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calcul du temps restant…"
+            "value" : "Estimation du temps restant…"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calcolo del tempo rimanente…"
+            "value" : "Calcolo tempo rimanente…"
           }
         },
         "ja" : {
@@ -16703,19 +16995,19 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obliczam pozostały czas…"
+            "value" : "Szacuję pozostały czas…"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calculando o tempo restante…"
+            "value" : "Estimando o tempo restante…"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вычисление оставшегося времени…"
+            "value" : "Подсчет оставшегося времени…"
           }
         },
         "tr" : {
@@ -16727,311 +17019,19 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Обчислення часу, що залишився…"
+            "value" : "Визначення залишку часу…"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đang tính thời gian còn lại…"
+            "value" : "Đang ước tính thời gian còn lại…"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在计算剩余时间…"
-          }
-        }
-      }
-    },
-    "downloader.transfer.remaining_time.days" : {
-      "localizations" : {
-        "de" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Noch %lld Tag"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Noch %lld Tage"
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld day remaining"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld days remaining"
-                }
-              }
-            }
-          }
-        },
-        "es" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Queda %lld día"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Quedan %lld días"
-                }
-              }
-            }
-          }
-        },
-        "fa" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "⁨%lld⁩ روز باقی‌مانده"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "⁨%lld⁩ روز باقی‌مانده"
-                }
-              }
-            }
-          }
-        },
-        "fr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld jour restant"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld jours restants"
-                }
-              }
-            }
-          }
-        },
-        "it" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld giorno rimanente"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld giorni rimanenti"
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "残り%lld日"
-                }
-              }
-            }
-          }
-        },
-        "nl" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Nog %lld dag"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Nog %lld dagen"
-                }
-              }
-            }
-          }
-        },
-        "pl" : {
-          "variations" : {
-            "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Pozostały %lld dni"
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Pozostało %lld dni"
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Pozostał %lld dzień"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Pozostało %lld dnia"
-                }
-              }
-            }
-          }
-        },
-        "pt-BR" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld dia restante"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld dias restantes"
-                }
-              }
-            }
-          }
-        },
-        "ru" : {
-          "variations" : {
-            "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Осталось %lld дня"
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Осталось %lld дней"
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Остался %lld день"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Осталось %lld дня"
-                }
-              }
-            }
-          }
-        },
-        "tr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld gün kaldı"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld gün kaldı"
-                }
-              }
-            }
-          }
-        },
-        "uk" : {
-          "variations" : {
-            "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Залишилося %lld дні"
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Залишилося %lld днів"
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Залишився %lld день"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Залишилося %lld дня"
-                }
-              }
-            }
-          }
-        },
-        "vi" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Còn lại %lld ngày"
-                }
-              }
-            }
-          }
-        },
-        "zh-Hans" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "剩余 %lld 天"
-                }
-              }
-            }
+            "value" : "正在估算剩余时间…"
           }
         }
       }
@@ -17044,13 +17044,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Noch %lld Stunde"
+                  "value" : "Noch etwa %lld Stunde"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Noch %lld Stunden"
+                  "value" : "Noch etwa %lld Stunden"
                 }
               }
             }
@@ -17062,13 +17062,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld hour remaining"
+                  "value" : "About %lld hour remaining"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld hours remaining"
+                  "value" : "About %lld hours remaining"
                 }
               }
             }
@@ -17080,13 +17080,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Queda %lld hora"
+                  "value" : "Tiempo restante: %lld hora aproximadamente"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Quedan %lld horas"
+                  "value" : "Tiempo restante: %lld horas aproximadamente"
                 }
               }
             }
@@ -17098,13 +17098,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "⁨%lld⁩ ساعت باقی‌مانده"
+                  "value" : "حدود ⁨%lld⁩ ساعت باقی‌مانده"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "⁨%lld⁩ ساعت باقی‌مانده"
+                  "value" : "حدود ⁨%lld⁩ ساعت باقی‌مانده"
                 }
               }
             }
@@ -17116,13 +17116,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld heure restante"
+                  "value" : "Il reste environ %lld heure"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld heures restantes"
+                  "value" : "Il reste environ %lld heures"
                 }
               }
             }
@@ -17134,13 +17134,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld ora rimanente"
+                  "value" : "Tempo rimanente: %lld ora circa"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld ore rimanenti"
+                  "value" : "Tempo rimanente: %lld ore circa"
                 }
               }
             }
@@ -17152,7 +17152,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "残り%lld時間"
+                  "value" : "残り約%lld時間"
                 }
               }
             }
@@ -17164,13 +17164,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Nog %lld uur"
+                  "value" : "Nog ongeveer %lld uur"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Nog %lld uur"
+                  "value" : "Nog ongeveer %lld uur"
                 }
               }
             }
@@ -17182,25 +17182,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Pozostały %lld godziny"
+                  "value" : "Pozostało około %lld godzin"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Pozostało %lld godzin"
+                  "value" : "Pozostało około %lld godzin"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Pozostała %lld godzina"
+                  "value" : "Pozostało około %lld godziny"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Pozostało %lld godziny"
+                  "value" : "Pozostało około %lld godziny"
                 }
               }
             }
@@ -17212,13 +17212,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld hora restante"
+                  "value" : "Cerca de %lld hora restante"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld horas restantes"
+                  "value" : "Cerca de %lld horas restantes"
                 }
               }
             }
@@ -17230,25 +17230,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Осталось %lld часа"
+                  "value" : "Остается примерно %lld часа"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Осталось %lld часов"
+                  "value" : "Остается примерно %lld часов"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Остался %lld час"
+                  "value" : "Остается примерно %lld час"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Осталось %lld часа"
+                  "value" : "Остается примерно %lld часа"
                 }
               }
             }
@@ -17260,13 +17260,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld saat kaldı"
+                  "value" : "Yaklaşık %lld saat kaldı"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld saat kaldı"
+                  "value" : "Yaklaşık %lld saat kaldı"
                 }
               }
             }
@@ -17278,25 +17278,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Залишилося %lld години"
+                  "value" : "Ще приблизно %lld години"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Залишилося %lld годин"
+                  "value" : "Ще приблизно %lld годин"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Залишилася %lld година"
+                  "value" : "Ще приблизно %lld година"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Залишилося %lld години"
+                  "value" : "Ще приблизно %lld години"
                 }
               }
             }
@@ -17308,7 +17308,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Còn lại %lld giờ"
+                  "value" : "Còn khoảng %lld giờ"
                 }
               }
             }
@@ -17320,7 +17320,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "剩余 %lld 小时"
+                  "value" : "剩余大约%lld小时"
                 }
               }
             }
@@ -17336,13 +17336,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Noch %lld Minute"
+                  "value" : "Noch etwa %lld Minute"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Noch %lld Minuten"
+                  "value" : "Noch etwa %lld Minuten"
                 }
               }
             }
@@ -17354,13 +17354,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld minute remaining"
+                  "value" : "About %lld minute remaining"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld minutes remaining"
+                  "value" : "About %lld minutes remaining"
                 }
               }
             }
@@ -17372,13 +17372,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Queda %lld minuto"
+                  "value" : "Tiempo restante: %lld minuto aproximadamente"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Quedan %lld minutos"
+                  "value" : "Tiempo restante: %lld minutos aproximadamente"
                 }
               }
             }
@@ -17390,13 +17390,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "⁨%lld⁩ دقیقه باقی‌مانده"
+                  "value" : "حدود ⁨%lld⁩ دقیقه باقی‌مانده"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "⁨%lld⁩ دقیقه باقی‌مانده"
+                  "value" : "حدود ⁨%lld⁩ دقیقه باقی‌مانده"
                 }
               }
             }
@@ -17408,13 +17408,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld minute restante"
+                  "value" : "Il reste environ %lld minute"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld minutes restantes"
+                  "value" : "Il reste environ %lld minutes"
                 }
               }
             }
@@ -17426,13 +17426,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld minuto rimanente"
+                  "value" : "Tempo rimanente: %lld minuto circa"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld minuti rimanenti"
+                  "value" : "Tempo rimanente: %lld minuti circa"
                 }
               }
             }
@@ -17444,7 +17444,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "残り%lld分"
+                  "value" : "残り約%lld分"
                 }
               }
             }
@@ -17456,13 +17456,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Nog %lld minuut"
+                  "value" : "Nog ongeveer %lld minuut"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Nog %lld minuten"
+                  "value" : "Nog ongeveer %lld minuten"
                 }
               }
             }
@@ -17474,25 +17474,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Pozostały %lld minuty"
+                  "value" : "Pozostało około %lld minut"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Pozostało %lld minut"
+                  "value" : "Pozostało około %lld minut"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Pozostała %lld minuta"
+                  "value" : "Pozostało około %lld minuty"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Pozostało %lld minuty"
+                  "value" : "Pozostało około %lld minuty"
                 }
               }
             }
@@ -17504,13 +17504,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld minuto restante"
+                  "value" : "Cerca de %lld minuto restante"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld minutos restantes"
+                  "value" : "Cerca de %lld minutos restantes"
                 }
               }
             }
@@ -17522,25 +17522,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Осталось %lld минуты"
+                  "value" : "Остается примерно %lld минуты"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Осталось %lld минут"
+                  "value" : "Остается примерно %lld минут"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Осталась %lld минута"
+                  "value" : "Остается примерно %lld минута"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Осталось %lld минуты"
+                  "value" : "Остается примерно %lld минуты"
                 }
               }
             }
@@ -17552,13 +17552,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld dakika kaldı"
+                  "value" : "Yaklaşık %lld dakika kaldı"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld dakika kaldı"
+                  "value" : "Yaklaşık %lld dakika kaldı"
                 }
               }
             }
@@ -17570,25 +17570,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Залишилося %lld хвилини"
+                  "value" : "Ще приблизно %lld хвилини"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Залишилося %lld хвилин"
+                  "value" : "Ще приблизно %lld хвилин"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Залишилася %lld хвилина"
+                  "value" : "Ще приблизно %lld хвилина"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Залишилося %lld хвилини"
+                  "value" : "Ще приблизно %lld хвилини"
                 }
               }
             }
@@ -17600,7 +17600,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Còn lại %lld phút"
+                  "value" : "Còn khoảng %lld phút"
                 }
               }
             }
@@ -17612,7 +17612,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "剩余 %lld 分钟"
+                  "value" : "剩余大约%lld分钟"
                 }
               }
             }
@@ -17628,13 +17628,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Noch %lld Sekunde"
+                  "value" : "Noch etwa %lld Sekunde"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Noch %lld Sekunden"
+                  "value" : "Noch etwa %lld Sekunden"
                 }
               }
             }
@@ -17646,13 +17646,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld second remaining"
+                  "value" : "About %lld second remaining"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld seconds remaining"
+                  "value" : "About %lld seconds remaining"
                 }
               }
             }
@@ -17664,13 +17664,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Queda %lld segundo"
+                  "value" : "Tiempo restante: %lld segundo aproximadamente"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Quedan %lld segundos"
+                  "value" : "Tiempo restante: %lld segundos aproximadamente"
                 }
               }
             }
@@ -17682,13 +17682,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "⁨%lld⁩ ثانیه باقی‌مانده"
+                  "value" : "حدود ⁨%lld⁩ ثانیه باقی‌مانده"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "⁨%lld⁩ ثانیه باقی‌مانده"
+                  "value" : "حدود ⁨%lld⁩ ثانیه باقی‌مانده"
                 }
               }
             }
@@ -17700,13 +17700,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld seconde restante"
+                  "value" : "Il reste environ %lld seconde"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld secondes restantes"
+                  "value" : "Il reste environ %lld secondes"
                 }
               }
             }
@@ -17718,13 +17718,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld secondo rimanente"
+                  "value" : "Tempo rimanente: %lld secondo circa"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld secondi rimanenti"
+                  "value" : "Tempo rimanente: %lld secondi circa"
                 }
               }
             }
@@ -17736,7 +17736,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "残り%lld秒"
+                  "value" : "残り約%lld秒"
                 }
               }
             }
@@ -17748,13 +17748,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Nog %lld seconde"
+                  "value" : "Nog ongeveer %lld seconde"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Nog %lld seconden"
+                  "value" : "Nog ongeveer %lld seconden"
                 }
               }
             }
@@ -17766,25 +17766,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Pozostały %lld sekundy"
+                  "value" : "Pozostało około %lld sekund"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Pozostało %lld sekund"
+                  "value" : "Pozostało około %lld sekund"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Pozostała %lld sekunda"
+                  "value" : "Pozostało około %lld sekundy"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Pozostało %lld sekundy"
+                  "value" : "Pozostało około %lld sekundy"
                 }
               }
             }
@@ -17796,13 +17796,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld segundo restante"
+                  "value" : "Cerca de %lld segundo restante"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld segundos restantes"
+                  "value" : "Cerca de %lld segundos restantes"
                 }
               }
             }
@@ -17814,25 +17814,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Осталось %lld секунды"
+                  "value" : "Остается примерно %lld секунды"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Осталось %lld секунд"
+                  "value" : "Остается примерно %lld секунд"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Осталась %lld секунда"
+                  "value" : "Остается примерно %lld секунда"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Осталось %lld секунды"
+                  "value" : "Остается примерно %lld секунды"
                 }
               }
             }
@@ -17844,13 +17844,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld saniye kaldı"
+                  "value" : "Yaklaşık %lld saniye kaldı"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld saniye kaldı"
+                  "value" : "Yaklaşık %lld saniye kaldı"
                 }
               }
             }
@@ -17862,25 +17862,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Залишилося %lld секунди"
+                  "value" : "Ще приблизно %lld секунди"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Залишилося %lld секунд"
+                  "value" : "Ще приблизно %lld секунд"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Залишилася %lld секунда"
+                  "value" : "Ще приблизно %lld секунда"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Залишилося %lld секунди"
+                  "value" : "Ще приблизно %lld секунди"
                 }
               }
             }
@@ -17892,7 +17892,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Còn lại %lld giây"
+                  "value" : "Còn khoảng %lld giây"
                 }
               }
             }
@@ -17904,7 +17904,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "剩余 %lld 秒"
+                  "value" : "剩余大约%lld秒钟"
                 }
               }
             }

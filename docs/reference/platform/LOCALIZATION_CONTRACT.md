@@ -79,6 +79,7 @@ All localized UI text follows the Apple Human Interface Guidelines for [Writing]
 - Do not blame the user. Avoid interjections, exclamation marks, all-caps text, and courtesy padding such as "proszę" or "please". Keep the courtesy forms that are standard in a language's macOS localization, such as Japanese `〜してください` or Simplified Chinese `请`.
 - Keep technical jargon, internal identifiers, and component names such as XPC, Mach service, `unregister`, or uid in diagnostic details. Main user-facing copy describes the problem and the next step.
 - Describe data precisely. Distinguish a physical disk, a volume, and a disk image. Name the real target and scope of destructive operations, and never promise a result that has not been confirmed.
+- Present a calculated estimate, such as remaining time, as an approximation. Use the wording of each language's macOS localization of `About %@ remaining` (Foundation duration formatting, as shown by Finder): Polish „Pozostało około 5 minut”, English "About 5 minutes remaining". Until the estimate is available, show the macOS status for estimating it (Polish „Szacuję pozostały czas…”, English "Estimating time remaining…"). Keep the macOS frame of the phrase, but inflect the number and unit correctly in each language, for example the Polish genitive after „około” („około 1 minuty”, „około 22 minut”).
 
 ### Text types
 

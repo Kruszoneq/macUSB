@@ -384,10 +384,10 @@ extension MacOSDownloaderWindowShellView {
         return String(format: format, locale: Locale(identifier: language), count)
     }
 
-    /// Finder-style remaining time in the largest whole unit, or a calculating status until an estimate exists.
+    /// Finder-style approximate remaining time in the largest whole unit, or an estimating status until an estimate exists.
     func downloadRemainingTimeLabelText() -> String {
         guard let seconds = downloadFlowModel.downloadRemainingSeconds, seconds.isFinite else {
-            return String(localized: "downloader.transfer.remaining_time.calculating", table: "Downloader")
+            return String(localized: "downloader.transfer.remaining_time.estimating", table: "Downloader")
         }
         let bounded = min(max(seconds, 0), 999_999 * 86_400)
 
