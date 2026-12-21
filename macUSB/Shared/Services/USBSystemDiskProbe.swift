@@ -29,7 +29,12 @@ nonisolated enum USBSystemDiskProbe {
         return identities
     }
 
-    private static func wholeDiskIdentities(mountedAt mountPoint: String) throws -> Set<UInt64> {
+    /// Registry IDs of every whole IOMedia above the device that stores `mountPoint`, which may be
+    /// any path inside a mounted file system. `visit` receives each registry entry on those paths.
+    static func wholeDiskIdentities(
+        mountedAt mountPoint: String,
+        visit: (io_registry_entry_t) -> Void = { _ in }
+    ) throws -> Set<UInt64> {
         var info = statfs()
         guard statfs(mountPoint, &info) == 0 else {
             throw Failure(description: "cannot read the device of \(mountPoint): \(String(cString: strerror(errno)))")
@@ -46,11 +51,14 @@ nonisolated enum USBSystemDiskProbe {
             throw Failure(description: "device \(source) of \(mountPoint) is not in the registry")
         }
         defer { IOObjectRelease(service) }
-        return wholeMediaAncestors(of: service)
+        return wholeMediaAncestors(of: service, visit: visit)
     }
 
     /// Walks every parent path in the service plane and collects whole IOMedia identities.
-    private static func wholeMediaAncestors(of entry: io_registry_entry_t) -> Set<UInt64> {
+    private static func wholeMediaAncestors(
+        of entry: io_registry_entry_t,
+        visit: (io_registry_entry_t) -> Void
+    ) -> Set<UInt64> {
         var identities = Set<UInt64>()
         var pending: [io_registry_entry_t] = []
         var visited = Set<UInt64>()
@@ -61,6 +69,7 @@ nonisolated enum USBSystemDiskProbe {
             var id: UInt64 = 0
             guard IORegistryEntryGetRegistryEntryID(current, &id) == KERN_SUCCESS,
                   visited.insert(id).inserted else { continue }
+            visit(current)
             if IOObjectConformsTo(current, "IOMedia") != 0,
                IORegistryEntryCreateCFProperty(current, kIOMediaWholeKey as CFString, kCFAllocatorDefault, 0)?
                 .takeRetainedValue() as? Bool == true {

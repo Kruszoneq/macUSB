@@ -127,6 +127,12 @@ extension AnalysisLogic {
     /// The setter of the picker binding is the deliberate-selection boundary.
     /// Automatic snapshot application never calls this alert path.
     func selectUSBTarget(_ selectionID: String?) {
+        if let selectionID,
+           let drive = (selectableUSBTargets + presentedUSBTargets).first(where: { $0.selectionID == selectionID }),
+           isSourceMediaTarget(drive) {
+            presentSourceMediaTargetAlert(for: drive)
+            return
+        }
         withAnimation(.easeInOut(duration: 0.24)) {
             heldUSBDiscoveryPresentation = nil
             if selectionID == nil { usbTargetReadiness = .noSelection }

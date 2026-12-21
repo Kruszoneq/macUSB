@@ -6,7 +6,12 @@ import Combine
 final class AnalysisLogic: ObservableObject {
     // MARK: - Published State (moved from SystemAnalysisView)
     @Published var selectedFilePath: String = ""
-    @Published var selectedFileUrl: URL?
+    @Published var selectedFileUrl: URL? {
+        didSet {
+            guard oldValue != selectedFileUrl else { return }
+            refreshSourceMedia(reason: "source changed")
+        }
+    }
     @Published var recognizedVersion: String = ""
     @Published var sourceAppURL: URL?
     @Published var detectedSystemIcon: NSImage?
@@ -119,6 +124,8 @@ final class AnalysisLogic: ObservableObject {
               proof.identity == selectedTargetIdentity,
               case .success(let bytes) = proof.capacity,
               let required = usbTargetCapacityRequirement?.minimumBytes, bytes >= required else { return nil }
+        // A disk that stores the source file is never handed off as a target.
+        guard !isSourceMediaTarget(drive) else { return nil }
         let installationDrive: USBDrive
         if requiresWholeDiskMacOSTarget {
             if drive.isWholeDiskTarget {
@@ -159,6 +166,9 @@ final class AnalysisLogic: ObservableObject {
     var physicalDriveRefreshGeneration: UInt = 0
     var selectedTargetIdentity: String?
     var isUSBSelectionAlertPresented = false
+    /// Whole disks that store the selected source file; their targets are blocked.
+    @Published var sourceMedia: USBSourceMediaProbe.Media = .none
+    var sourceMediaProbeGeneration: UInt = 0
     let usbDiscoveryDiagnostics = USBDiscoveryDiagnostics()
     var isMacOSCreateInstallMediaVolumeOverrideActive: Bool = false
 

@@ -54,8 +54,8 @@
 		DD00000C2F00000100000001 /* DownloaderAssembly/DownloaderSessionPathPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000C2F00000100000002 /* DownloaderAssembly/DownloaderSessionPathPolicy.swift */; };
 		DD00000D2F00000100000001 /* DownloaderAssembly/DownloaderSessionRemoval.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000D2F00000100000002 /* DownloaderAssembly/DownloaderSessionRemoval.swift */; };
 		DD00000E2F00000100000001 /* ../macUSB/Shared/Services/CreateInstallMediaFrameworkVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000E2F00000100000002 /* ../macUSB/Shared/Services/CreateInstallMediaFrameworkVerification.swift */; };
-		DD0000102F00000100000001 /* ../macUSB/Shared/Services/CreateInstallMediaResourceCodeVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000102F00000100000002 /* ../macUSB/Shared/Services/CreateInstallMediaResourceCodeVerification.swift */; };
 		DD00000F2F00000100000001 /* Workflow/HelperWorkflowInstallerLinkPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD00000F2F00000100000002 /* Workflow/HelperWorkflowInstallerLinkPolicy.swift */; };
+		DD0000102F00000100000001 /* ../macUSB/Shared/Services/CreateInstallMediaResourceCodeVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000102F00000100000002 /* ../macUSB/Shared/Services/CreateInstallMediaResourceCodeVerification.swift */; };
 		DD0000112F00000100000001 /* Service/HelperTargetEligibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000112F00000100000002 /* Service/HelperTargetEligibility.swift */; };
 		DD0000122F00000100000001 /* ../macUSB/Shared/Models/USBTargetMediaKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000122F00000100000002 /* ../macUSB/Shared/Models/USBTargetMediaKind.swift */; };
 		DD0000132F00000100000001 /* ../macUSB/Shared/Services/USBRegistryTraversal.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000132F00000100000002 /* ../macUSB/Shared/Services/USBRegistryTraversal.swift */; };
@@ -213,8 +213,8 @@
 		DD00000C2F00000100000002 /* DownloaderAssembly/DownloaderSessionPathPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderSessionPathPolicy.swift; sourceTree = "<group>"; };
 		DD00000D2F00000100000002 /* DownloaderAssembly/DownloaderSessionRemoval.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloaderAssembly/DownloaderSessionRemoval.swift; sourceTree = "<group>"; };
 		DD00000E2F00000100000002 /* ../macUSB/Shared/Services/CreateInstallMediaFrameworkVerification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../macUSB/Shared/Services/CreateInstallMediaFrameworkVerification.swift; sourceTree = "<group>"; };
-		DD0000102F00000100000002 /* ../macUSB/Shared/Services/CreateInstallMediaResourceCodeVerification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../macUSB/Shared/Services/CreateInstallMediaResourceCodeVerification.swift; sourceTree = "<group>"; };
 		DD00000F2F00000100000002 /* Workflow/HelperWorkflowInstallerLinkPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/HelperWorkflowInstallerLinkPolicy.swift; sourceTree = "<group>"; };
+		DD0000102F00000100000002 /* ../macUSB/Shared/Services/CreateInstallMediaResourceCodeVerification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../macUSB/Shared/Services/CreateInstallMediaResourceCodeVerification.swift; sourceTree = "<group>"; };
 		DD0000112F00000100000002 /* Service/HelperTargetEligibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Service/HelperTargetEligibility.swift; sourceTree = "<group>"; };
 		DD0000122F00000100000002 /* ../macUSB/Shared/Models/USBTargetMediaKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../macUSB/Shared/Models/USBTargetMediaKind.swift; sourceTree = "<group>"; };
 		DD0000132F00000100000002 /* ../macUSB/Shared/Services/USBRegistryTraversal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../macUSB/Shared/Services/USBRegistryTraversal.swift; sourceTree = "<group>"; };
@@ -260,6 +260,7 @@
 				Features/Analysis/AnalysisNotifications.swift,
 				Features/Analysis/AnalysisSelectionHandoff.swift,
 				Features/Analysis/AnalysisUSBDiscoveryPresentation.swift,
+				Features/Analysis/AnalysisUSBTargetPopUpButton.swift,
 				Features/Analysis/Checksums/AnalysisChecksumService.swift,
 				Features/Analysis/Checksums/AnalysisChecksumSheetView.swift,
 				Features/Analysis/Checksums/AnalysisChecksumTriggerView.swift,
@@ -267,6 +268,7 @@
 				Features/Analysis/Logic/AnalysisLogicAnalysisFlow.swift,
 				Features/Analysis/Logic/AnalysisLogicFileSelection.swift,
 				Features/Analysis/Logic/AnalysisLogicSourceCapacityPolicy.swift,
+				Features/Analysis/Logic/AnalysisLogicSourceMedia.swift,
 				Features/Analysis/Logic/AnalysisLogicUSBAdmission.swift,
 				Features/Analysis/Logic/AnalysisLogicUsbDrives.swift,
 				Features/Analysis/Logic/AnalysisOperationActivity.swift,
@@ -456,6 +458,7 @@
 				Shared/Services/USBDriveLogic.swift,
 				Shared/Services/USBDriveRefreshPolicy.swift,
 				Shared/Services/USBRegistryTraversal.swift,
+				Shared/Services/USBSourceMediaProbe.swift,
 				Shared/Services/USBSystemDiskProbe.swift,
 				Shared/Services/USBTargetDiscoveryService.swift,
 				Shared/Services/USBTargetMonitor.swift,

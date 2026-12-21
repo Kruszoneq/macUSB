@@ -8651,6 +8651,291 @@
         }
       }
     },
+    "analysis.usb.source_drive.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enthält Quelldatei"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contains Source File"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contiene el archivo de origen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حاوی فایل منبع"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contient le fichier source"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contiene il file sorgente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ソースファイルを含む"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bevat bronbestand"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zawiera plik źródłowy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contém o Arquivo de Origem"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Содержит исходный файл"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaynak Dosyayı İçeriyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Містить вихідний файл"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chứa tệp nguồn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含源文件"
+          }
+        }
+      }
+    },
+    "analysis.usb.source_drive.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die ausgewählte Quelldatei befindet sich auf diesem Laufwerk und beim Erstellen eines Startlaufwerks würden alle Daten darauf gelöscht. Wähle ein anderes Laufwerk aus oder kopiere die Quelldatei auf einen anderen Datenträger."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The selected source file is on this drive, and creating a boot drive would erase all of its data. Choose another drive or copy the source file to another disk."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El archivo de origen seleccionado está en esta unidad y, al crear una unidad de arranque, se borrarían todos sus datos. Selecciona otra unidad o copia el archivo de origen en otro disco."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فایل منبع انتخاب‌شده روی این درایو قرار دارد و ایجاد درایو راه‌اندازی همهٔ داده‌های آن را پاک می‌کند. درایو دیگری را انتخاب کنید یا فایل منبع را روی دیسک دیگری کپی کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fichier source sélectionné se trouve sur ce support, et la création d’un support de démarrage effacerait toutes ses données. Sélectionnez un autre support ou copiez le fichier source sur un autre disque."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il file sorgente selezionato si trova su questa unità e la creazione di un’unità di avvio cancellerebbe tutti i dati presenti. Scegli un’altra unità o copia il file sorgente su un altro disco."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択したソースファイルはこのドライブ上にあり、起動ドライブを作成するとこのドライブのすべてのデータが消去されます。別のドライブを選択するか、ソースファイルを別のディスクにコピーしてください。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het geselecteerde bronbestand staat op deze schijf en bij het aanmaken van een opstartschijf worden alle gegevens erop gewist. Kies een andere schijf of kopieer het bronbestand naar een andere schijf."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybrany plik źródłowy znajduje się na tym nośniku, a utworzenie nośnika startowego wymazałoby z niego wszystkie dane. Wybierz inny nośnik lub skopiuj plik źródłowy na inny dysk."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O arquivo de origem selecionado está nesta unidade, e criar uma unidade de inicialização apagaria todos os dados dela. Escolha outra unidade ou copie o arquivo de origem para outro disco."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбранный исходный файл находится на этом накопителе, а при создании загрузочного накопителя все данные на нем будут стерты. Выберите другой накопитель или скопируйте исходный файл на другой диск."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçilen kaynak dosya bu sürücüde bulunuyor ve önyükleme sürücüsü oluşturmak sürücüdeki tüm verileri siler. Başka bir sürücü seçin veya kaynak dosyayı başka bir diske kopyalayın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вибраний вихідний файл міститься на цьому накопичувачі, а створення завантажувального накопичувача стерло б усі дані на ньому. Виберіть інший накопичувач або скопіюйте вихідний файл на інший диск."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tệp nguồn đã chọn nằm trên ổ đĩa này và việc tạo ổ khởi động sẽ xóa toàn bộ dữ liệu trên ổ đĩa đó. Hãy chọn ổ đĩa khác hoặc sao chép tệp nguồn sang ổ đĩa khác."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所选源文件位于此驱动器上，创建启动驱动器会抹掉其中的所有数据。请选择其他驱动器，或将源文件拷贝到其他磁盘。"
+          }
+        }
+      }
+    },
+    "analysis.usb.source_drive.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Laufwerk mit der Quelldatei kann nicht ausgewählt werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The drive with the source file can’t be selected"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede seleccionar la unidad con el archivo de origen"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نمی‌توان درایوی را که فایل منبع روی آن است انتخاب کرد"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de sélectionner le support contenant le fichier source"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile scegliere l’unità con il file sorgente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ソースファイルがあるドライブは選択できません"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De schijf met het bronbestand kan niet worden gekozen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można wybrać nośnika z plikiem źródłowym"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não é possível escolher a unidade com o arquivo de origem"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Накопитель с исходным файлом нельзя выбрать"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaynak dosyanın bulunduğu sürücü seçilemez"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Накопичувач із вихідним файлом не можна вибрати"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể chọn ổ đĩa chứa tệp nguồn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法选择包含源文件的驱动器"
+          }
+        }
+      }
+    },
     "analysis.usb.source_size_unavailable.message" : {
       "extractionState" : "manual",
       "localizations" : {
