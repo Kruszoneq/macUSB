@@ -951,6 +951,101 @@
         }
       }
     },
+    "creator.error.source_on_target" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macUSB kann nicht fortfahren, da sich die ausgewählte Quelldatei auf dem Ziellaufwerk befindet. Wähle ein anderes Laufwerk aus oder kopiere die Quelldatei auf einen anderen Datenträger."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macUSB can’t continue because the selected source file is on the target drive. Choose another drive or copy the source file to another disk."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macUSB no puede continuar porque el archivo de origen seleccionado está en la unidad de destino. Selecciona otra unidad o copia el archivo de origen en otro disco."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macUSB نمی‌تواند ادامه دهد، زیرا فایل منبع انتخاب‌شده روی درایو مقصد قرار دارد. درایو دیگری را انتخاب کنید یا فایل منبع را روی دیسک دیگری کپی کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macUSB ne peut pas continuer, car le fichier source sélectionné se trouve sur le support cible. Sélectionnez un autre support ou copiez le fichier source sur un autre disque."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macUSB non può continuare perché il file sorgente selezionato si trova sull’unità di destinazione. Scegli un’altra unità o copia il file sorgente su un altro disco."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択したソースファイルがターゲットドライブ上にあるため、macUSBを続行できません。別のドライブを選択するか、ソースファイルを別のディスクにコピーしてください。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macUSB kan niet doorgaan, omdat het geselecteerde bronbestand op de doelschijf staat. Kies een andere schijf of kopieer het bronbestand naar een andere schijf."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macUSB nie może kontynuować, ponieważ wybrany plik źródłowy znajduje się na nośniku docelowym. Wybierz inny nośnik lub skopiuj plik źródłowy na inny dysk."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macUSB não pode continuar porque o arquivo de origem selecionado está na unidade de destino. Escolha outra unidade ou copie o arquivo de origem para outro disco."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macUSB не может продолжить, так как выбранный исходный файл находится на целевом накопителе. Выберите другой накопитель или скопируйте исходный файл на другой диск."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçilen kaynak dosya hedef sürücüde bulunduğundan macUSB devam edemiyor. Başka bir sürücü seçin veya kaynak dosyayı başka bir diske kopyalayın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macUSB не може продовжити, оскільки вибраний вихідний файл міститься на цільовому накопичувачі. Виберіть інший накопичувач або скопіюйте вихідний файл на інший диск."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macUSB không thể tiếp tục vì tệp nguồn đã chọn nằm trên ổ đích. Hãy chọn ổ đĩa khác hoặc sao chép tệp nguồn sang ổ đĩa khác."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macUSB 无法继续，因为所选源文件位于目标驱动器上。请选择其他驱动器，或将源文件拷贝到其他磁盘。"
+          }
+        }
+      }
+    },
     "creator.error.target_missing" : {
       "extractionState" : "manual",
       "localizations" : {

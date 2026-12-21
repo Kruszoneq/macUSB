@@ -148,7 +148,7 @@ Presentation and selection:
 - if a probe result blocks the current selection, the selection is cleared and logged without an alert,
 - `selectedDriveForInstallation` returns no target for a blocked drive, and the Continue handoff check re-resolves the source drive and stops when the selected target stores the source.
 
-The helper does not repeat this check.
+The helper repeats this check at admission; see Helper Target Eligibility.
 
 ## Helper Target Eligibility
 
@@ -160,6 +160,8 @@ The privileged helper repeats the target qualification in `HelperTargetEligibili
 - rejects internal fixed disks, synthesized APFS containers, disk images and other virtual media.
 
 The `AllowExternalDrives` preference remains an app policy. A rejection is logged by the helper with its evidence and answered with `macUSB.target` code `406`; the app reports its existing incompatible-request error.
+
+After eligibility, `HelperTargetSourceSeparation.swift` resolves every source path in the request (`sourceAppPath`, `originalImagePath`, `windowsMountedSourcePath`) with the shared `USBSourceMediaProbe`, following mounted disk images to the files that back them. When any path resolves to the target's registry identity or whole-disk BSD name, the helper logs the source path and answers with `macUSB.target` code `423` before the target monitor starts; the app stops the start and shows `creator.error.source_on_target`. A path the helper cannot resolve is logged as unresolved and does not reject the request.
 
 ## Logging and Diagnostics
 

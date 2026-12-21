@@ -84,6 +84,11 @@ extension PrivilegedOperationClient {
                                 onStartError(String(localized: "creator.error.helper_not_ready", table: "Creator"))
                                 return
                             }
+                            if error.domain == "macUSB.target", error.code == 423 {
+                                AppLogging.error("Helper rejected USB request: the target stores the source file, execution=\(id).", stage: .usb, workflow: logWorkflow)
+                                onStartError(String(localized: "creator.error.source_on_target", table: "Creator"))
+                                return
+                            }
                             AppLogging.error("Helper rejected USB request: execution=\(id), domain=\(error.domain), code=\(error.code).", stage: .usb, workflow: logWorkflow)
                             if error.domain == "macUSB.target", error.code == 412 { monitor.invalidate(.identity) }
                             onStartError(incompatible)

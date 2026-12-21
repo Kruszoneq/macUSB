@@ -3,7 +3,7 @@ import IOKit
 import IOKit.storage
 
 /// Identifies the whole disks that store a selected source file, so analysis can keep that
-/// disk out of the target list. A source inside a mounted disk image also resolves to the
+/// disk out of the target list and the helper can refuse it. Shared with the helper. A source inside a mounted disk image also resolves to the
 /// disk that stores the image file, through the backing path that the image's registry
 /// entries publish. The probe uses `statfs` and the I/O Registry only; it starts no subprocess.
 nonisolated enum USBSourceMediaProbe {
