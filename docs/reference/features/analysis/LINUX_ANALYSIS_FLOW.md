@@ -57,7 +57,12 @@ No recursive unpacking of live rootfs/squashfs is allowed.
   - `boot/grub/kernels.cfg`
   - `boot/syslinux/syslinux.cfg`
   - `boot/x86_64/loader/isolinux.cfg`
+  - comment lines (first non-whitespace character `#`) are ignored and never count as evidence,
+  - a kernel load line starts with `linux`, `linuxefi`, `linux16`, or a GRUB variable containing `linux` (for example `$linux_cmd`), followed by any whitespace and an absolute path,
+  - the boot-config kernel signal requires a `menuentry` and at least one kernel load line,
 - top-level directory names from mounted root
+- Debian live-boot layout: `live/filesystem.squashfs` together with a `vmlinuz*` kernel in `live/` or at the image root; this layout and the `boot=live` boot parameter count as Linux gate signals
+- a non-empty `.treeinfo` `[general] family` or `[release] name` counts as the `treeinfo:family` Linux gate signal (install-tree metadata used by Fedora/RHEL-style and XCP-ng installers)
 - Linux mount-session snapshot from `hdiutil info -plist` (image-path scoped, all entities)
 
 For `bsdtar` fallback:
@@ -87,6 +92,16 @@ Dedicated Linux rules include:
 - `NixOS` with short version from `version.txt` (for example `25.11`),
 - `Garuda` via `garuda` / `misobasedir=garuda` / `.miso` signals,
 - `Gentoo` with additional confidence from `grub.cfg` / `README.txt` hints.
+- Proxmox installer images, evaluated after Gentoo and before volume-name based rules:
+  - product name from `PRODUCTLONG` in shell-style `.disk/info` (`Proxmox VE`, `Proxmox Backup Server`, `Proxmox Datacenter Manager`), with root markers `.pve-cd-id.txt`, `.pbs-cd-id.txt`, `.pdm-cd-id.txt` as fallback,
+  - version from the `.disk/info` `RELEASE` field only (`ISORELEASE` is ignored); the marker-only fallback has no version.
+- `TrueNAS`, evaluated right after Proxmox, via root `TrueNAS.update` or `truenas` in boot-config hints; the image carries no readable version metadata (the version lives only inside the `TrueNAS.update` squashfs, which is not unpacked), so the version comes from the volume name or file name when present.
+- `XCP-ng`, evaluated right after TrueNAS, via `.treeinfo` (`[general] family` or `[branding] name`) or the root `RPM-GPG-KEY-xcpng` marker; version from `[branding] version`, then `[general] version`, then the volume or file name.
+- `openmediavault`, evaluated right after XCP-ng and before the Debian rule, via any package in the Debian pool directory `pool-udeb/main/o/openmediavault/` (or `pool/main/o/openmediavault/`); `bsdtar` reuses the existing archive listing and a mounted image lists only these directories:
+  - version is the highest `openmediavault-installer` upstream version (Debian revision dropped), compared numerically,
+  - the version stays unresolved when no installer package is present or any installer version is not purely numeric,
+  - the installer package version stands in for the release version, because the release package itself is only inside `live/filesystem.squashfs`, which is not unpacked; a release whose ISO keeps an older installer package shows the installer version.
+- Proxmox, TrueNAS, XCP-ng, and openmediavault have no dedicated icon and use the generic `linux.png`.
 
 If Linux signals are present but distro cannot be matched, result is still Linux and displayed as unknown distro.
 
