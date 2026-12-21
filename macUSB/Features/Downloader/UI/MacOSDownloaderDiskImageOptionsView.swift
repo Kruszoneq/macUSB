@@ -26,11 +26,13 @@ struct MacOSDownloaderDiskImageOptionsView: View {
 
             Toggle(isOn: restoreImageToggleBinding) {
                 Text("downloader.ipsw.option.title", tableName: "Downloader")
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .toggleStyle(.checkbox)
 
             Toggle(isOn: diskImageToggleBinding) {
                 Text("downloader.disk_image.option.title", tableName: "Downloader")
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .toggleStyle(.checkbox)
             .disabled(selectedDownloadKind == .restoreImage)
@@ -94,7 +96,7 @@ struct MacOSDownloaderDiskImageOptionsView: View {
         }
         .animation(.easeInOut(duration: 0.24), value: savesDiskImage)
         .padding(18)
-        .frame(width: 420, height: 330)
+        .frame(width: 420, height: 360)
     }
 
     private var savesDiskImage: Bool {
