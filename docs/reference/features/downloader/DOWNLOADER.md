@@ -100,8 +100,8 @@ Process runtime state:
 - Stages:
   - `connection`, `downloading`, `verifying`, `buildingInstaller`, optional `creatingDiskImage`, `savingRestoreImage` (IPSW only), `cleanup`.
 - Disk image output configuration:
-  - session-only enablement and destination-directory URL,
-  - a preflight plan containing the collision-safe output URL and volume name,
+  - session-only enablement,
+  - a `MacOSDownloadDestination` with the output URL chosen in the save panel and whether replacing an existing file was confirmed there; IPSW output uses the same type,
   - final DMG and retained-source URLs for success and partial-success summaries.
 
 ---
@@ -160,7 +160,7 @@ Both modes share the same staged UI and runtime skeleton:
   - fetch the real manifest for the selected supported entry from the catalog URL retained during discovery,
   - without disk image output, validate temporary disk capacity against 250% of total expected installer bytes,
   - with disk image output, additionally require 105% on the selected destination volume; combine both requirements when the destination and temporary directory share a volume,
-  - validate the selected destination directory and resolve existing-name collisions before creating session directories or downloading payloads.
+  - validate the selected destination directory before creating session directories or downloading payloads.
 2. Sequential file download
   - one file at a time,
   - progress %, speed sampling, transferred bytes text,
@@ -186,7 +186,8 @@ Both modes share the same staged UI and runtime skeleton:
 5. Optional disk image creation
   - move the completed `.app` into a session staging directory without copying it,
   - create an uncompressed read-only `UDRO` image through app-side `/usr/bin/hdiutil`,
-  - never overwrite an existing image; stable names use `<family> <version>.dmg`, Public Beta names append ` Beta`, and collisions append ` (2)`, ` (3)`, and so on,
+  - suggested names use `<family> <version>.dmg`, Public Beta names append ` Beta`, and the mounted volume always uses this name without the extension,
+  - build the image under a hidden temporary name in the destination folder, then move it into place; an existing file is replaced only when the save panel confirmed it, otherwise the name gets a numeric suffix such as ` (2)`,
   - remove the source `.app` only after a valid DMG is finalized,
   - restore the `.app` and remove partial image output after cancellation or image-creation failure,
   - report partial success when the DMG is ready but source-app removal cannot be completed.
@@ -327,9 +328,10 @@ List screen:
 - options sheet includes:
   - show all versions,
   - show macOS Public Beta versions (session-only and off by default),
-  - save as disk image (session-only and off by default); enabling it opens a directory picker and then shows the abbreviated destination with a change action,
+  - save as disk image (session-only and off by default); it only turns the output on, without asking for a location,
   - download IPSW files instead of installers (kept for the app session and off by default); see [IPSW Mode](#16-ipsw-mode),
   - DEBUG retain-files toggle (Debug only).
+- with disk image output or in IPSW mode, a save panel asks for the file name and location after all confirmations and before the workflow starts; cancelling keeps the list and selection unchanged,
 - after a confirmed download action, the list screen and process screen transition in one shared `easeInOut` animation lasting `0.24` seconds, using symmetric opacity and subtle `0.98` scale transitions consistent with process-stage motion; the animation is presentation-only and does not delay workflow startup.
 
 Process screen:
@@ -371,7 +373,7 @@ User-facing messaging:
 - permission/move failures are rewritten to clearer, action-oriented text,
 - insufficient disk space during preflight is shown as a system `NSAlert` with required minimum and available space values,
 - DMG preflight alerts show required and available values in decimal GB without exposing internal percentage multipliers,
-- declining an existing-name collision or dismissing a DMG preflight failure returns to the installer list without creating a download session,
+- dismissing a DMG preflight failure returns to the installer list without creating a download session,
 - an unreadable local installer identity is reported in a non-blocking aggregate `NSAlert` after discovery,
 - all local-installer alerts include the macUSB icon, localized title, localized description, and task-specific buttons,
 - a file or request refused by the helper's security checks is shown as `downloader.assembly.error.security_check_failed` inside the existing assembly failure message (`downloader.assembly.error.failed`),
@@ -442,15 +444,17 @@ Downloader module:
   - `MacOSLocalInstallerProcessRunner.swift` owns cancellable off-main process execution and concurrent diagnostic stream draining.
 - `macUSB/Features/Downloader/Logic/RestoreImages.json` — bundled list of IPSW versions, builds, channels, compatible models, and Apple URLs.
 - `macUSB/Features/Downloader/Logic/Download/*`
+  - `MacOSDownloadDestination.swift` holds the save panel result for DMG and IPSW output and moves the finished file into place with confirmed replacement or a numeric suffix.
   - `MacOSDownloadRestoreImage.swift` owns the IPSW destination check, SHA-256 verification, and move to the selected location.
 - `macUSB/Features/Downloader/Logic/DiskImage/*`
-  - `MacOSDiskImageNamingPolicy.swift` owns stable/Beta output names and numeric collision suffixes.
-  - `MacOSDiskImagePreflight.swift` validates destination access, volume identity, free space, and the initial collision-safe path; available space is the larger of the important-usage and plain volume capacities, because ExFAT, FAT, and HFS+ volumes report zero for important usage.
+  - `MacOSDiskImageNamingPolicy.swift` owns suggested stable/Beta output names.
+  - `MacOSDiskImagePreflight.swift` validates destination access, volume identity, and free space; available space is the larger of the important-usage and plain volume capacities, because ExFAT, FAT, and HFS+ volumes report zero for important usage.
   - `MacOSDiskImageProcessRunner.swift` runs cancellable `hdiutil` work while continuously draining diagnostics.
   - `MacOSDiskImageCreator.swift` owns staging, UDRO creation, finalization, source removal, and rollback.
 - `macUSB/Features/Downloader/Logic/MacOSVerificationLogic.swift`
 - `macUSB/Features/Downloader/Logic/Assembly/*`
 - `macUSB/Features/Downloader/Logic/MacOSCleanupLogic.swift`
+- `macUSB/Features/Downloader/UI/MacOSDownloaderDestinationPanel.swift`
 - `macUSB/Features/Downloader/UI/MacOSDownloaderDiskImageOptionsView.swift`
 - `macUSB/Features/Downloader/UI/MacOSDownloaderDiskImageAlerts.swift`
 - `macUSB/Features/Downloader/UI/MacOSDownloaderRestoreImagePresentation.swift`
@@ -504,7 +508,7 @@ IPSW mode replaces installers with Apple restore files (`.ipsw`) for Mac compute
 Activation:
 - `Download IPSW files instead of installers` in the options sheet selects the mode; the change is applied when the sheet closes, and discovery reruns only when the selection changed,
 - `MacOSDownloaderWindowManager.downloadKind` keeps the selection until the app quits, so reopening the downloader keeps the mode and every app launch starts with installers,
-- the disk-image option is disabled and shown as off in IPSW mode; its previous state and folder return with installer mode,
+- the disk-image option is disabled and shown as off in IPSW mode; its previous state returns with installer mode,
 - `Show all versions` and beta visibility keep their meaning and use the same list policy, badges, and model-specific confirmation as installers.
 
 Discovery:

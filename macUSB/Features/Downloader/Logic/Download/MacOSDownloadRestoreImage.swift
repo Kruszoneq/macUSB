@@ -1,13 +1,8 @@
 import Foundation
 
-struct MacOSRestoreImageDestination {
-    let url: URL
-    let replacesExistingFile: Bool
-}
-
 extension MacOSDiskImagePreflight {
-    func verifyRestoreImageDestination(_ destinationURL: URL, fileBytes: Int64) throws {
-        let directoryURL = destinationURL.deletingLastPathComponent()
+    func verifyRestoreImageDestination(_ destination: MacOSDownloadDestination, fileBytes: Int64) throws {
+        let directoryURL = destination.directoryURL
         guard fileManager.isWritableFile(atPath: directoryURL.path) else {
             AppLogging.error(
                 "IPSW destination directory unavailable or not writable: \(directoryURL.path).",
@@ -147,11 +142,11 @@ extension MontereyDownloadFlowModel {
 private enum MacOSRestoreImageFileMover {
     nonisolated static func move(
         _ sourceURL: URL,
-        to destination: MacOSRestoreImageDestination,
+        to destination: MacOSDownloadDestination,
         progressHandler: @Sendable (Double) -> Void
     ) throws -> URL {
         let fileManager = FileManager.default
-        let directoryURL = destination.url.deletingLastPathComponent()
+        let directoryURL = destination.directoryURL
         var stagedURL = sourceURL
         var stagingDirectoryURL: URL?
         defer {
@@ -174,19 +169,7 @@ private enum MacOSRestoreImageFileMover {
 
         try Task.checkCancellation()
 
-        guard fileManager.fileExists(atPath: destination.url.path) else {
-            try fileManager.moveItem(at: stagedURL, to: destination.url)
-            return destination.url
-        }
-        if destination.replacesExistingFile {
-            return try fileManager.replaceItemAt(destination.url, withItemAt: stagedURL) ?? destination.url
-        }
-        let availableURL = MacOSDiskImageNamingPolicy.firstAvailableSuffixedURL(
-            in: directoryURL,
-            preferredFileName: destination.url.lastPathComponent
-        )
-        try fileManager.moveItem(at: stagedURL, to: availableURL)
-        return availableURL
+        return try destination.moveIntoPlace(stagedURL, fileManager: fileManager)
     }
 
     nonisolated private static func volumeIdentifier(of url: URL) throws -> String {

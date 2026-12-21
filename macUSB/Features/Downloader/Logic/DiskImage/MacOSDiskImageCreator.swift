@@ -1,10 +1,10 @@
 import Foundation
 
 extension MontereyDownloadFlowModel {
-    func runDiskImageCreation() async throws -> MacOSDiskImageCreationOutcome {
-        guard activeDiskImageConfiguration.isEnabled,
-              let preflightPlan = activeDiskImagePreflightPlan
-        else {
+    func runDiskImageCreation(
+        for entry: MacOSInstallerEntry
+    ) async throws -> MacOSDiskImageCreationOutcome {
+        guard let destination = diskImageDestination else {
             throw MacOSDiskImageCreationError.missingConfiguration
         }
         guard let installerURL = finalInstallerAppURL,
@@ -24,18 +24,18 @@ extension MontereyDownloadFlowModel {
             .appendingPathComponent("DiskImageContents", isDirectory: true)
         let stagedInstallerURL = stagingDirectoryURL
             .appendingPathComponent(installerURL.lastPathComponent, isDirectory: true)
-        let temporaryImageURL = preflightPlan.destinationDirectoryURL
+        let temporaryImageURL = destination.directoryURL
             .appendingPathComponent(".macusb-dmg-\(UUID().uuidString.lowercased()).dmg")
         var installerWasStaged = false
 
         AppLogging.info(
-            "DMG creation started; installer=\(installerURL.path), destination=\(preflightPlan.destinationURL.path).",
+            "DMG creation started; installer=\(installerURL.path), destination=\(destination.url.path).",
             stage: .downloader, workflow: loggingWorkflow
         )
 
         do {
-            guard fileManager.fileExists(atPath: preflightPlan.destinationDirectoryURL.path),
-                  fileManager.isWritableFile(atPath: preflightPlan.destinationDirectoryURL.path)
+            guard fileManager.fileExists(atPath: destination.directoryURL.path),
+                  fileManager.isWritableFile(atPath: destination.directoryURL.path)
             else {
                 throw MacOSDiskImageCreationError.destinationUnavailable
             }
@@ -56,7 +56,7 @@ extension MontereyDownloadFlowModel {
                 "create",
                 "-srcfolder", stagingDirectoryURL.path,
                 "-format", "UDRO",
-                "-volname", preflightPlan.volumeName,
+                "-volname", MacOSDiskImageNamingPolicy.baseName(for: entry),
                 temporaryImageURL.path
             ])
             try Task.checkCancellation()
@@ -80,20 +80,7 @@ extension MontereyDownloadFlowModel {
                 throw MacOSDiskImageCreationError.invalidOutput
             }
 
-            let destinationURL: URL
-            if fileManager.fileExists(atPath: preflightPlan.destinationURL.path) {
-                destinationURL = MacOSDiskImageNamingPolicy.firstAvailableSuffixedURL(
-                    in: preflightPlan.destinationDirectoryURL,
-                    preferredFileName: preflightPlan.preferredFileName,
-                    fileManager: fileManager
-                )
-            } else {
-                destinationURL = preflightPlan.destinationURL
-            }
-            guard !fileManager.fileExists(atPath: destinationURL.path) else {
-                throw MacOSDiskImageCreationError.destinationCollision
-            }
-            try fileManager.moveItem(at: temporaryImageURL, to: destinationURL)
+            let destinationURL = try destination.moveIntoPlace(temporaryImageURL, fileManager: fileManager)
             finalDiskImageURL = destinationURL
 
             diskImageStageStatus = .removingSource

@@ -16,7 +16,6 @@ struct MacOSDownloaderWindowShellView: View {
     @State var showAllAvailableVersions = false
     @State var showBetaVersions = false
     @State var createDiskImage = false
-    @State var diskImageDestinationDirectoryURL: URL?
     @State var selectedInstallerID: String?
     @State var activeDownloadEntry: MacOSInstallerEntry?
 
@@ -89,7 +88,6 @@ struct MacOSDownloaderWindowShellView: View {
                 ),
                 selectedDownloadKind: $selectedDownloadKind,
                 createDiskImage: $createDiskImage,
-                diskImageDestinationDirectoryURL: $diskImageDestinationDirectoryURL,
                 preserveDownloadedFilesInDebug: $downloadFlowModel.preserveDownloadedFilesInDebug
             )
         }
@@ -134,10 +132,6 @@ struct MacOSDownloaderWindowShellView: View {
         .onChange(of: downloadFlowModel.pendingDiskImageFolderUnavailableAlert) {
             guard downloadFlowModel.pendingDiskImageFolderUnavailableAlert else { return }
             presentDiskImageFolderUnavailableAlert()
-            returnToInstallerListAfterDiskImagePreflight()
-        }
-        .onChange(of: downloadFlowModel.didCancelDiskImagePreflight) {
-            guard downloadFlowModel.didCancelDiskImagePreflight else { return }
             returnToInstallerListAfterDiskImagePreflight()
         }
         .onDisappear {
@@ -414,36 +408,25 @@ struct MacOSDownloaderWindowShellView: View {
             )
         }
 
-        var restoreImageDestination: MacOSRestoreImageDestination?
-        if entry.isRestoreImage {
-            guard let destination = chooseRestoreImageDestination(for: entry) else {
+        var destination: MacOSDownloadDestination?
+        if entry.isRestoreImage || createDiskImage {
+            guard let selectedDestination = chooseDownloadDestination(for: entry) else {
                 AppLogging.info(
                     "Cancelled choosing the save location for \(entry.name) \(entry.version) (\(entry.build)).",
                     stage: .downloader, workflow: loggingWorkflow(for: entry)
                 )
                 return
             }
-            restoreImageDestination = destination
+            destination = selectedDestination
         }
 
         withAnimation(MacUSBDesignTokens.stageTransitionAnimation) {
             activeDownloadEntry = entry
         }
-        let shouldCreateDiskImage = createDiskImage && !entry.isRestoreImage
-        let diskImageConfiguration = MacOSDiskImageConfiguration(
-            isEnabled: shouldCreateDiskImage,
-            destinationDirectoryURL: shouldCreateDiskImage
-                ? diskImageDestinationDirectoryURL
-                : nil
-        )
         downloadFlowModel.start(
             for: entry,
             using: logic,
-            restoreImageDestination: restoreImageDestination,
-            diskImageConfiguration: diskImageConfiguration,
-            collisionDecision: { context in
-                presentDiskImageCollisionAlert(context: context)
-            }
+            destination: destination
         )
 
         AppLogging.info(

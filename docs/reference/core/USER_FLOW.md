@@ -64,7 +64,7 @@ Windows-specific runtime behavior:
 - While discovery runs, header/options remain visible; list area shows scanning panel.
 - After discovery completes, grouped systems list is shown.
 - On downloader summary, when final `.app` or `.dmg` exists, the icon action can pass its path to analysis and trigger automatic analysis; from Welcome, app navigates to analysis first.
-- Downloader options can enable session-only DMG output and select its destination directory. Preflight resolves output-name collisions and checks the system and destination volumes before any session directory or payload download is started.
+- Downloader options can enable session-only DMG output. The save location is selected after `Download` and before the workflow starts, and preflight checks the system and destination volumes before any session directory or payload download is started.
 - Downloader options can also switch the window from installers to IPSW files. The choice lasts until the app quits, reloads the list after the options sheet closes, and disables DMG output. The save location is selected before the download starts; the finished file is verified with SHA-256, moved to that location, and cannot be passed to analysis.
 - A DMG-enabled workflow adds an indeterminate disk-image stage after `.app` assembly. Success removes the source `.app`; cancellation or image-creation failure restores it.
 

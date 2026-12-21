@@ -9,26 +9,11 @@ struct MacOSDiskImagePreflight {
         self.workflow = workflow
     }
 
-    func prepare(
-        configuration: MacOSDiskImageConfiguration,
-        entry: MacOSInstallerEntry,
+    func verifyDiskImageDestination(
+        _ destination: MacOSDownloadDestination,
         installerBytes: Int64
-    ) throws -> MacOSDiskImagePreflightPlan {
-        AppLogging.info(
-            "DMG download space preflight started for \(entry.displayTitle).",
-            stage: .downloader, workflow: workflow
-        )
-        guard configuration.isEnabled,
-              let destinationDirectoryURL = configuration.destinationDirectoryURL
-        else {
-            AppLogging.error(
-                "DMG download space preflight: active configuration or destination directory missing.",
-                stage: .downloader, workflow: workflow
-            )
-            throw MacOSDiskImagePreflightError.destinationUnavailable
-        }
-
-        let destinationURL = destinationDirectoryURL.standardizedFileURL
+    ) throws {
+        let destinationURL = destination.directoryURL
         var isDirectory: ObjCBool = false
         guard fileManager.fileExists(atPath: destinationURL.path, isDirectory: &isDirectory),
               isDirectory.boolValue,
@@ -98,35 +83,9 @@ struct MacOSDiskImagePreflight {
             }
         }
 
-        let preferredFileName = MacOSDiskImageNamingPolicy.preferredFileName(for: entry)
-        let preferredURL = destinationURL.appendingPathComponent(preferredFileName)
-        let resolvedURL = MacOSDiskImageNamingPolicy.firstAvailableURL(
-            in: destinationURL,
-            preferredFileName: preferredFileName,
-            fileManager: fileManager
-        )
-        let collisionContext: MacOSDiskImageCollisionContext?
-        if preferredURL != resolvedURL {
-            collisionContext = MacOSDiskImageCollisionContext(
-                directoryURL: destinationURL,
-                existingFileName: preferredFileName,
-                proposedFileName: resolvedURL.lastPathComponent
-            )
-        } else {
-            collisionContext = nil
-        }
-
         AppLogging.info(
-            "DMG download space preflight passed; destination directory=\(destinationURL.path), planned file=\(resolvedURL.lastPathComponent).",
+            "DMG download space preflight passed; planned file=\(destination.url.path).",
             stage: .downloader, workflow: workflow
-        )
-
-        return MacOSDiskImagePreflightPlan(
-            destinationDirectoryURL: destinationURL,
-            preferredFileName: preferredFileName,
-            destinationURL: resolvedURL,
-            volumeName: MacOSDiskImageNamingPolicy.baseName(for: entry),
-            collisionContext: collisionContext
         )
     }
 

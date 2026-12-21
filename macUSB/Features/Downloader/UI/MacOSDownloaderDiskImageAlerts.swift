@@ -2,29 +2,6 @@ import AppKit
 import SwiftUI
 
 extension MacOSDownloaderWindowShellView {
-    func presentDiskImageCollisionAlert(
-        context: MacOSDiskImageCollisionContext
-    ) -> Bool {
-        let alert = NSAlert()
-        alert.icon = NSApp.applicationIconImage
-        alert.alertStyle = .warning
-        alert.messageText = String(localized: "downloader.disk_image.collision.title", table: "Downloader")
-        alert.informativeText = String(
-            format: String(localized: "downloader.disk_image.collision.message", table: "Downloader"),
-            context.directoryURL.path,
-            context.existingFileName,
-            context.proposedFileName
-        )
-        alert.addButton(
-            withTitle: String(localized: "downloader.disk_image.collision.continue", table: "Downloader")
-        )
-        let cancelButton = alert.addButton(
-            withTitle: String(localized: "downloader.disk_image.collision.cancel", table: "Downloader")
-        )
-        cancelButton.keyEquivalent = "\u{1b}"
-        return alert.runModal() == .alertFirstButtonReturn
-    }
-
     func presentInsufficientDiskSpaceAlert(context: DiskSpaceAlertContext) {
         let alert = NSAlert()
         alert.icon = NSApp.applicationIconImage

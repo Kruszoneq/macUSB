@@ -237,7 +237,7 @@ extension MacOSDownloaderWindowShellView {
             case .buildingInstaller:
                 return activeDownloadEntry?.isRestoreImage != true
             case .creatingDiskImage:
-                return downloadFlowModel.activeDiskImageConfiguration.isEnabled
+                return downloadFlowModel.diskImageDestination != nil
             case .savingRestoreImage:
                 return activeDownloadEntry?.isRestoreImage == true
             case .connection, .downloading, .verifying, .cleanup:

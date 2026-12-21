@@ -1,6 +1,4 @@
-import AppKit
 import SwiftUI
-import UniformTypeIdentifiers
 
 extension MacOSDownloaderWindowShellView {
     var isRestoreImageMode: Bool {
@@ -15,25 +13,6 @@ extension MacOSDownloaderWindowShellView {
             stage: .downloader
         )
         logic.switchDownloadKind(to: selectedDownloadKind)
-    }
-
-    func chooseRestoreImageDestination(for entry: MacOSInstallerEntry) -> MacOSRestoreImageDestination? {
-        let panel = NSSavePanel()
-        panel.title = String(localized: "downloader.ipsw.picker.title", table: "Downloader")
-        panel.message = String(localized: "downloader.ipsw.picker.message", table: "Downloader")
-        panel.prompt = String(localized: "downloader.selection.download.action", table: "Downloader")
-        panel.nameFieldStringValue = entry.sourceURL.lastPathComponent
-        panel.canCreateDirectories = true
-        panel.isExtensionHidden = false
-        if let contentType = UTType(filenameExtension: "ipsw") {
-            panel.allowedContentTypes = [contentType]
-        }
-
-        guard panel.runModal() == .OK, let url = panel.url else { return nil }
-        return MacOSRestoreImageDestination(
-            url: url,
-            replacesExistingFile: FileManager.default.fileExists(atPath: url.path)
-        )
     }
 
     var restoreImageUsageInfoCard: some View {

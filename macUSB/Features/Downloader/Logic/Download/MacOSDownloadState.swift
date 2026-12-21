@@ -173,7 +173,6 @@ final class MontereyDownloadFlowModel: ObservableObject {
     @Published var discoveredDownloadItems: [DownloadManifestItem] = []
     @Published var pendingDiskSpaceAlert: DiskSpaceAlertContext?
     @Published var suppressInlineFailureMessage: Bool = false
-    @Published var didCancelDiskImagePreflight: Bool = false
     @Published var pendingDiskImageFolderUnavailableAlert: Bool = false
 
     @Published var preserveDownloadedFilesInDebug: Bool = false
@@ -197,10 +196,9 @@ final class MontereyDownloadFlowModel: ObservableObject {
     var finalInstallerAppURL: URL?
     var finalDiskImageURL: URL?
     var finalRestoreImageURL: URL?
-    var restoreImageDestination: MacOSRestoreImageDestination?
+    var restoreImageDestination: MacOSDownloadDestination?
+    var diskImageDestination: MacOSDownloadDestination?
     var retainedSourceInstallerURL: URL?
-    var activeDiskImageConfiguration: MacOSDiskImageConfiguration = .disabled
-    var activeDiskImagePreflightPlan: MacOSDiskImagePreflightPlan?
     var diskImageSourceRemovalWarning: Bool = false
     let diskImageProcessRunner = MacOSDiskImageProcessRunner()
 
@@ -217,23 +215,19 @@ final class MontereyDownloadFlowModel: ObservableObject {
     func start(
         for entry: MacOSInstallerEntry,
         using logic: MacOSDownloaderLogic,
-        restoreImageDestination: MacOSRestoreImageDestination? = nil,
-        diskImageConfiguration: MacOSDiskImageConfiguration = .disabled,
-        collisionDecision: @escaping @MainActor (MacOSDiskImageCollisionContext) -> Bool = { _ in false }
+        destination: MacOSDownloadDestination?
     ) {
         stop()
         resetState()
-        activeDiskImageConfiguration = diskImageConfiguration
-        self.restoreImageDestination = restoreImageDestination
+        if entry.isRestoreImage {
+            restoreImageDestination = destination
+        } else {
+            diskImageDestination = destination
+        }
 
         workflowTask = Task { [weak self] in
             guard let self else { return }
-            await runWorkflow(
-                for: entry,
-                using: logic,
-                diskImageConfiguration: diskImageConfiguration,
-                collisionDecision: collisionDecision
-            )
+            await runWorkflow(for: entry, using: logic)
         }
     }
 
@@ -306,7 +300,6 @@ final class MontereyDownloadFlowModel: ObservableObject {
         discoveredDownloadItems = []
         pendingDiskSpaceAlert = nil
         suppressInlineFailureMessage = false
-        didCancelDiskImagePreflight = false
         pendingDiskImageFolderUnavailableAlert = false
 
         processStartedAt = Date()
@@ -326,9 +319,8 @@ final class MontereyDownloadFlowModel: ObservableObject {
         finalDiskImageURL = nil
         finalRestoreImageURL = nil
         restoreImageDestination = nil
+        diskImageDestination = nil
         retainedSourceInstallerURL = nil
-        activeDiskImageConfiguration = .disabled
-        activeDiskImagePreflightPlan = nil
         diskImageSourceRemovalWarning = false
     }
 }
