@@ -10348,91 +10348,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle aus, wo die geladene und überprüfte IPSW-Datei gesichert werden soll."
+            "value" : "Wähle aus, wo die IPSW-Datei gesichert werden soll."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose where to save the downloaded and verified IPSW file."
+            "value" : "Choose where to save the IPSW file."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige dónde guardar el archivo IPSW descargado y verificado."
+            "value" : "Elige dónde guardar el archivo IPSW."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "محل ذخیرهٔ فایل IPSW دانلودشده و تأییدشده را انتخاب کنید."
+            "value" : "محل ذخیرهٔ فایل IPSW را انتخاب کنید."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez où enregistrer le fichier IPSW téléchargé et vérifié."
+            "value" : "Choisissez l’emplacement où enregistrer le fichier IPSW."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scegli dove salvare il file IPSW scaricato e verificato."
+            "value" : "Scegli dove salvare il file IPSW."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ダウンロードして検証したIPSWファイルの保存先を選択してください。"
+            "value" : "IPSWファイルの保存先を選択してください。"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kies waar je het gedownloade en geverifieerde IPSW-bestand wilt bewaren."
+            "value" : "Kies waar je het IPSW-bestand wilt bewaren."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wybierz miejsce, w którym zostanie zapisany pobrany i zweryfikowany plik IPSW."
+            "value" : "Wybierz miejsce, w którym chcesz zapisać plik IPSW."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escolha onde salvar o arquivo IPSW baixado e verificado."
+            "value" : "Escolha onde salvar o arquivo IPSW."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите, где сохранить загруженный и проверенный файл IPSW."
+            "value" : "Выберите, где сохранить файл IPSW."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "İndirilip doğrulanan IPSW dosyasının nereye kaydedileceğini seçin."
+            "value" : "IPSW dosyasının kaydedileceği yeri seçin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виберіть, де зберегти викачаний і перевірений файл IPSW."
+            "value" : "Виберіть, де зберегти файл IPSW."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chọn nơi lưu tệp IPSW đã tải về và xác minh."
+            "value" : "Chọn nơi lưu tệp IPSW."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择已下载并验证的 IPSW 文件的存储位置。"
+            "value" : "选择存储 IPSW 文件的位置。"
           }
         }
       }
