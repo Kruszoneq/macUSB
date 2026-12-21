@@ -307,7 +307,7 @@ If you encounter a problem or have a question, please [open an issue](https://gi
 
 Licensed under the **MIT License**.
 
-Copyright © 2025-2026 Krystian Pierz
+Copyright © 2025-2027 Krystian Pierz
 
 ---
 
