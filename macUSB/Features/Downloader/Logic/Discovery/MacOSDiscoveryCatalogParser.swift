@@ -123,6 +123,10 @@ extension MacOSCatalogService {
     ) async throws -> DownloadManifest {
         try Task.checkCancellation()
 
+        if entry.isRestoreImage {
+            return try await fetchRestoreImageManifest(for: entry, phase: phase)
+        }
+
         if isOldestInstallerTarget(entry) {
             return try await fetchOldestDownloadManifest(for: entry, phase: phase)
         }

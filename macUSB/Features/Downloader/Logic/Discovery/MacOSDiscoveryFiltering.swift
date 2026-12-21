@@ -107,7 +107,7 @@ extension MacOSCatalogService {
     }
 
     func isSupportedDownloadTarget(_ entry: MacOSInstallerEntry) -> Bool {
-        if isOldestInstallerTarget(entry) {
+        if entry.isRestoreImage || isOldestInstallerTarget(entry) {
             return true
         }
 

@@ -8,6 +8,7 @@ final class MacOSDownloaderLogic: ObservableObject {
     @Published private(set) var statusText: String = ""
     @Published private(set) var errorText: String?
     @Published private(set) var unrecognizedLocalInstallerCount = 0
+    @Published private(set) var downloadKind: MacOSDownloadKind
 
     var isLoading: Bool {
         state == .loading
@@ -17,7 +18,8 @@ final class MacOSDownloaderLogic: ObservableObject {
     private let catalogService: MacOSCatalogService
     private var localInstallerSnapshot: MacOSLocalInstallerDiscoverySnapshot?
 
-    init(session: URLSession = .shared) {
+    init(downloadKind: MacOSDownloadKind = .installer, session: URLSession = .shared) {
+        self.downloadKind = downloadKind
         self.catalogService = MacOSCatalogService(session: session)
     }
 
@@ -37,6 +39,13 @@ final class MacOSDownloaderLogic: ObservableObject {
             guard let self else { return }
             await self.runDiscovery()
         }
+    }
+
+    func switchDownloadKind(to downloadKind: MacOSDownloadKind) {
+        guard downloadKind != self.downloadKind else { return }
+        self.downloadKind = downloadKind
+        familyGroups = []
+        startDiscovery()
     }
 
     func cancelDiscovery(updateState: Bool = true) {
@@ -72,41 +81,9 @@ final class MacOSDownloaderLogic: ObservableObject {
 
     private func runDiscovery() async {
         do {
-            let localSnapshot: MacOSLocalInstallerDiscoverySnapshot
-            if let localInstallerSnapshot {
-                localSnapshot = localInstallerSnapshot
-                AppLogging.info(
-                    "Reusing local installer discovery result from the active downloader session.",
-                    stage: .downloader, workflow: .discovery
-                )
-            } else {
-                statusText = String(
-                    localized: "downloader.local_installers.discovery_status", table: "Downloader"
-                )
-                AppLogging.info(
-                    "Started local installer discovery on opening downloader.",
-                    stage: .downloader, workflow: .discovery
-                )
-                let discoveredSnapshot = try await catalogService.discoverLocalInstallers()
-                try Task.checkCancellation()
-                localInstallerSnapshot = discoveredSnapshot
-                unrecognizedLocalInstallerCount =
-                    discoveredSnapshot.unrecognizedInstallerCount
-                localSnapshot = discoveredSnapshot
-            }
-
-            let entries = try await catalogService.fetchInstallers { [weak self] phase in
-                Task { @MainActor [weak self] in
-                    self?.statusText = phase
-                }
-            }
-
+            let result = try await discoverEntries()
             try Task.checkCancellation()
 
-            let result = catalogService.applyingLocalInstallerSnapshot(
-                localSnapshot,
-                to: entries
-            )
             familyGroups = Self.makeGroups(from: result.entries)
             unrecognizedLocalInstallerCount = result.unrecognizedLocalInstallerCount
             state = .loaded
@@ -132,5 +109,52 @@ final class MacOSDownloaderLogic: ObservableObject {
                 stage: .downloader, workflow: .discovery
             )
         }
+    }
+
+    private func discoverEntries() async throws -> MacOSInstallerDiscoveryResult {
+        let updateStatus: MacOSCatalogService.PhaseSink = { [weak self] phase in
+            Task { @MainActor [weak self] in
+                self?.statusText = phase
+            }
+        }
+
+        if downloadKind == .restoreImage {
+            return MacOSInstallerDiscoveryResult(
+                entries: try await catalogService.fetchRestoreImages(phase: updateStatus),
+                unrecognizedLocalInstallerCount: 0
+            )
+        }
+
+        let localSnapshot: MacOSLocalInstallerDiscoverySnapshot
+        if let localInstallerSnapshot {
+            localSnapshot = localInstallerSnapshot
+            AppLogging.info(
+                "Reusing local installer discovery result from the active downloader session.",
+                stage: .downloader, workflow: .discovery
+            )
+        } else {
+            statusText = String(
+                localized: "downloader.local_installers.discovery_status", table: "Downloader"
+            )
+            AppLogging.info(
+                "Started local installer discovery on opening downloader.",
+                stage: .downloader, workflow: .discovery
+            )
+            let discoveredSnapshot = try await catalogService.discoverLocalInstallers()
+            try Task.checkCancellation()
+            localInstallerSnapshot = discoveredSnapshot
+            unrecognizedLocalInstallerCount =
+                discoveredSnapshot.unrecognizedInstallerCount
+            localSnapshot = discoveredSnapshot
+        }
+
+        let entries = try await catalogService.fetchInstallers(phase: updateStatus)
+
+        try Task.checkCancellation()
+
+        return catalogService.applyingLocalInstallerSnapshot(
+            localSnapshot,
+            to: entries
+        )
     }
 }

@@ -14,6 +14,11 @@ enum MacOSInstallerReleaseChannel: String, Hashable, Sendable {
     }
 }
 
+enum MacOSDownloadKind {
+    case installer
+    case restoreImage
+}
+
 struct MacOSInstallerEntry: Identifiable, Hashable {
     let id: String
     let family: String
@@ -61,6 +66,10 @@ struct MacOSInstallerEntry: Identifiable, Hashable {
 
     var isBeta: Bool {
         releaseChannel == .publicBeta
+    }
+
+    var isRestoreImage: Bool {
+        sourceURL.pathExtension.lowercased() == "ipsw"
     }
 
     var displayTitle: String {
