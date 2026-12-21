@@ -1,8 +1,8 @@
 import Foundation
 
 struct MacOSDiskImagePreflight {
-    private let fileManager: FileManager
-    private let workflow: AppLogging.Workflow
+    let fileManager: FileManager
+    let workflow: AppLogging.Workflow
 
     init(fileManager: FileManager = .default, workflow: AppLogging.Workflow) {
         self.fileManager = fileManager
@@ -130,11 +130,11 @@ struct MacOSDiskImagePreflight {
         )
     }
 
-    private func scaledBytes(_ bytes: Int64, multiplier: Double) -> Int64 {
+    func scaledBytes(_ bytes: Int64, multiplier: Double) -> Int64 {
         Int64((Double(bytes) * multiplier).rounded(.up))
     }
 
-    private func logCapacityResult(
+    func logCapacityResult(
         location: String,
         requiredBytes: Int64,
         availableBytes: Int64,
@@ -147,23 +147,25 @@ struct MacOSDiskImagePreflight {
         )
     }
 
-    private func volumeSnapshot(for url: URL) throws -> VolumeSnapshot {
+    func volumeSnapshot(for url: URL) throws -> VolumeSnapshot {
         let values = try url.resourceValues(forKeys: [
             .volumeIdentifierKey,
-            .volumeAvailableCapacityForImportantUsageKey
+            .volumeAvailableCapacityForImportantUsageKey,
+            .volumeAvailableCapacityKey
         ])
         guard let identifier = values.volumeIdentifier,
-              let availableCapacity = values.volumeAvailableCapacityForImportantUsage
+              let importantUsageCapacity = values.volumeAvailableCapacityForImportantUsage,
+              let availableCapacity = values.volumeAvailableCapacity
         else {
             throw MacOSDiskImagePreflightError.capacityUnavailable
         }
         return VolumeSnapshot(
             identifier: String(describing: identifier),
-            availableBytes: Int64(availableCapacity)
+            availableBytes: max(importantUsageCapacity, Int64(availableCapacity))
         )
     }
 
-    private struct VolumeSnapshot {
+    struct VolumeSnapshot {
         let identifier: String
         let availableBytes: Int64
     }

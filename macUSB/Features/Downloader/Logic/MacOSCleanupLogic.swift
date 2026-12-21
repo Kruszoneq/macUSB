@@ -116,7 +116,6 @@ extension MontereyDownloadFlowModel {
             durationSeconds = 0
         }
         summaryDurationText = formatDuration(durationSeconds)
-        let finalOutputURL = finalDiskImageURL ?? finalInstallerAppURL
         summaryCreatedFileText = finalOutputURL?.lastPathComponent ?? String(localized: "downloader.summary.value.no_installer", table: "Downloader")
         summaryLocationText = finalOutputURL?.deletingLastPathComponent().path ?? String(localized: "downloader.summary.value.unavailable", table: "Downloader")
     }

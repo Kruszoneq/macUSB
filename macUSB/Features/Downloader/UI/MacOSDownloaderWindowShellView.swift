@@ -313,8 +313,7 @@ struct MacOSDownloaderWindowShellView: View {
     }
 
     func loggingWorkflow(for entry: MacOSInstallerEntry) -> AppLogging.Workflow {
-        if logic.isOldestDownloadTarget(entry) { return .oldest }
-        return logic.isLegacyAssemblyTarget(entry) ? .legacy : .modern
+        logic.loggingWorkflow(for: entry)
     }
 
     func handleDownloadTap(for entry: MacOSInstallerEntry) {

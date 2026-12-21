@@ -75,6 +75,12 @@ final class MacOSDownloaderLogic: ObservableObject {
         catalogService.isLegacyAssemblyTarget(entry)
     }
 
+    func loggingWorkflow(for entry: MacOSInstallerEntry) -> AppLogging.Workflow {
+        if entry.isRestoreImage { return .ipsw }
+        if isOldestDownloadTarget(entry) { return .oldest }
+        return isLegacyAssemblyTarget(entry) ? .legacy : .modern
+    }
+
     func supportsProductionDownload(_ entry: MacOSInstallerEntry) -> Bool {
         catalogService.isSupportedDownloadTarget(entry)
     }

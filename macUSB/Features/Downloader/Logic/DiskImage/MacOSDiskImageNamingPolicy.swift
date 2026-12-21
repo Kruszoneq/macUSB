@@ -29,7 +29,7 @@ enum MacOSDiskImageNamingPolicy {
         )
     }
 
-    static func firstAvailableSuffixedURL(
+    nonisolated static func firstAvailableSuffixedURL(
         in directoryURL: URL,
         preferredFileName: String,
         fileManager: FileManager = .default

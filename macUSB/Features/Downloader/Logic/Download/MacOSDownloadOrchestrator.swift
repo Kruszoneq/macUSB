@@ -7,11 +7,9 @@ extension MontereyDownloadFlowModel {
         diskImageConfiguration: MacOSDiskImageConfiguration,
         collisionDecision: @escaping @MainActor (MacOSDiskImageCollisionContext) -> Bool
     ) async {
-        loggingWorkflow = logic.isOldestDownloadTarget(entry)
-            ? .oldest
-            : (logic.isLegacyAssemblyTarget(entry) ? .legacy : .modern)
+        loggingWorkflow = logic.loggingWorkflow(for: entry)
         let sleepBlockToken = SystemSleepBlocker.shared.begin(
-            reason: "macOS installer download",
+            reason: entry.isRestoreImage ? "macOS IPSW download" : "macOS installer download",
             loggingStage: .downloader,
             loggingWorkflow: loggingWorkflow
         )
@@ -32,8 +30,13 @@ extension MontereyDownloadFlowModel {
 
             try prepareSessionDirectories()
             try await runFileDownloads(manifest: manifest)
-            try await runFileVerification(manifest: manifest, entry: entry)
-            try await runInstallerBuild(manifest: manifest, entry: entry)
+            if entry.isRestoreImage {
+                try await runRestoreImageVerification(manifest: manifest)
+                try await runRestoreImageSave(manifest: manifest)
+            } else {
+                try await runFileVerification(manifest: manifest, entry: entry)
+                try await runInstallerBuild(manifest: manifest, entry: entry)
+            }
             if diskImageConfiguration.isEnabled {
                 do {
                     _ = try await runDiskImageCreation()
@@ -72,7 +75,7 @@ extension MontereyDownloadFlowModel {
             activeDiskImagePreflightPlan = nil
         } catch let error as MacOSDiskImagePreflightError {
             AppLogging.error(
-                "DMG download space preflight failed: \(diskImagePreflightTechnicalDescription(for: error)).",
+                "Download space preflight failed: \(diskImagePreflightTechnicalDescription(for: error)).",
                 stage: .downloader, workflow: loggingWorkflow
             )
             workflowState = .idle
@@ -139,7 +142,10 @@ extension MontereyDownloadFlowModel {
                 failureMessage = userFacingFailureMessage(for: technicalMessage)
             }
 
-            if isCleanupFailure, finalInstallerAppURL != nil {
+            if isCleanupFailure, finalRestoreImageURL != nil {
+                isPartialSuccess = true
+                failureMessage = String(localized: "downloader.ipsw.cleanup.warning.incomplete_message", table: "Downloader")
+            } else if isCleanupFailure, finalInstallerAppURL != nil {
                 isPartialSuccess = true
                 failureMessage = String(localized: "downloader.cleanup.warning.incomplete_message", table: "Downloader")
             } else {
@@ -224,7 +230,12 @@ extension MontereyDownloadFlowModel {
         }
 
         connectionStatusText = String(localized: "downloader.connection.status.checking_space", table: "Downloader")
-        if diskImageConfiguration.isEnabled {
+        if let restoreImageDestination {
+            try MacOSDiskImagePreflight(workflow: loggingWorkflow).verifyRestoreImageDestination(
+                restoreImageDestination.url,
+                fileBytes: manifest.totalExpectedBytes
+            )
+        } else if diskImageConfiguration.isEnabled {
             let plan = try MacOSDiskImagePreflight(workflow: loggingWorkflow).prepare(
                 configuration: diskImageConfiguration,
                 entry: entry,
@@ -305,7 +316,7 @@ extension MontereyDownloadFlowModel {
         case let .insufficientSpace(location, requiredBytes, availableBytes):
             let locationDescription = location == .systemVolume
                 ? "wolumin systemowy/katalogu tymczasowego"
-                : "wolumin docelowy obrazu DMG"
+                : "wolumin docelowy"
             return "brak miejsca na \(locationDescription); wymagane=\(MacOSDownloadDiskSpaceDiagnostics.describe(requiredBytes)), dostępne=\(MacOSDownloadDiskSpaceDiagnostics.describe(availableBytes))"
         }
     }
