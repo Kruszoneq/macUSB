@@ -4,6 +4,7 @@ import AppKit
 @MainActor
 final class MacOSDownloaderWindowManager {
     static let shared = MacOSDownloaderWindowManager()
+    var downloadKind: MacOSDownloadKind = .installer
     private let downloaderWindowHeight: CGFloat = 650
 
     private var sheetWindow: NSWindow?

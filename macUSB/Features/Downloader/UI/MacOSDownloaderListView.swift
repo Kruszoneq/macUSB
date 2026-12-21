@@ -111,7 +111,9 @@ extension MacOSDownloaderWindowShellView {
             if logic.familyGroups.isEmpty {
                 listMessageView(
                     title: String(localized: "downloader.discovery.empty.title", table: "Downloader"),
-                    description: String(localized: "downloader.discovery.empty.message", table: "Downloader")
+                    description: isRestoreImageMode
+                        ? String(localized: "downloader.ipsw.discovery.empty.message", table: "Downloader")
+                        : String(localized: "downloader.discovery.empty.message", table: "Downloader")
                 )
             } else {
                 installerSectionsView
@@ -145,7 +147,9 @@ extension MacOSDownloaderWindowShellView {
 
                 Text(
                     logic.statusText.isEmpty
-                        ? String(localized: "downloader.discovery.status.searching", table: "Downloader")
+                        ? (isRestoreImageMode
+                            ? String(localized: "downloader.ipsw.discovery.status.searching", table: "Downloader")
+                            : String(localized: "downloader.discovery.status.searching", table: "Downloader"))
                         : logic.statusText
                 )
                 .font(.caption)

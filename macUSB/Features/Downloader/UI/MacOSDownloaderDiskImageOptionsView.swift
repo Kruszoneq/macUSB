@@ -4,6 +4,7 @@ import AppKit
 struct MacOSDownloaderDiskImageOptionsView: View {
     @Binding var showAllAvailableVersions: Bool
     @Binding var showBetaVersions: Bool
+    @Binding var selectedDownloadKind: MacOSDownloadKind
     @Binding var createDiskImage: Bool
     @Binding var diskImageDestinationDirectoryURL: URL?
     @Binding var preserveDownloadedFilesInDebug: Bool
@@ -23,12 +24,18 @@ struct MacOSDownloaderDiskImageOptionsView: View {
             )
             .toggleStyle(.checkbox)
 
+            Toggle(isOn: restoreImageToggleBinding) {
+                Text("downloader.ipsw.option.title", tableName: "Downloader")
+            }
+            .toggleStyle(.checkbox)
+
             Toggle(isOn: diskImageToggleBinding) {
                 Text("downloader.disk_image.option.title", tableName: "Downloader")
             }
             .toggleStyle(.checkbox)
+            .disabled(selectedDownloadKind == .restoreImage)
 
-            if createDiskImage, let diskImageDestinationDirectoryURL {
+            if savesDiskImage, let diskImageDestinationDirectoryURL {
                 HStack(spacing: 10) {
                     Text(abbreviatedDestination(diskImageDestinationDirectoryURL))
                         .font(.caption.monospaced())
@@ -85,14 +92,25 @@ struct MacOSDownloaderDiskImageOptionsView: View {
                 .macUSBPrimaryButtonStyle()
             }
         }
-        .animation(.easeInOut(duration: 0.24), value: createDiskImage)
+        .animation(.easeInOut(duration: 0.24), value: savesDiskImage)
         .padding(18)
-        .frame(width: 420, height: 300)
+        .frame(width: 420, height: 330)
+    }
+
+    private var savesDiskImage: Bool {
+        createDiskImage && selectedDownloadKind == .installer
+    }
+
+    private var restoreImageToggleBinding: Binding<Bool> {
+        Binding(
+            get: { selectedDownloadKind == .restoreImage },
+            set: { selectedDownloadKind = $0 ? .restoreImage : .installer }
+        )
     }
 
     private var diskImageToggleBinding: Binding<Bool> {
         Binding(
-            get: { createDiskImage },
+            get: { savesDiskImage },
             set: { newValue in
                 if newValue {
                     chooseDiskImageDestination(isInitialSelection: true)

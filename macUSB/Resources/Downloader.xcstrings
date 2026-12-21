@@ -9685,6 +9685,226 @@
         }
       }
     },
+    "downloader.ipsw.cleanup.warning.incomplete_message" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plik IPSW jest gotowy, ale nie udało się automatycznie usunąć wszystkich plików tymczasowych."
+          }
+        }
+      }
+    },
+    "downloader.ipsw.destination_unavailable.message" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź, czy folder nadal istnieje, czy masz uprawnienia do zapisywania w nim plików i czy format dysku obsługuje pliki tej wielkości, a następnie spróbuj ponownie."
+          }
+        }
+      }
+    },
+    "downloader.ipsw.destination_unavailable.title" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można zapisać pliku w wybranym miejscu"
+          }
+        }
+      }
+    },
+    "downloader.ipsw.discovery.empty.message" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na serwerach Apple nie znaleziono plików IPSW, które można zweryfikować."
+          }
+        }
+      }
+    },
+    "downloader.ipsw.discovery.status.checking_files" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdzam dostępność plików IPSW…"
+          }
+        }
+      }
+    },
+    "downloader.ipsw.discovery.status.searching" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyszukuję pliki IPSW na serwerach Apple…"
+          }
+        }
+      }
+    },
+    "downloader.ipsw.option.title" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pobieraj pliki IPSW zamiast instalatorów"
+          }
+        }
+      }
+    },
+    "downloader.ipsw.picker.message" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz miejsce, w którym zostanie zapisany pobrany i zweryfikowany plik IPSW."
+          }
+        }
+      }
+    },
+    "downloader.ipsw.picker.title" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisz plik IPSW"
+          }
+        }
+      }
+    },
+    "downloader.ipsw.save.error.failed" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można zapisać pliku IPSW: %@"
+          }
+        }
+      }
+    },
+    "downloader.ipsw.save.stage.title" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisywanie pliku IPSW"
+          }
+        }
+      }
+    },
+    "downloader.ipsw.save.status.moving" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przenoszę plik do wybranego miejsca…"
+          }
+        }
+      }
+    },
+    "downloader.ipsw.space.destination.message" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wolumin zawierający wybrany folder nie ma wystarczającej ilości wolnego miejsca, aby zapisać plik IPSW.\n\nWymagane miejsce: %1$@ GB\nDostępne miejsce: %2$@ GB"
+          }
+        }
+      }
+    },
+    "downloader.ipsw.space.return" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wróć do listy systemów"
+          }
+        }
+      }
+    },
+    "downloader.ipsw.space.system.message" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na woluminie systemowym jest za mało wolnego miejsca, aby pobrać plik IPSW.\n\nWymagane miejsce: %1$@ GB\nDostępne miejsce: %2$@ GB"
+          }
+        }
+      }
+    },
+    "downloader.ipsw.summary.file.label" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plik IPSW"
+          }
+        }
+      }
+    },
+    "downloader.ipsw.summary.usage.message" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pobrany plik służy do przywracania Maców z układem scalonym Apple oraz do tworzenia maszyn wirtualnych. Nie można go użyć do utworzenia nośnika USB."
+          }
+        }
+      }
+    },
+    "downloader.ipsw.summary.usage.title" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przeznaczenie pliku IPSW"
+          }
+        }
+      }
+    },
+    "downloader.ipsw.verification.error.checksum_mismatch" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suma kontrolna SHA-256 pobranego pliku różni się od sumy podanej przez Apple. Pobierz plik ponownie."
+          }
+        }
+      }
+    },
+    "downloader.ipsw.window.process.description" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pobieram i weryfikuję plik IPSW…"
+          }
+        }
+      }
+    },
+    "downloader.ipsw.window.selection.description" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz plik IPSW dostępny na serwerach Apple."
+          }
+        }
+      }
+    },
+    "downloader.ipsw.window.title" : {
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pobierz plik IPSW systemu macOS"
+          }
+        }
+      }
+    },
     "downloader.local_installers.acknowledge.action" : {
       "localizations" : {
         "de" : {
@@ -15476,7 +15696,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nie można pobrać plików instalatora: %@"
+            "value" : "Nie można pobrać plików: %@"
           }
         },
         "pt-BR" : {
