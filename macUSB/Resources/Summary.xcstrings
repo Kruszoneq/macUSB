@@ -1806,6 +1806,101 @@
         }
       }
     },
+    "summary.macos.process.erase_volume" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Das ausgewählte Volume wird gelöscht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• The selected volume will be erased"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Se borrará el volumen seleccionado"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• والیوم انتخاب‌شده پاک می‌شود"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Le volume sélectionné sera effacé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Il volume selezionato verrà inizializzato"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• 選択したボリュームが消去されます"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Het geselecteerde volume wordt gewist"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Wybrany wolumin zostanie wymazany"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• O volume selecionado será apagado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Выбранный том будет стерт"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Seçilen disk bölümü silinecek"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Вибраний том буде стерто"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Ổ đĩa đã chọn sẽ bị xóa"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• 将抹掉所选宗卷"
+          }
+        }
+      }
+    },
     "summary.macos.process.format" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3797,6 +3892,196 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重试"
+          }
+        }
+      }
+    },
+    "summary.macos.start.alert.volume.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Daten auf diesem Volume werden vor dem Schreiben dauerhaft gelöscht. Andere Volumes auf dem Laufwerk werden nicht verändert. Dieser Vorgang kann nicht widerrufen werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All data on this volume will be permanently erased before writing begins. Other volumes on the drive won’t be changed. You can’t undo this action."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos los datos de este volumen se borrarán de forma permanente antes de empezar a escribir. Los demás volúmenes de la unidad no se modificarán. Esta acción no se puede deshacer."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پیش از شروع نوشتن، همهٔ داده‌های این والیوم برای همیشه پاک می‌شود. والیوم‌های دیگر این درایو تغییر نمی‌کنند. این کار قابل واگرد نیست."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes les données de ce volume seront définitivement effacées avant le début de l’écriture. Les autres volumes du support ne seront pas modifiés. Cette action est irréversible."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutti i dati su questo volume verranno inizializzati in modo permanente prima dell’inizio della scrittura. Gli altri volumi dell’unità non verranno modificati. Non puoi annullare questa azione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書き込みを開始する前に、このボリューム上のすべてのデータが完全に消去されます。ドライブ上のほかのボリュームは変更されません。この操作は取り消せません。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle gegevens op dit volume worden permanent gewist voordat het schrijven begint. Andere volumes op de schijf worden niet gewijzigd. Je kunt deze actie niet ongedaan maken."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wszystkie dane na tym woluminie zostaną trwale usunięte przed rozpoczęciem zapisu. Pozostałe woluminy na nośniku nie zostaną zmienione. Tej czynności nie można cofnąć."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os dados deste volume serão apagados permanentemente antes do início da gravação. Os outros volumes da unidade não serão alterados. Não é possível desfazer esta ação."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все данные на этом томе будут безвозвратно стерты до начала записи. Другие тома на накопителе не изменятся. Это действие нельзя отменить."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazma başlamadan önce bu disk bölümündeki tüm veriler kalıcı olarak silinecek. Sürücüdeki diğer disk bölümleri değiştirilmeyecek. Bu işlemi geri alamazsınız."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перед початком запису всі дані на цьому томі буде остаточно стерто. Інші томи на накопичувачі не буде змінено. Цю дію не можна скасувати."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toàn bộ dữ liệu trên ổ đĩa này sẽ bị xóa vĩnh viễn trước khi bắt đầu ghi. Các ổ đĩa khác trên ổ USB sẽ không bị thay đổi. Bạn không thể hoàn tác thao tác này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始写入前，此宗卷上的所有数据都将被永久抹掉。驱动器上的其他宗卷不会被更改。此操作无法撤销。"
+          }
+        }
+      }
+    },
+    "summary.macos.start.alert.volume.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgewähltes Volume löschen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erase the selected volume?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Borrar el volumen seleccionado?"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "والیوم انتخاب‌شده پاک شود؟"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effacer le volume sélectionné ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inizializzare il volume selezionato?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択したボリュームを消去しますか？"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geselecteerd volume wissen?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wymazać wybrany wolumin?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar o volume selecionado?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стереть выбранный том?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçilen disk bölümü silinsin mi?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стерти вибраний том?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xóa ổ đĩa đã chọn?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要抹掉所选的宗卷吗？"
           }
         }
       }

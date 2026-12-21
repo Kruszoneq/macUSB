@@ -5,7 +5,7 @@
 The primary flow remains:
 - `WelcomeView -> SystemAnalysisView -> UniversalInstallationView -> CreationProgressView -> FinishUSBView`
 
-Destructive start requires explicit confirmation: the start alert offers `Erase` with the destructive style and `Cancel`, has no default button, and maps Escape to `Cancel`.
+Destructive start requires explicit confirmation: the start alert offers `Erase` with the destructive style and `Cancel`, has no default button, and maps Escape to `Cancel`. When the target is an Option-selected volume, the start alert and the summary's process list name that volume as the erased target, and the alert states that other volumes on its drive are not changed; whole-disk targets keep the drive-wide wording.
 
 ## Current Runtime Behavior
 

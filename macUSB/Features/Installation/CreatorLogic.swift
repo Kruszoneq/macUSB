@@ -44,8 +44,13 @@ extension UniversalInstallationView {
         let alert = NSAlert()
         alert.icon = NSApp.applicationIconImage
         alert.alertStyle = .warning
-        alert.messageText = String(localized: "summary.start.alert.title", table: "Summary")
-        alert.informativeText = String(localized: "summary.start.alert.description", table: "Summary")
+        if isTargetVolumeSelection {
+            alert.messageText = String(localized: "summary.macos.start.alert.volume.title", table: "Summary")
+            alert.informativeText = String(localized: "summary.macos.start.alert.volume.description", table: "Summary")
+        } else {
+            alert.messageText = String(localized: "summary.start.alert.title", table: "Summary")
+            alert.informativeText = String(localized: "summary.start.alert.description", table: "Summary")
+        }
         // No default button: erasing the drive must be chosen deliberately, and Escape cancels.
         let eraseButton = alert.addButton(withTitle: String(localized: "summary.start.alert.confirm", table: "Summary"))
         eraseButton.keyEquivalent = ""
