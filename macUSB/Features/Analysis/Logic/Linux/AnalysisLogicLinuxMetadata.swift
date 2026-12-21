@@ -8,6 +8,23 @@ private enum LinuxMetadataSource {
 struct LinuxArchiveIndex {
     let topLevelEntries: Set<String>
     let releaseCandidates: [String]
+    let hasLiveBootLayout: Bool
+}
+
+enum LinuxLiveBootLayout {
+    // Debian live-boot layout: `live/filesystem.squashfs` plus a `vmlinuz*` kernel in `live/` or at the root.
+    static let squashfsComponents = ["live", "filesystem.squashfs"]
+
+    static func isKernelEntry(_ components: [String]) -> Bool {
+        switch components.count {
+        case 1:
+            return components[0].hasPrefix("vmlinuz")
+        case 2:
+            return components[0] == "live" && components[1].hasPrefix("vmlinuz")
+        default:
+            return false
+        }
+    }
 }
 
 enum LinuxBootConfigLine {
@@ -42,6 +59,7 @@ struct LinuxImageMetadata {
     let readmeHints: String
     let grubHints: String
     let hasBootConfigWithLinuxKernel: Bool
+    let hasLiveBootLayout: Bool
     let misoLabel: String?
     let evidence: [String]
 }
@@ -143,6 +161,17 @@ extension AnalysisLogic {
             evidence.append("boot-menu-linux-kernel")
         }
 
+        let hasLiveBootLayout: Bool
+        switch source {
+        case .mounted(let mountPath):
+            hasLiveBootLayout = linuxMountedImageHasLiveBootLayout(mountPath: mountPath, topLevelEntries: topLevelEntries)
+        case .archive(_, let archiveIndex):
+            hasLiveBootLayout = archiveIndex.hasLiveBootLayout
+        }
+        if hasLiveBootLayout {
+            evidence.append("live-boot-layout")
+        }
+
         let misoLabel = extractFirstRegexMatch(
             pattern: #"misolabel=([A-Za-z0-9_\-\.]+)"#,
             in: grubHints,
@@ -165,6 +194,7 @@ extension AnalysisLogic {
             readmeHints: readmeHints,
             grubHints: grubHints,
             hasBootConfigWithLinuxKernel: hasBootConfigWithLinuxKernel,
+            hasLiveBootLayout: hasLiveBootLayout,
             misoLabel: misoLabel,
             evidence: evidence
         )
@@ -269,6 +299,7 @@ extension AnalysisLogic {
             "rd.live.image",
             "rd.live.dir=",
             "boot=casper",
+            "boot=live",
             "arch linux",
             "manjaro",
             "ubuntu",
@@ -313,6 +344,22 @@ extension AnalysisLogic {
         }
 
         return snippets.joined(separator: "\n")
+    }
+
+    private func linuxMountedImageHasLiveBootLayout(mountPath: String, topLevelEntries: Set<String>) -> Bool {
+        let fm = FileManager.default
+        let rootURL = URL(fileURLWithPath: mountPath, isDirectory: true)
+        let squashfsPath = LinuxLiveBootLayout.squashfsComponents
+            .reduce(rootURL) { $0.appendingPathComponent($1) }
+            .path
+        guard fm.fileExists(atPath: squashfsPath) else { return false }
+
+        if topLevelEntries.contains(where: { LinuxLiveBootLayout.isKernelEntry([$0]) }) {
+            return true
+        }
+
+        let liveEntries = (try? fm.contentsOfDirectory(atPath: rootURL.appendingPathComponent("live", isDirectory: true).path)) ?? []
+        return liveEntries.contains { LinuxLiveBootLayout.isKernelEntry(["live", $0]) }
     }
 
     private func linuxBootConfigContainsKernelMenu(_ grubHints: String) -> Bool {

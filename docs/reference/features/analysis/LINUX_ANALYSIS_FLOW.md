@@ -61,6 +61,7 @@ No recursive unpacking of live rootfs/squashfs is allowed.
   - a kernel load line starts with `linux`, `linuxefi`, `linux16`, or a GRUB variable containing `linux` (for example `$linux_cmd`), followed by any whitespace and an absolute path,
   - the boot-config kernel signal requires a `menuentry` and at least one kernel load line,
 - top-level directory names from mounted root
+- Debian live-boot layout: `live/filesystem.squashfs` together with a `vmlinuz*` kernel in `live/` or at the image root; this layout and the `boot=live` boot parameter count as Linux gate signals
 - Linux mount-session snapshot from `hdiutil info -plist` (image-path scoped, all entities)
 
 For `bsdtar` fallback:

@@ -90,6 +90,8 @@ extension AnalysisLogic {
 
         var topLevelEntries: Set<String> = []
         var releaseCandidates: Set<String> = []
+        var hasLiveSquashfs = false
+        var hasLiveBootKernel = false
 
         for entry in entries {
             if entry == "." { continue }
@@ -105,11 +107,19 @@ extension AnalysisLogic {
             if components.count == 3, components[0] == "dists", components[2] == "Release" {
                 releaseCandidates.insert(entry)
             }
+
+            let componentStrings = components.map(String.init)
+            if componentStrings == LinuxLiveBootLayout.squashfsComponents {
+                hasLiveSquashfs = true
+            } else if LinuxLiveBootLayout.isKernelEntry(componentStrings) {
+                hasLiveBootKernel = true
+            }
         }
 
         return LinuxArchiveIndex(
             topLevelEntries: topLevelEntries,
-            releaseCandidates: Array(releaseCandidates).sorted()
+            releaseCandidates: Array(releaseCandidates).sorted(),
+            hasLiveBootLayout: hasLiveSquashfs && hasLiveBootKernel
         )
     }
 
