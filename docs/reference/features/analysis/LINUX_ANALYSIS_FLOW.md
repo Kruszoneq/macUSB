@@ -62,6 +62,7 @@ No recursive unpacking of live rootfs/squashfs is allowed.
   - the boot-config kernel signal requires a `menuentry` and at least one kernel load line,
 - top-level directory names from mounted root
 - Debian live-boot layout: `live/filesystem.squashfs` together with a `vmlinuz*` kernel in `live/` or at the image root; this layout and the `boot=live` boot parameter count as Linux gate signals
+- a non-empty `.treeinfo` `[general] family` or `[release] name` counts as the `treeinfo:family` Linux gate signal (install-tree metadata used by Fedora/RHEL-style and XCP-ng installers)
 - Linux mount-session snapshot from `hdiutil info -plist` (image-path scoped, all entities)
 
 For `bsdtar` fallback:
@@ -95,7 +96,8 @@ Dedicated Linux rules include:
   - product name from `PRODUCTLONG` in shell-style `.disk/info` (`Proxmox VE`, `Proxmox Backup Server`, `Proxmox Datacenter Manager`), with root markers `.pve-cd-id.txt`, `.pbs-cd-id.txt`, `.pdm-cd-id.txt` as fallback,
   - version from the `.disk/info` `RELEASE` field only (`ISORELEASE` is ignored); the marker-only fallback has no version.
 - `TrueNAS`, evaluated right after Proxmox, via root `TrueNAS.update` or `truenas` in boot-config hints; the image carries no readable version metadata (the version lives only inside the `TrueNAS.update` squashfs, which is not unpacked), so the version comes from the volume name or file name when present.
-- Proxmox and TrueNAS have no dedicated icon and use the generic `linux.png`.
+- `XCP-ng`, evaluated right after TrueNAS, via `.treeinfo` (`[general] family` or `[branding] name`) or the root `RPM-GPG-KEY-xcpng` marker; version from `[branding] version`, then `[general] version`, then the volume or file name.
+- Proxmox, TrueNAS, and XCP-ng have no dedicated icon and use the generic `linux.png`.
 
 If Linux signals are present but distro cannot be matched, result is still Linux and displayed as unknown distro.
 

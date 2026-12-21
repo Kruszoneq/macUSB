@@ -139,6 +139,11 @@ extension AnalysisLogic {
             gateSignals.insert("layout:live-boot")
         }
 
+        let treeInfoFamily = metadata.treeInfo["general"]?["family"] ?? metadata.treeInfo["release"]?["name"] ?? ""
+        if !treeInfoFamily.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            gateSignals.insert("treeinfo:family")
+        }
+
         let strongMarkerCount = [
             metadata.diskInfo != nil,
             !metadata.treeInfo.isEmpty,

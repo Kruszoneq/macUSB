@@ -170,6 +170,29 @@ extension AnalysisLogic {
             )
         }
 
+        // XCP-ng
+        let treeBranding = metadata.treeInfo["branding"] ?? [:]
+        let treeBrandingName = treeBranding["name"]?.lowercased() ?? ""
+        let hasXCPngTreeInfo = treeGeneralFamily.contains("xcp-ng") || treeBrandingName.contains("xcp-ng")
+        if hasXCPngTreeInfo || topLevelLower.contains("rpm-gpg-key-xcpng") {
+            let resolvedVersion = resolveVersion(
+                candidates: [
+                    ("treeinfo.branding.version", treeBranding["version"]),
+                    ("treeinfo.general.version", treeGeneralVersion),
+                    ("volumeName", extractFirstVersion(in: metadata.volumeName))
+                ]
+            )
+            return LinuxDistributionMatch(
+                distro: "XCP-ng",
+                version: normalizedVersion(resolvedVersion.value),
+                edition: nil,
+                evidence: "rule=xcp_ng",
+                classificationRule: "xcp_ng",
+                matchedSignal: hasXCPngTreeInfo ? "xcp-ng(.treeinfo)" : "RPM-GPG-KEY-xcpng",
+                versionSource: resolvedVersion.source
+            )
+        }
+
         // openSUSE Leap
         if treeReleaseName.contains("opensuse leap") || treeGeneralFamily.contains("opensuse leap") || treeGeneralName.contains("opensuse leap") || volumeLower.contains("leap") {
             let version = firstNonEmpty([
