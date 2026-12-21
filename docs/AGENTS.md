@@ -371,12 +371,14 @@ When branch creation is requested:
 
 ### PR title rules
 
+- These rules apply to every PR except a release PR, which follows `Release PR rules`.
 - Write PR titles in English.
 - Keep the title short, descriptive, and directly related to the change scope.
 - Prefer concise wording focused on user-visible or behavior-impacting change.
 
 ### PR description rules
 
+- These rules apply to every PR except a release PR, which follows `Release PR rules`.
 - Write PR descriptions in English.
 - Keep the description short and concise.
 - Include only changes and additions that are actually present in the PR.
@@ -391,6 +393,55 @@ When branch creation is requested:
 - Before preparing a PR from `development` to `main`, review the full PR diff, included commits, merged PRs, and related GitHub issues to check whether the PR contains an issue fix or implements an issue request.
 - For every issue resolved by the included changes, add a closing reference such as `Closes #123` to the proposed PR description before requesting approval, so GitHub automatically closes the issue when the PR is merged into `main`.
 - Confirm that the included changes fully resolve each issue before adding a closing reference. For related or partially addressed issues, use a non-closing reference such as `Related to #123`.
+
+### Release PR rules
+
+A release PR is a PR from `development` to `main` that publishes a new app version. It follows these rules instead of `PR title rules` and `PR description rules`. `Issue closure for development to main PRs`, `PR approval gate`, and the `main` protection rules still apply.
+
+#### Title
+
+- Use `Release vX.Y` or `Release vX.Y.Z`: the word `Release` followed by the app version prefixed with `v`, without the app name.
+
+#### Language and style
+
+- Write the description in English.
+- Write sections as prose in sentences, without bullet lists. The only list is the closing issue list defined below.
+- Base the description on the full diff, included commits, and merged PRs since the previous release, not on the most recent changes.
+- Do not include testing information, debug-only functionality that is not present in Release builds, lists of commits, or implementation details without user-visible impact.
+- Use `Options → ...` and `Help → ...` for menu paths, bold interface element names, and describe screens functionally instead of by class or file names. A file name may appear only when it is itself useful to users (for example `install.wim`).
+
+#### Structure
+
+Use these sections in this order:
+
+1. `## Overview`: one paragraph summarizing the focus of the release, followed by a short paragraph stating the app version and build number.
+2. Thematic `##` sections: one per coherent user-facing topic, ordered from most to least important. Small copy-only edits may share one general section.
+3. Optional technical section: see `Documentation, translations, and technical changes`.
+4. `## Issues Closed by This Release`: one line per fully resolved issue in the form `Closes #123 — short description`.
+
+#### Section content
+
+- Write 2-4 paragraphs per thematic section describing what the user gets.
+- State the conditions under which behavior applies (permissions, toggles, supported system versions) and any limitation worth knowing.
+- Mention an issue inline (for example `reported in #128`) only as a supplement. The closing list is the source of truth.
+- Use `Closes #N` only for issues fully resolved by the release and `Related to #N` for related or partially addressed ones.
+- Cite an internal PR number only when the topic has no issue.
+
+#### Documentation, translations, and technical changes
+
+- Mention documentation or translation changes only when they are visible to users, for example a newly supported interface language or a changed layout direction.
+- Group large internal changes that matter for future work (for example catalog reorganization or structural refactors) in one separate technical section placed after the thematic sections, written briefly without detailed breakdown. Omit internal changes that are small or have no value for future work.
+
+#### Relation to the changelog
+
+- Keep the release PR topics and their order of importance consistent with the release changelog prepared under `Changelog rules`. The PR description may be more detailed.
+- The agent still does not edit `docs/CHANGELOG.md`.
+
+#### Release label
+
+- Every release PR must carry the existing `release` GitHub label, applied when the PR is created.
+- Do not create or rename labels, and do not apply other labels to a release PR unless the user requests it.
+- Include the applied label in the post-PR report.
 
 ### PR approval gate (mandatory)
 
