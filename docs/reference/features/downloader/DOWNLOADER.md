@@ -23,6 +23,7 @@ Scope note:
 13. [File Structure](#13-file-structure)
 14. [Cross-Feature Safety Checklist](#14-cross-feature-safety-checklist)
 15. [How to Extend Beyond Current Scope](#15-how-to-extend-beyond-current-scope)
+16. [IPSW Mode](#16-ipsw-mode)
 
 ---
 
@@ -32,6 +33,7 @@ Downloader provides:
 - official macOS/OS X installer discovery from Apple sources,
 - staged download/verify/build flow,
 - final installer `.app` creation and target placement, with optional conversion to a user-selected `.dmg` destination,
+- an IPSW mode that downloads, verifies, and saves Apple restore files instead of installers, described in [IPSW Mode](#16-ipsw-mode),
 - deterministic temp cleanup and end-state summary.
 
 Current production scope:
@@ -78,7 +80,9 @@ Runtime orchestration:
 
 Core models:
 - `MacOSInstallerEntry`
-  - identity, family, catalog name, version, build, source URL, optional product ID, release channel, source catalog URL, compatible Mac model identifiers, the model-specific flag, and the `isDownloaded` discovery snapshot.
+  - identity, family, catalog name, version, build, source URL, optional product ID, release channel, source catalog URL, compatible Mac model identifiers, the model-specific flag, and the `isDownloaded` discovery snapshot; `isRestoreImage` identifies an entry whose source URL is an `.ipsw` file.
+- `MacOSDownloadKind`
+  - `installer` or `restoreImage`; the active kind of the downloader window.
 - `MacOSInstallerReleaseChannel`
   - `stable` or `publicBeta`.
 - `MacOSInstallerFamilyGroup`
@@ -94,7 +98,7 @@ Process runtime state:
 - `DownloadSessionState`
   - `idle`, `running`, `completed`, `failed`, `cancelled`.
 - Stages:
-  - `connection`, `downloading`, `verifying`, `buildingInstaller`, optional `creatingDiskImage`, `cleanup`.
+  - `connection`, `downloading`, `verifying`, `buildingInstaller`, optional `creatingDiskImage`, `savingRestoreImage` (IPSW only), `cleanup`.
 - Disk image output configuration:
   - session-only enablement and destination-directory URL,
   - a preflight plan containing the collision-safe output URL and volume name,
@@ -226,6 +230,8 @@ Design intent:
 - package-signature confirmation for package payloads,
 - no final `.app` build validation step.
 
+IPSW files use the separate verification described in [IPSW Mode](#16-ipsw-mode).
+
 ### Helper-side package verification
 
 The checks above run in the app, without privileges, on files in the user-writable session folder. Before the helper installs anything as root, it works only with its own copy, which processes of the logged-in user cannot change, and checks that copy again. This applies to the two helper assembly paths: `Modern` and `Oldest` 10.10 to 10.12. The in-app paths (`Legacy`, `Oldest` 10.7 to 10.9) run without root and are unchanged.
@@ -322,6 +328,7 @@ List screen:
   - show all versions,
   - show macOS Public Beta versions (session-only and off by default),
   - save as disk image (session-only and off by default); enabling it opens a directory picker and then shows the abbreviated destination with a change action,
+  - download IPSW files instead of installers (kept for the app session and off by default); see [IPSW Mode](#16-ipsw-mode),
   - DEBUG retain-files toggle (Debug only).
 - after a confirmed download action, the list screen and process screen transition in one shared `easeInOut` animation lasting `0.24` seconds, using symmetric opacity and subtle `0.98` scale transitions consistent with process-stage motion; the animation is presentation-only and does not delay workflow startup.
 
@@ -344,8 +351,8 @@ Process screen:
 Summary screen:
 - success / partial / failure card tones,
 - metrics rows and detailed status section for failures or partial outcomes,
-- `Show in Finder` reveals and selects the final `.app` or `.dmg` when available; otherwise opens `/Applications`.
-- when summary has a ready final output, the icon action next to Finder sends it to analysis and auto-runs analysis; if app is on Welcome screen, flow auto-navigates to analysis first.
+- `Show in Finder` reveals and selects the final `.app`, `.dmg`, or `.ipsw` when available; otherwise opens `/Applications`.
+- when summary has a ready final `.app` or `.dmg`, the icon action next to Finder sends it to analysis and auto-runs analysis; if app is on Welcome screen, flow auto-navigates to analysis first.
 - a DMG/source-removal partial success identifies the DMG as the primary output and reports the retained `.app` path.
 - when an expired-but-trusted Apple package signature is accepted (currently Lion/Mountain Lion path), summary shows an additional neutral informational card with `info` icon explaining that signature trust is valid for this legacy case.
 
@@ -408,7 +415,7 @@ Downloader logs should include:
 
 Logging contract:
 - app-side downloader event diagnostics are written through `AppLogging` with the `DOWNLOADER` stage and English messages. Exported lines use `[HH:MM:SS] [DOWNLOADER] Message` for window and prerequisite events without an identified workflow.
-- discovery uses `DOWNLOADER_DISCOVERY`; a selected download uses `DOWNLOADER_MODERN`, `DOWNLOADER_LEGACY`, or `DOWNLOADER_OLDEST` across manifest lookup, transfer, verification, assembly, disk-image work, and cleanup. Event and error logs keep the selected workflow label, except helper assembly progress and result decode failures, which use the base `[DOWNLOADER]` label. Protected-operation token logs for the downloader window, helper assembly, and cleanup currently use the registry's default `[APP]` label.
+- discovery uses `DOWNLOADER_DISCOVERY`; a selected download uses `DOWNLOADER_MODERN`, `DOWNLOADER_LEGACY`, `DOWNLOADER_OLDEST`, or `DOWNLOADER_IPSW` across manifest lookup, transfer, verification, assembly, disk-image work, saving, and cleanup. Event and error logs keep the selected workflow label, except helper assembly progress and result decode failures, which use the base `[DOWNLOADER]` label. Protected-operation token logs for the downloader window, helper assembly, and cleanup currently use the registry's default `[APP]` label.
 - helper assembly progress and tool output forwarded into the app use the same selected downloader workflow label followed by the separate `[HELPER]` source tag. The app's legacy assembly process combines stdout and stderr with a newline and trims surrounding whitespace before logging; other forwarded output and system error descriptions retain their source text.
 - helper-side package verification forwards English lines with the selected workflow label and `[HELPER]`: `Request check passed: …` or `Request rejected: …`, `Private work directory ready: …`, removed leftovers and detached images, `Package clone created: <source> -> <copy> (mode clone, inode …, … bytes).` or, without clone support, `Package clone not supported (<reason>); data copied instead.` followed by `Package copy created: … (mode copy, …)`, `Package signature check started: …`, `Package signature check passed: <name> (signed Apple Software; chain: …).` or `Package signature check failed: <name> (status: …, exit …, chain: …); required status: signed Apple Software.`, `Installer input: <copy>.` (`Modern`), and `Private work directory removed: …`. These lines repeat the latest status text, so the displayed status does not change. Refusals and private-copy failures are also written to the daemon system log as `[DOWNLOADER] [HELPER]`, as are refused cleanups.
 - an unconfirmed helper cleanup writes an English app error with the selected downloader workflow label. If the helper supplied an error description, a separate line carries that raw description with the same workflow label and `[HELPER]` source tag.
@@ -425,6 +432,7 @@ Downloader module:
 - `macUSB/Features/Downloader/UI/MacOSDownloaderProcessView.swift`
 - `macUSB/Features/Downloader/UI/MacOSDownloaderSummaryView.swift`
 - `macUSB/Features/Downloader/Logic/Discovery/*`
+  - `MacOSDiscoveryRestoreImages.swift` owns IPSW discovery: the bundled list, Apple's current IPSW index, the per-file checksum check, and the IPSW manifest.
   - `MacOSDiscoveryModelCompatibility.swift` reads compatible model identifiers from `.dist` install checks, classifies model-specific entries, and owns the default list visibility policy.
   - `MacOSDiscoveryLocalInstallers.swift` orchestrates `/Applications` scanning, candidate validation, sequential identity reads, and catalog matching.
   - `MacOSLocalInstallerModels.swift` owns local identity normalization, exact version/build matching, and domain results/errors.
@@ -432,10 +440,12 @@ Downloader module:
   - `MacOSLocalInstallerLegacyParser.swift` extracts and parses legacy `OSInstall.mpkg/Distribution` metadata.
   - `MacOSLocalInstallerDiskImageManager.swift` owns unique mount points, reverse-order detach retries, and cleanup safety.
   - `MacOSLocalInstallerProcessRunner.swift` owns cancellable off-main process execution and concurrent diagnostic stream draining.
+- `macUSB/Features/Downloader/Logic/RestoreImages.json` — bundled list of IPSW versions, builds, channels, compatible models, and Apple URLs.
 - `macUSB/Features/Downloader/Logic/Download/*`
+  - `MacOSDownloadRestoreImage.swift` owns the IPSW destination check, SHA-256 verification, and move to the selected location.
 - `macUSB/Features/Downloader/Logic/DiskImage/*`
   - `MacOSDiskImageNamingPolicy.swift` owns stable/Beta output names and numeric collision suffixes.
-  - `MacOSDiskImagePreflight.swift` validates destination access, volume identity, free space, and the initial collision-safe path.
+  - `MacOSDiskImagePreflight.swift` validates destination access, volume identity, free space, and the initial collision-safe path; available space is the larger of the important-usage and plain volume capacities, because ExFAT, FAT, and HFS+ volumes report zero for important usage.
   - `MacOSDiskImageProcessRunner.swift` runs cancellable `hdiutil` work while continuously draining diagnostics.
   - `MacOSDiskImageCreator.swift` owns staging, UDRO creation, finalization, source removal, and rollback.
 - `macUSB/Features/Downloader/Logic/MacOSVerificationLogic.swift`
@@ -443,6 +453,7 @@ Downloader module:
 - `macUSB/Features/Downloader/Logic/MacOSCleanupLogic.swift`
 - `macUSB/Features/Downloader/UI/MacOSDownloaderDiskImageOptionsView.swift`
 - `macUSB/Features/Downloader/UI/MacOSDownloaderDiskImageAlerts.swift`
+- `macUSB/Features/Downloader/UI/MacOSDownloaderRestoreImagePresentation.swift`
 
 Helper touchpoints:
 - `macUSB/Shared/Services/Helper/HelperIPC.swift`
@@ -483,3 +494,39 @@ Extension strategy for additional families:
 3. Reuse helper assembly/cleanup transport and result mapping.
 4. Keep stage keys and UI stage order stable unless explicitly redesigned.
 5. Preserve cross-feature isolation and verify USB/analysis parity after each extension.
+
+---
+
+## 16. IPSW Mode
+
+IPSW mode replaces installers with Apple restore files (`.ipsw`) for Mac computers with Apple silicon and for macOS virtual machines. These files cannot be used to create USB media.
+
+Activation:
+- `Download IPSW files instead of installers` in the options sheet selects the mode; the change is applied when the sheet closes, and discovery reruns only when the selection changed,
+- `MacOSDownloaderWindowManager.downloadKind` keeps the selection until the app quits, so reopening the downloader keeps the mode and every app launch starts with installers,
+- the disk-image option is disabled and shown as off in IPSW mode; its previous state and folder return with installer mode,
+- `Show all versions` and beta visibility keep their meaning and use the same list policy, badges, and model-specific confirmation as installers.
+
+Discovery:
+1. Load `RestoreImages.json`. Its versions, builds, and model identifiers come from the `BuildManifest.plist` of each file; `isBeta` marks betas and release candidates whose build was not released.
+2. Download Apple's IPSW index from `mesu.apple.com`. It lists only the current release, whose entries are stable and replace bundled entries with the same build.
+3. Send a `HEAD` request for every file. An entry is offered only when the server returns its size and a valid SHA-256 checksum in `x-amz-meta-digest-sha256`; other entries are logged and skipped.
+4. Classify model-specific entries, group by family, and sort like installers.
+
+A failed index request fails discovery. Local installers in `/Applications` are not scanned and `Downloaded` badges are not shown. Apple publishes no index of earlier releases or betas, so those entries appear only after `RestoreImages.json` is updated. Third-party services are never contacted at runtime.
+
+Download flow:
+1. After the helper readiness check and the optional model-specific confirmation, a save panel asks for the file location. Cancelling keeps the list and selection unchanged. The Intel bootable-media and redownload confirmations do not apply.
+2. `connection`: read the current size and SHA-256 checksum from the server, then check that the destination folder is writable, that its volume supports files of this size, and that free space covers 105% of the file size on the temporary volume and, when different, on the destination volume.
+3. `downloading`: the shared transfer with reconnect and resume into the session directory.
+4. `verifying`: SHA-256 of the whole file, calculated off the main actor by `AnalysisChecksumService` with determinate progress, compared with the checksum from step 2.
+5. `savingRestoreImage`: move the file to the selected location. On the same volume this is a rename. On another volume the file is first copied to the system item-replacement directory of that volume with determinate progress, then moved into place, so an interrupted copy never appears under the final name.
+6. `cleanup`: the shared helper-based session cleanup.
+
+An existing file is replaced only if it existed when the save panel confirmed its replacement. A file that appears at that path later is kept, and the download is saved with a numeric suffix.
+
+Results:
+- a failed destination or space check shows an alert and returns to the list before a session is created,
+- a checksum mismatch fails the workflow and the file is removed during cleanup,
+- a cleanup failure after the file was saved ends as partial success,
+- the summary shows an information card about the file's purpose and offers only `Show in Finder`; handoff to analysis is not available.

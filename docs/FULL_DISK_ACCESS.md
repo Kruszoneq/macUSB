@@ -7,7 +7,7 @@
 > - the USB drive you select as the target,
 > - files in its own temporary location (`macUSB_temp`), which it creates and cleans up itself.
 >
-> The macOS downloader additionally saves the installer it builds to `/Applications` or to a folder you choose. The only other thing it does with protected locations is a brief access check that confirms Full Disk Access is turned on; see [How macUSB checks that Full Disk Access is on](#how-macusb-checks-that-full-disk-access-is-on).
+> The macOS downloader additionally saves the installer it builds to `/Applications` or to a folder you choose, and an IPSW file to the location you choose. The only other thing it does with protected locations is a brief access check that confirms Full Disk Access is turned on; see [How macUSB checks that Full Disk Access is on](#how-macusb-checks-that-full-disk-access-is-on).
 
 ## What Full Disk Access is
 
@@ -26,7 +26,7 @@ Apple does not let apps read the privacy database (TCC) that records which apps 
 **macUSB does not collect or send any analytics data.** It sends no information about you or your Mac. Its only network connections are:
 
 - **At launch:** one request to `raw.githubusercontent.com` for a small file with the latest macUSB version number, used to tell you when an update is available. You can repeat it from the menu.
-- **In the macOS downloader, when you open it:** requests to `swscan.apple.com` for Apple's software catalogs, and then to Apple's servers to check the size of and download the installer you choose.
+- **In the macOS downloader, when you open it:** requests to `swscan.apple.com` for Apple's software catalogs, and then to Apple's servers to check the size of and download the installer you choose. If you switch the downloader to IPSW files, it instead contacts `mesu.apple.com` for the current IPSW list and `updates.cdn-apple.com` to check and download the files.
 
 Links to the website, GitHub, and support pages open in your browser only when you click them.
 

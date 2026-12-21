@@ -160,8 +160,10 @@
 - `macUSB/Features/Downloader/Logic/MacOSDownloaderPrerequisites.swift` — combines Full Disk Access and passive helper readiness into the downloader warning state, gates downloads on helper readiness, and rejects stale checks.
 - `macUSB/Features/Downloader/UI/*`
 - `macUSB/Features/Downloader/UI/MacOSDownloaderPrerequisiteAlerts.swift` — helper prerequisite alerts with direct System Settings actions, and routing of missing Full Disk Access to the shared startup alert.
-- `macUSB/Features/Downloader/UI/MacOSDownloaderDiskImageOptionsView.swift` — session-only DMG toggle, destination picker, abbreviated path, and change action.
-- `macUSB/Features/Downloader/UI/MacOSDownloaderDiskImageAlerts.swift` — collision, destination-access, and volume-specific capacity alerts for DMG preflight.
+- `macUSB/Features/Downloader/UI/MacOSDownloaderDiskImageOptionsView.swift` — list filters, IPSW mode toggle, session-only DMG toggle, destination picker, abbreviated path, and change action.
+- `macUSB/Features/Downloader/UI/MacOSDownloaderDiskImageAlerts.swift` — collision, destination-access, and volume-specific capacity alerts for DMG and IPSW preflight.
+- `macUSB/Features/Downloader/UI/MacOSDownloaderRestoreImagePresentation.swift` — IPSW mode switching, save panel, and summary information card.
+- `macUSB/Features/Downloader/Logic/RestoreImages.json` — bundled list of earlier IPSW releases and betas.
 - `macUSB/Features/Downloader/Logic/Discovery/*`
 - `macUSB/Features/Downloader/Logic/Download/*`
 - `macUSB/Features/Downloader/Logic/DiskImage/*` — session-only DMG output models, naming, volume-aware preflight, cancellable `hdiutil` execution, staging, rollback, and source-app removal.
