@@ -10,6 +10,25 @@ struct LinuxArchiveIndex {
     let releaseCandidates: [String]
 }
 
+enum LinuxBootConfigLine {
+    // Kernel load commands at line start, tolerating any whitespace: `linux`, `linuxefi`, `linux16`,
+    // or a GRUB variable such as `$linux_cmd`, followed by an absolute kernel path.
+    private static let kernelLoadRegex = try? NSRegularExpression(
+        pattern: #"^\s*(linux(?:efi|16)?|\$\{?[a-z_]*linux[a-z_]*\}?)\s+/"#,
+        options: [.caseInsensitive]
+    )
+
+    static func loadsKernel(_ line: String) -> Bool {
+        guard let kernelLoadRegex else { return false }
+        let range = NSRange(line.startIndex..<line.endIndex, in: line)
+        return kernelLoadRegex.firstMatch(in: line, options: [], range: range) != nil
+    }
+
+    static func isComment(_ line: String) -> Bool {
+        line.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("#")
+    }
+}
+
 struct LinuxImageMetadata {
     let sourcePath: String
     let sourceURL: URL
@@ -283,8 +302,9 @@ extension AnalysisLogic {
                 .split(whereSeparator: \.isNewline)
                 .map(String.init)
                 .filter { line in
+                    guard !LinuxBootConfigLine.isComment(line) else { return false }
                     let lower = line.lowercased()
-                    return keywordList.contains { lower.contains($0) }
+                    return keywordList.contains { lower.contains($0) } || LinuxBootConfigLine.loadsKernel(line)
                 }
                 .prefix(120)
             if !lines.isEmpty {
@@ -296,9 +316,10 @@ extension AnalysisLogic {
     }
 
     private func linuxBootConfigContainsKernelMenu(_ grubHints: String) -> Bool {
-        let lower = grubHints.lowercased()
-        let hasMenuentry = lower.contains("menuentry")
-        let hasKernelLine = lower.contains("linux /") || lower.contains("linux\t") || lower.contains("linux16 ")
+        let hasMenuentry = grubHints.lowercased().contains("menuentry")
+        let hasKernelLine = grubHints
+            .split(whereSeparator: \.isNewline)
+            .contains { LinuxBootConfigLine.loadsKernel(String($0)) }
         return hasMenuentry && hasKernelLine
     }
 

@@ -57,6 +57,9 @@ No recursive unpacking of live rootfs/squashfs is allowed.
   - `boot/grub/kernels.cfg`
   - `boot/syslinux/syslinux.cfg`
   - `boot/x86_64/loader/isolinux.cfg`
+  - comment lines (first non-whitespace character `#`) are ignored and never count as evidence,
+  - a kernel load line starts with `linux`, `linuxefi`, `linux16`, or a GRUB variable containing `linux` (for example `$linux_cmd`), followed by any whitespace and an absolute path,
+  - the boot-config kernel signal requires a `menuentry` and at least one kernel load line,
 - top-level directory names from mounted root
 - Linux mount-session snapshot from `hdiutil info -plist` (image-path scoped, all entities)
 
