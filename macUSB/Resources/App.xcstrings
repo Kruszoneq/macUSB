@@ -286,6 +286,101 @@
         }
       }
     },
+    "app.action.learn_more" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitere Infos"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learn More"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más información"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اطلاعات بیشتر"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En savoir plus"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altre informazioni"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "詳しい情報"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meer informatie"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Więcej informacji"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saiba Mais"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подробнее"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha Fazla Bilgi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Докладніше"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tìm hiểu thêm"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "了解更多"
+          }
+        }
+      }
+    },
     "app.action.not_now" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13497,91 +13592,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macUSB benötigt Festplattenvollzugriff, um korrekt zu funktionieren. Aktiviere ihn für macUSB unter Systemeinstellungen → Datenschutz & Sicherheit → Festplattenvollzugriff."
+            "value" : "Ohne Festplattenvollzugriff funktionieren einige Funktionen von macUSB möglicherweise nicht richtig."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macUSB needs Full Disk Access to work correctly. Turn it on for macUSB in System Settings → Privacy & Security → Full Disk Access."
+            "value" : "Without Full Disk Access, some macUSB features may not work correctly."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macUSB necesita acceso total al disco para funcionar correctamente. Actívalo para macUSB en Ajustes del Sistema → Privacidad y seguridad → Acceso total al disco."
+            "value" : "Sin acceso total al disco, algunas funciones de macUSB podrían no funcionar correctamente."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macUSB برای عملکرد صحیح به دسترسی کامل به دیسک نیاز دارد. آن را برای macUSB در تنظیمات سیستم ← حریم خصوصی و امنیت ← دسترسی کامل به دیسک روشن کنید."
+            "value" : "بدون دسترسی کامل به دیسک، ممکن است برخی از قابلیت‌های macUSB به‌درستی کار نکنند."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macUSB a besoin de l’accès complet au disque pour fonctionner correctement. Activez-le pour macUSB dans Réglages Système → Confidentialité et sécurité → Accès complet au disque."
+            "value" : "Sans l’accès complet au disque, certaines fonctionnalités de macUSB risquent de ne pas fonctionner correctement."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macUSB richiede l’accesso completo al disco per funzionare correttamente. Attivalo per macUSB in Impostazioni di Sistema → Privacy e sicurezza → Accesso completo al disco."
+            "value" : "Senza l’accesso completo al disco, alcune funzionalità di macUSB potrebbero non funzionare correttamente."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macUSBを正しく動作させるには、フルディスクアクセスが必要です。システム設定 → プライバシーとセキュリティ → フルディスクアクセス でmacUSBをオンにしてください。"
+            "value" : "フルディスクアクセスがないと、macUSBの一部の機能が正しく動作しない場合があります。"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macUSB heeft volledige schijftoegang nodig om correct te werken. Schakel dit in voor macUSB in Systeeminstellingen → Privacy en beveiliging → Volledige schijftoegang."
+            "value" : "Zonder volledige schijftoegang werken sommige functies van macUSB mogelijk niet correct."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macUSB wymaga pełnego dostępu do dysku, aby działać poprawnie. Włącz go dla macUSB w Ustawienia systemowe → Prywatność i ochrona → Pełny dostęp do dysku."
+            "value" : "Bez pełnego dostępu do dysku niektóre funkcje macUSB mogą nie działać poprawnie."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O macUSB precisa de Acesso Total ao Disco para funcionar corretamente. Ative-o para o macUSB em Ajustes do Sistema → Privacidade e Segurança → Acesso Total ao Disco."
+            "value" : "Sem o Acesso Total ao Disco, alguns recursos do macUSB podem não funcionar corretamente."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для правильной работы macUSB нужен полный доступ к диску. Включите его для macUSB в разделе Системные настройки → Конфиденциальность и безопасность → Полный доступ к диску."
+            "value" : "Без полного доступа к диску некоторые функции macUSB могут работать неправильно."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macUSB’nin doğru çalışması için Tam Disk Erişimi gerekir. Sistem Ayarları → Gizlilik ve Güvenlik → Tam Disk Erişimi bölümünde macUSB için bu erişimi açın."
+            "value" : "Tam Disk Erişimi olmadan macUSB’nin bazı özellikleri düzgün çalışmayabilir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для правильної роботи macUSB потрібен повний доступ до диска. Увімкніть його для macUSB у Системні параметри → Приватність і безпека → Повний доступ до диска."
+            "value" : "Без повного доступу до диска деякі функції macUSB можуть працювати неправильно."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macUSB cần quyền truy cập đầy đủ vào ổ đĩa để hoạt động chính xác. Hãy bật quyền này cho macUSB trong Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Quyền truy cập đầy đủ vào ổ đĩa."
+            "value" : "Nếu không có quyền truy cập đầy đủ vào ổ đĩa, một số tính năng của macUSB có thể không hoạt động chính xác."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macUSB 需要完全磁盘访问权限才能正常运行。请在“系统设置”→“隐私与安全”→“完全磁盘访问权限”中为 macUSB 打开此权限。"
+            "value" : "如果没有完全磁盘访问权限，macUSB 的某些功能可能无法正常运行。"
           }
         }
       }

@@ -20,6 +20,7 @@ Startup and helper readiness flows must surface missing prerequisites.
   - `unknown` for missing resources, ordinary POSIX access errors, and other inconclusive failures.
 - Only `granted` maps to `MenuState.hasFullDiskAccess = true`; both `denied` and `unknown` keep the existing missing-permission alert and warning behavior.
 - Full Disk Access is checked during startup, app activation, installation-summary refresh, and immediately before opening its System Settings panel.
+- When startup cannot confirm Full Disk Access, an app-icon NSAlert titled as a Full Disk Access requirement states that some macUSB features may not work correctly without it; the message names no System Settings path. `Open System Settings` opens the Full Disk Access panel and continues startup after the app is reactivated, `Not Now` continues startup, and `Learn More` opens `https://macusb.app/pages/info/full_disk_access.html` and presents the same alert again.
 - The pre-settings check acts as a best-effort registration probe so macOS can add macUSB to the Full Disk Access list before the user enables it. Since macOS 27.3 macOS no longer adds apps to the list automatically, so the user may have to add macUSB with `+`; the user-facing procedure is in `docs/FULL_DISK_ACCESS.md`.
 - The Full Disk Access panel uses the current System Settings deep link for supported macOS versions, with the existing general System Settings fallback if the deep link cannot be opened.
 - Helper background approval is checked at startup and in ensure-ready/repair flows.
