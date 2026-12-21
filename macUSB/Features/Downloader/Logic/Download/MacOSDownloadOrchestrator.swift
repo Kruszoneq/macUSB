@@ -310,14 +310,14 @@ extension MontereyDownloadFlowModel {
     ) -> String {
         switch error {
         case .destinationUnavailable:
-            return "katalog docelowy jest niedostępny"
+            return "destination directory is unavailable"
         case .capacityUnavailable:
-            return "nie udało się odczytać dostępnego miejsca"
+            return "available capacity could not be read"
         case let .insufficientSpace(location, requiredBytes, availableBytes):
             let locationDescription = location == .systemVolume
-                ? "wolumin systemowy/katalogu tymczasowego"
-                : "wolumin docelowy"
-            return "brak miejsca na \(locationDescription); wymagane=\(MacOSDownloadDiskSpaceDiagnostics.describe(requiredBytes)), dostępne=\(MacOSDownloadDiskSpaceDiagnostics.describe(availableBytes))"
+                ? "system or temporary directory volume"
+                : "destination volume"
+            return "insufficient space on \(locationDescription); required=\(MacOSDownloadDiskSpaceDiagnostics.describe(requiredBytes)), available=\(MacOSDownloadDiskSpaceDiagnostics.describe(availableBytes))"
         }
     }
 }

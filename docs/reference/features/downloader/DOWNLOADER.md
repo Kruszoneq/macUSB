@@ -198,7 +198,7 @@ Power management contract during production download flow:
 - idle sleep is blocked for the full runtime of one download session,
 - activation starts when download workflow starts (`running` state),
 - release is guaranteed on every terminal path: success, failure, or cancellation.
-- activation and release diagnostics use the selected `DOWNLOADER_MODERN`, `DOWNLOADER_LEGACY`, or `DOWNLOADER_OLDEST` label and an English reason.
+- activation and release diagnostics use the selected `DOWNLOADER_MODERN`, `DOWNLOADER_LEGACY`, `DOWNLOADER_OLDEST`, or `DOWNLOADER_IPSW` label and an English reason.
 
 Summary:
 - shows transfer, average speed, duration, and output file name,
@@ -290,7 +290,7 @@ App-side operation tracking:
 
 Localization:
 - the coordinator explicitly injects the effective app locale and language-derived layout direction into the downloader's separate SwiftUI host, as defined in [Localization Contract](../../platform/LOCALIZATION_CONTRACT.md#language-set-consistency),
-- localized downloader-owned strings reside in `macUSB/Resources/Downloader.xcstrings`, with Polish as the source language and the same 13-language set as the app,
+- localized downloader-owned strings reside in `macUSB/Resources/Downloader.xcstrings`, with Polish as the source language and the same 15-language set as the app,
 - UI, localized error wrappers, discovery/download/assembly/cleanup statuses, alerts, completion notifications, and the Tools-menu entry select the `Downloader` table explicitly,
 - source-text keys have semantic `downloader.*` identifiers; source wording and existing translations remain catalog values,
 - prerequisite alert title/message keys are rendered dynamically from the same table and are manually managed for extraction,
