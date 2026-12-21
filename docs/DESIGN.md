@@ -68,6 +68,13 @@ It describes how interfaces should look and behave, not what exact marketing cop
 - Reduced-motion users must get a static initial state without autoplay transitions.
 - Images should remain uncropped (`object-fit: contain` behavior in stage).
 
+## Guide and Info Page Rules
+
+- Secondary pages (`pages/guides/`, `pages/info/`) use the flat PPC guide layout: `ppc-guide-page` body class, 840px content column, kicker + `h2` sections separated by a thin divider, no card chrome.
+- Info pages add the `info-page` body class and may use these components: `info-callout` (key statement with a shield icon and a heavy left border), `info-toc` (two-column link list, single column on mobile), `info-steps` with `info-figure` (framed screenshot plus muted caption, centered, max width 560px), and `info-table` (hairline-bordered, horizontally scrollable on narrow screens).
+- Privacy statements on info pages must be shown as an `info-callout`, not as body text.
+- Do not use a `<nav>` element for in-page content: the global `nav` rule and `partials-nav-footer.js` target the shared navbar. Use `role="navigation"` on a `div` instead.
+
 ## Motion and Accessibility
 
 - Motion should be subtle and purposeful.

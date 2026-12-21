@@ -16,6 +16,7 @@ Read only what is needed for the task.
 - `docs/DESIGN.md`: visual and UX rules.
 - `docs/PARTIALS.md`: navbar/footer source-of-truth and integration rules.
 - `docs/LANDING.md`: landing page structure, copy inventory, and carousel behavior.
+- `docs/PAGES.md`: inventory of secondary pages (guides and info pages), their folders, and structure.
 - Any change that adds or modifies website content, structure, behavior, or shared UI must trigger automatic updates to all affected documentation files in the same change set, so documentation never becomes outdated.
 
 ## Local Development and Rendering Validation

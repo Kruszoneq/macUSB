@@ -36,6 +36,10 @@ The script injects:
 - Brand link to homepage (`{{BASE}}/index.html`)
   - icon: `{{BASE}}/assets/icon/macUSBicon-v2.png`
   - label: `macUSB`
+- Right-side FDA information link (before the GitHub link):
+  - target `{{BASE}}/pages/info/full_disk_access.html` (same tab)
+  - shares the `github-link` styling
+  - label `About FDA`
 - Right-side GitHub link:
   - `https://github.com/Kruszoneq/macUSB`
 - Theme toggle button:
