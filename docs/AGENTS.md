@@ -484,6 +484,25 @@ There are two kinds of changelog requests. Identify which one the user means; if
   - Write it in English by default; use another language only when the user explicitly asks.
   - `docs/CHANGELOG.md` is written in English.
 
+### Change entry length and content
+
+These rules apply only to a change entry for a single change, PR, or deployment, where they take precedence over `Bullet style`. They do not apply to a release changelog.
+
+- Provide plain bullets without categories, category labels, or grouping such as `ADDED` or `FIXED`.
+- Write one sentence per bullet, or at most two short ones. Start with what was added, changed, or fixed.
+- Say what the user gets, not how to use it or how it works.
+- Leave out setup steps, menu paths, verification methods, error causes, and limitations.
+- Add a menu path or a condition only when the entry would be misleading or the feature could not be found without it.
+- Describe the purpose of a feature in a few words inside the same sentence instead of in a separate one.
+- Add a small fix from the same topic as a short second sentence instead of a separate bullet.
+- Before answering, remove every part whose absence would not change what the user learns about the change.
+
+Examples:
+
+- Good: `Added downloading of macOS IPSW files for Mac computers with Apple silicon and virtual machines.`
+- Good: `The save location for an installer saved as a .dmg disk image is now chosen after clicking the download button. Also fixed saving images on ExFAT and HFS+ drives.`
+- Too long: `Added downloading of macOS IPSW files from Apple servers. After turning on the option in Tools → Download macOS Installer…, you can choose a version and a save location, and the file is verified with SHA-256. The files can't be used to create a USB drive.`
+
 ### General rules
 
 - Do not prepare a changelog automatically after completing work; prepare it only when the user explicitly requests one.
