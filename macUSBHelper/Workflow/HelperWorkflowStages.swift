@@ -242,7 +242,7 @@ extension HelperWorkflowExecutor {
                     startPercent: request.needsPreformat ? 30 : 15,
                     endPercent: request.needsPreformat ? 50 : 35,
                     executable: "/usr/sbin/asr",
-                    arguments: ["imagescan", "--source", context.sourcePath],
+                    arguments: ["imagescan", "--source", context.sourcePath, "--nostream"],
                     parseToolPercent: true
                 )
             )
@@ -268,7 +268,7 @@ extension HelperWorkflowExecutor {
                     startPercent: request.needsPreformat ? 30 : 15,
                     endPercent: request.needsPreformat ? 50 : 35,
                     executable: "/usr/sbin/asr",
-                    arguments: ["imagescan", "--source", context.sourcePath],
+                    arguments: ["imagescan", "--source", context.sourcePath, "--nostream"],
                     parseToolPercent: true
                 )
             )
