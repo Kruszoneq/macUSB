@@ -62,7 +62,8 @@ The script injects:
   - `data-latest-version`
   - default text `Latest release`
 - Copyright line:
-  - `Copyright © 2025-2026 Kruszoneq`
+  - `Copyright © 2025-2026 Krystian Pierz`
+  - only the name `Krystian Pierz` is an unobtrusive link to `https://github.com/Kruszoneq` (opens in a new tab); it inherits the surrounding color and has no underline, so it looks like plain text at rest, brightens softly to white on hover, and keeps the keyboard focus ring
 
 ## Editing Constraints
 

@@ -1464,6 +1464,16 @@ footer a {
   font-size: 10px;
 }
 
+.footer-copyright a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.footer-copyright a:hover {
+  color: #ffffff;
+}
+
 footer .support-button {
   border-color: rgba(255, 255, 255, 0.16);
   background: #1a1a1a;
