@@ -5,9 +5,7 @@ extension MacOSDownloaderWindowShellView {
     var downloadSummaryView: some View {
         let isFailure = downloadFlowModel.workflowState == .failed
         let isPartial = isFailure && downloadFlowModel.isPartialSuccess
-        let finalOutputURL = downloadFlowModel.finalDiskImageURL
-            ?? downloadFlowModel.finalInstallerAppURL
-        let hasFinalOutput = finalOutputURL != nil
+        let hasFinalOutput = downloadFlowModel.finalOutputURL != nil
         let shouldShowInstallerOutputSection = !isFailure || hasFinalOutput
         return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
@@ -24,6 +22,10 @@ extension MacOSDownloaderWindowShellView {
 
             if downloadFlowModel.hasExpiredButTrustedAppleSignature {
                 expiredAppleSignatureInfoCard
+            }
+
+            if downloadFlowModel.finalRestoreImageURL != nil {
+                restoreImageUsageInfoCard
             }
 
             downloadSummaryMetricRow(
@@ -43,9 +45,7 @@ extension MacOSDownloaderWindowShellView {
 
             if shouldShowInstallerOutputSection {
                 downloadSummaryMetricRow(
-                    title: downloadFlowModel.finalDiskImageURL == nil
-                        ? String(localized: "downloader.summary.installer.label", table: "Downloader")
-                        : String(localized: "downloader.disk_image.summary.label", table: "Downloader"),
+                    title: summaryOutputLabel,
                     value: downloadFlowModel.summaryCreatedFileText
                 )
                 downloadSummaryMetricRow(
@@ -95,7 +95,7 @@ extension MacOSDownloaderWindowShellView {
 
             if shouldShowInstallerOutputSection {
                 VStack(spacing: 8) {
-                    if hasFinalOutput {
+                    if hasFinalOutput, downloadFlowModel.finalRestoreImageURL == nil {
                         Button {
                             useDownloadedInstallerInAnalysis()
                         } label: {
@@ -190,18 +190,34 @@ extension MacOSDownloaderWindowShellView {
         }
     }
 
+    private var summaryOutputLabel: String {
+        if downloadFlowModel.finalRestoreImageURL != nil {
+            return String(localized: "downloader.ipsw.summary.file.label", table: "Downloader")
+        }
+        return downloadFlowModel.finalDiskImageURL == nil
+            ? String(localized: "downloader.summary.installer.label", table: "Downloader")
+            : String(localized: "downloader.disk_image.summary.label", table: "Downloader")
+    }
+
     private var expiredAppleSignatureInfoCard: some View {
+        downloadSummaryInfoCard(
+            title: String(localized: "downloader.signature.trusted.title", table: "Downloader"),
+            message: String(localized: "downloader.signature.trusted.message", table: "Downloader")
+        )
+    }
+
+    func downloadSummaryInfoCard(title: String, message: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
                 Image(systemName: "info.circle.fill")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                Text(String(localized: "downloader.signature.trusted.title", table: "Downloader"))
+                Text(title)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
             }
 
-            Text(expiredAppleSignatureInfoDescription)
+            Text(message)
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -224,14 +240,8 @@ extension MacOSDownloaderWindowShellView {
         )
     }
 
-    private var expiredAppleSignatureInfoDescription: String {
-        String(localized: "downloader.signature.trusted.message", table: "Downloader")
-    }
-
     func openPlannedInstallerFolder() {
-        let finalOutputURL = downloadFlowModel.finalDiskImageURL
-            ?? downloadFlowModel.finalInstallerAppURL
-        if let finalOutputURL,
+        if let finalOutputURL = downloadFlowModel.finalOutputURL,
            FileManager.default.fileExists(atPath: finalOutputURL.path) {
             NSWorkspace.shared.activateFileViewerSelecting([finalOutputURL])
             return
@@ -242,8 +252,7 @@ extension MacOSDownloaderWindowShellView {
     }
 
     func useDownloadedInstallerInAnalysis() {
-        guard let finalOutputURL = downloadFlowModel.finalDiskImageURL
-                ?? downloadFlowModel.finalInstallerAppURL,
+        guard let finalOutputURL = downloadFlowModel.finalOutputURL,
               FileManager.default.fileExists(atPath: finalOutputURL.path)
         else {
             return

@@ -13,6 +13,7 @@ enum MontereyDownloadFlowStage: Int, CaseIterable {
     case verifying
     case buildingInstaller
     case creatingDiskImage
+    case savingRestoreImage
     case cleanup
 }
 
@@ -32,6 +33,7 @@ enum DownloadFailureReason: LocalizedError {
     case verificationFailed(String)
     case assemblyFailed(String)
     case diskImageCreationFailed(String)
+    case restoreImageSaveFailed(String)
     case cleanupFailed(String)
 
     var errorDescription: String? {
@@ -68,6 +70,11 @@ enum DownloadFailureReason: LocalizedError {
         case let .diskImageCreationFailed(details):
             return String(
                 format: String(localized: "downloader.disk_image.error.creation", table: "Downloader"),
+                details
+            )
+        case let .restoreImageSaveFailed(details):
+            return String(
+                format: String(localized: "downloader.ipsw.save.error.failed", table: "Downloader"),
                 details
             )
         case let .cleanupFailed(details):
@@ -150,6 +157,7 @@ final class MontereyDownloadFlowModel: ObservableObject {
     @Published var buildStatusText: String = String(localized: "downloader.assembly.status.preparing_installer", table: "Downloader")
     @Published var buildProgress: Double? = nil
     @Published var diskImageStageStatus: MacOSDiskImageStageStatus = .preparing
+    @Published var restoreImageSaveProgress: Double? = nil
     @Published var cleanupStatusText: String = String(localized: "downloader.cleanup.status.preparing", table: "Downloader")
     @Published var cleanupProgress: Double = 0
     @Published var summaryTotalDownloadedText: String = "0.0 GB"
@@ -165,7 +173,6 @@ final class MontereyDownloadFlowModel: ObservableObject {
     @Published var discoveredDownloadItems: [DownloadManifestItem] = []
     @Published var pendingDiskSpaceAlert: DiskSpaceAlertContext?
     @Published var suppressInlineFailureMessage: Bool = false
-    @Published var didCancelDiskImagePreflight: Bool = false
     @Published var pendingDiskImageFolderUnavailableAlert: Bool = false
 
     @Published var preserveDownloadedFilesInDebug: Bool = false
@@ -188,9 +195,10 @@ final class MontereyDownloadFlowModel: ObservableObject {
     var downloadedFileURLsByItemID: [String: URL] = [:]
     var finalInstallerAppURL: URL?
     var finalDiskImageURL: URL?
+    var finalRestoreImageURL: URL?
+    var restoreImageDestination: MacOSDownloadDestination?
+    var diskImageDestination: MacOSDownloadDestination?
     var retainedSourceInstallerURL: URL?
-    var activeDiskImageConfiguration: MacOSDiskImageConfiguration = .disabled
-    var activeDiskImagePreflightPlan: MacOSDiskImagePreflightPlan?
     var diskImageSourceRemovalWarning: Bool = false
     let diskImageProcessRunner = MacOSDiskImageProcessRunner()
 
@@ -200,24 +208,26 @@ final class MontereyDownloadFlowModel: ObservableObject {
 
     var activeAssemblyWorkflowID: String?
 
+    var finalOutputURL: URL? {
+        finalRestoreImageURL ?? finalDiskImageURL ?? finalInstallerAppURL
+    }
+
     func start(
         for entry: MacOSInstallerEntry,
         using logic: MacOSDownloaderLogic,
-        diskImageConfiguration: MacOSDiskImageConfiguration = .disabled,
-        collisionDecision: @escaping @MainActor (MacOSDiskImageCollisionContext) -> Bool = { _ in false }
+        destination: MacOSDownloadDestination?
     ) {
         stop()
         resetState()
-        activeDiskImageConfiguration = diskImageConfiguration
+        if entry.isRestoreImage {
+            restoreImageDestination = destination
+        } else {
+            diskImageDestination = destination
+        }
 
         workflowTask = Task { [weak self] in
             guard let self else { return }
-            await runWorkflow(
-                for: entry,
-                using: logic,
-                diskImageConfiguration: diskImageConfiguration,
-                collisionDecision: collisionDecision
-            )
+            await runWorkflow(for: entry, using: logic)
         }
     }
 
@@ -274,6 +284,7 @@ final class MontereyDownloadFlowModel: ObservableObject {
         buildStatusText = String(localized: "downloader.assembly.status.preparing_installer", table: "Downloader")
         buildProgress = nil
         diskImageStageStatus = .preparing
+        restoreImageSaveProgress = nil
         cleanupStatusText = String(localized: "downloader.cleanup.status.preparing", table: "Downloader")
         cleanupProgress = 0
         summaryTotalDownloadedText = "0.0 GB"
@@ -289,7 +300,6 @@ final class MontereyDownloadFlowModel: ObservableObject {
         discoveredDownloadItems = []
         pendingDiskSpaceAlert = nil
         suppressInlineFailureMessage = false
-        didCancelDiskImagePreflight = false
         pendingDiskImageFolderUnavailableAlert = false
 
         processStartedAt = Date()
@@ -307,9 +317,10 @@ final class MontereyDownloadFlowModel: ObservableObject {
         downloadedFileURLsByItemID = [:]
         finalInstallerAppURL = nil
         finalDiskImageURL = nil
+        finalRestoreImageURL = nil
+        restoreImageDestination = nil
+        diskImageDestination = nil
         retainedSourceInstallerURL = nil
-        activeDiskImageConfiguration = .disabled
-        activeDiskImagePreflightPlan = nil
         diskImageSourceRemovalWarning = false
     }
 }

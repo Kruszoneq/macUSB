@@ -30,6 +30,7 @@ public enum AppLogging {
         case modern = "MODERN"
         case legacy = "LEGACY"
         case oldest = "OLDEST"
+        case ipsw = "IPSW"
         case repair = "REPAIR"
     }
 

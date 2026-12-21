@@ -1,34 +1,19 @@
 import Foundation
 
 struct MacOSDiskImagePreflight {
-    private let fileManager: FileManager
-    private let workflow: AppLogging.Workflow
+    let fileManager: FileManager
+    let workflow: AppLogging.Workflow
 
     init(fileManager: FileManager = .default, workflow: AppLogging.Workflow) {
         self.fileManager = fileManager
         self.workflow = workflow
     }
 
-    func prepare(
-        configuration: MacOSDiskImageConfiguration,
-        entry: MacOSInstallerEntry,
+    func verifyDiskImageDestination(
+        _ destination: MacOSDownloadDestination,
         installerBytes: Int64
-    ) throws -> MacOSDiskImagePreflightPlan {
-        AppLogging.info(
-            "DMG download space preflight started for \(entry.displayTitle).",
-            stage: .downloader, workflow: workflow
-        )
-        guard configuration.isEnabled,
-              let destinationDirectoryURL = configuration.destinationDirectoryURL
-        else {
-            AppLogging.error(
-                "DMG download space preflight: active configuration or destination directory missing.",
-                stage: .downloader, workflow: workflow
-            )
-            throw MacOSDiskImagePreflightError.destinationUnavailable
-        }
-
-        let destinationURL = destinationDirectoryURL.standardizedFileURL
+    ) throws {
+        let destinationURL = destination.directoryURL
         var isDirectory: ObjCBool = false
         guard fileManager.fileExists(atPath: destinationURL.path, isDirectory: &isDirectory),
               isDirectory.boolValue,
@@ -98,43 +83,17 @@ struct MacOSDiskImagePreflight {
             }
         }
 
-        let preferredFileName = MacOSDiskImageNamingPolicy.preferredFileName(for: entry)
-        let preferredURL = destinationURL.appendingPathComponent(preferredFileName)
-        let resolvedURL = MacOSDiskImageNamingPolicy.firstAvailableURL(
-            in: destinationURL,
-            preferredFileName: preferredFileName,
-            fileManager: fileManager
-        )
-        let collisionContext: MacOSDiskImageCollisionContext?
-        if preferredURL != resolvedURL {
-            collisionContext = MacOSDiskImageCollisionContext(
-                directoryURL: destinationURL,
-                existingFileName: preferredFileName,
-                proposedFileName: resolvedURL.lastPathComponent
-            )
-        } else {
-            collisionContext = nil
-        }
-
         AppLogging.info(
-            "DMG download space preflight passed; destination directory=\(destinationURL.path), planned file=\(resolvedURL.lastPathComponent).",
+            "DMG download space preflight passed; planned file=\(destination.url.path).",
             stage: .downloader, workflow: workflow
-        )
-
-        return MacOSDiskImagePreflightPlan(
-            destinationDirectoryURL: destinationURL,
-            preferredFileName: preferredFileName,
-            destinationURL: resolvedURL,
-            volumeName: MacOSDiskImageNamingPolicy.baseName(for: entry),
-            collisionContext: collisionContext
         )
     }
 
-    private func scaledBytes(_ bytes: Int64, multiplier: Double) -> Int64 {
+    func scaledBytes(_ bytes: Int64, multiplier: Double) -> Int64 {
         Int64((Double(bytes) * multiplier).rounded(.up))
     }
 
-    private func logCapacityResult(
+    func logCapacityResult(
         location: String,
         requiredBytes: Int64,
         availableBytes: Int64,
@@ -147,23 +106,25 @@ struct MacOSDiskImagePreflight {
         )
     }
 
-    private func volumeSnapshot(for url: URL) throws -> VolumeSnapshot {
+    func volumeSnapshot(for url: URL) throws -> VolumeSnapshot {
         let values = try url.resourceValues(forKeys: [
             .volumeIdentifierKey,
-            .volumeAvailableCapacityForImportantUsageKey
+            .volumeAvailableCapacityForImportantUsageKey,
+            .volumeAvailableCapacityKey
         ])
         guard let identifier = values.volumeIdentifier,
-              let availableCapacity = values.volumeAvailableCapacityForImportantUsage
+              let importantUsageCapacity = values.volumeAvailableCapacityForImportantUsage,
+              let availableCapacity = values.volumeAvailableCapacity
         else {
             throw MacOSDiskImagePreflightError.capacityUnavailable
         }
         return VolumeSnapshot(
             identifier: String(describing: identifier),
-            availableBytes: Int64(availableCapacity)
+            availableBytes: max(importantUsageCapacity, Int64(availableCapacity))
         )
     }
 
-    private struct VolumeSnapshot {
+    struct VolumeSnapshot {
         let identifier: String
         let availableBytes: Int64
     }

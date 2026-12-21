@@ -6,27 +6,31 @@ struct MacOSDownloaderWindowShellView: View {
     let contentHeight: CGFloat
     let onClose: () -> Void
 
-    @StateObject var logic = MacOSDownloaderLogic()
+    @StateObject var logic = MacOSDownloaderLogic(
+        downloadKind: MacOSDownloaderWindowManager.shared.downloadKind
+    )
     @StateObject var downloadFlowModel = MontereyDownloadFlowModel()
     @StateObject var prerequisiteController = MacOSDownloaderPrerequisiteController()
     @State var isOptionsPresented = false
+    @State var selectedDownloadKind = MacOSDownloaderWindowManager.shared.downloadKind
     @State var showAllAvailableVersions = false
     @State var showBetaVersions = false
     @State var createDiskImage = false
-    @State var diskImageDestinationDirectoryURL: URL?
     @State var selectedInstallerID: String?
     @State var activeDownloadEntry: MacOSInstallerEntry?
 
     var body: some View {
         VStack(alignment: .leading, spacing: MacUSBDesignTokens.sectionGroupSpacing) {
             VStack(alignment: .leading, spacing: 8) {
-                Text(String(localized: "downloader.window.title", table: "Downloader"))
+                Text(managerTitleText)
                     .font(.title3.weight(.semibold))
                 Text(managerDescriptionText)
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
+            .contentTransition(.opacity)
+            .animation(.easeInOut(duration: 0.24), value: logic.downloadKind)
             .padding(MacUSBDesignTokens.panelInnerPadding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .macUSBPanelSurface(.subtle)
@@ -64,7 +68,7 @@ struct MacOSDownloaderWindowShellView: View {
                 .macUSBPrimaryButtonStyle()
             }
         }
-        .sheet(isPresented: $isOptionsPresented) {
+        .sheet(isPresented: $isOptionsPresented, onDismiss: applySelectedDownloadKind) {
             MacOSDownloaderDiskImageOptionsView(
                 showAllAvailableVersions: Binding(
                     get: { showAllAvailableVersions },
@@ -82,8 +86,8 @@ struct MacOSDownloaderWindowShellView: View {
                         }
                     }
                 ),
+                selectedDownloadKind: $selectedDownloadKind,
                 createDiskImage: $createDiskImage,
-                diskImageDestinationDirectoryURL: $diskImageDestinationDirectoryURL,
                 preserveDownloadedFilesInDebug: $downloadFlowModel.preserveDownloadedFilesInDebug
             )
         }
@@ -130,10 +134,6 @@ struct MacOSDownloaderWindowShellView: View {
             presentDiskImageFolderUnavailableAlert()
             returnToInstallerListAfterDiskImagePreflight()
         }
-        .onChange(of: downloadFlowModel.didCancelDiskImagePreflight) {
-            guard downloadFlowModel.didCancelDiskImagePreflight else { return }
-            returnToInstallerListAfterDiskImagePreflight()
-        }
         .onDisappear {
             prerequisiteController.invalidate()
             logic.cancelDiscovery(updateState: false)
@@ -153,14 +153,24 @@ struct MacOSDownloaderWindowShellView: View {
         )
     }
 
+    var managerTitleText: String {
+        isRestoreImageMode
+            ? String(localized: "downloader.ipsw.window.title", table: "Downloader")
+            : String(localized: "downloader.window.title", table: "Downloader")
+    }
+
     var managerDescriptionText: String {
         if activeDownloadEntry == nil {
-            return String(localized: "downloader.window.selection.description", table: "Downloader")
+            return isRestoreImageMode
+                ? String(localized: "downloader.ipsw.window.selection.description", table: "Downloader")
+                : String(localized: "downloader.window.selection.description", table: "Downloader")
         }
         if downloadFlowModel.isFinished {
             return String(localized: "downloader.window.summary.description", table: "Downloader")
         }
-        return String(localized: "downloader.window.process.description", table: "Downloader")
+        return isRestoreImageMode
+            ? String(localized: "downloader.ipsw.window.process.description", table: "Downloader")
+            : String(localized: "downloader.window.process.description", table: "Downloader")
     }
 
     var shouldConfirmCloseDuringDownload: Bool {
@@ -285,7 +295,7 @@ struct MacOSDownloaderWindowShellView: View {
     }
 
     func requiresIntelBootableInstallerWarning(_ entry: MacOSInstallerEntry) -> Bool {
-        guard MacHardwareArchitecture.current == .intel else {
+        guard !entry.isRestoreImage, MacHardwareArchitecture.current == .intel else {
             return false
         }
         guard
@@ -313,8 +323,7 @@ struct MacOSDownloaderWindowShellView: View {
     }
 
     func loggingWorkflow(for entry: MacOSInstallerEntry) -> AppLogging.Workflow {
-        if logic.isOldestDownloadTarget(entry) { return .oldest }
-        return logic.isLegacyAssemblyTarget(entry) ? .legacy : .modern
+        logic.loggingWorkflow(for: entry)
     }
 
     func handleDownloadTap(for entry: MacOSInstallerEntry) {
@@ -399,22 +408,25 @@ struct MacOSDownloaderWindowShellView: View {
             )
         }
 
+        var destination: MacOSDownloadDestination?
+        if entry.isRestoreImage || createDiskImage {
+            guard let selectedDestination = chooseDownloadDestination(for: entry) else {
+                AppLogging.info(
+                    "Cancelled choosing the save location for \(entry.name) \(entry.version) (\(entry.build)).",
+                    stage: .downloader, workflow: loggingWorkflow(for: entry)
+                )
+                return
+            }
+            destination = selectedDestination
+        }
+
         withAnimation(MacUSBDesignTokens.stageTransitionAnimation) {
             activeDownloadEntry = entry
         }
-        let diskImageConfiguration = MacOSDiskImageConfiguration(
-            isEnabled: createDiskImage,
-            destinationDirectoryURL: createDiskImage
-                ? diskImageDestinationDirectoryURL
-                : nil
-        )
         downloadFlowModel.start(
             for: entry,
             using: logic,
-            diskImageConfiguration: diskImageConfiguration,
-            collisionDecision: { context in
-                presentDiskImageCollisionAlert(context: context)
-            }
+            destination: destination
         )
 
         AppLogging.info(

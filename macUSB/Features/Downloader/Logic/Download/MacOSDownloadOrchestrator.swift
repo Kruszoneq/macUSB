@@ -3,40 +3,38 @@ import Foundation
 extension MontereyDownloadFlowModel {
     func runWorkflow(
         for entry: MacOSInstallerEntry,
-        using logic: MacOSDownloaderLogic,
-        diskImageConfiguration: MacOSDiskImageConfiguration,
-        collisionDecision: @escaping @MainActor (MacOSDiskImageCollisionContext) -> Bool
+        using logic: MacOSDownloaderLogic
     ) async {
-        loggingWorkflow = logic.isOldestDownloadTarget(entry)
-            ? .oldest
-            : (logic.isLegacyAssemblyTarget(entry) ? .legacy : .modern)
+        loggingWorkflow = logic.loggingWorkflow(for: entry)
         let sleepBlockToken = SystemSleepBlocker.shared.begin(
-            reason: "macOS installer download",
+            reason: entry.isRestoreImage ? "macOS IPSW download" : "macOS installer download",
             loggingStage: .downloader,
             loggingWorkflow: loggingWorkflow
         )
         defer { SystemSleepBlocker.shared.end(sleepBlockToken) }
 
         workflowState = .running
-        activeDiskImageConfiguration = diskImageConfiguration
 
         do {
             let manifest = try await runConnectionCheck(
                 for: entry,
-                using: logic,
-                diskImageConfiguration: diskImageConfiguration,
-                collisionDecision: collisionDecision
+                using: logic
             )
             activeManifest = manifest
             discoveredDownloadItems = manifest.items
 
             try prepareSessionDirectories()
             try await runFileDownloads(manifest: manifest)
-            try await runFileVerification(manifest: manifest, entry: entry)
-            try await runInstallerBuild(manifest: manifest, entry: entry)
-            if diskImageConfiguration.isEnabled {
+            if entry.isRestoreImage {
+                try await runRestoreImageVerification(manifest: manifest)
+                try await runRestoreImageSave(manifest: manifest)
+            } else {
+                try await runFileVerification(manifest: manifest, entry: entry)
+                try await runInstallerBuild(manifest: manifest, entry: entry)
+            }
+            if diskImageDestination != nil {
                 do {
-                    _ = try await runDiskImageCreation()
+                    _ = try await runDiskImageCreation(for: entry)
                 } catch is CancellationError {
                     throw CancellationError()
                 } catch {
@@ -62,22 +60,13 @@ extension MontereyDownloadFlowModel {
                 workflowState = .completed
                 playCompletionSound(success: true)
             }
-        } catch is MacOSDiskImagePreflightCancelled {
-            AppLogging.info(
-                "DMG download space preflight cancelled after file name collision.",
-                stage: .downloader, workflow: loggingWorkflow
-            )
-            workflowState = .idle
-            didCancelDiskImagePreflight = true
-            activeDiskImagePreflightPlan = nil
         } catch let error as MacOSDiskImagePreflightError {
             AppLogging.error(
-                "DMG download space preflight failed: \(diskImagePreflightTechnicalDescription(for: error)).",
+                "Download space preflight failed: \(diskImagePreflightTechnicalDescription(for: error)).",
                 stage: .downloader, workflow: loggingWorkflow
             )
             workflowState = .idle
             suppressInlineFailureMessage = true
-            activeDiskImagePreflightPlan = nil
             switch error {
             case let .insufficientSpace(location, requiredBytes, availableBytes):
                 pendingDiskSpaceAlert = DiskSpaceAlertContext(
@@ -139,7 +128,10 @@ extension MontereyDownloadFlowModel {
                 failureMessage = userFacingFailureMessage(for: technicalMessage)
             }
 
-            if isCleanupFailure, finalInstallerAppURL != nil {
+            if isCleanupFailure, finalRestoreImageURL != nil {
+                isPartialSuccess = true
+                failureMessage = String(localized: "downloader.ipsw.cleanup.warning.incomplete_message", table: "Downloader")
+            } else if isCleanupFailure, finalInstallerAppURL != nil {
                 isPartialSuccess = true
                 failureMessage = String(localized: "downloader.cleanup.warning.incomplete_message", table: "Downloader")
             } else {
@@ -192,9 +184,7 @@ extension MontereyDownloadFlowModel {
 
     func runConnectionCheck(
         for entry: MacOSInstallerEntry,
-        using logic: MacOSDownloaderLogic,
-        diskImageConfiguration: MacOSDiskImageConfiguration,
-        collisionDecision: @escaping @MainActor (MacOSDiskImageCollisionContext) -> Bool
+        using logic: MacOSDownloaderLogic
     ) async throws -> DownloadManifest {
         currentStage = .connection
         connectionStatusText = String(localized: "downloader.connection.status.fetching_manifest", table: "Downloader")
@@ -224,23 +214,16 @@ extension MontereyDownloadFlowModel {
         }
 
         connectionStatusText = String(localized: "downloader.connection.status.checking_space", table: "Downloader")
-        if diskImageConfiguration.isEnabled {
-            let plan = try MacOSDiskImagePreflight(workflow: loggingWorkflow).prepare(
-                configuration: diskImageConfiguration,
-                entry: entry,
+        if let restoreImageDestination {
+            try MacOSDiskImagePreflight(workflow: loggingWorkflow).verifyRestoreImageDestination(
+                restoreImageDestination,
+                fileBytes: manifest.totalExpectedBytes
+            )
+        } else if let diskImageDestination {
+            try MacOSDiskImagePreflight(workflow: loggingWorkflow).verifyDiskImageDestination(
+                diskImageDestination,
                 installerBytes: manifest.totalExpectedBytes
             )
-            if let collisionContext = plan.collisionContext,
-               !collisionDecision(collisionContext) {
-                throw MacOSDiskImagePreflightCancelled()
-            }
-            if let collisionContext = plan.collisionContext {
-                AppLogging.info(
-                    "DMG preflight: accepted rename from \(collisionContext.existingFileName) to \(collisionContext.proposedFileName).",
-                    stage: .downloader, workflow: loggingWorkflow
-                )
-            }
-            activeDiskImagePreflightPlan = plan
         } else {
             try verifyTemporaryDiskCapacity(requiredBytes: manifest.totalExpectedBytes)
         }
@@ -272,15 +255,13 @@ extension MontereyDownloadFlowModel {
     func diskImageTechnicalDescription(for error: Error) -> String {
         switch error {
         case MacOSDiskImageCreationError.missingConfiguration:
-            return "Missing disk image configuration"
+            return "Missing disk image destination"
         case MacOSDiskImageCreationError.missingInstaller:
             return "Missing source installer"
         case MacOSDiskImageCreationError.missingSessionOutput:
             return "Missing session output directory"
         case MacOSDiskImageCreationError.destinationUnavailable:
             return "Disk image destination is unavailable"
-        case MacOSDiskImageCreationError.destinationCollision:
-            return "Disk image destination collision occurred during finalization"
         case let MacOSDiskImageCreationError.stagingFailed(details):
             return details
         case let MacOSDiskImageCreationError.processFailed(details):
@@ -299,14 +280,14 @@ extension MontereyDownloadFlowModel {
     ) -> String {
         switch error {
         case .destinationUnavailable:
-            return "katalog docelowy jest niedostępny"
+            return "destination directory is unavailable"
         case .capacityUnavailable:
-            return "nie udało się odczytać dostępnego miejsca"
+            return "available capacity could not be read"
         case let .insufficientSpace(location, requiredBytes, availableBytes):
             let locationDescription = location == .systemVolume
-                ? "wolumin systemowy/katalogu tymczasowego"
-                : "wolumin docelowy obrazu DMG"
-            return "brak miejsca na \(locationDescription); wymagane=\(MacOSDownloadDiskSpaceDiagnostics.describe(requiredBytes)), dostępne=\(MacOSDownloadDiskSpaceDiagnostics.describe(availableBytes))"
+                ? "system or temporary directory volume"
+                : "destination volume"
+            return "insufficient space on \(locationDescription); required=\(MacOSDownloadDiskSpaceDiagnostics.describe(requiredBytes)), available=\(MacOSDownloadDiskSpaceDiagnostics.describe(availableBytes))"
         }
     }
 }

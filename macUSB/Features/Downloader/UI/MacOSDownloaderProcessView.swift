@@ -233,7 +233,16 @@ extension MacOSDownloaderWindowShellView {
 
     private var visibleDownloadStages: [MontereyDownloadFlowStage] {
         MontereyDownloadFlowStage.allCases.filter { stage in
-            stage != .creatingDiskImage || downloadFlowModel.activeDiskImageConfiguration.isEnabled
+            switch stage {
+            case .buildingInstaller:
+                return activeDownloadEntry?.isRestoreImage != true
+            case .creatingDiskImage:
+                return downloadFlowModel.diskImageDestination != nil
+            case .savingRestoreImage:
+                return activeDownloadEntry?.isRestoreImage == true
+            case .connection, .downloading, .verifying, .cleanup:
+                return true
+            }
         }
     }
 
@@ -249,6 +258,8 @@ extension MacOSDownloaderWindowShellView {
             return "shippingbox"
         case .creatingDiskImage:
             return "externaldrive.badge.plus"
+        case .savingRestoreImage:
+            return "folder"
         case .cleanup:
             return "checkmark.circle"
         }
@@ -266,6 +277,8 @@ extension MacOSDownloaderWindowShellView {
             return "shippingbox.fill"
         case .creatingDiskImage:
             return "externaldrive.fill.badge.plus"
+        case .savingRestoreImage:
+            return "folder.fill"
         case .cleanup:
             return "checkmark.circle.fill"
         }
@@ -286,6 +299,8 @@ extension MacOSDownloaderWindowShellView {
             )
         case .creatingDiskImage:
             return String(localized: "downloader.disk_image.stage.title", table: "Downloader")
+        case .savingRestoreImage:
+            return String(localized: "downloader.ipsw.save.stage.title", table: "Downloader")
         case .cleanup:
             return String(localized: "downloader.cleanup.stage.title", table: "Downloader")
         }
@@ -339,6 +354,8 @@ extension MacOSDownloaderWindowShellView {
             case .completed:
                 return String(localized: "downloader.disk_image.stage.completed", table: "Downloader")
             }
+        case .savingRestoreImage:
+            return String(localized: "downloader.ipsw.save.status.moving", table: "Downloader")
         case .cleanup:
             return downloadFlowModel.cleanupStatusText
         }
@@ -351,11 +368,13 @@ extension MacOSDownloaderWindowShellView {
         case .downloading:
             return downloadFlowModel.downloadProgress
         case .verifying:
-            return nil
+            return activeDownloadEntry?.isRestoreImage == true ? downloadFlowModel.verifyProgress : nil
         case .buildingInstaller:
             return nil
         case .creatingDiskImage:
             return nil
+        case .savingRestoreImage:
+            return downloadFlowModel.restoreImageSaveProgress
         case .cleanup:
             return nil
         }
