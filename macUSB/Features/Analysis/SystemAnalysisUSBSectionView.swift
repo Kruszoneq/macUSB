@@ -15,12 +15,16 @@ struct SystemAnalysisUSBSectionView: View {
         logic.selectedDrive?.isWholeDiskTarget == false
     }
 
-    private var destructiveWarningTitleKey: LocalizedStringKey {
-        isSelectedTargetVolume ? "analysis.macos.usb.destructive.volume.title" : "analysis.usb.destructive.title"
+    private var destructiveWarningTitle: LocalizedStringResource {
+        isSelectedTargetVolume
+            ? LocalizedStringResource("analysis.macos.usb.destructive.volume.title", table: "Analysis")
+            : LocalizedStringResource("analysis.usb.destructive.title", table: "Analysis")
     }
 
-    private var destructiveWarningDescriptionKey: LocalizedStringKey {
-        isSelectedTargetVolume ? "analysis.macos.usb.destructive.volume.description" : "analysis.usb.destructive.description"
+    private var destructiveWarningDescription: LocalizedStringResource {
+        isSelectedTargetVolume
+            ? LocalizedStringResource("analysis.macos.usb.destructive.volume.description", table: "Analysis")
+            : LocalizedStringResource("analysis.usb.destructive.description", table: "Analysis")
     }
 
     private var shouldShowWaitingForSystemDetectionCard: Bool {
@@ -224,8 +228,8 @@ struct SystemAnalysisUSBSectionView: View {
                             HStack(alignment: .center) {
                                 Image(systemName: "exclamationmark.triangle.fill").font(sectionIconFont).foregroundColor(.orange).frame(width: MacUSBDesignTokens.iconColumnWidth)
                                 VStack(alignment: .leading) {
-                                    Text(destructiveWarningTitleKey, tableName: "Analysis").font(.headline).foregroundColor(.orange)
-                                    Text(destructiveWarningDescriptionKey, tableName: "Analysis").font(.subheadline).foregroundColor(.orange.opacity(0.8))
+                                    Text(destructiveWarningTitle).font(.headline).foregroundColor(.orange)
+                                    Text(destructiveWarningDescription).font(.subheadline).foregroundColor(.orange.opacity(0.8))
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)

@@ -127,8 +127,10 @@ struct UniversalInstallationView: View {
     var isTargetVolumeSelection: Bool {
         targetDrive?.isWholeDiskTarget == false
     }
-    private var macOSTargetPreparationStepKey: LocalizedStringKey {
-        isTargetVolumeSelection ? "summary.macos.process.erase_volume" : "summary.macos.process.format"
+    private var macOSTargetPreparationStep: LocalizedStringResource {
+        isTargetVolumeSelection
+            ? LocalizedStringResource("summary.macos.process.erase_volume", table: "Summary")
+            : LocalizedStringResource("summary.macos.process.format", table: "Summary")
     }
     private var missingFullDiskAccess: Bool { !menuState.hasFullDiskAccess }
     private var missingHelperBackgroundApproval: Bool { menuState.helperRequiresBackgroundApproval }
@@ -369,14 +371,14 @@ struct UniversalInstallationView: View {
                                         }
                                     } else if isRestoreLegacy {
                                         Text(LocalizedStringKey("summary.macos.process.verify"), tableName: "Summary")
-                                        Text(macOSTargetPreparationStepKey, tableName: "Summary")
+                                        Text(macOSTargetPreparationStep)
                                         Text(LocalizedStringKey("summary.macos.process.restore"), tableName: "Summary")
                                     } else if isPPC {
                                         Text(LocalizedStringKey("summary.macos.ppc.process.format"), tableName: "Summary")
                                         Text(LocalizedStringKey("summary.macos.ppc.process.restore"), tableName: "Summary")
                                     } else {
                                         Text(LocalizedStringKey("summary.macos.process.prepare"), tableName: "Summary")
-                                        Text(macOSTargetPreparationStepKey, tableName: "Summary")
+                                        Text(macOSTargetPreparationStep)
                                         Text(LocalizedStringKey("summary.macos.process.copy"), tableName: "Summary")
                                         if isCatalina {
                                             Text(LocalizedStringKey("summary.macos.catalina.process.finalize"), tableName: "Summary")
