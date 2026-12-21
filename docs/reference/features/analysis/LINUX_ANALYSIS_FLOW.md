@@ -97,7 +97,11 @@ Dedicated Linux rules include:
   - version from the `.disk/info` `RELEASE` field only (`ISORELEASE` is ignored); the marker-only fallback has no version.
 - `TrueNAS`, evaluated right after Proxmox, via root `TrueNAS.update` or `truenas` in boot-config hints; the image carries no readable version metadata (the version lives only inside the `TrueNAS.update` squashfs, which is not unpacked), so the version comes from the volume name or file name when present.
 - `XCP-ng`, evaluated right after TrueNAS, via `.treeinfo` (`[general] family` or `[branding] name`) or the root `RPM-GPG-KEY-xcpng` marker; version from `[branding] version`, then `[general] version`, then the volume or file name.
-- Proxmox, TrueNAS, and XCP-ng have no dedicated icon and use the generic `linux.png`.
+- `openmediavault`, evaluated right after XCP-ng and before the Debian rule, via any package in the Debian pool directory `pool-udeb/main/o/openmediavault/` (or `pool/main/o/openmediavault/`); `bsdtar` reuses the existing archive listing and a mounted image lists only these directories:
+  - version is the highest `openmediavault-installer` upstream version (Debian revision dropped), compared numerically,
+  - the version stays unresolved when no installer package is present or any installer version is not purely numeric,
+  - the installer package version stands in for the release version, because the release package itself is only inside `live/filesystem.squashfs`, which is not unpacked; a release whose ISO keeps an older installer package shows the installer version.
+- Proxmox, TrueNAS, XCP-ng, and openmediavault have no dedicated icon and use the generic `linux.png`.
 
 If Linux signals are present but distro cannot be matched, result is still Linux and displayed as unknown distro.
 

@@ -9,6 +9,68 @@ struct LinuxArchiveIndex {
     let topLevelEntries: Set<String>
     let releaseCandidates: [String]
     let hasLiveBootLayout: Bool
+    let openMediaVaultInstaller: LinuxInstallerPackageMarker?
+}
+
+struct LinuxInstallerPackageMarker {
+    let version: String?
+}
+
+enum LinuxOpenMediaVaultInstaller {
+    // Debian pool path of the openmediavault installer udeb: pool[-udeb]/main/o/openmediavault/<file>.
+    static let poolRoots = ["pool-udeb", "pool"]
+    static let packageDirectoryComponents = ["main", "o", "openmediavault"]
+    private static let installerPrefix = "openmediavault-installer_"
+
+    static func isPackageEntry(_ components: [String]) -> Bool {
+        components.count == 5
+            && poolRoots.contains(components[0])
+            && Array(components[1...3]) == packageDirectoryComponents
+    }
+
+    // Any package in the openmediavault pool directory marks the image. The version is the highest
+    // installer upstream version (Debian revision dropped), compared numerically; it stays unresolved
+    // when no installer package is present or any installer version is not purely numeric.
+    static func marker(fromPackageFileNames fileNames: [String]) -> LinuxInstallerPackageMarker? {
+        guard !fileNames.isEmpty else { return nil }
+
+        let installerVersions = fileNames
+            .filter { $0.hasPrefix(installerPrefix) }
+            .map { name -> (text: String, components: [Int]?) in
+                let upstream = String(name.dropFirst(installerPrefix.count).prefix { $0 != "-" && $0 != "_" })
+                return (upstream, numericComponents(upstream))
+            }
+
+        guard !installerVersions.isEmpty,
+              installerVersions.allSatisfy({ $0.components != nil }) else {
+            return LinuxInstallerPackageMarker(version: nil)
+        }
+
+        let highest = installerVersions.max { lhs, rhs in
+            isNumericVersion(lhs.components ?? [], lowerThan: rhs.components ?? [])
+        }
+        return LinuxInstallerPackageMarker(version: highest?.text)
+    }
+
+    private static func numericComponents(_ version: String) -> [Int]? {
+        let parts = version.split(separator: ".", omittingEmptySubsequences: false)
+        guard !parts.isEmpty else { return nil }
+        var components: [Int] = []
+        for part in parts {
+            guard !part.isEmpty, part.allSatisfy(\.isASCII), let value = Int(part) else { return nil }
+            components.append(value)
+        }
+        return components
+    }
+
+    private static func isNumericVersion(_ lhs: [Int], lowerThan rhs: [Int]) -> Bool {
+        for index in 0..<max(lhs.count, rhs.count) {
+            let left = index < lhs.count ? lhs[index] : 0
+            let right = index < rhs.count ? rhs[index] : 0
+            if left != right { return left < right }
+        }
+        return false
+    }
 }
 
 enum LinuxLiveBootLayout {
@@ -60,6 +122,7 @@ struct LinuxImageMetadata {
     let grubHints: String
     let hasBootConfigWithLinuxKernel: Bool
     let hasLiveBootLayout: Bool
+    let openMediaVaultInstaller: LinuxInstallerPackageMarker?
     let misoLabel: String?
     let evidence: [String]
 }
@@ -172,6 +235,17 @@ extension AnalysisLogic {
             evidence.append("live-boot-layout")
         }
 
+        let openMediaVaultInstaller: LinuxInstallerPackageMarker?
+        switch source {
+        case .mounted(let mountPath):
+            openMediaVaultInstaller = linuxMountedOpenMediaVaultInstaller(mountPath: mountPath)
+        case .archive(_, let archiveIndex):
+            openMediaVaultInstaller = archiveIndex.openMediaVaultInstaller
+        }
+        if openMediaVaultInstaller != nil {
+            evidence.append("openmediavault-pool-package")
+        }
+
         let misoLabel = extractFirstRegexMatch(
             pattern: #"misolabel=([A-Za-z0-9_\-\.]+)"#,
             in: grubHints,
@@ -195,6 +269,7 @@ extension AnalysisLogic {
             grubHints: grubHints,
             hasBootConfigWithLinuxKernel: hasBootConfigWithLinuxKernel,
             hasLiveBootLayout: hasLiveBootLayout,
+            openMediaVaultInstaller: openMediaVaultInstaller,
             misoLabel: misoLabel,
             evidence: evidence
         )
@@ -360,6 +435,20 @@ extension AnalysisLogic {
 
         let liveEntries = (try? fm.contentsOfDirectory(atPath: rootURL.appendingPathComponent("live", isDirectory: true).path)) ?? []
         return liveEntries.contains { LinuxLiveBootLayout.isKernelEntry(["live", $0]) }
+    }
+
+    private func linuxMountedOpenMediaVaultInstaller(mountPath: String) -> LinuxInstallerPackageMarker? {
+        let rootURL = URL(fileURLWithPath: mountPath, isDirectory: true)
+        var fileNames: [String] = []
+        for poolRoot in LinuxOpenMediaVaultInstaller.poolRoots {
+            let directoryPath = ([poolRoot] + LinuxOpenMediaVaultInstaller.packageDirectoryComponents)
+                .reduce(rootURL) { $0.appendingPathComponent($1, isDirectory: true) }
+                .path
+            if let entries = try? FileManager.default.contentsOfDirectory(atPath: directoryPath) {
+                fileNames.append(contentsOf: entries)
+            }
+        }
+        return LinuxOpenMediaVaultInstaller.marker(fromPackageFileNames: fileNames)
     }
 
     private func linuxBootConfigContainsKernelMenu(_ grubHints: String) -> Bool {

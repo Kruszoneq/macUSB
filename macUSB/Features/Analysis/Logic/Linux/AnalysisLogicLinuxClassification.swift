@@ -193,6 +193,20 @@ extension AnalysisLogic {
             )
         }
 
+        // openmediavault (Debian live-based installer, must precede the Debian rule)
+        if let openMediaVaultInstaller = metadata.openMediaVaultInstaller {
+            let version = normalizedVersion(openMediaVaultInstaller.version)
+            return LinuxDistributionMatch(
+                distro: "openmediavault",
+                version: version,
+                edition: nil,
+                evidence: "rule=openmediavault",
+                classificationRule: "openmediavault",
+                matchedSignal: "openmediavault(pool)",
+                versionSource: version == nil ? nil : "openmediavault-installer.udeb"
+            )
+        }
+
         // openSUSE Leap
         if treeReleaseName.contains("opensuse leap") || treeGeneralFamily.contains("opensuse leap") || treeGeneralName.contains("opensuse leap") || volumeLower.contains("leap") {
             let version = firstNonEmpty([
