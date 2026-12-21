@@ -20,6 +20,7 @@ Startup and helper readiness flows must surface missing prerequisites.
   - `unknown` for missing resources, ordinary POSIX access errors, and other inconclusive failures.
 - Only `granted` maps to `MenuState.hasFullDiskAccess = true`; both `denied` and `unknown` keep the existing missing-permission alert and warning behavior.
 - Full Disk Access is checked during startup, app activation, installation-summary refresh, and immediately before opening its System Settings panel.
+- When startup cannot confirm Full Disk Access, an app-icon NSAlert titled as a Full Disk Access requirement states that some macUSB features may not work correctly without it; the message names no System Settings path. `Open System Settings` opens the Full Disk Access panel and continues startup after the app is reactivated, `Not Now` continues startup, and `Learn More` opens `https://macusb.app/pages/info/full_disk_access.html` and presents the same alert again. The downloader warning action presents this same alert when Full Disk Access is the only missing prerequisite; there, `Open System Settings` only opens the panel.
 - The pre-settings check acts as a best-effort registration probe so macOS can add macUSB to the Full Disk Access list before the user enables it. Since macOS 27.3 macOS no longer adds apps to the list automatically, so the user may have to add macUSB with `+`; the user-facing procedure is in `docs/FULL_DISK_ACCESS.md`.
 - The Full Disk Access panel uses the current System Settings deep link for supported macOS versions, with the existing general System Settings fallback if the deep link cannot be opened.
 - Helper background approval is checked at startup and in ensure-ready/repair flows.
@@ -28,7 +29,7 @@ Startup and helper readiness flows must surface missing prerequisites.
 - After the final client disconnects, the helper cancels cancellable work and exits once no privileged operation remains. Non-cancellable safety-critical work reaches its terminal state before exit.
 - The helper remains registered and approved while its process is stopped, so the next app launch can start it through the Mach service without repeating approval.
 - Downloader presentation and app reactivation passively refresh Full Disk Access, helper service approval, and XPC health without registering or repairing the helper.
-- Downloader discovery remains available with missing prerequisites, but a download session cannot start until Full Disk Access and helper readiness are confirmed.
+- Downloader discovery remains available with missing prerequisites. A download session cannot start until helper readiness is confirmed; missing Full Disk Access keeps the downloader warning action visible but does not block the download.
 - Downloader prerequisite alerts use the current System Settings terminology `Aktywność aplikacji w tle` / `App Background Activity` and open the corresponding settings panel directly.
 - Missing prerequisites are visible and can block reliable helper operations.
 - External drive support defaults to disabled on launch/termination unless explicitly enabled.

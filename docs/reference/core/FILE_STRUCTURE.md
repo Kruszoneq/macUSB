@@ -145,7 +145,7 @@
 
 ### Permissions layout
 
-- `macUSB/Shared/Services/FullDiskAccessPermissionManager.swift` — Full Disk Access state orchestration, startup prompt flow, System Settings opening, and app-state publication.
+- `macUSB/Shared/Services/FullDiskAccessPermissionManager.swift` — Full Disk Access state orchestration, the Full Disk Access alert shared by startup and the downloader, System Settings opening, and app-state publication.
 - `macUSB/Shared/Services/FullDiskAccessProbe.swift` — non-destructive POSIX probes for Full Disk Access-protected files and directories.
 - `macUSB/Shared/Services/FullDiskAccessTypes.swift` — internal Full Disk Access statuses, triggers, probe signals, and evaluation result types.
 
@@ -157,9 +157,9 @@
 ### Downloader layout
 
 - `macUSB/Features/Downloader/MacOSDownloaderCoordinator.swift`
-- `macUSB/Features/Downloader/Logic/MacOSDownloaderPrerequisites.swift` — combines Full Disk Access and passive helper readiness into the downloader gate while rejecting stale checks.
+- `macUSB/Features/Downloader/Logic/MacOSDownloaderPrerequisites.swift` — combines Full Disk Access and passive helper readiness into the downloader warning state, gates downloads on helper readiness, and rejects stale checks.
 - `macUSB/Features/Downloader/UI/*`
-- `macUSB/Features/Downloader/UI/MacOSDownloaderPrerequisiteAlerts.swift` — prerequisite alert variants and direct System Settings actions.
+- `macUSB/Features/Downloader/UI/MacOSDownloaderPrerequisiteAlerts.swift` — helper prerequisite alerts with direct System Settings actions, and routing of missing Full Disk Access to the shared startup alert.
 - `macUSB/Features/Downloader/UI/MacOSDownloaderDiskImageOptionsView.swift` — session-only DMG toggle, destination picker, abbreviated path, and change action.
 - `macUSB/Features/Downloader/UI/MacOSDownloaderDiskImageAlerts.swift` — collision, destination-access, and volume-specific capacity alerts for DMG preflight.
 - `macUSB/Features/Downloader/Logic/Discovery/*`

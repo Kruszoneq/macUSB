@@ -337,17 +337,18 @@ struct MacOSDownloaderWindowShellView: View {
         prerequisiteController.refresh(trigger: .downloadAction) { snapshot in
             guard snapshot.allowsDownload else {
                 AppLogging.info(
-                    "Download start blocked because downloader prerequisites are not met.",
+                    "Download start blocked because the helper tool is not ready.",
                     stage: .downloader
                 )
-                #if DEBUG
-                presentDownloaderPrerequisiteAlert(for: snapshot) {
-                    continueDownloadTap(for: entry)
-                }
-                #else
                 presentDownloaderPrerequisiteAlert(for: snapshot)
-                #endif
                 return
+            }
+
+            if !snapshot.hasFullDiskAccess {
+                AppLogging.info(
+                    "Download continues without confirmed Full Disk Access.",
+                    stage: .downloader
+                )
             }
 
             continueDownloadTap(for: entry)

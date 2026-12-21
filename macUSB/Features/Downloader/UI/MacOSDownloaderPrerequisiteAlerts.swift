@@ -17,59 +17,17 @@ extension MacOSDownloaderWindowShellView {
         }
     }
 
-    /// `continueAnyway` is offered only in DEBUG builds, only when Full Disk Access is the sole
-    /// missing prerequisite.
-    func presentDownloaderPrerequisiteAlert(
-        for snapshot: MacOSDownloaderPrerequisiteSnapshot,
-        continueAnyway: (() -> Void)? = nil
-    ) {
-        let missingFullDiskAccess = !snapshot.hasFullDiskAccess
-
-        switch (missingFullDiskAccess, snapshot.helperReadiness) {
-        case (true, .requiresBackgroundApproval):
-            presentCombinedPermissionsAlert()
-        case (true, .unavailable):
-            presentFullDiskAccessAndUnavailableHelperAlert()
-        case (true, .ready):
-            presentFullDiskAccessAlert(continueAnyway: continueAnyway)
-        case (false, .requiresBackgroundApproval):
+    /// Helper readiness blocks downloading, so its alert takes priority. Missing Full Disk Access
+    /// does not block downloading and reuses the app's startup Full Disk Access alert.
+    func presentDownloaderPrerequisiteAlert(for snapshot: MacOSDownloaderPrerequisiteSnapshot) {
+        switch snapshot.helperReadiness {
+        case .requiresBackgroundApproval:
             presentBackgroundActivityAlert()
-        case (false, .unavailable):
+        case .unavailable:
             presentUnavailableHelperAlert()
-        case (false, .ready):
-            break
-        }
-    }
-
-    private func presentFullDiskAccessAlert(continueAnyway: (() -> Void)?) {
-        let alert = makePrerequisiteAlert(
-            titleKey: "downloader.prerequisites.full_disk_access.title",
-            messageKey: "downloader.prerequisites.full_disk_access.message"
-        )
-        alert.addButton(
-            withTitle: String(localized: "downloader.prerequisites.full_disk_access.open", table: "Downloader")
-        )
-        alert.addButton(withTitle: String(localized: "downloader.action.not_now", table: "Downloader"))
-        #if DEBUG
-        if continueAnyway != nil {
-            alert.addButton(withTitle: "Continue Anyway (Debug)")
-        }
-        #endif
-        presentPrerequisiteAlert(alert) { response in
-            #if DEBUG
-            if response == .alertThirdButtonReturn, let continueAnyway {
-                AppLogging.info(
-                    "DEBUG: Continuing download without confirmed Full Disk Access.",
-                    stage: .downloader
-                )
-                continueAnyway()
-                return
-            }
-            #endif
-            guard response == .alertFirstButtonReturn else { return }
-            _ = FullDiskAccessPermissionManager.shared.openFullDiskAccessSettings(
-                showFallbackAlertIfNeeded: false
-            )
+        case .ready:
+            guard !snapshot.hasFullDiskAccess else { return }
+            FullDiskAccessPermissionManager.shared.presentFullDiskAccessRequiredAlert()
         }
     }
 
@@ -85,49 +43,6 @@ extension MacOSDownloaderWindowShellView {
         presentPrerequisiteAlert(alert) { response in
             guard response == .alertFirstButtonReturn else { return }
             SMAppService.openSystemSettingsLoginItems()
-        }
-    }
-
-    private func presentCombinedPermissionsAlert() {
-        let alert = makePrerequisiteAlert(
-            titleKey: "downloader.prerequisites.combined.title",
-            messageKey: "downloader.prerequisites.combined.message"
-        )
-        alert.addButton(
-            withTitle: String(localized: "downloader.prerequisites.combined.full_disk_access_action", table: "Downloader")
-        )
-        alert.addButton(
-            withTitle: String(localized: "downloader.prerequisites.combined.background_activity_action", table: "Downloader")
-        )
-        alert.addButton(withTitle: String(localized: "downloader.action.not_now", table: "Downloader"))
-        presentPrerequisiteAlert(alert) { response in
-            switch response {
-            case .alertFirstButtonReturn:
-                _ = FullDiskAccessPermissionManager.shared.openFullDiskAccessSettings(
-                    showFallbackAlertIfNeeded: false
-                )
-            case .alertSecondButtonReturn:
-                SMAppService.openSystemSettingsLoginItems()
-            default:
-                break
-            }
-        }
-    }
-
-    private func presentFullDiskAccessAndUnavailableHelperAlert() {
-        let alert = makePrerequisiteAlert(
-            titleKey: "downloader.prerequisites.combined.title",
-            messageKey: "downloader.prerequisites.full_disk_and_helper_unavailable.message"
-        )
-        alert.addButton(
-            withTitle: String(localized: "downloader.prerequisites.combined.full_disk_access_action", table: "Downloader")
-        )
-        alert.addButton(withTitle: String(localized: "downloader.action.not_now", table: "Downloader"))
-        presentPrerequisiteAlert(alert) { response in
-            guard response == .alertFirstButtonReturn else { return }
-            _ = FullDiskAccessPermissionManager.shared.openFullDiskAccessSettings(
-                showFallbackAlertIfNeeded: false
-            )
         }
     }
 

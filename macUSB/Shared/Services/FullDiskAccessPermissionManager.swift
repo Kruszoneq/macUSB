@@ -3,6 +3,7 @@ import AppKit
 
 final class FullDiskAccessPermissionManager {
     static let shared = FullDiskAccessPermissionManager()
+    private static let fullDiskAccessInfoPageURL = "https://macusb.app/pages/info/full_disk_access.html"
 
     private let probeQueue = DispatchQueue(label: "macUSB.permissions.fullDiskAccess", qos: .userInitiated)
     private var awaitingAppReactivationAfterSettingsOpen = false
@@ -43,9 +44,20 @@ final class FullDiskAccessPermissionManager {
                     completion()
                     return
                 }
-                self.presentStartupPrompt(completion: completion)
+                self.presentFullDiskAccessRequiredAlert(
+                    window: NSApp.keyWindow ?? NSApp.mainWindow,
+                    startupCompletion: completion
+                )
             }
         }
+    }
+
+    /// Presents the startup Full Disk Access alert outside the startup sequence.
+    func presentFullDiskAccessRequiredAlert() {
+        presentFullDiskAccessRequiredAlert(
+            window: NSApp.keyWindow ?? NSApp.mainWindow,
+            startupCompletion: nil
+        )
     }
 
     @discardableResult
@@ -118,7 +130,10 @@ final class FullDiskAccessPermissionManager {
         }
     }
 
-    private func presentStartupPrompt(completion: @escaping () -> Void) {
+    private func presentFullDiskAccessRequiredAlert(
+        window: NSWindow?,
+        startupCompletion: (() -> Void)?
+    ) {
         let alert = NSAlert()
         alert.icon = NSApp.applicationIconImage
         alert.alertStyle = .informational
@@ -126,28 +141,49 @@ final class FullDiskAccessPermissionManager {
         alert.informativeText = String(localized: "app.permissions.full_disk_access.required.message", table: "App")
         alert.addButton(withTitle: String(localized: "app.action.open_system_settings", table: "App"))
         alert.addButton(withTitle: String(localized: "app.action.not_now", table: "App"))
+        alert.addButton(withTitle: String(localized: "app.action.learn_more", table: "App"))
 
         let handleResponse: (NSApplication.ModalResponse) -> Void = { response in
-            if response == .alertFirstButtonReturn {
-                let opened = self.openFullDiskAccessSettings(showFallbackAlertIfNeeded: true)
-                if opened {
-                    self.awaitingAppReactivationAfterSettingsOpen = true
-                    self.pendingStartupCompletion = completion
-                    self.scheduleFallbackContinuationIfAppStaysActive()
-                } else {
-                    completion()
+            if response == .alertThirdButtonReturn {
+                self.openFullDiskAccessInfoPage()
+                DispatchQueue.main.async {
+                    self.presentFullDiskAccessRequiredAlert(
+                        window: window,
+                        startupCompletion: startupCompletion
+                    )
                 }
                 return
             }
 
-            completion()
+            if response == .alertFirstButtonReturn {
+                let opened = self.openFullDiskAccessSettings(showFallbackAlertIfNeeded: true)
+                if opened, let startupCompletion {
+                    self.awaitingAppReactivationAfterSettingsOpen = true
+                    self.pendingStartupCompletion = startupCompletion
+                    self.scheduleFallbackContinuationIfAppStaysActive()
+                } else {
+                    startupCompletion?()
+                }
+                return
+            }
+
+            startupCompletion?()
         }
 
-        if let window = NSApp.keyWindow ?? NSApp.mainWindow {
+        if let window, window.isVisible {
             alert.beginSheetModal(for: window, completionHandler: handleResponse)
         } else {
             handleResponse(alert.runModal())
         }
+    }
+
+    private func openFullDiskAccessInfoPage() {
+        guard let url = URL(string: Self.fullDiskAccessInfoPageURL) else { return }
+        let opened = NSWorkspace.shared.open(url)
+        AppLogging.info(
+            "Full Disk Access info page requested from the Full Disk Access alert: opened=\(opened).",
+            stage: .permissions
+        )
     }
 
     private func presentSettingsFallbackAlert() {

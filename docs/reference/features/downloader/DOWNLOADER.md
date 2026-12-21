@@ -301,9 +301,10 @@ Window:
 
 List screen:
 - on presentation, app activation, warning selection, and every download attempt, downloader passively refreshes Full Disk Access and helper readiness without registering, repairing, or reloading the helper,
-- discovery remains available when prerequisites are missing, while starting a download requires confirmed Full Disk Access, an enabled helper service, and a successful XPC health check,
+- discovery remains available when prerequisites are missing; starting a download requires an enabled helper service and a successful XPC health check, while missing Full Disk Access does not block it and is only logged when a download starts,
 - a missing prerequisite shows an orange warning action immediately to the left of refresh; it remains disabled during discovery or a prerequisite check and opens an app-icon alert after discovery completes,
-- prerequisite alerts provide direct System Settings actions for Full Disk Access and App Background Activity; an unavailable helper without an approval requirement instead directs the user to `Tools → Repair Helper Tool` in an alert with only `OK`; when Full Disk Access is also missing, that alert offers `Open Full Disk Access` and `Not Now`,
+- the warning action shows one alert at a time and gives helper readiness priority: missing App Background Activity approval opens its System Settings alert, and an unavailable helper without an approval requirement directs the user to `Tools → Repair Helper Tool` in an alert with only `OK`; when the helper is ready and only Full Disk Access is missing, it presents the app's startup Full Disk Access alert, with the same `App` catalog text and `Open System Settings`, `Not Now`, and `Learn More` actions,
+- the downloader has no Full Disk Access alert or Full Disk Access localization keys of its own,
 - returning from System Settings refreshes prerequisite state without rerunning discovery or clearing the selected installer,
 - grouped families,
 - default mode hides Public Beta entries and shows the newest general stable entry per family and, for each model set, the newest model-specific stable entry unless that general entry supports those models and supersedes it with a newer version or, for the same version, a numerically newer build, plus every older stable entry detected in `/Applications`,
@@ -359,7 +360,7 @@ Rules:
   - warning summary is shown instead of full hard-failure semantics.
 
 User-facing messaging:
-- missing Full Disk Access, App Background Activity approval, or helper XPC readiness blocks the download before compatibility/redownload confirmations and before any session or temporary directory is created,
+- missing App Background Activity approval or helper XPC readiness blocks the download before compatibility/redownload confirmations and before any session or temporary directory is created; missing Full Disk Access does not block it,
 - permission/move failures are rewritten to clearer, action-oriented text,
 - insufficient disk space during preflight is shown as a system `NSAlert` with required minimum and available space values,
 - DMG preflight alerts show required and available values in decimal GB without exposing internal percentage multipliers,
@@ -383,14 +384,8 @@ When enabled:
 When disabled:
 - normal final cleanup stage executes.
 
-Debug-only prerequisite bypass:
-- when a download is started and Full Disk Access is the only missing prerequisite (helper ready), the Full Disk Access alert adds a third button, `Continue Anyway (Debug)`, an untranslated English literal.
-- choosing it logs `DEBUG: Continuing download without confirmed Full Disk Access.` and continues with the usual confirmations and download start.
-- the button is not offered from the prerequisite warning action or when the helper also needs attention.
-
 Release:
 - no DEBUG controls in downloader options UI.
-- the Full Disk Access alert offers only its settings and `Not Now` actions, and missing prerequisites always block the download.
 - `shouldRetainSessionFilesForDebugMode()` always returns `false`, so retention-specific text cannot be displayed.
 
 ---
