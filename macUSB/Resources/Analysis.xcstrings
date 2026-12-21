@@ -3994,6 +3994,196 @@
         }
       }
     },
+    "analysis.macos.usb.destructive.volume.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Daten auf diesem Volume werden dauerhaft gelöscht. Andere Volumes auf dem Laufwerk werden nicht verändert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All data on this volume will be permanently erased. Other volumes on the drive won’t be changed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos los datos de este volumen se borrarán de forma permanente. Los demás volúmenes de la unidad no se modificarán."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "همهٔ داده‌های این والیوم برای همیشه پاک می‌شود. والیوم‌های دیگر این درایو تغییر نمی‌کنند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes les données de ce volume seront définitivement effacées. Les autres volumes du support ne seront pas modifiés."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutti i dati su questo volume verranno inizializzati in modo permanente. Gli altri volumi dell’unità non verranno modificati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このボリューム上のすべてのデータが完全に消去されます。ドライブ上のほかのボリュームは変更されません。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle gegevens op dit volume worden permanent gewist. Andere volumes op de schijf worden niet gewijzigd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wszystkie dane na tym woluminie zostaną trwale usunięte. Pozostałe woluminy na nośniku nie zostaną zmienione."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os dados deste volume serão apagados permanentemente. Os outros volumes da unidade não serão alterados."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все данные на этом томе будут безвозвратно стерты. Другие тома на накопителе не изменятся."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu disk bölümündeki tüm veriler kalıcı olarak silinecek. Sürücüdeki diğer disk bölümleri değiştirilmeyecek."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усі дані на цьому томі буде остаточно стерто. Інші томи на накопичувачі не буде змінено."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toàn bộ dữ liệu trên ổ đĩa này sẽ bị xóa vĩnh viễn. Các ổ đĩa khác trên ổ USB sẽ không bị thay đổi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此宗卷上的所有数据都将被永久抹掉。驱动器上的其他宗卷不会被更改。"
+          }
+        }
+      }
+    },
+    "analysis.macos.usb.destructive.volume.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ausgewählte Volume wird gelöscht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The selected volume will be erased"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El volumen seleccionado se borrará"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "والیوم انتخاب‌شده پاک می‌شود"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le volume sélectionné sera effacé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il volume selezionato verrà inizializzato"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択したボリュームは消去されます"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het geselecteerde volume wordt gewist"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybrany wolumin zostanie wymazany"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O volume selecionado será apagado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбранный том будет стерт"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçilen disk bölümü silinecek"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вибраний том буде стерто"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ đĩa đã chọn sẽ bị xóa"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所选宗卷将被抹掉"
+          }
+        }
+      }
+    },
     "analysis.macos.usb.volume_selection.hint" : {
       "localizations" : {
         "de" : {

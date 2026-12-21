@@ -10,6 +10,19 @@ struct SystemAnalysisUSBSectionView: View {
         return false
     }
 
+    /// An Option-selected volume is erased on its own; the rest of its disk stays intact.
+    private var isSelectedTargetVolume: Bool {
+        logic.selectedDrive?.isWholeDiskTarget == false
+    }
+
+    private var destructiveWarningTitleKey: LocalizedStringKey {
+        isSelectedTargetVolume ? "analysis.macos.usb.destructive.volume.title" : "analysis.usb.destructive.title"
+    }
+
+    private var destructiveWarningDescriptionKey: LocalizedStringKey {
+        isSelectedTargetVolume ? "analysis.macos.usb.destructive.volume.description" : "analysis.usb.destructive.description"
+    }
+
     private var shouldShowWaitingForSystemDetectionCard: Bool {
         let isUSBConnected = !logic.presentedUSBTargets.isEmpty
         let isAwaitingSystemRecognition = logic.recognizedVersion.isEmpty || logic.isAnalyzing
@@ -211,8 +224,8 @@ struct SystemAnalysisUSBSectionView: View {
                             HStack(alignment: .center) {
                                 Image(systemName: "exclamationmark.triangle.fill").font(sectionIconFont).foregroundColor(.orange).frame(width: MacUSBDesignTokens.iconColumnWidth)
                                 VStack(alignment: .leading) {
-                                    Text("analysis.usb.destructive.title", tableName: "Analysis").font(.headline).foregroundColor(.orange)
-                                    Text("analysis.usb.destructive.description", tableName: "Analysis").font(.subheadline).foregroundColor(.orange.opacity(0.8))
+                                    Text(destructiveWarningTitleKey, tableName: "Analysis").font(.headline).foregroundColor(.orange)
+                                    Text(destructiveWarningDescriptionKey, tableName: "Analysis").font(.subheadline).foregroundColor(.orange.opacity(0.8))
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
