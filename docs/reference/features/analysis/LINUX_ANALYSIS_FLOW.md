@@ -91,6 +91,11 @@ Dedicated Linux rules include:
 - `NixOS` with short version from `version.txt` (for example `25.11`),
 - `Garuda` via `garuda` / `misobasedir=garuda` / `.miso` signals,
 - `Gentoo` with additional confidence from `grub.cfg` / `README.txt` hints.
+- Proxmox installer images, evaluated after Gentoo and before volume-name based rules:
+  - product name from `PRODUCTLONG` in shell-style `.disk/info` (`Proxmox VE`, `Proxmox Backup Server`, `Proxmox Datacenter Manager`), with root markers `.pve-cd-id.txt`, `.pbs-cd-id.txt`, `.pdm-cd-id.txt` as fallback,
+  - version from the `.disk/info` `RELEASE` field only (`ISORELEASE` is ignored); the marker-only fallback has no version.
+- `TrueNAS`, evaluated right after Proxmox, via root `TrueNAS.update` or `truenas` in boot-config hints; the image carries no readable version metadata (the version lives only inside the `TrueNAS.update` squashfs, which is not unpacked), so the version comes from the volume name or file name when present.
+- Proxmox and TrueNAS have no dedicated icon and use the generic `linux.png`.
 
 If Linux signals are present but distro cannot be matched, result is still Linux and displayed as unknown distro.
 

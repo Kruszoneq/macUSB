@@ -43,6 +43,15 @@ struct LinuxDistributionMatch {
     }
 }
 
+private enum LinuxProxmoxProduct {
+    // Root marker files written by Proxmox installer images, keyed in lowercase.
+    static let cdIDMarkers: [String: String] = [
+        ".pbs-cd-id.txt": "Proxmox Backup Server",
+        ".pdm-cd-id.txt": "Proxmox Datacenter Manager",
+        ".pve-cd-id.txt": "Proxmox VE"
+    ]
+}
+
 private struct LinuxCatalogDetectionRule {
     let distro: String
     let evidence: String
@@ -127,6 +136,37 @@ extension AnalysisLogic {
                     volumeLower.contains("gentoo") ? "gentoo(volume)" : nil
                 ]),
                 versionSource: resolvedVersion.source
+            )
+        }
+
+        // Proxmox (VE, Backup Server, Datacenter Manager)
+        let proxmoxProductFromDiskInfo = extractLinuxDiskInfoField("PRODUCTLONG", from: diskInfo)
+            .flatMap { $0.lowercased().hasPrefix("proxmox") ? $0 : nil }
+        let proxmoxCDIDMarker = LinuxProxmoxProduct.cdIDMarkers.keys.sorted().first { topLevelLower.contains($0) }
+        if let product = proxmoxProductFromDiskInfo ?? proxmoxCDIDMarker.flatMap({ LinuxProxmoxProduct.cdIDMarkers[$0] }) {
+            let version = normalizedVersion(extractLinuxDiskInfoField("RELEASE", from: diskInfo))
+            return LinuxDistributionMatch(
+                distro: product,
+                version: version,
+                edition: nil,
+                evidence: "rule=proxmox",
+                classificationRule: "proxmox",
+                matchedSignal: proxmoxProductFromDiskInfo != nil ? "PRODUCTLONG(.disk/info)" : proxmoxCDIDMarker,
+                versionSource: version == nil ? nil : "diskInfo.RELEASE"
+            )
+        }
+
+        // TrueNAS
+        if topLevelLower.contains("truenas.update") || hintsLower.contains("truenas") {
+            let version = extractFirstVersion(in: metadata.volumeName)
+            return LinuxDistributionMatch(
+                distro: "TrueNAS",
+                version: version,
+                edition: nil,
+                evidence: "rule=truenas",
+                classificationRule: "truenas",
+                matchedSignal: topLevelLower.contains("truenas.update") ? "TrueNAS.update" : "truenas(grub)",
+                versionSource: version == nil ? nil : "volumeName"
             )
         }
 
@@ -456,6 +496,18 @@ extension AnalysisLogic {
         }
 
         return nil
+    }
+
+    // Reads a `KEY='value'` field from shell-style `.disk/info` content (for example Proxmox images).
+    private func extractLinuxDiskInfoField(_ key: String, from diskInfo: String) -> String? {
+        let escapedKey = NSRegularExpression.escapedPattern(for: key)
+        let value = extractFirstRegexMatch(
+            pattern: #"(?:^|\s)\#(escapedKey)='([^']*)'"#,
+            in: diskInfo,
+            captureGroup: 1
+        )?.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let value, !value.isEmpty else { return nil }
+        return value
     }
 
     private func extractNixOSShortVersion(from metadata: LinuxImageMetadata) -> String? {
