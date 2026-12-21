@@ -25,14 +25,18 @@ If the project helps you, you can support ongoing development:
 
 ## 📥 How to Download macUSB
 
-Choose one installation method:
+Download or install macUSB from one of these sources:
 
-1. **GitHub Releases:** [Download the latest release](https://github.com/Kruszoneq/macUSB/releases/latest)
-2. **Homebrew:**
+- **GitHub:** [latest release](https://github.com/Kruszoneq/macUSB/releases/latest) from the `Kruszoneq/macUSB` repository
+- **Website:** [macusb.app](https://macusb.app/)
+- **Homebrew:**
 
-   ```bash
-   brew install --cask macusb
-   ```
+  ```bash
+  brew install --cask macusb
+  ```
+
+> [!IMPORTANT]
+> These are the only official sources of macUSB.
 
 ---
 
