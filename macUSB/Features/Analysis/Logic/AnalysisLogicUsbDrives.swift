@@ -102,6 +102,7 @@ extension AnalysisLogic {
         }
         usbDiscoveryDiagnostics.recover("USB discovery resumed: subprocess slot available.", key: "slot", workflow: selectedWorkflowForLogging)
         guard driveRefreshPolicy.begin(at: ProcessInfo.processInfo.systemUptime, visible: true, active: true, force: force) else { return }
+        refreshSourceMedia(reason: "target scan")
         let allowExternal = UserDefaults.standard.bool(forKey: "AllowExternalDrives")
         physicalDriveRefreshGeneration &+= 1
         let generation = physicalDriveRefreshGeneration

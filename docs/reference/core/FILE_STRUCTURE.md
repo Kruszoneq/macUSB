@@ -30,7 +30,8 @@
 ### Analysis layout
 
 - `macUSB/Features/Analysis/SystemAnalysisView.swift` — analysis UI screen and navigation/lifecycle wiring.
-- `macUSB/Features/Analysis/SystemAnalysisUSBSectionView.swift` — existing USB requirements, prepared picker and capacity/destructive-warning presentation.
+- `macUSB/Features/Analysis/SystemAnalysisUSBSectionView.swift` — existing USB requirements, prepared target selector and capacity/destructive-warning presentation.
+- `macUSB/Features/Analysis/AnalysisUSBTargetPopUpButton.swift` — AppKit pop-up target selector; draws the source-drive row in the disabled text color while keeping it choosable for its explanation alert.
 - `macUSB/Features/Analysis/AnalysisUSBDiscoveryPresentation.swift` — error/waiting cards, actual verified-alternative hint and deliberate-selection NSAlert.
 - `macUSB/Features/Analysis/AnalysisLogic.swift` — analysis state + facade API for UI bindings.
 - `macUSB/Features/Analysis/AnalysisCreateInstallMediaVerificationPresentation.swift` — `createinstallmedia` consent/changed-file NSAlert and the blocked-source card.
@@ -48,7 +49,8 @@
 - `macUSB/Features/Analysis/Logic/macOS/AnalysisLogicMacOSInstallerMetadata.swift` — installer metadata and marketing-version parsing.
 - `macUSB/Features/Analysis/Logic/macOS/AnalysisLogicMacOSInstallerValidation.swift` — `.app` installer bundle inspection and invalid-installer state.
 - `macUSB/Features/Analysis/Logic/macOS/AnalysisLogicMacOSInstallerIcon.swift` — installer icon discovery.
-- `macUSB/Features/Analysis/Logic/AnalysisLogicUSBAdmission.swift` — final asynchronous read-only target identity/capacity check before handoff, without subprocesses or new prompts.
+- `macUSB/Features/Analysis/Logic/AnalysisLogicUSBAdmission.swift` — final asynchronous read-only target identity/capacity check before handoff, without subprocesses or new prompts; it also re-resolves the source drive.
+- `macUSB/Features/Analysis/Logic/AnalysisLogicSourceMedia.swift` — source-drive exclusion: resolves the disks that store the selected source, blocks their targets, clears a blocked selection and presents the source-drive NSAlert.
 - `macUSB/Features/Analysis/Logic/AnalysisLogicUsbDrives.swift` — serialized USB refresh orchestration, snapshot/selection reconciliation and target-readiness policy.
 - `macUSB/Features/Analysis/Logic/AnalysisOperationActivity.swift` — active-operation token for running source analysis.
 - `macUSB/Features/Analysis/Logic/macOS/AnalysisLogicMacOSLifecycle.swift` — reset/cleanup/manual Tiger flow helpers.
@@ -132,7 +134,8 @@
 - `macUSB/Shared/Services/USBTargetDiscoveryService.swift` — analysis-only physical USB/SD qualification and prepared Option snapshots.
 - `macUSB/Shared/Services/USBDiscoveryRegistryProbe.swift` — balanced IOKit ownership, current media identity and independent physical USB/SD evidence; shared with the helper.
 - `macUSB/Shared/Services/USBRegistryTraversal.swift` — IORegistry parent traversal without consuming the caller's reference.
-- `macUSB/Shared/Services/USBSystemDiskProbe.swift` — whole disks the running system depends on; shared with the helper.
+- `macUSB/Shared/Services/USBSystemDiskProbe.swift` — whole disks the running system depends on, or that store any mounted path; shared with the helper.
+- `macUSB/Shared/Services/USBSourceMediaProbe.swift` — whole disks that store a source file, following the backing files of mounted disk images; shared with the helper.
 - `macUSB/Shared/Services/USBTargetQualification.swift` — external USB / removable SD qualification rules shared by discovery and the helper.
 - `macUSB/Shared/Services/USBDiscoveryVolumeCollector.swift` — current GPT/HFS+ Option-volume metadata, identity and capacity collection.
 - `macUSB/Shared/Services/USBDiscoveryDiagnostics.swift` — bounded, coalesced discovery diagnostics.
@@ -228,5 +231,6 @@ CreatorTargetAlert.swift presents asynchronous loss and transport alerts. Helper
 
 Update when file responsibilities move, module boundaries change, or new runtime modules are introduced.
 - USBTargetMonitor.swift in macUSB/Shared/Services is compiled into both the app and daemon for physical identity checks and IOKit termination events.
+- USBSourceMediaProbe.swift in macUSB/Shared/Services is compiled into both the app and daemon, so analysis and helper admission resolve the source drive the same way.
 - USBTargetMediaKind.swift (macUSB/Shared/Models) and USBRegistryTraversal.swift, USBDiscoveryRegistryProbe.swift, USBSystemDiskProbe.swift, and USBTargetQualification.swift (macUSB/Shared/Services) are compiled into both the app and daemon, so discovery and helper target eligibility apply the same rules.
-- CreatorTargetMonitoring.swift handles interruption in installation. PrivilegedOperationClientTarget.swift manages monitored submission and status recovery. HelperTargetRegistry.swift owns cross-connection admission and terminal evidence. HelperTargetEligibility.swift confirms at admission that the requested whole disk is external USB or removable SD media and does not hold the running system.
+- CreatorTargetMonitoring.swift handles interruption in installation. PrivilegedOperationClientTarget.swift manages monitored submission and status recovery. HelperTargetRegistry.swift owns cross-connection admission and terminal evidence. HelperTargetEligibility.swift confirms at admission that the requested whole disk is external USB or removable SD media and does not hold the running system. HelperTargetSourceSeparation.swift then refuses a target that stores the request's source files.

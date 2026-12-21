@@ -106,7 +106,7 @@ New unreadable entries are shown only when current same-identity registry eviden
 
 Whole-disk and Option-volume capacity come from current scan metadata; missing, invalid or nonpositive bytes block admission with a read/data reason. Eligible GPT/HFS+ mounted volumes are prepared without another diskutil query. Mounted-volume metadata failures remain explicit, and physical targets remain independently usable. Workflow changes normalize a volume only to its own physical parent. A missing target is removed from the list and is never recreated from cache or replaced by another disk.
 
-Errors add a contextual warning card in the existing USB section, styled like the destructive warning with matching typography, colors and icon sizing. Inline discovery and availability cards contain no retry button; periodic discovery handles recovery automatically. A verified-alternative hint appears only when a current target actually has known sufficient capacity. A deliberate attempt to select an unavailable target opens an app-icon NSAlert with a specific localized explanation, Check Again and Close. Automatic loss of selected-target readiness only blocks Continue and updates the card/log; it never opens that alert. Successful checking clears the error presentation and restores readiness with the same selection when its identity remains valid. Selecting a replacement identity requires deliberate reselection. The handoff property rechecks admission against the current snapshot, preference and exact byte requirement. Continue additionally performs an asynchronous read-only registry identity/capacity check (and fresh GPT/HFS+ volume checks for Option targets), without a subprocess or normal-flow prompt. Failure to establish media continuity during Continue raises an interruption alert. Repeated Continue actions share one owned request; stale selection/source/lifecycle callbacks are discarded. Thus a retained presentation alone cannot hand off a disconnected, replaced or unreadable target even if another child is holding the runner slot. An unavailable selection uses explicit actions in the existing selector position so choosing the same failed row again always reaches the alert path; recovery restores the standard Picker.
+Errors add a contextual warning card in the existing USB section, styled like the destructive warning with matching typography, colors and icon sizing. Inline discovery and availability cards contain no retry button; periodic discovery handles recovery automatically. A verified-alternative hint appears only when a current target actually has known sufficient capacity. A deliberate attempt to select an unavailable target opens an app-icon NSAlert with a specific localized explanation, Check Again and Close. Automatic loss of selected-target readiness only blocks Continue and updates the card/log; it never opens that alert. Successful checking clears the error presentation and restores readiness with the same selection when its identity remains valid. Selecting a replacement identity requires deliberate reselection. The handoff property rechecks admission against the current snapshot, preference and exact byte requirement. Continue additionally performs an asynchronous read-only registry identity/capacity check (and fresh GPT/HFS+ volume checks for Option targets), without a subprocess or normal-flow prompt. Failure to establish media continuity during Continue raises an interruption alert. Repeated Continue actions share one owned request; stale selection/source/lifecycle callbacks are discarded. Thus a retained presentation alone cannot hand off a disconnected, replaced or unreadable target even if another child is holding the runner slot. The selector is an AppKit pop-up button (`AnalysisUSBTargetPopUpButton`), which sends its action for every choice. While the selection is unavailable, choosing the same failed row again therefore reaches the alert path; otherwise choosing the current row changes nothing.
 
 The final handoff check updates the selected target's evidence as well as its readiness. A failed check therefore remains blocked on deliberate reselection until a successful new read replaces that evidence; a known capacity change is retained as a byte value rather than a generic error.
 
@@ -136,6 +136,20 @@ UI rules:
 
 In PPC flow, specialized target formatting behavior must not be forced through standard assumptions.
 
+## Source Drive Exclusion
+
+The disk that stores the selected source file can't be a target, because creating media erases it. `USBSourceMediaProbe` resolves the selected file (`.dmg`, `.iso`, `.cdr`, `.img`, or `.app`) with `statfs` and walks the I/O Registry ancestors of its device, as `USBSystemDiskProbe` does for the running system, collecting every whole IOMedia registry ID and BSD name. An APFS volume therefore resolves to both its synthesized container and the physical store disk. When the path is inside a mounted disk image, the probe follows the image's backing file, published by the DiskImages drivers as `DiskImageURL`, `image-path`, or the virtual interface location path, and resolves that file in turn (at most 8 paths). It starts no subprocess. A path whose device can't be read contributes nothing and is logged as unresolved.
+
+The probe runs off the main thread when the selected source changes and again with every target scan, so a reconnected disk is matched with its current registry identity. Only targets in the discovery list can match, so the exclusion applies when the source is on an external USB or SD medium that discovery offers. A target is blocked when its whole-disk BSD name, or the parent registry identity of its verification evidence, belongs to the source result; Option volumes of that disk are blocked with it.
+
+Presentation and selection:
+- the blocked row stays in the list in the disabled text color, with the suffix `analysis.usb.source_drive.label` after its usual label,
+- choosing it keeps the current selection and opens an app-icon warning NSAlert with `analysis.usb.source_drive.title`, `analysis.usb.source_drive.message`, and the OK button `analysis.action.ok`,
+- if a probe result blocks the current selection, the selection is cleared and logged without an alert,
+- `selectedDriveForInstallation` returns no target for a blocked drive, and the Continue handoff check re-resolves the source drive and stops when the selected target stores the source.
+
+The helper repeats this check at admission; see Helper Target Eligibility.
+
 ## Helper Target Eligibility
 
 The privileged helper repeats the target qualification in `HelperTargetEligibility.swift` before USB admission creates the target monitor; a rejected request reaches no formatting or write step. It uses the same shared code as discovery (`USBSystemDiskProbe`, `USBDiscoveryRegistryProbe`, `USBTargetQualification`), so it accepts exactly the disk types discovery can offer. The helper:
@@ -147,6 +161,8 @@ The privileged helper repeats the target qualification in `HelperTargetEligibili
 
 The `AllowExternalDrives` preference remains an app policy. A rejection is logged by the helper with its evidence and answered with `macUSB.target` code `406`; the app reports its existing incompatible-request error.
 
+After eligibility, `HelperTargetSourceSeparation.swift` resolves every source path in the request (`sourceAppPath`, `originalImagePath`, `windowsMountedSourcePath`) with the shared `USBSourceMediaProbe`, following mounted disk images to the files that back them. When any path resolves to the target's registry identity or whole-disk BSD name, the helper logs the source path and answers with `macUSB.target` code `423` before the target monitor starts; the app stops the start and shows `creator.error.source_on_target`. A path the helper cannot resolve is logged as unresolved and does not reject the request.
+
 ## Logging and Diagnostics
 
 Analysis-screen target discovery, selection, and capacity-validation diagnostics use English `AppLogging` lines with the `USB` stage and the recognized workflow suffix (`MACOS`, `PPC`, `WINDOWS`, `LINUX`, or `RAW`). Before a workflow is known, the base `USB` stage is used.
@@ -156,7 +172,7 @@ Validation logs should include:
 - selected target capacity,
 - final validation decision and block reason.
 
-Selecting a different whole disk or volume logs one capacity-validation result with target kind and identifier, required and actual bytes, and whether the target meets the requirement. An unreadable capacity is logged as unverified, with the read failure as the reason. Periodic refreshes only log readiness transitions rather than repeating unchanged selection validation.
+Source-drive resolution logs the source path, whole disks, registry identities, unresolved paths and blocked targets whenever the result changes; a deliberate attempt to choose the blocked target, an automatic clearing and a blocked handoff are logged separately. Selecting a different whole disk or volume logs one capacity-validation result with target kind and identifier, required and actual bytes, and whether the target meets the requirement. An unreadable capacity is logged as unverified, with the read failure as the reason. Periodic refreshes only log readiness transitions rather than repeating unchanged selection validation.
 
 Discovery logs the first snapshot and meaningful changes to ordered physical and Option lists, including target labels/URLs, identity, exact capacity, partition/format, qualification and per-device issues. Comparison excludes evidence timestamps, scan generation, PID and duration. Connect/disconnect, identity/capacity changes, readiness loss/recovery, preference changes, cancellation/resumption, manual retry and Continue verification remain observable. Unchanged successful scans, routine scan starts, individual query successes and ordinary subprocess-slot cleanup are silent. The 60-second periodic replay is removed.
 
@@ -168,7 +184,7 @@ Issue #128's observed watchdog panic motivated investigation; neither PR #129 no
 
 ## Update Trigger
 
-Update when thresholds, generation split, target-selection policy, or preformat eligibility changes.
+Update when thresholds, generation split, target-selection policy, source-drive exclusion, or preformat eligibility changes.
 
 ## Physical continuity
 

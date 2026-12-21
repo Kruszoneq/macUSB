@@ -43,30 +43,24 @@ struct SystemAnalysisUSBSectionView: View {
         return problem != .query(.busy) && problem != .query(.cancelled) && problem != .confirmationExpired
     }
 
-    /// A failed selection must remain actionable even if the user chooses the
-    /// same value again. Picker change notifications do not guarantee that.
-    /// The explicit menu occupies the same selector only during an error;
-    /// recovery restores the standard Picker.
-    private var unavailableSelectionMenu: some View {
-        Menu {
-            Button { logic.selectUSBTarget(nil) } label: {
-                Text("analysis.usb.target.placeholder", tableName: "Analysis")
-            }
-            if let preservedPickerSelection {
-                Button { logic.selectUSBTarget(preservedPickerSelection.selectionID) } label: {
-                    Text(verbatim: pickerDisplayName(for: preservedPickerSelection))
-                }
-            }
-            ForEach(logic.presentedUSBTargets) { drive in
-                Button { logic.selectUSBTarget(drive.selectionID) } label: {
-                    Text(verbatim: pickerDisplayName(for: drive))
-                }
-            }
-        } label: {
-            Text(verbatim: logic.selectedDrive.map { pickerDisplayName(for: $0) } ?? "")
-                .frame(maxWidth: .infinity, alignment: .leading)
+    /// Placeholder, a retained selection that left the presented list, then the
+    /// presented targets. The disk that stores the source file is shown but blocked.
+    private var targetSelectorItems: [AnalysisUSBTargetPopUpButton.Item] {
+        let drives = (preservedPickerSelection.map { [$0] } ?? []) + logic.presentedUSBTargets
+        let placeholder = AnalysisUSBTargetPopUpButton.Item(
+            selectionID: nil,
+            title: String(localized: "analysis.usb.target.placeholder", table: "Analysis"),
+            isBlocked: false
+        )
+        return [placeholder] + drives.map { drive in
+            let isBlocked = logic.isSourceMediaTarget(drive)
+            let suffix = isBlocked ? " - " + String(localized: "analysis.usb.source_drive.label", table: "Analysis") : ""
+            return AnalysisUSBTargetPopUpButton.Item(
+                selectionID: drive.selectionID,
+                title: pickerDisplayName(for: drive) + suffix,
+                isBlocked: isBlocked
+            )
         }
-        .menuStyle(.borderedButton)
     }
 
     private func sectionDivider(_ title: LocalizedStringResource) -> some View {
@@ -152,24 +146,13 @@ struct SystemAnalysisUSBSectionView: View {
                             }
                         }
                     } else if !logic.presentedUSBTargets.isEmpty {
-                        HStack {
-                            if needsExplicitReselectionAction {
-                                unavailableSelectionMenu
-                            } else {
-                                Picker("", selection: Binding(get: { logic.selectedDriveSelectionID }, set: { logic.selectUSBTarget($0) })) {
-                                    Text("analysis.usb.target.placeholder", tableName: "Analysis").tag(nil as String?)
-                                    if let preservedPickerSelection {
-                                        Text(pickerDisplayName(for: preservedPickerSelection))
-                                            .tag(Optional(preservedPickerSelection.selectionID))
-                                    }
-                                    ForEach(logic.presentedUSBTargets) { drive in
-                                        Text(pickerDisplayName(for: drive)).tag(Optional(drive.selectionID))
-                                    }
-                                }
-                                .labelsHidden()
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            }
-                        }
+                        AnalysisUSBTargetPopUpButton(
+                            items: targetSelectorItems,
+                            selectionID: logic.selectedDriveSelectionID,
+                            reselectsCurrentItem: needsExplicitReselectionAction,
+                            onSelect: { logic.selectUSBTarget($0) }
+                        )
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
             }

@@ -25,6 +25,7 @@ extension AnalysisLogic {
         let monitor = USBTargetMonitor(.init(attempt: request, disk: USBDriveLogic.wholeDiskName(from: drive.device),
                                              id: parentID, volume: volume))
         let generation = physicalDriveRefreshGeneration
+        let sourceURL = selectedFileUrl
         usbDiscoveryState.admissionRequest = USBAdmissionRequest(id: request)
         log("USB handoff verification started: generation=\(generation), request=\(request), device=\(selected.device), identity=\(expectedIdentity), required=\(required) B.", category: "USBSelection")
         monitor.observe { [weak self] reason in
@@ -40,6 +41,7 @@ extension AnalysisLogic {
             }
         }
         DispatchQueue.global(qos: .utility).async { [weak self] in
+            let sourceMedia = sourceURL.map { USBSourceMediaProbe.media(storing: $0) } ?? .none
             let armed = monitor.start()
             let whole = USBDriveLogic.wholeDiskName(from: drive.device)
             let parent = USBDiscoveryRegistryProbe.media(named: whole)
@@ -82,6 +84,12 @@ extension AnalysisLogic {
                       self.selectedTargetIdentity == expectedIdentity,
                       self.usbTargetCapacityRequirement?.minimumBytes == required else {
                     self.log("USB handoff verification discarded: request=\(request), reason=selection, source or lifecycle changed.", category: "USBSelection")
+                    return
+                }
+                // Re-resolve the source disk at the handoff boundary; a match clears the selection.
+                self.applySourceMedia(sourceMedia, sourceURL: sourceURL, reason: "handoff verification")
+                guard self.selectedDrive?.selectionID == selected.selectionID else {
+                    self.log("USB handoff blocked: request=\(request), device=\(selected.device) stores the source file.", category: "USBSelection")
                     return
                 }
                 self.checkCapacity()
