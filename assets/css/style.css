@@ -374,47 +374,55 @@ body.scrolled .theme-toggle::after {
   color: #111111;
 }
 
-.support-icon-coffee,
-.support-icon-smile {
-  transform-box: fill-box;
-  transform-origin: center;
+/* Keeps the heart's overshoot from being clipped by the icon box. */
+.support-button svg {
+  overflow: visible;
 }
 
-.support-icon-smile {
+.support-icon-coffee,
+.support-icon-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.support-icon-heart,
+.support-button:hover .support-icon-coffee {
   opacity: 0;
 }
 
+.support-icon-heart {
+  transform: scale(0.72) rotate(8deg);
+}
+
 .support-button:hover .support-icon-coffee {
-  animation: support-coffee-cycle 2s ease-in-out;
+  transform: scale(0.72) rotate(-8deg);
+  transition-duration: 0.15s;
 }
 
-.support-button:hover .support-icon-smile {
-  animation: support-smile-cycle 2s ease-in-out;
+/* The heart pops in with a keyframe animation and leaves with the base transition. */
+.support-button:hover .support-icon-heart {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.1s ease;
+  animation: support-heart-pop 0.5s ease-out;
 }
 
-@keyframes support-coffee-cycle {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
+@keyframes support-heart-pop {
+  0% {
+    transform: scale(0.3) rotate(-16deg);
   }
-  35%,
+  40% {
+    transform: scale(1.3) rotate(8deg);
+  }
   65% {
-    opacity: 0;
-    transform: scale(0.72) rotate(-8deg);
+    transform: scale(0.9) rotate(-3deg);
   }
-}
-
-@keyframes support-smile-cycle {
-  0%,
+  85% {
+    transform: scale(1.05) rotate(0deg);
+  }
   100% {
-    opacity: 0;
-    transform: scale(0.72) rotate(8deg);
-  }
-  35%,
-  65% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
+    transform: none;
   }
 }
 
