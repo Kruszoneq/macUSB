@@ -26,13 +26,18 @@ The wimlib footnote tells visitors about a separate program under its own licens
 
 ### Search and sharing
 
-The page title, description, canonical URL, preview image, and JSON-LD data describe the same product in several places. When one changes, check the others, including the minimum macOS version. The preview image needs an absolute production URL.
+The page title, description, canonical URL, preview image, and JSON-LD data describe the same product in several places. When one changes, check the others, including the minimum macOS version. Preview images need an absolute production URL:
+
+- `macusb-preview.png` (wide) appears when a link is shared. Every page points to it in its `og:` tags.
+- `macusb-search-preview.png` (square) is the image for search engines, set in the landing page's JSON-LD.
+
+`sitemap.xml` lists the pages meant for search engines, and `robots.txt` points to it. Add each new page to the sitemap, but leave out redirects and partials.
 
 ## Secondary pages
 
 - `pages/guides/`: step-by-step instructions.
 - `pages/info/`: explanations of how the app behaves and what it needs.
-- `assets/screenshots/<topic>/`: screenshots, grouped by topic.
+- `assets/screenshots/<topic>/`: screenshots, grouped by topic and saved as lossless WebP.
 
 **`pages/guides/ppc_boot_instructions.html`** explains how to start a PowerPC Mac from USB through Open Firmware. The short address `ppcboot/` redirects to it.
 
