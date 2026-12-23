@@ -361,8 +361,79 @@ body.scrolled .theme-toggle::after {
   background: #e3edff;
 }
 
+/* The arrow drops into the tray, then a new one falls from above and settles. */
+.cta-button:hover .download-icon-arrow {
+  animation: download-arrow-drop 0.7s;
+}
+
+.cta-button:hover .download-icon-tray {
+  animation: download-tray-dip 0.7s ease-out;
+}
+
+@keyframes download-arrow-drop {
+  0% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  30% {
+    transform: translateY(6px);
+    opacity: 0;
+    animation-timing-function: step-end;
+  }
+  35% {
+    transform: translateY(-10px);
+    opacity: 0;
+    animation-timing-function: ease-in;
+  }
+  62% {
+    transform: translateY(2px);
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  82% {
+    transform: translateY(-1px);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes download-tray-dip {
+  0%,
+  20%,
+  55%,
+  100% {
+    transform: none;
+  }
+  32%,
+  66% {
+    transform: translateY(1.5px);
+  }
+}
+
 .brew-toggle:hover {
   background: var(--color-blue-deeper);
+}
+
+/* Blinks like a terminal cursor. Touch screens keep :hover after a tap, so they are left out. */
+@media (hover: hover) {
+  .brew-toggle:hover .brew-icon-cursor {
+    animation: brew-cursor-blink 1s step-end infinite;
+  }
+}
+
+/* Starts hidden so the change is visible as soon as the pointer arrives. */
+@keyframes brew-cursor-blink {
+  0% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
 }
 
 .support-button {

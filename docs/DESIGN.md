@@ -29,7 +29,7 @@ When unsure, choose the simpler option.
 
 - Downloading is the main action, so its button stands out the most. Homebrew and support are visible but quieter.
 - `Support macUSB` stays at the top of the landing page, next to the download buttons.
-- The support button's change to yellow and its short icon animation are a small, deliberate moment of personality. Elsewhere, feedback stays subtle.
+- On hover, each action's icon acts out what the button does: the download arrow drops into its tray, the Homebrew prompt's cursor blinks, and the support cup turns into a heart. Together with the support button's change to yellow, these are small, deliberate moments of personality. Elsewhere, feedback stays subtle.
 
 ## Landing page
 

@@ -14,7 +14,7 @@ These guidelines explain what we care about and why. Use judgment: a guideline t
 
 - Never open a pull request from the website branches to `main`, `development`, or branches derived from them. They hold the app, and the website has a separate history.
 - Never delete `gh-pages`.
-- Commit, push, open a pull request, or merge only with the user's approval. For anything that lands on `gh-pages`, the approval must name that branch.
+- Commit, push, open a pull request, or merge only when the user asks for it. For anything that lands on `gh-pages`, the request must name that branch.
 
 ## Documentation
 
@@ -48,7 +48,8 @@ Say what you checked and what you could not check.
 ## Git
 
 - **Branches:** name them after the work they contain. Suggest a name if the user has not given one.
-- **Commits:** show the title, a short description, and the file list before committing. Keep one topic per commit, and mention any changed files you leave out. Approval of a commit also covers pushing it to the current branch on `origin`, unless the user says otherwise.
+- **Commits:** do not propose or draft a commit on your own. When the user asks for one, write the title and a short description and commit right away, without showing the message first or waiting for approval. Keep one topic per commit, and mention any changed files you leave out.
+- **Pushing:** a commit request does not cover pushing. Push only when the user asks for it.
 - **Pull requests:** show the title, description, and scope before opening one. State what has been checked and what still needs a look, especially on a phone. Merging and deleting the source branch are separate decisions for the user.
 - **Messages:** write in plain English and explain what changed and why. Use whatever length and form suits the change.
 - Afterwards, give the user the commit hash or the link.
