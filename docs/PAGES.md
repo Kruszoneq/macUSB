@@ -3,7 +3,7 @@
 ## Scope
 
 This document lists the secondary pages of the website (everything except `index.html`), their folders, and structure.
-Shared navbar and footer are described in `docs/PARTIALS.md`; visual rules are in `docs/DESIGN.md`.
+Shared navbar, closing section, and footer are described in `docs/PARTIALS.md`; visual rules are in `docs/DESIGN.md`.
 
 ## Folder Layout
 
@@ -26,7 +26,6 @@ Shared navbar and footer are described in `docs/PARTIALS.md`; visual rules are i
 - Canonical URL: `https://www.macusb.app/pages/info/full_disk_access.html`
 - Title: `Why macUSB Requires Full Disk Access`
 - Source: adapted from `docs/FULL_DISK_ACCESS.md` on the `development` branch of the app repository. Keep it in sync with that document.
-- Body classes: `ppc-guide-page info-page`.
 - Section order:
   1. Privacy callout (`info-callout`): macUSB never reads or stores any of the user's private data; lists what it works with.
   2. On this page (`info-toc`).

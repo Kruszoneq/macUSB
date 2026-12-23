@@ -2,91 +2,80 @@
 
 ## Purpose
 
-This document defines visual and UX rules for macUSB pages.
+This document defines visual and UX rules for macUSB pages ("Signal" design).
 It describes how interfaces should look and behave, not what exact marketing copy they contain.
+All values live as custom properties at the top of `assets/css/style.css`.
 
 ## Visual Direction
 
-- Keep a clean, restrained product-marketing style.
-- Use real product screenshots as primary visual proof.
-- Prioritize clarity, hierarchy, and whitespace over decorative elements.
-- Preserve consistent visual rhythm between sections.
+- Minimal landing-page style: one idea per section, short copy, large headings, generous whitespace.
+- Color carries the structure: each landing section is a flat full-width color band. No gradients, glows, shadows, or decorative elements.
+- Use real product screenshots as primary visual proof, cropped by the bottom edge of their band.
+- Do not use Apple's macOS icons as page graphics. They may appear only inside app screenshots.
 
 ## Theme System
 
-- Support both light and dark themes across primary pages.
-- Theme defaults from `prefers-color-scheme` on first load.
-- User-selected theme override must persist in `localStorage`.
-- Theme switching is exposed in navbar through the theme toggle.
+- Support both light and dark themes across all pages.
+- Theme defaults from `prefers-color-scheme` on first load; the user's choice persists in `localStorage`.
+- Theme switching is exposed in the navbar through the theme toggle.
+- Signal blue and the green band are the same in both themes. Sky and amber bands and the neutral surfaces have dark variants.
 
 ## Typography
 
-- Display headings use `Manrope`.
-- Body and UI text use `Inter`.
-- Headlines should use tighter tracking and stronger weight than body text.
-- Body text should remain neutral and highly readable.
+- One typeface: `Instrument Sans` (400, 500, 600), loaded from Google Fonts with `display=swap`, with system sans-serif fallbacks. Every page includes the font links before `style.css`.
+- Headings use weight 600 with tight tracking and balanced wrapping.
+- Body text is 18px; lead and feature text is 20px. Do not go below 14px.
+- Code uses the system monospace stack.
 
-## Color and Contrast
+## Color
 
-- Primary CTA style: dark filled button with light text.
-- Secondary actions: lighter/outlined treatments.
-- Keep sufficient contrast in both light and dark themes.
-- Use muted text color for supporting information and notes.
+- Signal blue `#0a5fe8`: hero, secondary page headers, and closing section, with white text. Darker blues (`#0049c2`, `#003a9d`) are for controls on blue.
+- Bands: sky (`--band-sky`), green (`--band-green`), amber (`--band-amber`), each with its own heading (`-ink`) and body (`-text`) color. Text on a band always uses that band's colors.
+- Links outside blue surfaces use `--color-link`.
+- Keep WCAG AA contrast in both themes.
 
 ## Layout and Spacing
 
-- Homepage sections should keep large vertical spacing bands.
-- Content containers should stay centered with consistent max widths.
-- Full-width bands may be used for emphasis sections while preserving internal content width.
-- Maintain mobile-first responsiveness with no horizontal overflow.
+- Content width is 1240px (`.wrap`) with 32px gutters, 20px on mobile. Secondary pages use an 800px reading column.
+- Sections use 96-112px vertical padding, 72-80px on small screens.
+- Breakpoints: 1240px (window fan becomes full-bleed), 1080px (narrower feature media), 900px (features stack), 760px (mobile), 360px (brand shows the icon only).
+- No horizontal overflow at any width from 320px.
 
 ## Buttons and Action Hierarchy
 
-- `cta-button` is the primary conversion action.
-- `card-button` is secondary action style.
-- `support-button` is tertiary/support action and must remain visually lower priority than primary CTA.
-- Action groups should be visually ordered by priority.
-- Hero action buttons use equal dimensions based on the primary download CTA, center each icon-label group with consistent spacing, and expand to the available width on mobile.
-- Hero and footer support actions transition smoothly to and from Buy Me a Coffee yellow (`#FFDD00`) on hover and run a single two-second coffee-to-smile-to-coffee icon cycle; reduced-motion mode keeps the coffee icon static.
+- `cta-button` is the primary conversion action: white on blue.
+- `brew-toggle` and `support-button` are secondary actions: darker blue with white text.
+- Buttons are 54px high with a 14px radius, a 20px icon, and a 10px gap. They keep their natural width in one row and stack at full width on mobile.
+- `Support macUSB` always stays at the top of the landing page, next to the download buttons.
+- Support buttons transition to Buy Me a Coffee yellow (`#FFDD00`) on hover and run a single two-second coffee-to-smile-to-coffee icon cycle; reduced-motion mode keeps the coffee icon static.
 
-## Section Presentation Rules
+## Landing Section Types
 
-- Each major section should combine a clear heading, supporting text block, and either media or action.
-- Alternate media/copy placement can be used for scan rhythm.
-- Kicker labels should be short, uppercase-style section identifiers.
-- Avoid dense multi-column copy blocks in landing sections.
-- Legal-style clarifications and product caveats should appear as restrained fine print above the footer, separated by a thin divider and styled with low visual emphasis.
-
-## Screenshot Carousel Rules
-
-- Carousel container uses a framed screenshot stage with preserved image proportions.
-- Slides transition with smooth fade/scale behavior when motion is enabled.
-- Dots represent slide index and active state.
-- Dot interaction must update slide and set a temporary autoplay pause.
-- Autoplay should run only when the carousel is in viewport.
-- Autoplay should stop when out of viewport.
-- Reduced-motion users must get a static initial state without autoplay transitions.
-- Images should remain uncropped (`object-fit: contain` behavior in stage).
+- `hero`: centered heading, actions, requirements line, and `window-fan` with three app windows.
+- `band` + `feature` (optionally `feature-flip`): copy next to one screenshot. Alternate the media side.
+- `band` + `statement`: oversized heading with a short paragraph and no media.
+- `pair`: two short text sections side by side on the neutral background.
+- Do not add kicker labels to landing sections.
 
 ## Guide and Info Page Rules
 
-- Secondary pages (`pages/guides/`, `pages/info/`) use the flat PPC guide layout: `ppc-guide-page` body class, 840px content column, kicker + `h2` sections separated by a thin divider, no card chrome.
-- Info pages add the `info-page` body class and may use these components: `info-callout` (key statement with a shield icon and a heavy left border), `info-toc` (two-column link list, single column on mobile), `info-steps` with `info-figure` (framed screenshot plus muted caption, centered, max width 560px), and `info-table` (hairline-bordered, horizontally scrollable on narrow screens).
+- Secondary pages (`pages/guides/`, `pages/info/`) use `main.page` with a blue `page-header` (title and lead), followed by kicker + `h2` sections separated by a thin divider, with no card chrome.
+- Kickers are short sentence-style labels in the link color, not uppercase.
+- Shared components: `info-callout` (key statement with a shield icon on a sky panel), `info-toc` (two-column link list, single column on mobile), `info-steps` with `info-figure` (framed screenshot plus muted caption, centered, max width 600px), `info-table` (hairline-bordered, horizontally scrollable on narrow screens), `kbd`, and `code-block`.
 - Privacy statements on info pages must be shown as an `info-callout`, not as body text.
 - Do not use a `<nav>` element for in-page content: the global `nav` rule and `partials-nav-footer.js` target the shared navbar. Use `role="navigation"` on a `div` instead.
 
 ## Motion and Accessibility
 
-- Motion should be subtle and purposeful.
+- Motion is limited to the hero window entrance, `.reveal` on scroll, and hover or toggle feedback.
 - Respect `prefers-reduced-motion: reduce` and disable non-essential animation.
-- Keep keyboard-accessible controls and visible focus behavior.
+- `.reveal` content must stay visible without JavaScript.
+- Keep keyboard-accessible controls and a visible focus outline: blue on neutral surfaces, white on blue.
 - Preserve semantic heading order and meaningful alt text.
 
 ## Shared Chrome Rules
 
 - Navbar and footer are shared partials and must not be duplicated per page.
-- Shared chrome should remain visually consistent across pages.
-- Footer action buttons match the hero action dimensions, content centering, icon spacing, and responsive full-width behavior.
+- The navbar is transparent with white text over the blue top of the page and becomes a solid neutral bar after scrolling 30px, so every page must start with a blue section.
+- The closing section and footer are the same on every page.
 - Any visual changes to shared chrome must be reflected in `docs/PARTIALS.md` and this file.
-
-Note: This document was originally derived from the previous Cal-based DESIGN.md and then adapted to the current macUSB website.

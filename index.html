@@ -66,229 +66,125 @@
     </script>
     <link rel="icon" type="image/png" href="assets/icon/macUSBicon-v2.png">
     <script src="assets/js/core/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="home-page intro-loading">
-
-    <noscript>
-      <style>
-        .home-page nav { opacity: 1 !important; visibility: visible !important; transform: none !important; pointer-events: auto !important; }
-        .hero-intro .hero-icon,
-        .hero-intro h1,
-        .hero-intro .subtitle,
-        .hero-intro .intro-actions { opacity: 1 !important; transform: none !important; animation: none !important; }
-      </style>
-    </noscript>
-
+<body class="home-page">
     <div id="navbar"></div>
 
     <main id="top">
-        <section class="hero hero-home hero-intro" aria-labelledby="hero-title">
-            <div class="hero-inner">
-                <div class="hero-content">
-                    <img src="assets/icon/macUSBicon-v2.png" alt="macUSB icon" class="hero-icon">
-                    <h1 id="hero-title">macUSB</h1>
-                    <p class="subtitle">The all-in-one bootable USB creator for Mac</p>
-
-                    <div class="cta-container intro-actions" id="download">
-                        <div class="cta-row">
-                            <a href="https://github.com/Kruszoneq/macUSB/releases" class="cta-button">
-                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                    <path d="M12 3v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                                    <path d="M8.5 10.5 12 13.9l3.5-3.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M5 17.5v2.5h14V17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                                <span>Download for macOS</span>
-                            </a>
-                            <button class="card-button brew-toggle" type="button" aria-expanded="false" aria-controls="brew-command-panel">
-                                <span>Download via Homebrew</span>
-                            </button>
-                            <a href="https://www.buymeacoffee.com/kruszoneq" class="support-button" target="_blank" rel="noopener">
-                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                    <g class="support-icon-coffee">
-                                        <path d="M4 7h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                        <path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                        <path d="M7 4.8c0 .9-.7 1.6-1.6 1.6M10.7 4.2c0 1-.8 1.8-1.8 1.8M14.3 4.7c0 .8-.6 1.4-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                                    </g>
-                                    <g class="support-icon-smile">
-                                        <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/>
-                                        <path d="M8.5 10h.01M15.5 10h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-                                        <path d="M8.5 14c1 1.3 2.1 1.9 3.5 1.9s2.5-.6 3.5-1.9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                                    </g>
-                                </svg>
-                                <span>Support macUSB</span>
-                            </a>
-                        </div>
-                        <div id="brew-command-panel" class="brew-command-panel" hidden>
-                            <code id="brew-command-text" class="brew-command-text">brew install --cask macusb</code>
-                            <button class="brew-copy-button" type="button" aria-label="Copy Homebrew command">
-                                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                    <path d="M9 9.5A1.5 1.5 0 0 1 10.5 8h7A1.5 1.5 0 0 1 19 9.5v9a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 9 18.5v-9Z" stroke="currentColor" stroke-width="1.8"/>
-                                    <path d="M15 8V6.5A1.5 1.5 0 0 0 13.5 5h-7A1.5 1.5 0 0 0 5 6.5v9A1.5 1.5 0 0 0 6.5 17H9" stroke="currentColor" stroke-width="1.8"/>
-                                </svg>
-                                <svg class="icon-check" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                    <path d="M5.5 12.5 10 17l8.5-8.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </button>
-                        </div>
-                        <span id="latest-version" class="version-info" data-latest-version>Latest release</span>
-                        <span class="requirements-info">Requires macOS 14.6 or newer</span>
-                    </div>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="wrap">
+                <h1 id="hero-title">The all-in-one bootable USB creator for Mac</h1>
+                <div class="cta-container" id="download">
+                  <div class="cta-row">
+                    <a class="cta-button" href="https://github.com/Kruszoneq/macUSB/releases">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 4v10"/>
+                        <path d="m8 10.5 4 4 4-4"/>
+                        <path d="M5 19.5h14"/>
+                      </svg>
+                      <span>Download for macOS</span>
+                    </a>
+                    <button class="brew-toggle" type="button" aria-expanded="false" aria-controls="brew-command-hero">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="m5 7 5 5-5 5"/>
+                        <path d="M12.5 17H19"/>
+                      </svg>
+                      <span>Download via Homebrew</span>
+                    </button>
+                    <a class="support-button" href="https://www.buymeacoffee.com/kruszoneq" target="_blank" rel="noopener">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <g class="support-icon-coffee">
+                          <path d="M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/>
+                          <path d="M17 9.5h1.5a2.5 2.5 0 0 1 0 5H17"/>
+                          <path d="M8 5V3.5M12.5 5V3.5"/>
+                        </g>
+                        <g class="support-icon-smile">
+                          <circle cx="12" cy="12" r="8.5"/>
+                          <path d="M8.5 10h.01M15.5 10h.01" stroke-width="2.5"/>
+                          <path d="M8.5 14c1 1.3 2.1 1.9 3.5 1.9s2.5-.6 3.5-1.9"/>
+                        </g>
+                      </svg>
+                      <span>Support macUSB</span>
+                    </a>
+                  </div>
+                  <div class="brew-command-panel" id="brew-command-hero" hidden>
+                    <code class="brew-command-text">brew install --cask macusb</code>
+                    <button class="brew-copy-button" type="button" aria-label="Copy Homebrew command">
+                      <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M9 9.5A1.5 1.5 0 0 1 10.5 8h7A1.5 1.5 0 0 1 19 9.5v9a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 9 18.5v-9Z"/>
+                        <path d="M15 8V6.5A1.5 1.5 0 0 0 13.5 5h-7A1.5 1.5 0 0 0 5 6.5v9A1.5 1.5 0 0 0 6.5 17H9"/>
+                      </svg>
+                      <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M5.5 12.5 10 17l8.5-8.5"/>
+                      </svg>
+                    </button>
+                  </div>
                 </div>
-            </div>
-
-            <button class="scroll-cue" type="button" data-scroll-target="screenshots" aria-label="Scroll to content" title="Scroll">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M6.5 9.5 12 15l5.5-5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </button>
-        </section>
-
-        <section class="home-section reveal" id="screenshots" aria-labelledby="preview-title">
-            <div class="product-preview-grid">
-                <div class="product-preview-copy">
-                    <span class="section-kicker">USB Creation</span>
-                    <h2 id="preview-title" class="product-preview-title">Zero-config bootable USB creation</h2>
-                    <p class="product-preview-lead">Select an image and a target drive. macUSB fully automates the drive preparation and image flashing.</p>
-                    <p class="product-preview-note">The optimal flashing method is applied dynamically based on the source image format.</p>
-                </div>
-
-                <div class="product-preview-media screenshot-carousel">
-                    <div class="screenshot-stage" aria-label="macUSB app screenshots">
-                        <img src="assets/screenshots/app-v2/01-welcome.png" alt="macUSB welcome screen" loading="lazy" decoding="async" data-step="1" class="is-active">
-                        <img src="assets/screenshots/app-v2/02-source-target-analysis.png" alt="macUSB source and target configuration" loading="lazy" decoding="async" data-step="2">
-                        <img src="assets/screenshots/app-v2/03-operation-overview.png" alt="macUSB operation overview" loading="lazy" decoding="async" data-step="3">
-                        <img src="assets/screenshots/app-v2/04-creation-progress.png" alt="macUSB creation progress" loading="lazy" decoding="async" data-step="4">
-                        <img src="assets/screenshots/app-v2/05-operation-result.png" alt="macUSB operation result" loading="lazy" decoding="async" data-step="5">
-                    </div>
-
-                    <div class="screenshot-dots" aria-label="Screenshot controls">
-                        <button class="screenshot-dot is-active" type="button" data-step="1" aria-label="Show screenshot 1" aria-pressed="true"></button>
-                        <button class="screenshot-dot" type="button" data-step="2" aria-label="Show screenshot 2" aria-pressed="false"></button>
-                        <button class="screenshot-dot" type="button" data-step="3" aria-label="Show screenshot 3" aria-pressed="false"></button>
-                        <button class="screenshot-dot" type="button" data-step="4" aria-label="Show screenshot 4" aria-pressed="false"></button>
-                        <button class="screenshot-dot" type="button" data-step="5" aria-label="Show screenshot 5" aria-pressed="false"></button>
-                    </div>
+                <p class="requirements-info">Free and open source. macOS 14.6 or newer.</p>
+                <div class="window-fan" id="screenshots">
+                    <img src="assets/screenshots/app-v2/02-source-target-analysis.png" class="window-left" width="1100" height="1580" alt="Source and target configuration window">
+                    <img src="assets/screenshots/app-v2/05-operation-result.png" class="window-right" width="1100" height="1580" alt="Operation result window">
+                    <img src="assets/screenshots/app-v2/04-creation-progress.png" width="1100" height="1580" alt="Creation progress window" fetchpriority="high">
                 </div>
             </div>
         </section>
 
-        <section class="home-section reveal" id="downloader" aria-labelledby="downloader-title">
-            <div class="product-preview-grid">
-                <div class="product-preview-media screenshot-carousel">
-                    <div class="screenshot-stage" aria-label="macUSB downloader screenshots">
-                        <img src="assets/screenshots/downloader/01-installer-list.png" alt="macUSB downloader installer list" loading="lazy" decoding="async" data-step="1" class="is-active">
-                        <img src="assets/screenshots/downloader/02-download-progress.png" alt="macUSB downloader progress" loading="lazy" decoding="async" data-step="2">
-                        <img src="assets/screenshots/downloader/03-download-summary.png" alt="macUSB downloader summary" loading="lazy" decoding="async" data-step="3">
-                    </div>
-
-                    <div class="screenshot-dots" aria-label="Downloader screenshot controls">
-                        <button class="screenshot-dot is-active" type="button" data-step="1" aria-label="Show downloader screenshot 1" aria-pressed="true"></button>
-                        <button class="screenshot-dot" type="button" data-step="2" aria-label="Show downloader screenshot 2" aria-pressed="false"></button>
-                        <button class="screenshot-dot" type="button" data-step="3" aria-label="Show downloader screenshot 3" aria-pressed="false"></button>
-                    </div>
+        <section class="band band-sky" id="downloader" aria-labelledby="downloader-title">
+            <div class="wrap feature">
+                <div class="feature-copy reveal">
+                    <h2 id="downloader-title">Pull official macOS installers straight from Apple</h2>
+                    <p>Skip third-party mirrors. Select a release and download verified, official macOS installers directly within the app.</p>
                 </div>
-
-                <div class="product-preview-copy">
-                    <span class="section-kicker">macOS Downloader</span>
-                    <h2 id="downloader-title" class="product-preview-title">Pull official macOS installers straight from Apple</h2>
-                    <p class="product-preview-lead">Skip third-party mirrors. Select a release and download verified, official macOS installers directly within the app.</p>
-                    <p class="product-preview-note">Track real-time progress and eliminate the need for external tools.</p>
+                <div class="feature-shot">
+                    <img src="assets/screenshots/downloader/01-installer-list.png" width="1100" height="1580" alt="List of macOS installers available from Apple" loading="lazy" decoding="async">
                 </div>
             </div>
         </section>
 
-        <section class="home-section reveal" id="platform-support" aria-labelledby="platform-support-title">
-            <div class="product-preview-grid">
-                <div class="product-preview-copy">
-                    <span class="section-kicker">Windows + Linux</span>
-                    <h2 id="platform-support-title" class="product-preview-title">Smart Windows and Linux image validation</h2>
-                    <p class="product-preview-lead">Drop a Windows or Linux ISO to instantly verify the exact OS release, edition, and architecture before flashing.</p>
-                    <p class="product-preview-note">Oversized Windows .wim files are split automatically to fit within FAT32 limitations.<sup><a href="#footnote-wimlib" aria-label="Read the note about wimlib requirements">1</a></sup></p>
+        <section class="band band-green" id="platform-support" aria-labelledby="platform-support-title">
+            <div class="wrap feature feature-flip">
+                <div class="feature-shot">
+                    <img src="assets/screenshots/windows-linux/06-ubuntu.png" width="1100" height="1580" alt="Ubuntu image detected by macUSB" loading="lazy" decoding="async">
                 </div>
-
-                <div class="product-preview-media screenshot-carousel">
-                    <div class="screenshot-stage" aria-label="macUSB Windows and Linux detection screenshots">
-                        <img src="assets/screenshots/windows-linux/01-windows-11.png" alt="macUSB detection result for Windows 11" loading="lazy" decoding="async" data-step="1" class="is-active">
-                        <img src="assets/screenshots/windows-linux/02-windows-7.png" alt="macUSB detection result for Windows 7" loading="lazy" decoding="async" data-step="2">
-                        <img src="assets/screenshots/windows-linux/03-windows-server-2025.png" alt="macUSB detection result for Windows Server 2025" loading="lazy" decoding="async" data-step="3">
-                        <img src="assets/screenshots/windows-linux/04-windows-server-2008-r2.png" alt="macUSB detection result for Windows Server 2008 R2" loading="lazy" decoding="async" data-step="4">
-                        <img src="assets/screenshots/windows-linux/05-debian.png" alt="macUSB detection result for Debian" loading="lazy" decoding="async" data-step="5">
-                        <img src="assets/screenshots/windows-linux/06-ubuntu.png" alt="macUSB detection result for Ubuntu" loading="lazy" decoding="async" data-step="6">
-                        <img src="assets/screenshots/windows-linux/07-opensuse.png" alt="macUSB detection result for openSUSE Leap" loading="lazy" decoding="async" data-step="7">
-                        <img src="assets/screenshots/windows-linux/08-linux-mint.png" alt="macUSB detection result for Linux Mint" loading="lazy" decoding="async" data-step="8">
-                    </div>
-
-                    <div class="screenshot-dots" aria-label="Windows and Linux screenshot controls">
-                        <button class="screenshot-dot is-active" type="button" data-step="1" aria-label="Show platform screenshot 1" aria-pressed="true"></button>
-                        <button class="screenshot-dot" type="button" data-step="2" aria-label="Show platform screenshot 2" aria-pressed="false"></button>
-                        <button class="screenshot-dot" type="button" data-step="3" aria-label="Show platform screenshot 3" aria-pressed="false"></button>
-                        <button class="screenshot-dot" type="button" data-step="4" aria-label="Show platform screenshot 4" aria-pressed="false"></button>
-                        <button class="screenshot-dot" type="button" data-step="5" aria-label="Show platform screenshot 5" aria-pressed="false"></button>
-                        <button class="screenshot-dot" type="button" data-step="6" aria-label="Show platform screenshot 6" aria-pressed="false"></button>
-                        <button class="screenshot-dot" type="button" data-step="7" aria-label="Show platform screenshot 7" aria-pressed="false"></button>
-                        <button class="screenshot-dot" type="button" data-step="8" aria-label="Show platform screenshot 8" aria-pressed="false"></button>
-                    </div>
+                <div class="feature-copy reveal">
+                    <h2 id="platform-support-title">Smart Windows and Linux image validation</h2>
+                    <p>Drop a Windows or Linux ISO to instantly verify the exact OS release, edition, and architecture before flashing. Oversized .wim files are split automatically.<sup><a href="#footnote-wimlib" aria-label="Note about wimlib">1</a></sup></p>
                 </div>
             </div>
         </section>
 
-        <section class="home-section home-section-full reveal" id="why" aria-labelledby="why-title">
-            <div class="section-head">
-                <span class="section-kicker">Legacy macOS</span>
+        <section class="band band-amber" id="why" aria-labelledby="why-title">
+            <div class="wrap statement reveal">
                 <h2 id="why-title">Bypass Apple Silicon restrictions</h2>
-                <p>Creating older macOS installers on Apple Silicon frequently fails due to expired certificates. macUSB automatically handles the validation errors to guarantee a successful flash.</p>
+                <p>Creating older macOS installers on Apple Silicon frequently fails due to expired certificates. macUSB handles the validation errors automatically.</p>
             </div>
         </section>
 
-        <section class="home-section home-section-full reveal" id="windows-setup" aria-labelledby="windows-setup-title">
-            <div class="section-head">
-                <span class="section-kicker">Windows Setup</span>
+        <div class="wrap pair reveal">
+            <section id="windows-setup" aria-labelledby="windows-setup-title">
                 <h2 id="windows-setup-title">Simplify Windows installation</h2>
-                <p>Skip strict Windows 11 hardware checks, remove the mandatory Microsoft account requirement, and disable automatic BitLocker encryption. macUSB handles all deployment configurations automatically during the flashing process.</p>
-            </div>
-        </section>
-
-        <section class="home-section home-section-full reveal" id="native-performance" aria-labelledby="native-title">
-            <div class="section-head">
-                <span class="section-kicker">Native App</span>
+                <p>Skip strict Windows 11 hardware checks, remove the mandatory Microsoft account requirement, and disable automatic BitLocker encryption.</p>
+            </section>
+            <section id="native-performance" aria-labelledby="native-title">
                 <h2 id="native-title">Built natively with Swift</h2>
-                <p>No Electron, no web wrappers. macUSB is a lightweight, natively compiled application designed exclusively for macOS, with blazing-fast performance, minimal memory footprint, and tight system integration.</p>
-            </div>
-        </section>
-
-        <section class="home-section home-section-full reveal" id="open-source" aria-labelledby="oss-title">
-            <div class="section-head">
-                <span class="section-kicker">Open Source</span>
-                <h2 id="oss-title">Fully open, always free</h2>
-                <p>macUSB is open source and free. Explore the code on GitHub, report issues, and help shape upcoming releases.</p>
-            </div>
-            <p class="section-actions">
-                <a class="card-button has-icon" href="https://github.com/Kruszoneq/macUSB">
-                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="M12 .5C5.65.5.5 5.66.5 12.03c0 5.1 3.3 9.42 7.88 10.95.58.11.79-.25.79-.56v-2.15c-3.2.7-3.88-1.54-3.88-1.54-.52-1.34-1.28-1.69-1.28-1.69-1.04-.71.08-.69.08-.69 1.16.08 1.77 1.19 1.77 1.19 1.02 1.77 2.69 1.26 3.35.97.1-.75.4-1.26.73-1.55-2.56-.3-5.25-1.28-5.25-5.72 0-1.27.45-2.3 1.18-3.11-.12-.3-.51-1.5.11-3.12 0 0 .97-.31 3.17 1.19.92-.26 1.9-.39 2.87-.39.97 0 1.95.13 2.87.39 2.2-1.5 3.17-1.19 3.17-1.19.62 1.62.23 2.82.11 3.12.73.81 1.18 1.84 1.18 3.11 0 4.45-2.69 5.42-5.26 5.71.41.36.78 1.07.78 2.16v3.21c0 .31.21.67.79.56 4.58-1.53 7.88-5.85 7.88-10.95C23.5 5.66 18.35.5 12 .5Z"/>
-                    </svg>
-                    <span>View on GitHub</span>
-                </a>
-            </p>
-        </section>
-
-        <section class="home-fine-print" aria-label="Important information">
-            <div class="home-fine-print-inner">
-                <p id="footnote-wimlib" class="home-fine-print-copy"><span class="home-fine-print-index">1.</span><span class="home-fine-print-text">Splitting Windows .wim files requires the free <a href="https://wimlib.net/" target="_blank" rel="noopener">wimlib</a> package. It isn’t included with macUSB and must be installed separately, for example with Homebrew. macUSB checks for it only when a Windows installer requires .wim splitting to fit within FAT32 limitations.</span></p>
-            </div>
-        </section>
+                <p>No Electron, no web wrappers. A lightweight, natively compiled app designed exclusively for macOS.</p>
+            </section>
+        </div>
     </main>
 
-    <div id="footer"></div>
+    <!-- The note below is moved into the shared footer by partials-nav-footer.js. -->
+    <div id="footer">
+        <p id="footnote-wimlib">1. Splitting Windows .wim files requires the free <a href="https://wimlib.net/" target="_blank" rel="noopener">wimlib</a> package. It isn’t included with macUSB and must be installed separately, for example with Homebrew.</p>
+    </div>
 
     <script src="assets/js/core/partials-nav-footer.js" defer></script>
     <script src="assets/js/core/scroll-top-reload.js" defer></script>
-    <script src="assets/js/home/intro-reveal.js" defer></script>
-    <script src="assets/js/home/homebrew-toggle.js" defer></script>
-    <script src="assets/js/home/scroll-cue.js" defer></script>
+    <script src="assets/js/common/homebrew-toggle.js" defer></script>
     <script src="assets/js/common/reveal.js" defer></script>
-    <script src="assets/js/home/carousels.js" defer></script>
     <script src="assets/js/common/release-fetch.js" defer></script>
 </body>
 </html>

@@ -6,7 +6,7 @@ This document is the source-of-truth reference for shared navbar/footer content 
 Runtime markup lives in:
 
 - `pages/partials.html` (navbar)
-- `pages/footer.html` (footer)
+- `pages/footer.html` (closing section and footer)
 
 ## Integration Contract
 
@@ -19,10 +19,14 @@ and load shared injection runtime:
 
 - `assets/js/core/partials-nav-footer.js`
 
+Pages must also load `assets/js/common/homebrew-toggle.js` and `assets/js/common/release-fetch.js`, which run the Homebrew button and the version label in the closing section and footer.
+
 The script injects:
 
 - `${basePrefix}/pages/partials.html`
 - `${basePrefix}/pages/footer.html`
+
+A page can add its own footnotes by placing them inside `<div id="footer">`. The script moves them into the `[data-footer-note]` slot of the footer.
 
 ## Base Path Rules
 
@@ -34,8 +38,8 @@ The script injects:
 ## Current Navbar Content (must exist)
 
 - Brand link to homepage (`{{BASE}}/index.html`)
-  - icon: `{{BASE}}/assets/icon/macUSBicon-v2.png`
-  - label: `macUSB`
+  - icon: `{{BASE}}/assets/icon/macUSBicon-v2.png`, always visible
+  - label: `macUSB`, hidden at 360px and below
 - Right-side FDA information link (before the GitHub link):
   - target `{{BASE}}/pages/info/full_disk_access.html` (same tab)
   - shares the `github-link` styling
@@ -47,23 +51,19 @@ The script injects:
   - dynamic `aria-checked`
   - label/title updated by theme runtime
 
-## Current Footer Content (must exist)
+## Current Closing Section and Footer Content (must exist)
 
-- Primary footer CTA link:
-  - label `Download for macOS`
-  - target `https://github.com/Kruszoneq/macUSB/releases`
-- Support link:
-  - label `Support macUSB`
-  - target `https://www.buymeacoffee.com/kruszoneq`
-  - matches the hero action dimensions, centered icon-label layout, and `10px` icon gap
-  - transitions to Buy Me a Coffee yellow (`#FFDD00`) on hover and runs the two-second coffee-to-smile-to-coffee icon cycle
-  - expands to full width on mobile and keeps the coffee icon static when reduced motion is requested
+- Closing section (`#open-source`, blue): heading `Fully open, always free` and three actions with the same look as in the hero:
+  - `Download for macOS` -> `https://github.com/Kruszoneq/macUSB/releases`
+  - `Download via Homebrew`, which reveals the `#brew-command-footer` panel
+  - `Support macUSB` -> `https://www.buymeacoffee.com/kruszoneq`, with the yellow hover and coffee-to-smile icon cycle described in `docs/DESIGN.md`
+- Footnote slot: `data-footer-note` (empty unless the page provides notes)
 - Latest release placeholder element:
   - `data-latest-version`
   - default text `Latest release`
 - Copyright line:
   - `Copyright © 2025-2026 Krystian Pierz`
-  - only the name `Krystian Pierz` is an unobtrusive link to `https://github.com/Kruszoneq` (opens in a new tab); it inherits the surrounding color and has no underline, so it looks like plain text at rest, brightens softly to white on hover, and keeps the keyboard focus ring
+  - only the name `Krystian Pierz` is an unobtrusive link to `https://github.com/Kruszoneq` (opens in a new tab); it inherits the surrounding color and has no underline, so it looks like plain text at rest, turns to the ink color on hover, and keeps the keyboard focus ring
 
 ## Editing Constraints
 

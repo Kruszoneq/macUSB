@@ -14,8 +14,8 @@ The `gh-pages` branch is the primary source branch for the macUSB website.
 Read only what is needed for the task.
 
 - `docs/DESIGN.md`: visual and UX rules.
-- `docs/PARTIALS.md`: navbar/footer source-of-truth and integration rules.
-- `docs/LANDING.md`: landing page structure, copy inventory, and carousel behavior.
+- `docs/PARTIALS.md`: navbar, closing section, and footer source-of-truth and integration rules.
+- `docs/LANDING.md`: landing page structure, copy inventory, and behavior.
 - `docs/PAGES.md`: inventory of secondary pages (guides and info pages), their folders, and structure.
 - Any change that adds or modifies website content, structure, behavior, or shared UI must trigger automatic updates to all affected documentation files in the same change set, so documentation never becomes outdated.
 

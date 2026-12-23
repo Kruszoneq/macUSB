@@ -17,7 +17,7 @@
         observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.16, rootMargin: '0px 0px -8% 0px' }
+    { rootMargin: '0px 0px -12% 0px' } // No ratio threshold: tall sections could never reach it on short screens.
   );
 
   elements.forEach((element) => observer.observe(element));

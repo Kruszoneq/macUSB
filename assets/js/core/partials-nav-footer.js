@@ -10,16 +10,9 @@
   const footerUrl = `${basePrefix}/pages/footer.html`;
 
   function updateViewportMetrics() {
-    document.documentElement.style.setProperty('--vh', `${window.innerHeight * 0.01}px`);
-
     const nav = document.querySelector('nav');
     if (nav) {
       document.documentElement.style.setProperty('--nav-height', `${nav.offsetHeight}px`);
-    }
-
-    const header = document.querySelector('.page-header');
-    if (header) {
-      document.documentElement.style.setProperty('--page-header-offset', `${header.offsetTop}px`);
     }
   }
 
@@ -93,7 +86,10 @@
       })
       .then((html) => {
         const resolved = html.replaceAll('{{BASE}}', basePrefix);
+        const pageNotes = Array.from(mount.children);
         mount.innerHTML = resolved;
+        const noteSlot = mount.querySelector('[data-footer-note]');
+        if (noteSlot) noteSlot.append(...pageNotes);
         runScripts(mount);
         document.dispatchEvent(
           new CustomEvent('partial:loaded', {
