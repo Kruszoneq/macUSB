@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy - macUSB</title>
-  <meta name="description" content="What the macUSB website and app connect to, what stays on your Mac, and what your rights are. No accounts, no ads, no analytics." />
+  <meta name="description" content="What data the macUSB website and app use, why, and what your rights are. No accounts, no ads, no analytics." />
   <link rel="canonical" href="https://www.macusb.app/pages/info/privacy.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="macUSB">
   <meta property="og:title" content="Privacy">
-  <meta property="og:description" content="What the macUSB website and app connect to, what stays on your Mac, and what your rights are. No accounts, no ads, no analytics.">
+  <meta property="og:description" content="What data the macUSB website and app use, why, and what your rights are. No accounts, no ads, no analytics.">
   <meta property="og:url" content="https://www.macusb.app/pages/info/privacy.html">
   <meta property="og:image" content="https://www.macusb.app/assets/social/macusb-preview.png">
   <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
     <header class="page-header">
       <h1 class="page-title">Privacy</h1>
       <p class="page-lead">
-        What this website and the macUSB app connect to, and what happens to your data.
+        What data this website and the macUSB app use, and what your rights are.
       </p>
     </header>
 
@@ -40,92 +40,30 @@
       </svg>
       <div class="info-callout-body">
         <p class="info-callout-title" id="privacy-summary">No accounts, no ads, no analytics.</p>
-        <p>
-          The macUSB app sends nothing to its author. The website and the app connect only to the services they need to work, and this
-          page lists them all.
-        </p>
+        <p>This website sets no cookies, and the macUSB app sends nothing to its author.</p>
       </div>
     </aside>
 
-    <section class="page-section reveal" id="website">
-      <h2>This website</h2>
+    <section class="page-section reveal" id="data">
+      <h2>What data is used and why</h2>
       <div class="page-card">
-        <p>This website sets no cookies and does not track you. Two things happen when you open a page:</p>
         <ul class="page-list">
-          <li><strong>GitHub delivers the page.</strong> The website is hosted on GitHub Pages. GitHub records visitors’ IP addresses for security, and the author has no access to those records.</li>
-          <li><strong>Your browser asks GitHub for the latest macUSB version.</strong> The request goes to <i>api.github.com</i>, so the page can show the version number and link to the right download.</li>
+          <li><strong>Website:</strong> GitHub hosts this website and provides the latest version number. It receives your IP address and basic browser details, and logs IP addresses for security. The page cannot load without this. If you switch the theme, your choice is saved only in your browser.</li>
+          <li><strong>App:</strong> macUSB checks GitHub for updates at launch and when you ask it to. When you download macOS or install Rosetta, it connects to Apple. These services receive your IP address and basic technical details. Logs stay on your Mac, but they can contain your user name, so read them before you share them.</li>
+          <li><strong>Contact:</strong> if you write an email, your address and message are used to reply and are deleted when no longer needed. Apple hosts the mailbox. Reports on GitHub are public.</li>
+          <li><strong>Buy Me a Coffee:</strong> if you support the project, the author can see your name, email address, message, and the amount and date there. The author keeps no separate copy.</li>
         </ul>
         <p>
-          Both times, GitHub receives your IP address and basic details about your browser, as any website does. It handles them under the
-          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.
+          The legal basis is legitimate interest (Article 6(1)(f) of the GDPR): running a secure website, keeping the app up to date,
+          answering messages, and handling support payments.
         </p>
-
-        <h3>Light and dark theme</h3>
         <p>
-          If you use the theme switch, your browser remembers your choice on your device. The choice is used only to show the website in
-          that theme, and it stays there until you clear this website’s data in your browser settings.
+          GitHub and Buy Me a Coffee may process data in the United States, under the EU-U.S. Data Privacy Framework and Standard
+          Contractual Clauses respectively. Each service decides how long it keeps data, as described in the privacy policies of
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub</a>,
+          <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple</a>, and
+          <a href="https://buymeacoffee.com/privacy-policy" target="_blank" rel="noopener">Buy Me a Coffee</a>.
         </p>
-      </div>
-    </section>
-
-    <section class="page-section reveal" id="app-connections">
-      <h2>What the app connects to</h2>
-      <div class="page-card">
-        <p>The app connects to the internet only in these cases:</p>
-        <ul class="page-list">
-          <li><strong>Checking for updates:</strong> at launch, and when you choose it from the menu, macUSB downloads a small file with the latest version number from <i>raw.githubusercontent.com</i>, which belongs to GitHub.</li>
-          <li><strong>Downloading macOS:</strong> when you open the downloader, macUSB gets the list of installers from <i>swscan.apple.com</i> and <i>support.apple.com</i>. It then checks and downloads your choice from Apple’s servers. If you switch to IPSW files, the list comes from <i>mesu.apple.com</i>.</li>
-          <li><strong>Installing Rosetta:</strong> if an older installer needs it and you agree, macOS downloads Rosetta from Apple.</li>
-        </ul>
-        <p>
-          Every connection reveals your IP address. macOS also adds standard technical details to these requests, such as the app version,
-          the system version, and your preferred language. GitHub and Apple receive them, but the author of macUSB does not. Apple
-          describes how it handles data in its <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.
-        </p>
-        <p>Links to websites open in your browser only when you click them.</p>
-      </div>
-    </section>
-
-    <section class="page-section reveal" id="app-files">
-      <h2>What the app saves</h2>
-      <div class="page-card">
-        <p>macUSB keeps a few files of its own on your Mac and does not send them anywhere:</p>
-        <ul class="page-list">
-          <li><strong>Settings,</strong> such as the app language and your notification choice.</li>
-          <li><strong>Diagnostic logs</strong> from the current and the previous session. Older ones are deleted when the app starts.</li>
-          <li><strong>Temporary files</strong> needed to create a drive or download an installer. macUSB removes them itself.</li>
-          <li><strong>Network files</strong> that macOS saves for the app, such as cached version information or a technical cookie from Apple’s support website.</li>
-        </ul>
-
-        <h3>Before you share a log</h3>
-        <p>
-          Logs contain your Mac model, the macOS version, and the locations of the files you selected, which often include your user name.
-          A log leaves your Mac only if you export it and send it to someone. Read it before you attach it to a public report on GitHub.
-        </p>
-
-        <h3>Windows account name</h3>
-        <p>
-          If you ask macUSB to set up a local Windows account, the name you enter is saved in the <i>Autounattend.xml</i> file on the
-          drive, and so are your language and region if you choose to transfer them. Anyone who has the drive can read that file.
-        </p>
-
-        <h3>Full Disk Access</h3>
-        <p>
-          macUSB needs this permission to create drives, not to look through your files. Here is
-          <a href="full_disk_access.html">why Full Disk Access is required</a>.
-        </p>
-      </div>
-    </section>
-
-    <section class="page-section reveal" id="other-services">
-      <h2>Other services you may use</h2>
-      <div class="page-card">
-        <p>These services work under their own privacy rules, and you decide whether to use them:</p>
-        <ul class="page-list">
-          <li><strong>GitHub</strong> hosts the app’s downloads, source code, and problem reports. The author sees how many times the app was downloaded, but not by whom. Anything you post in a report is public.</li>
-          <li><strong>Homebrew</strong> collects its own anonymous statistics about installations, and you can <a href="https://docs.brew.sh/Analytics" target="_blank" rel="noopener">turn them off</a>.</li>
-          <li><strong>Buy Me a Coffee</strong> handles payments if you support the project. The author can see the details of your support there, such as the name and message you leave, and uses them only in connection with that support.</li>
-        </ul>
       </div>
     </section>
 
@@ -133,32 +71,24 @@
       <h2>Your rights</h2>
       <div class="page-card">
         <p>
-          <a href="https://github.com/Kruszoneq" target="_blank" rel="noopener">Krystian Pierz</a>, the author of macUSB, is responsible
-          for this website. To get in touch, use the
-          <a href="https://github.com/Kruszoneq/macUSB" target="_blank" rel="noopener">macUSB repository on GitHub</a>. Messages there
-          are public, so leave out anything private.
+          <strong>You can object to the use of your data at any time.</strong> You can also ask to access, correct, or delete it, or to
+          limit its use. The author has no access to records of visits, so send requests about those to GitHub.
         </p>
         <p>
-          Your data is processed on the basis of legitimate interest (Article 6(1)(f) of the GDPR): to run this website securely, show the
-          current app version, and handle your support if you give it. Data about your visit goes to GitHub, which may process it in the
-          United States under the EU-U.S. Data Privacy Framework and decides how long to keep it. The website cannot load without your
-          IP address.
-        </p>
-        <p>
-          <strong>You can object to this use of your data at any time.</strong> You can also ask to access, correct, or delete it, or to
-          limit its use. The author keeps no records of visits, so send requests about those to GitHub.
-        </p>
-        <p>
-          If you think your data is handled unlawfully, you can complain to your data protection authority. In Poland, it is the
+          You can also complain to your data protection authority. In Poland, it is the
           <a href="https://uodo.gov.pl/en" target="_blank" rel="noopener">Personal Data Protection Office (UODO)</a>.
         </p>
       </div>
     </section>
 
-    <section class="page-section reveal" id="changes">
-      <h2>Changes to this page</h2>
+    <section class="page-section reveal" id="contact">
+      <h2>Author and contact</h2>
       <div class="page-card">
-        <p>This page is updated when the website or the app starts to handle data differently.</p>
+        <p>
+          <a href="https://github.com/Kruszoneq" target="_blank" rel="noopener">Krystian Pierz</a>, the author of the macUSB app and this
+          website, is responsible for the personal data described here.
+        </p>
+        <p>Contact: <a href="mailto:contact@macusb.app">contact@macusb.app</a></p>
         <p class="muted">Last updated: December 24, 2026</p>
       </div>
     </section>
