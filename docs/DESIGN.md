@@ -33,7 +33,7 @@ When unsure, choose the simpler option.
 
 ## Landing page
 
-- Vary the composition: a feature with a screenshot, a large statement, or a pair of short texts. Alternating the screenshot side helps the rhythm.
+- Vary the composition: a feature with a screenshot, a large statement, a pair of short texts, or a row of short facts or steps. Alternating the screenshot side helps the rhythm.
 - A heading usually carries a section on its own. Add a label above it only if it helps the reader understand the section.
 
 ## Guides and info pages

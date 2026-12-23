@@ -635,6 +635,7 @@ body.scrolled .theme-toggle::after {
 
 .requirements-info {
   font-size: 15px;
+  line-height: 1.7;
 }
 
 .window-fan {
@@ -775,6 +776,66 @@ body.scrolled .theme-toggle::after {
   font-size: 38px;
 }
 
+/* Short facts or steps side by side under one heading. */
+.overview {
+  color: var(--color-muted);
+}
+
+.overview-surface {
+  background: var(--color-surface);
+}
+
+.overview .wrap {
+  padding-top: 112px;
+  padding-bottom: 112px;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.overview-steps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px;
+  counter-reset: step;
+}
+
+.overview-steps > li {
+  counter-increment: step;
+}
+
+.overview-steps > li::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: 12px;
+  color: var(--color-link);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.overview h3 {
+  margin-bottom: 10px;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.overview strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.overview-note {
+  margin-top: 40px;
+  font-size: 16px;
+}
+
 /* --- Page not found: one blue screen with the footer below it --- */
 .not-found-page {
   display: flex;
@@ -809,7 +870,7 @@ body.scrolled .theme-toggle::after {
 
 /* Holds the footer's place, so the hero does not shift when it loads. */
 .not-found-page #footer {
-  min-height: 111px;
+  min-height: 162px;
 }
 
 /* --- Shared closing section and footer --- */
@@ -832,16 +893,38 @@ body.scrolled .theme-toggle::after {
   text-align: center;
 }
 
+.closing-trust {
+  font-size: 15px;
+}
+
 .footer-meta {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 28px 48px;
   padding-top: 40px;
   padding-bottom: 48px;
   color: var(--color-muted);
   font-size: 14px;
   line-height: 1.6;
+}
+
+.footer-links {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 15px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.footer-links a:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
 }
 
 .footer-note {
@@ -1202,6 +1285,15 @@ body.scrolled .theme-toggle::after {
   .pair {
     gap: 52px;
   }
+
+  .overview .wrap {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .overview-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 760px) {
@@ -1246,7 +1338,7 @@ body.scrolled .theme-toggle::after {
   }
 
   .not-found-page #footer {
-    min-height: 129px;
+    min-height: 205px;
   }
 
   .window-fan {
@@ -1282,15 +1374,20 @@ body.scrolled .theme-toggle::after {
     font-size: 30px;
   }
 
+  .overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 36px;
+  }
+
   .closing .wrap {
     padding-top: 80px;
     padding-bottom: 80px;
   }
 
   .footer-meta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
     padding-top: 32px;
     padding-bottom: 40px;
   }

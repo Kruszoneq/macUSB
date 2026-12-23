@@ -120,7 +120,10 @@
                     </button>
                   </div>
                 </div>
-                <p class="requirements-info">Free and open source. macOS 14.6 or newer.</p>
+                <div class="requirements-info">
+                    <p>Free and open source. macOS 14.6 or newer.</p>
+                    <p><span data-latest-version>Latest release</span> · <a href="https://github.com/Kruszoneq/macUSB/releases/latest" target="_blank" rel="noopener">What’s new</a></p>
+                </div>
                 <div class="window-fan" id="screenshots">
                     <img src="assets/screenshots/app-v2/02-source-target-analysis.webp" class="window-left" width="1100" height="1580" alt="Source and target configuration window">
                     <img src="assets/screenshots/app-v2/05-operation-result.webp" class="window-right" width="1100" height="1580" alt="Operation result window">
@@ -133,7 +136,7 @@
             <div class="wrap feature">
                 <div class="feature-copy reveal">
                     <h2 id="downloader-title">Pull official macOS installers straight from Apple</h2>
-                    <p>Skip third-party mirrors. Select a release and download verified, official macOS installers directly within the app.</p>
+                    <p>Skip third-party mirrors. Select a release and download verified, official macOS installers directly within the app. Save them as .dmg files to use again later.</p>
                 </div>
                 <div class="feature-shot">
                     <img src="assets/screenshots/downloader/01-installer-list.webp" width="1100" height="1580" alt="List of macOS installers available from Apple" loading="lazy" decoding="async">
@@ -149,7 +152,29 @@
                 <div class="feature-copy reveal">
                     <h2 id="platform-support-title">Smart Windows and Linux image validation</h2>
                     <p>Drop a Windows or Linux ISO to instantly verify the exact OS release, edition, and architecture before flashing. Oversized .wim files are split automatically.<sup><a href="#footnote-wimlib" aria-label="Note about wimlib">1</a></sup></p>
+                    <p>Image not recognized? Write any .iso or .img file to a USB drive as it is. After writing a Linux or raw image, macUSB compares the drive with the source using SHA-256.</p>
                 </div>
+            </div>
+        </section>
+
+        <section class="overview" id="compatibility" aria-labelledby="compatibility-title">
+            <div class="wrap reveal">
+                <h2 id="compatibility-title">Supports systems old and new</h2>
+                <div class="overview-grid">
+                    <div>
+                        <h3>macOS</h3>
+                        <p>From Mac OS X Tiger 10.4 to macOS Golden Gate 27.</p>
+                    </div>
+                    <div>
+                        <h3>Windows</h3>
+                        <p>From Windows Vista to Windows 11, and from Windows Server 2008 R2 to 2025.</p>
+                    </div>
+                    <div>
+                        <h3>Linux</h3>
+                        <p>Popular distributions, from their .iso images.</p>
+                    </div>
+                </div>
+                <p class="overview-note">Some versions have extra requirements. <a href="https://github.com/Kruszoneq/macUSB#-macos-support" target="_blank" rel="noopener">See the details on GitHub</a></p>
             </div>
         </section>
 
@@ -167,9 +192,33 @@
             </section>
             <section id="native-performance" aria-labelledby="native-title">
                 <h2 id="native-title">Built natively with Swift</h2>
-                <p>No Electron, no web wrappers. A lightweight, natively compiled app designed exclusively for macOS.</p>
+                <p>No Electron, no web wrappers. A lightweight, natively compiled app designed exclusively for macOS, available in 15 languages.</p>
             </section>
         </div>
+
+        <section class="overview overview-surface" id="getting-started" aria-labelledby="getting-started-title">
+            <div class="wrap reveal">
+                <h2 id="getting-started-title">Ready in four steps</h2>
+                <ol class="overview-grid overview-steps" role="list">
+                    <li>
+                        <h3>Install macUSB</h3>
+                        <p>Download the app and move it to your Applications folder, or install it with Homebrew.</p>
+                    </li>
+                    <li>
+                        <h3>Get set up</h3>
+                        <p>Approve two macOS permissions, so macUSB can read your installer and write to your drive. <a href="pages/info/full_disk_access.html">How it works</a></p>
+                    </li>
+                    <li>
+                        <h3>Pick a system and drive</h3>
+                        <p>Select a file or download macOS in the app, then pick a USB drive or SD card. <strong>Everything on the selected drive will be erased, so back up your files first.</strong></p>
+                    </li>
+                    <li>
+                        <h3>Create and eject</h3>
+                        <p>Check the details, start, and follow the progress. When it is done, eject the drive right from the app.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
     </main>
 
     <!-- The note below is moved into the shared footer by partials-nav-footer.js. -->

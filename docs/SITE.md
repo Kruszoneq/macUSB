@@ -12,15 +12,19 @@ The page should answer three questions quickly: what macUSB does, why it is wort
 
 | Section | Purpose |
 |---|---|
-| Hero | Says what the app is, offers the download, and shows the app at work |
+| Hero | Says what the app is, offers the download with the latest version and its changes, and shows the app at work |
 | `#downloader` | Official macOS installers, directly from Apple |
-| `#platform-support` | Windows and Linux images are recognized before writing |
+| `#platform-support` | Windows and Linux images are recognized before writing, and other images can be written as they are |
+| `#compatibility` | The range of supported systems, with a link to the details in the app's README |
 | `#why` | Older macOS installers work on Apple Silicon |
 | `#windows-setup` | Optional simplifications of Windows installation |
 | `#native-performance` | A native, lightweight Mac app |
-| Closing section | Open source and free, with a second chance to download |
+| `#getting-started` | The whole process in four steps, including the permissions and the warning about erasing the drive |
+| Closing section | Open source and free, with a second chance to download, notarization, and the number of downloads |
 
 The order and the set of sections can change as the app develops. The section `id`s may be linked from outside, so keep them where practical.
+
+The supported systems must agree with the app's README. SHA-256 verification after writing applies only to Linux and raw images, so do not promise it for macOS or Windows.
 
 The wimlib footnote tells visitors about a separate program under its own license. Keep it as long as the app includes wimlib.
 
@@ -63,6 +67,9 @@ How it works:
 
 - A page provides `<div id="navbar"></div>` and `<div id="footer"></div>`.
 - Local links and images in the partials start with `{{BASE}}`. The script replaces it, so they work both at the domain root and under `/macUSB`.
+- The download count in the closing section is a rounded number written by hand. It adds up all GitHub releases, including updates, so describe it as downloads, not users.
+- The footer links lead only to pages that exist. `Privacy` opens the network section of the Full Disk Access page.
+- `404.html` reserves the footer's height in the stylesheet (`.not-found-page #footer`), so check it when the footer changes.
 - Content placed inside `<div id="footer">` moves to the footer's note area. The landing page uses this for its footnote.
 - The navbar is transparent with white text until the page is scrolled, so a page with a navbar needs a blue section at the top.
 - The global `nav` styles and the script expect a single `<nav>` element. For navigation inside a page, use a `div` with `role="navigation"`.
