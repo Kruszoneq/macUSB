@@ -45,7 +45,7 @@ All values live as custom properties at the top of `assets/css/style.css`.
 
 - `cta-button` is the primary conversion action: white on blue.
 - `brew-toggle` and `support-button` are secondary actions: darker blue with white text.
-- Buttons are 54px high with a 14px radius, a 20px icon, and a 10px gap. They keep their natural width in one row and stack at full width on mobile.
+- Buttons are 54px high with a 14px radius, a 20px icon, and a 10px gap. Above 900px the three buttons share one equal width, so the row is symmetrical around the page axis. From 761px to 900px they keep their natural width, and on mobile they stack at full width.
 - `Support macUSB` always stays at the top of the landing page, next to the download buttons.
 - Support buttons transition to Buy Me a Coffee yellow (`#FFDD00`) on hover and run a single two-second coffee-to-smile-to-coffee icon cycle; reduced-motion mode keeps the coffee icon static.
 

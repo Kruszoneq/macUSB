@@ -312,6 +312,14 @@ body.scrolled .theme-toggle::after {
   gap: 12px;
 }
 
+/* Equal widths keep the middle button on the page axis. */
+@media (min-width: 901px) {
+  .cta-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .cta-button,
 .brew-toggle,
 .support-button {
