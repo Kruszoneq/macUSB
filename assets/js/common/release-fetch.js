@@ -33,7 +33,10 @@
     });
   }
 
-  if (!getReleaseTargets().length && !getDownloadButtons().length) return;
+  // The footer loads later and brings its own version label and download button.
+  const awaitsFooter = Boolean(document.getElementById('footer'));
+  if (!awaitsFooter && !getReleaseTargets().length && !getDownloadButtons().length) return;
+
   const userAgent = navigator.userAgent || '';
   const isIPadDesktopMode = /Macintosh/.test(userAgent) && navigator.maxTouchPoints > 1;
   const isMobileOrTablet =
