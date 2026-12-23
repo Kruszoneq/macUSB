@@ -1,0 +1,68 @@
+# Site Map and Integration
+
+This document explains what each page is for and how the shared parts fit together. Exact wording and markup live in the HTML files.
+
+## Tone
+
+Write for someone who wants a working USB drive, not a lesson in how it is made. Use plain language, explain a technical term when it cannot be avoided, and promise only what the app really does.
+
+## Landing page (`index.html`)
+
+The page should answer three questions quickly: what macUSB does, why it is worth using, and how to get it.
+
+| Section | Purpose |
+|---|---|
+| Hero | Says what the app is, offers the download, and shows the app at work |
+| `#downloader` | Official macOS installers, directly from Apple |
+| `#platform-support` | Windows and Linux images are recognized before writing |
+| `#why` | Older macOS installers work on Apple Silicon |
+| `#windows-setup` | Optional simplifications of Windows installation |
+| `#native-performance` | A native, lightweight Mac app |
+| Closing section | Open source and free, with a second chance to download |
+
+The order and the set of sections can change as the app develops. The section `id`s may be linked from outside, so keep them where practical.
+
+The wimlib footnote tells visitors about a separate program under its own license. Keep it as long as the app includes wimlib.
+
+### Search and sharing
+
+The page title, description, canonical URL, preview image, and JSON-LD data describe the same product in several places. When one changes, check the others, including the minimum macOS version. The preview image needs an absolute production URL.
+
+## Secondary pages
+
+- `pages/guides/`: step-by-step instructions.
+- `pages/info/`: explanations of how the app behaves and what it needs.
+- `assets/screenshots/<topic>/`: screenshots, grouped by topic.
+
+**`pages/guides/ppc_boot_instructions.html`** explains how to start a PowerPC Mac from USB through Open Firmware. The short address `ppcboot/` redirects to it.
+
+**`pages/info/full_disk_access.html`** explains why macUSB needs Full Disk Access. Its main job is trust: the reader should learn early that private data is not read or stored, then find the steps and the detailed reasons. It is based on `docs/FULL_DISK_ACCESS.md` on the `development` branch, and the facts in both should agree. The navbar links to it.
+
+## Shared navbar, closing section, and footer
+
+They are written once and added to every page at runtime, so that a change appears everywhere:
+
+- `pages/partials.html`: navbar.
+- `pages/footer.html`: closing section and footer.
+- `assets/js/core/partials-nav-footer.js`: loads both.
+
+How it works:
+
+- A page provides `<div id="navbar"></div>` and `<div id="footer"></div>`.
+- Local links and images in the partials start with `{{BASE}}`. The script replaces it, so they work both at the domain root and under `/macUSB`.
+- Content placed inside `<div id="footer">` moves to the footer's note area. The landing page uses this for its footnote.
+- The navbar is transparent with white text until the page is scrolled, so a page with a navbar needs a blue section at the top.
+- The global `nav` styles and the script expect a single `<nav>` element. For navigation inside a page, use a `div` with `role="navigation"`.
+
+## Scripts
+
+| File | Role | Where |
+|---|---|---|
+| `core/theme.js` | Sets the theme before the first paint | In `<head>`, before the stylesheet |
+| `core/partials-nav-footer.js` | Shared parts, navbar state, theme toggle | Every page with shared parts |
+| `common/homebrew-toggle.js` | Opens the Homebrew panel and copies the command | Every page with shared parts |
+| `common/release-fetch.js` | Shows the latest version and, on desktop, links download buttons directly to the `.dmg` | Every page with shared parts |
+| `common/reveal.js` | Entrance animation | Pages that use `.reveal` |
+| `core/scroll-top-reload.js` | Returns to the top after a reload | Content pages |
+
+Paths are relative to `assets/js/`. The easiest start for a new page is an existing one of the same kind, because it already includes the fonts, styles, and scripts.

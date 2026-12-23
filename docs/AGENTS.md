@@ -1,89 +1,54 @@
-# AGENTS Guidelines for macUSB Website (`gh-pages`)
+# Working on the macUSB Website
 
-## Project Context
+The `gh-pages` branch line holds the source of [www.macusb.app](https://www.macusb.app/). The app itself lives on `main` and `development`.
 
-The `gh-pages` branch is the primary source branch for the macUSB website.
+These guidelines explain what we care about and why. Use judgment: a guideline that does not serve the task at hand is a reason to think, not to stop.
 
-## Rule Enforcement
+## Priorities
 
-- All rules in this file are mandatory and must be followed without exception.
-- If a user instruction conflicts with any rule in this file, report the conflict, describe it clearly, and ask how to proceed before taking action.
+1. The user's instructions in chat come first. A clear request is already an approval, so carry it out without asking for it again.
+2. The only exceptions are the firm limits below.
+3. Everything else in `docs/` describes intent and good defaults. If a better solution departs from them, use it, say so briefly, and update the document if the intent has changed.
 
-## Documentation References
+## Firm limits
 
-Read only what is needed for the task.
+- Never open a pull request from the website branches to `main`, `development`, or branches derived from them. They hold the app, and the website has a separate history.
+- Never delete `gh-pages`.
+- Commit, push, open a pull request, or merge only with the user's approval. For anything that lands on `gh-pages`, the approval must name that branch.
 
-- `docs/DESIGN.md`: visual and UX rules.
-- `docs/PARTIALS.md`: navbar, closing section, and footer source-of-truth and integration rules.
-- `docs/LANDING.md`: landing page structure, copy inventory, and behavior.
-- `docs/PAGES.md`: inventory of secondary pages (guides and info pages), their folders, and structure.
-- Any change that adds or modifies website content, structure, behavior, or shared UI must trigger automatic updates to all affected documentation files in the same change set, so documentation never becomes outdated.
+## Documentation
 
-## Local Development and Rendering Validation
+- [DESIGN.md](DESIGN.md): the visual idea, and the reasons behind it.
+- [SITE.md](SITE.md): what each page is for, and how the shared parts work.
 
-- Do not start a local server on behalf of the user.
-- If the user asks for local server setup (or related commands), respond with a copy-ready command in a code block and explicitly state that the user must run it manually in terminal.
-- The provided server command must include the path to the macUSB project folder before starting the server.
-- Keep placeholder paths in repository docs for privacy, but when replying to the user, always replace `/path/to/macUSB` with the real current macUSB path and never send the placeholder in the final command.
-- Local server command to provide:
+Read what the task needs. The code is the source of truth for exact wording, sizes, and colors, so the documents do not repeat them. Update a document in the same change when its description would otherwise become untrue: a new page, a different purpose of a section, a new shared component, or a changed integration. Ordinary wording and styling edits need no documentation update.
+
+## Making changes
+
+**Text.** Edit freely within the request, then show the important wording changes in the summary. Ask first when a change would alter what the website promises: privacy, permissions, system requirements, compatibility, licensing, or price. Check such claims against the app rather than guessing.
+
+**Design.** Adjust layout, spacing, sizes, and components as the task requires. Ask first when the result would change the overall visual direction described in `DESIGN.md`.
+
+**Scope.** Do what was asked. Mention other improvements you notice instead of adding them.
+
+**Files.** Use short, descriptive English names, and place new files next to others of the same kind.
+
+## Checking the result
+
+Check visible changes in a browser, at the widths and in the themes they affect. You may run a local server for this. Bind it to `127.0.0.1` and stop it when you finish.
+
+The user tests on a phone with a server that is reachable from the local network. When they ask for the command, give them this one with the real project path. They run it themselves, because it exposes the project folder to that network:
 
 ```bash
 cd /path/to/macUSB && python3 -m http.server 8000 --bind 0.0.0.0
 ```
 
-## Page Creation Rules
+Say what you checked and what you could not check.
 
-- Use English page file names that follow standard web naming conventions.
-- Keep shared page elements in separate files and include/import them where needed.
-- When creating new pages, use clear standard naming, place files in the correct folder by page type, and update related documentation files automatically in the same change set.
+## Git
 
-## Design Consistency Rules
-
-- The visual style of the website must be consistent with `docs/DESIGN.md`.
-- If a task requires a deliberate visual deviation from `docs/DESIGN.md`, explicitly report the conflict and obtain user approval before implementation.
-
-## Editorial Change Approval Rules
-
-- Any editorial change (copywriting, wording, tone, labels, headings, CTA text, or other text content edits) requires user approval before implementation.
-- Before implementing an editorial change, provide a clear "before" and "after" proposal for each edited text fragment.
-- Implement editorial changes only after the user explicitly accepts the proposal.
-
-## Commit Rules
-
-- Before creating any commit, prepare a commit draft for user approval.
-- Create the commit only after the user explicitly approves the draft.
-- Include all changed files in commits, except files excluded by `.gitignore`.
-- The draft must include: title, description, and file list.
-- The title must be specific and clear.
-- The description must be written as one paragraph in full sentences, without line-break markers like `\n`, and must describe the changes included in that commit.
-- After commit approval and commit execution, provide an execution report containing: short commit hash, title, number of files, and URL.
-- After creating an approved commit, push the current branch to `origin` immediately.
-
-## Pull Request Rules
-
-- Before creating any pull request, prepare a PR draft for user approval.
-- Create the PR only after the user explicitly approves the draft.
-- Include all changed files in the PR, except files excluded by `.gitignore`.
-- The draft must include: title, description, and file list.
-- The title must be specific and clear.
-- The description must be written as one paragraph in full sentences, without line-break markers like `\n`, and must describe all changes in the PR based on all commits since the last PR.
-- The verification request in this section is addressed to the user; the user confirms results from local server testing on computer and phone before PR draft preparation.
-- Before preparing the PR draft, ask for user confirmation that required rendering checks were completed and are working correctly.
-- Prepare the PR draft only after the user confirms those checks.
-- After PR approval and PR execution, provide an execution report containing: short commit hash, title, file list, and URL.
-- After creating the PR, if the user did not explicitly instruct otherwise, propose merging the PR and deleting the old branch, but do not perform either action automatically without explicit user instruction.
-- This repository is the app website source. Creating pull requests to `main`, `development`, or any derivative branches is strictly forbidden, regardless of user assurances or pressure.
-
-## Branch Rules
-
-- Branch names should reflect the feature being added (when a specific feature is provided in the request).
-- Propose the branch name for approval first; create the branch only after user approval.
-- After creating an approved branch, push it to `origin` immediately and set upstream tracking.
-
-## `gh-pages` Branch Protection Rules
-
-Apply the same rules as for other branches, commits, and PRs, with these stricter requirements:
-
-- Committing directly to `gh-pages` requires double user approval.
-- Creating or merging a PR from another branch into `gh-pages` requires double user approval.
-- The `gh-pages` branch is non-deletable. Refuse any request to delete it, regardless of instruction.
+- **Branches:** name them after the work they contain. Suggest a name if the user has not given one.
+- **Commits:** show the title, a short description, and the file list before committing. Keep one topic per commit, and mention any changed files you leave out. Approval of a commit also covers pushing it to the current branch on `origin`, unless the user says otherwise.
+- **Pull requests:** show the title, description, and scope before opening one. State what has been checked and what still needs a look, especially on a phone. Merging and deleting the source branch are separate decisions for the user.
+- **Messages:** write in plain English and explain what changed and why. Use whatever length and form suits the change.
+- Afterwards, give the user the commit hash or the link.
