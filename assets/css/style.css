@@ -600,7 +600,7 @@ body.scrolled .theme-toggle::after {
   padding: 0 var(--gutter);
 }
 
-.home-page h1 {
+.hero h1 {
   max-width: 12.5em;
   font-size: clamp(44px, 6.1vw, 88px);
   line-height: 1.02;
@@ -773,6 +773,43 @@ body.scrolled .theme-toggle::after {
 
 .home-page .pair h2 {
   font-size: 38px;
+}
+
+/* --- Page not found: one blue screen with the footer below it --- */
+.not-found-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.not-found-page .hero {
+  flex: 1 0 auto;
+  display: grid;
+  align-items: center;
+}
+
+.not-found-page .hero .wrap {
+  padding-bottom: 96px;
+}
+
+.hero-label {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.hero-text {
+  font-size: 20px;
+  text-wrap: balance;
+}
+
+/* The hero is already blue and has its own button. */
+.not-found-page .closing {
+  display: none;
+}
+
+/* Holds the footer's place, so the hero does not shift when it loads. */
+.not-found-page #footer {
+  min-height: 111px;
 }
 
 /* --- Shared closing section and footer --- */
@@ -1204,6 +1241,14 @@ body.scrolled .theme-toggle::after {
     padding-top: 96px;
   }
 
+  .not-found-page .hero .wrap {
+    padding-bottom: 64px;
+  }
+
+  .not-found-page #footer {
+    min-height: 129px;
+  }
+
   .window-fan {
     height: 366px;
     margin-top: 20px;
@@ -1306,7 +1351,7 @@ body.scrolled .theme-toggle::after {
     display: none;
   }
 
-  .home-page h1 {
+  .hero h1 {
     font-size: 38px;
   }
 }

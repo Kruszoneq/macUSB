@@ -31,7 +31,7 @@ The page title, description, canonical URL, preview image, and JSON-LD data desc
 - `macusb-preview.png` (wide) appears when a link is shared. Every page points to it in its `og:` tags.
 - `macusb-search-preview.png` (square) is the image for search engines, set in the landing page's JSON-LD.
 
-`sitemap.xml` lists the pages meant for search engines, and `robots.txt` points to it. Add each new page to the sitemap, but leave out redirects and partials.
+`sitemap.xml` lists the pages meant for search engines, and `robots.txt` points to it. Add each new page to the sitemap, but leave out redirects, partials, and the 404 page.
 
 ## Secondary pages
 
@@ -42,6 +42,14 @@ The page title, description, canonical URL, preview image, and JSON-LD data desc
 **`pages/guides/ppc_boot_instructions.html`** explains how to start a PowerPC Mac from USB through Open Firmware. The short address `ppcboot/` redirects to it.
 
 **`pages/info/full_disk_access.html`** explains why macUSB needs Full Disk Access. Its main job is trust: the reader should learn early that private data is not read or stored, then find the steps and the detailed reasons. It is based on `docs/FULL_DISK_ACCESS.md` on the `development` branch, and the facts in both should agree. The navbar links to it.
+
+## Page not found (`404.html`)
+
+GitHub Pages shows this page at every address that does not exist. It says so plainly and offers one way back, to the homepage.
+
+- The missing address can be at any depth, so every path in the file starts with `/`.
+- It uses the shared navbar and footer, but hides the closing section, because the page itself is one blue screen with its own button.
+- A simple local server such as `python3 -m http.server` does not serve it for missing addresses. Open `/404.html` directly to see it.
 
 ## Shared navbar, closing section, and footer
 
