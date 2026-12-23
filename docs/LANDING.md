@@ -50,7 +50,7 @@ This document describes the actual structure, content, and behavior of `index.ht
 
 6. Closing section and footer (shared partial, see `docs/PARTIALS.md`)
 - Footnote `1` (`#footnote-wimlib`) is written in `index.html` inside `#footer` and moved into the footer at runtime:
-  `1. Splitting Windows .wim files requires the free wimlib package. It isn’t included with macUSB and must be installed separately, for example with Homebrew.`
+  `1. Windows .wim files are split with wimlib, a separate open-source program included with macUSB under the GNU GPLv3 or later.`
 
 ## Homebrew Panel Behavior
 

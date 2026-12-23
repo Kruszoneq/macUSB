@@ -62,7 +62,7 @@ A page can add its own footnotes by placing them inside `<div id="footer">`. The
   - `data-latest-version`
   - default text `Latest release`
 - Copyright line:
-  - `Copyright © 2025-2026 Krystian Pierz`
+  - `Copyright © 2025-2027 Krystian Pierz`
   - only the name `Krystian Pierz` is an unobtrusive link to `https://github.com/Kruszoneq` (opens in a new tab); it inherits the surrounding color and has no underline, so it looks like plain text at rest, turns to the ink color on hover, and keeps the keyboard focus ring
 
 ## Editing Constraints
