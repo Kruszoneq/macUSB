@@ -48,6 +48,9 @@ When unsure, choose the simpler option.
 
 Motion draws attention to a change or adds a light entrance. It should never delay reading or be needed to understand the page.
 
+- Text stays still and is readable at once, on every page.
+- The windows in the opening section rise once when the page loads. The screenshots further down stay still.
+
 ## Quality baseline
 
 These hold for every design, because without them some visitors cannot use the page:
@@ -56,7 +59,7 @@ These hold for every design, because without them some visitors cannot use the p
 - Full keyboard access with a visible focus outline on every background.
 - Respect for `prefers-reduced-motion`.
 - No horizontal page scrolling, from 320px up. Wide tables and code may scroll inside their own container.
-- Content that stays visible without the reveal animation.
+- Content that stays visible without any entrance animation.
 - Logical heading order and meaningful alternative text.
 
 Apple's macOS icons belong to Apple, so they appear only inside app screenshots, never as page graphics.

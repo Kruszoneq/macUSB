@@ -86,7 +86,6 @@ How it works:
 | `core/partials-nav-footer.js` | Shared parts, navbar state, theme toggle | Every page with shared parts |
 | `common/homebrew-toggle.js` | Opens the Homebrew panel and copies the command | Every page with shared parts |
 | `common/release-fetch.js` | Shows the latest version and, on desktop, links download buttons directly to the `.dmg` | Every page with shared parts |
-| `common/reveal.js` | Entrance animation | Pages that use `.reveal` |
 | `core/scroll-top-reload.js` | Returns to the top after a reload | Content pages |
 
 Paths are relative to `assets/js/`. The easiest start for a new page is an existing one of the same kind, because it already includes the fonts, styles, and scripts.

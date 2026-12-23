@@ -164,19 +164,6 @@ sup a {
   font-weight: 600;
 }
 
-/* --- Reveal on scroll --- */
-/* theme.js sets data-theme, so without JavaScript the content stays visible. */
-:root[data-theme] .reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-:root[data-theme] .reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
 /* --- Navbar: transparent on the blue top, solid once scrolled --- */
 nav {
   position: fixed;
