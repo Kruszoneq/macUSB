@@ -49,6 +49,8 @@ The page title, description, canonical URL, preview image, and JSON-LD data desc
 
 **`pages/info/compatibility.html`** is a short overview of the systems macUSB can create drives for. It opens with the macOS version the app itself needs, because people confuse the two, and then lists what the user needs. The macOS table lists every version, and an exception goes under the version it concerns. Keep longer instructions for using the app out of it. The facts must agree with the app's README, and the text below the macOS table says which installers the app cannot download, so check it when Apple's offer or the downloader changes. The landing page and the footer link to it.
 
+**`pages/info/privacy.html`** says what the website and the app connect to, what stays on the Mac, and what rights visitors have. It is also the notice the GDPR expects, so keep the person responsible, the contact, the legal basis, the recipient of the data, and the rights. The contact leads to the app's repository on GitHub, by the author's decision. Every statement must match the code: check it when a page starts loading something from another domain or storing something in the browser, and when the app gains a connection, changes its logs, or saves something new. The connections must agree with the Full Disk Access page. Change the date at the bottom with each change in meaning. The footer links to it.
+
 ## Page not found (`404.html`)
 
 GitHub Pages shows this page at every address that does not exist. It says so plainly and offers one way back, to the homepage.
@@ -70,7 +72,7 @@ How it works:
 - A page provides `<div id="navbar"></div>` and `<div id="footer"></div>`.
 - Local links and images in the partials start with `{{BASE}}`. The script replaces it, so they work both at the domain root and under `/macUSB`.
 - The download count in the closing section is a rounded number written by hand. It adds up all GitHub releases, including updates, so describe it as downloads, not users.
-- The footer links lead only to pages that exist. `Privacy` opens the network section of the Full Disk Access page.
+- The footer links lead only to pages that exist.
 - `404.html` reserves the footer's height in the stylesheet (`.not-found-page #footer`), so check it when the footer changes.
 - Content placed inside `<div id="footer">` moves to the footer's note area. The landing page uses this for its footnote.
 - The navbar is transparent with white text until the page is scrolled, so a page with a navbar needs a blue section at the top.

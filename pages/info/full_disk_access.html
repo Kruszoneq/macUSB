@@ -45,7 +45,8 @@
         <ul class="page-list">
           <li>the source files you select (an installer app, a disk image, or an ISO),</li>
           <li>the USB drive you select as the target,</li>
-          <li>files in its own temporary location (<i>macUSB_temp</i>), which it creates and cleans up itself.</li>
+          <li>files in its own temporary location (<i>macUSB_temp</i>), which it creates and cleans up itself,</li>
+          <li>its own settings and diagnostic logs, which stay on your Mac.</li>
         </ul>
         <p>
           The macOS downloader additionally saves the installer it builds to <i>/Applications</i> or to a folder you choose.
@@ -209,12 +210,16 @@
       <span class="section-kicker">Privacy</span>
       <h2>What macUSB connects to</h2>
       <div class="page-card">
-        <p><strong>macUSB does not collect or send any analytics data.</strong> It sends no information about you or your Mac. Its only network connections are:</p>
+        <p><strong>macUSB does not collect or send any analytics data,</strong> and nothing is sent to its author. Its only network connections are:</p>
         <ul class="page-list">
           <li><strong>At launch:</strong> one request to <i>raw.githubusercontent.com</i> for a small file with the latest macUSB version number, used to tell you when an update is available. You can repeat it from the menu.</li>
-          <li><strong>In the macOS downloader, when you open it:</strong> requests to <i>swscan.apple.com</i> for Apple's software catalogs, and then to Apple's servers to check the size of and download the installer you choose.</li>
+          <li><strong>In the macOS downloader, when you open it:</strong> requests to <i>swscan.apple.com</i> and <i>support.apple.com</i> for the list of installers, and then to Apple's servers to check the size of and download the installer you choose. If you switch the downloader to IPSW files, the list comes from <i>mesu.apple.com</i>.</li>
+          <li><strong>When an older installer needs Rosetta:</strong> if you agree to install it, macOS downloads it from Apple.</li>
         </ul>
-        <p>Links to the website, GitHub, and support pages open in your browser only when you click them.</p>
+        <p>
+          Links to the website, GitHub, and support pages open in your browser only when you click them. The
+          <a href="privacy.html">Privacy page</a> explains what these connections reveal and what macUSB keeps on your Mac.
+        </p>
       </div>
     </section>
 

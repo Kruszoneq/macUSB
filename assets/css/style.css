@@ -1037,7 +1037,8 @@ body.scrolled .theme-toggle::after {
   letter-spacing: -0.02em;
 }
 
-.page-card p + p {
+.page-card p + p,
+.page-card .page-list + p {
   margin-top: 14px;
 }
 
