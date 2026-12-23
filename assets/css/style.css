@@ -1279,6 +1279,13 @@ body.scrolled .theme-toggle::after {
   }
 }
 
+@media (max-width: 910px) {
+  /* The footer links take a second row. */
+  .not-found-page #footer {
+    min-height: 194px;
+  }
+}
+
 @media (max-width: 900px) {
   .feature,
   .feature-flip {
@@ -1446,7 +1453,7 @@ body.scrolled .theme-toggle::after {
   }
 }
 
-@media (max-width: 458px) {
+@media (max-width: 476px) {
   /* The footer links take a third row. */
   .not-found-page #footer {
     min-height: 237px;
