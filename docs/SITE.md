@@ -15,7 +15,7 @@ The page should answer three questions quickly: what macUSB does, why it is wort
 | Hero | Says what the app is, offers the download with the latest version and its changes, and shows the app at work |
 | `#downloader` | Official macOS installers, directly from Apple |
 | `#platform-support` | Windows and Linux images are recognized before writing, and other images can be written as they are |
-| `#compatibility` | The range of supported systems, with a link to the details in the app's README |
+| `#compatibility` | The range of supported systems, with a link to the page that lists them all |
 | `#why` | Older macOS installers work on Apple Silicon |
 | `#windows-setup` | Optional simplifications of Windows installation |
 | `#native-performance` | A native, lightweight Mac app |
@@ -46,6 +46,8 @@ The page title, description, canonical URL, preview image, and JSON-LD data desc
 **`pages/guides/ppc_boot_instructions.html`** explains how to start a PowerPC Mac from USB through Open Firmware. The short address `ppcboot/` redirects to it.
 
 **`pages/info/full_disk_access.html`** explains why macUSB needs Full Disk Access. Its main job is trust: the reader should learn early that private data is not read or stored, then find the steps and the detailed reasons. It is based on `docs/FULL_DISK_ACCESS.md` on the `development` branch, and the facts in both should agree. The navbar links to it.
+
+**`pages/info/compatibility.html`** is a short overview of the systems macUSB can create drives for. It opens with the macOS version the app itself needs, because people confuse the two, and then lists what the user needs. The macOS table lists every version, and an exception goes under the version it concerns. Keep longer instructions for using the app out of it. The facts must agree with the app's README, and the text below the macOS table says which installers the app cannot download, so check it when Apple's offer or the downloader changes. The landing page and the footer link to it.
 
 ## Page not found (`404.html`)
 

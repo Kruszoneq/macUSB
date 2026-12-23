@@ -1233,6 +1233,28 @@ body.scrolled .theme-toggle::after {
   font-weight: 500;
 }
 
+.info-table tbody th {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.info-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+/* An exception that belongs to one row, under its name. */
+.info-table-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.page-card .info-table-caption {
+  margin-top: 14px;
+}
+
 /* --- Responsive --- */
 @media (max-width: 1240px) {
   .window-fan {
@@ -1420,6 +1442,13 @@ body.scrolled .theme-toggle::after {
 
   .info-toc ul {
     columns: 1;
+  }
+}
+
+@media (max-width: 458px) {
+  /* The footer links take a third row. */
+  .not-found-page #footer {
+    min-height: 237px;
   }
 }
 
