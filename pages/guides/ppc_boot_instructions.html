@@ -49,7 +49,7 @@
           <div class="page-card">
             <ol class="page-list">
               <li>Insert the USB drive into your Mac.</li>
-              <li>Power on the Mac and immediately press and hold: <span class="kbd">Command (⌘)</span> + <span class="kbd">Option (⌥)</span> + <span class="kbd">O</span> + <span class="kbd">F</span>.</li>
+              <li>Power on the Mac and immediately press and hold: <strong>Command&nbsp;(⌘)</strong> + <strong>Option&nbsp;(⌥)</strong> + <strong>O</strong> + <strong>F</strong>.</li>
               <li>Release the keys when you see the white screen with the Open Firmware prompt.</li>
             </ol>
           </div>
@@ -61,8 +61,8 @@
           <div class="page-card">
             <p class="muted">Find the Open Firmware USB alias that maps to your installer drive.</p>
             <ol class="page-list">
-              <li>Type <span class="kbd">dev usb0</span> and press <strong>Enter</strong>.</li>
-              <li>Type <span class="kbd">ls</span> and press <strong>Enter</strong> to list connected devices.</li>
+              <li>Type <span class="kbd">dev usb0</span> and press <strong>Enter&nbsp;(↩︎)</strong>.</li>
+              <li>Type <span class="kbd">ls</span> and press <strong>Enter&nbsp;(↩︎)</strong> to list connected devices.</li>
               <li>
                 Look for a disk entry in the output (typically <span class="kbd">disk@1</span>, <span class="kbd">disk@2</span>, etc.).
                 <ul class="page-list">
@@ -78,8 +78,8 @@
           <h2>Resolve the Hardware Path</h2>
           <div class="page-card">
             <ol class="page-list">
-              <li>Select the disk using the identifier found in the previous step (e.g., <span class="kbd">dev disk@1</span>) and press <strong>Enter</strong>.</li>
-              <li>Type <span class="kbd">pwd</span> and press <strong>Enter</strong>.</li>
+              <li>Select the disk using the identifier found in the previous step (e.g., <span class="kbd">dev disk@1</span>) and press <strong>Enter&nbsp;(↩︎)</strong>.</li>
+              <li>Type <span class="kbd">pwd</span> and press <strong>Enter&nbsp;(↩︎)</strong>.</li>
               <li>The screen will display the full hardware path (e.g., <span class="kbd">/ht@0,f2000000/pci@2/usb@b/disk@1</span>). <strong>Note this path exactly as it appears.</strong></li>
             </ol>
           </div>
