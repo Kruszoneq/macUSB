@@ -18,7 +18,7 @@ The wording follows Apple's style, like the app itself, and every page uses the 
 English is the original. Its pages keep addresses without a language, and every other language has a copy of them in its own folder, such as `pl/pages/info/privacy.html`. The folder is the language code in lowercase, and the pages use the same code in `lang`.
 
 - **Automatic choice:** An address without a language opens the visitor's language. `core/language.js` checks the visitor's earlier choice, then the browser's languages, and falls back to English. An address with a language never redirects, so a shared link always opens the same page.
-- **Manual choice:** The language links in the footer lead to the same page in another language and save the choice in the browser.
+- **Manual choice:** The language links in the footer lead to the same page in another language and save the choice in the browser. A small note below them says so.
 - **Search engines:** The `hreflang` links in `<head>` list every version of a page, with the English one as `x-default`. `language.js` reads them too, so it must come after them. A page without them stays in English.
 - **Text in scripts:** Texts that scripts show on translated pages come from `data-` attributes in the HTML, so a translation needs no change in the scripts.
 - **Wording:** Use the names from the app's own localization and from macOS in that language, and the form of address from the app's `LOCALIZATION_CONTRACT.md` on `development`.
