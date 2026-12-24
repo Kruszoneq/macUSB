@@ -3,11 +3,13 @@
   const container = document.querySelector('[data-release-notes]');
   if (!container) return;
 
-  const RELEASES_URL = 'https://github.com/Kruszoneq/macUSB/releases';
   const API_URL = 'https://api.github.com/repos/Kruszoneq/macUSB/releases?per_page=100';
   const TIMEOUT_MS = 10000;
   const HEADING_WORDS = { IMPROVED: 'Improvements', MACOS: 'macOS' };
-  const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+  // The page provides the labels and the error message in its own language. The notes stay in English.
+  const labels = container.dataset;
+  const errorTemplate = document.querySelector('[data-release-error]');
+  const dateFormat = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'long', timeZone: 'UTC' });
 
   function create(tag, className, ...children) {
     const node = document.createElement(tag);
@@ -58,16 +60,18 @@
       link.replaceWith(clean);
     });
 
-    return create('div', 'page-card release-notes', ...source.childNodes);
+    const notes = create('div', 'page-card release-notes', ...source.childNodes);
+    notes.lang = 'en';
+    return notes;
   }
 
   function createLatest(release) {
     const name = `macUSB ${release.tag_name}`;
-    const meta = create('p', 'release-meta', createDate(release), ' · ', createGitHubLink(release.html_url, 'View on GitHub'));
+    const meta = create('p', 'release-meta', createDate(release), ' · ', createGitHubLink(release.html_url, labels.labelView));
     return create(
       'section',
       'page-section',
-      create('span', 'section-kicker', 'Latest version'),
+      create('span', 'section-kicker', labels.labelLatest),
       create('h2', 'release-title', name),
       meta,
       createNotes(release, 'h3')
@@ -76,7 +80,7 @@
 
   function createEarlier(release) {
     const name = `macUSB ${release.tag_name}`;
-    const link = createGitHubLink(release.html_url, `View ${release.tag_name} on GitHub`);
+    const link = createGitHubLink(release.html_url, labels.labelViewVersion.replace('{version}', release.tag_name));
     return create(
       'details',
       'release-item',
@@ -91,25 +95,14 @@
     const content = [createLatest(latest)];
     if (earlier.length) {
       content.push(
-        create('section', 'page-section', create('h2', '', 'Earlier versions'), ...earlier.map(createEarlier))
+        create('section', 'page-section', create('h2', '', labels.labelEarlier), ...earlier.map(createEarlier))
       );
     }
     container.replaceChildren(...content);
   }
 
   function renderError() {
-    const callout = create('div', 'info-callout');
-    callout.setAttribute('role', 'alert');
-    callout.innerHTML = `
-      <svg class="info-callout-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
-        <path d="M12 7.5v5M12 16.2v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      <div class="info-callout-body">
-        <p class="info-callout-title">The release notes couldn’t load.</p>
-        <p>Try again later, or <a href="${RELEASES_URL}" target="_blank" rel="noopener">read them on GitHub</a>.</p>
-      </div>`;
-    container.replaceChildren(callout);
+    container.replaceChildren(errorTemplate.content.cloneNode(true));
   }
 
   const request = new AbortController();

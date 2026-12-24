@@ -856,9 +856,14 @@ body.scrolled .theme-toggle::after {
   display: none;
 }
 
+/* The page has a block for each language and hides the others. */
+.not-found-page .wrap[hidden] {
+  display: none;
+}
+
 /* Holds the footer's place, so the hero does not shift when it loads. */
 .not-found-page #footer {
-  min-height: 162px;
+  min-height: 214px;
 }
 
 /* --- Shared closing section and footer --- */
@@ -913,6 +918,11 @@ body.scrolled .theme-toggle::after {
 .footer-links a:hover {
   color: var(--color-ink);
   text-decoration: underline;
+}
+
+.footer-languages a[aria-current] {
+  color: var(--color-ink);
+  font-weight: 600;
 }
 
 .footer-note {
@@ -1378,7 +1388,7 @@ body.scrolled .theme-toggle::after {
 @media (max-width: 910px) {
   /* The footer links take a second row. */
   .not-found-page #footer {
-    min-height: 194px;
+    min-height: 246px;
   }
 }
 
@@ -1464,7 +1474,7 @@ body.scrolled .theme-toggle::after {
   }
 
   .not-found-page #footer {
-    min-height: 205px;
+    min-height: 245px;
   }
 
   .window-fan {
@@ -1552,7 +1562,7 @@ body.scrolled .theme-toggle::after {
 @media (max-width: 476px) {
   /* The footer links take a third row. */
   .not-found-page #footer {
-    min-height: 237px;
+    min-height: 277px;
   }
 }
 

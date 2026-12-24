@@ -6,8 +6,10 @@
 
   const path = window.location.pathname;
   const basePrefix = path === '/macUSB' || path.startsWith('/macUSB/') ? '/macUSB' : '';
-  const navUrl = `${basePrefix}/pages/partials.html`;
-  const footerUrl = `${basePrefix}/pages/footer.html`;
+  // Each language has its own copy of the shared parts, next to its pages.
+  const languagePrefix = window.macUSBLanguage.getPrefix(document.documentElement.lang);
+  const navUrl = `${languagePrefix}/pages/partials.html`;
+  const footerUrl = `${languagePrefix}/pages/footer.html`;
 
   function updateViewportMetrics() {
     const nav = document.querySelector('nav');
@@ -44,8 +46,7 @@
 
     function describeNextAction() {
       const currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      const label = `Switch to ${nextTheme} theme`;
+      const label = currentTheme === 'dark' ? themeToggle.dataset.labelLight : themeToggle.dataset.labelDark;
       themeToggle.setAttribute('aria-label', label);
       themeToggle.setAttribute('title', label);
       themeToggle.setAttribute('aria-checked', currentTheme === 'dark' ? 'true' : 'false');
@@ -90,6 +91,7 @@
         mount.innerHTML = resolved;
         const noteSlot = mount.querySelector('[data-footer-note]');
         if (noteSlot) noteSlot.append(...pageNotes);
+        window.macUSBLanguage.initLanguageLinks(mount);
         runScripts(mount);
         document.dispatchEvent(
           new CustomEvent('partial:loaded', {

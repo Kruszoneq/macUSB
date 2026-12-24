@@ -32,14 +32,14 @@
 
   function setCopiedState(button) {
     button.classList.add('is-copied');
-    button.setAttribute('aria-label', 'Command copied');
+    button.setAttribute('aria-label', button.dataset.labelCopied);
 
     window.clearTimeout(copiedTimers.get(button));
     copiedTimers.set(
       button,
       window.setTimeout(() => {
         button.classList.remove('is-copied');
-        button.setAttribute('aria-label', 'Copy Homebrew command');
+        button.setAttribute('aria-label', button.dataset.labelCopy);
       }, COPIED_MS)
     );
   }

@@ -37,7 +37,7 @@
       </div>
       <div class="brew-command-panel" id="brew-command-footer" hidden>
         <code class="brew-command-text">brew install --cask macusb</code>
-        <button class="brew-copy-button" type="button" aria-label="Copy Homebrew command">
+        <button class="brew-copy-button" type="button" aria-label="Copy Homebrew command" data-label-copy="Copy Homebrew command" data-label-copied="Command copied">
           <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M9 9.5A1.5 1.5 0 0 1 10.5 8h7A1.5 1.5 0 0 1 19 9.5v9a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 9 18.5v-9Z"/>
             <path d="M15 8V6.5A1.5 1.5 0 0 0 13.5 5h-7A1.5 1.5 0 0 0 5 6.5v9A1.5 1.5 0 0 0 6.5 17H9"/>
@@ -61,9 +61,13 @@
     <a href="https://github.com/Kruszoneq/macUSB/issues" target="_blank" rel="noopener">Report a problem</a>
     <a href="https://github.com/Kruszoneq/macUSB/blob/main/LICENSE.txt" target="_blank" rel="noopener">License</a>
   </div>
+  <div class="footer-links footer-languages" role="navigation" aria-label="Language">
+    <a href="{{BASE}}/" data-language="en" hreflang="en" lang="en">English</a>
+    <a href="{{BASE}}/pl/" data-language="pl" hreflang="pl" lang="pl">Polski</a>
+  </div>
   <div>
     <div class="footer-note" data-footer-note></div>
-    <span class="footer-version-info" data-latest-version>Latest release</span>
+    <span class="footer-version-info" data-latest-version="Latest version: {version}">Latest release</span>
   </div>
   <p class="footer-copyright">Copyright © 2025-2027 <a href="https://github.com/Kruszoneq" target="_blank" rel="noopener">Krystian Pierz</a></p>
 </footer>

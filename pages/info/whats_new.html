@@ -6,8 +6,13 @@
   <title>What’s new - macUSB</title>
   <meta name="description" content="The new features, changes, and fixes in each version of macUSB, from the latest release to the first." />
   <link rel="canonical" href="https://www.macusb.app/pages/info/whats_new.html">
+  <link rel="alternate" hreflang="en" href="https://www.macusb.app/pages/info/whats_new.html">
+  <link rel="alternate" hreflang="pl" href="https://www.macusb.app/pl/pages/info/whats_new.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.macusb.app/pages/info/whats_new.html">
+  <script src="../../assets/js/core/language.js"></script>
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="macUSB">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="What’s new">
   <meta property="og:description" content="The new features, changes, and fixes in each version of macUSB, from the latest release to the first.">
   <meta property="og:url" content="https://www.macusb.app/pages/info/whats_new.html">
@@ -39,7 +44,7 @@
       </p>
     </header>
 
-    <div class="release-log" data-release-notes aria-busy="true">
+    <div class="release-log" data-release-notes aria-busy="true" data-label-latest="Latest version" data-label-earlier="Earlier versions" data-label-view="View on GitHub" data-label-view-version="View {version} on GitHub">
       <p class="muted release-loading">Loading release notes…</p>
       <noscript>
         <div class="info-callout">
@@ -54,6 +59,20 @@
         </div>
       </noscript>
     </div>
+
+    <!-- release-notes.js shows this when GitHub does not answer. -->
+    <template data-release-error>
+      <div class="info-callout" role="alert">
+        <svg class="info-callout-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 7.5v5M12 16.2v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="info-callout-body">
+          <p class="info-callout-title">The release notes couldn’t load.</p>
+          <p>Try again later, or <a href="https://github.com/Kruszoneq/macUSB/releases" target="_blank" rel="noopener">read them on GitHub</a>.</p>
+        </div>
+      </div>
+    </template>
   </main>
 
   <div id="footer"></div>

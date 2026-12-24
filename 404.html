@@ -7,6 +7,7 @@
   <meta name="description" content="This page doesn’t exist on the macUSB website." />
   <meta name="robots" content="noindex" />
   <!-- GitHub Pages serves this file at any missing address, so every path starts at the domain root. -->
+  <script src="/assets/js/core/language.js"></script>
   <link rel="icon" type="image/png" href="/assets/icon/macUSBicon-96.png" />
   <script src="/assets/js/core/theme.js"></script>
   <link rel="preload" href="/assets/fonts/instrument-sans/latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -16,12 +17,33 @@
   <div id="navbar"></div>
 
   <main class="hero" id="top">
-    <div class="wrap">
+    <!-- One block per language. The script below shows the right one. -->
+    <div class="wrap" lang="en" data-title="Page not found - macUSB">
       <p class="hero-label">Error 404</p>
       <h1>No bootable page found</h1>
       <p class="hero-text">There’s nothing at this address. The link may be out of date or mistyped.</p>
       <a class="cta-button" href="/">Go to the homepage</a>
     </div>
+    <div class="wrap" lang="pl" data-title="Nie znaleziono strony - macUSB" hidden>
+      <p class="hero-label">Błąd 404</p>
+      <h1>Nie znaleziono strony startowej</h1>
+      <p class="hero-text">Pod tym adresem nic nie ma. Link może być nieaktualny lub zawierać literówkę.</p>
+      <a class="cta-button" href="/pl/">Przejdź do strony głównej</a>
+    </div>
+    <script>
+      // The language in the address comes first, then the visitor's preference.
+      (function () {
+        const blocks = Array.from(document.querySelectorAll('main > [lang]'));
+        const languages = blocks.map((block) => block.lang);
+        const folder = window.location.pathname.split('/')[1].toLowerCase();
+        const language = languages.find((item) => item.toLowerCase() === folder) || window.macUSBLanguage.choose(languages);
+        blocks.forEach((block) => {
+          block.hidden = block.lang !== language;
+          if (!block.hidden) document.title = block.dataset.title;
+        });
+        document.documentElement.lang = language;
+      })();
+    </script>
   </main>
 
   <div id="footer"></div>

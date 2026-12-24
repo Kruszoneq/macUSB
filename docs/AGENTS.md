@@ -27,6 +27,8 @@ Read what the task needs. The code is the source of truth for exact wording, siz
 
 **Text.** Edit freely within the request, then show the important wording changes in the summary. Ask first when a change would alter what the website promises: privacy, permissions, system requirements, compatibility, licensing, or price. Check such claims against the app rather than guessing.
 
+**Languages.** The website is translated. Apply each change of text or structure to every language, and run `python3 tools/check_translations.py`. See [SITE.md](SITE.md#languages).
+
 **Design.** Adjust layout, spacing, sizes, and components as the task requires. Ask first when the result would change the overall visual direction described in `DESIGN.md`.
 
 **Scope.** Do what was asked. Mention other improvements you notice instead of adding them.

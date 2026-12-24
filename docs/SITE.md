@@ -13,6 +13,20 @@ The wording follows Apple's style, like the app itself, and every page uses the 
 - Name settings and buttons exactly as macOS and the app do, for example *App Background Activity*.
 - Use contractions and curly apostrophes in the page text.
 
+## Languages
+
+English is the original. Its pages keep addresses without a language, and every other language has a copy of them in its own folder, such as `pl/pages/info/privacy.html`. The folder is the language code in lowercase, and the pages use the same code in `lang`.
+
+- **Automatic choice:** An address without a language opens the visitor's language. `core/language.js` checks the visitor's earlier choice, then the browser's languages, and falls back to English. An address with a language never redirects, so a shared link always opens the same page.
+- **Manual choice:** The language links in the footer lead to the same page in another language and save the choice in the browser.
+- **Search engines:** The `hreflang` links in `<head>` list every version of a page, with the English one as `x-default`. `language.js` reads them too, so it must come after them. A page without them stays in English.
+- **Text in scripts:** Texts that scripts show on translated pages come from `data-` attributes in the HTML, so a translation needs no change in the scripts.
+- **Wording:** Use the names from the app's own localization and from macOS in that language, and the form of address from the app's `LOCALIZATION_CONTRACT.md` on `development`.
+
+When the English text changes, change the translations too. `python3 tools/check_translations.py` compares the structure and links of all versions, but not their wording.
+
+To add a language, copy the pages from an existing one and translate them. Then add its `hreflang` link to every page, its link to every footer, its block to `404.html`, and its addresses to `sitemap.xml`. The check reports what is missing. Instrument Sans has only Latin letters here, so other scripts use the system font.
+
 ## Landing page (`index.html`)
 
 The page should answer three questions quickly: what macUSB does, why it is worth using, and how to get it.
@@ -56,7 +70,7 @@ The page title, description, canonical URL, preview image, and JSON-LD data desc
 
 **`pages/info/compatibility.html`** is a short overview of the systems macUSB can create drives for. It opens with the macOS version the app itself needs, because people confuse the two, and then lists what the user needs. The macOS table lists every version, and an exception goes under the version it concerns. Keep longer instructions for using the app out of it. The facts must agree with the app's README, and the text below the macOS table says which installers the app cannot download, so check it when Apple's offer or the downloader changes. The landing page and the footer link to it.
 
-**`pages/info/whats_new.html`** shows the release notes of every version, with the latest one open and the earlier ones collapsed. The text comes from GitHub releases when the page opens, so a new release appears without any change here, and corrections belong in the release on GitHub. Pre-releases are left out. If GitHub does not answer within 10 seconds, or the visitor reaches its limit of 60 requests an hour, the page links to the releases on GitHub instead. The landing page and the footer link to it.
+**`pages/info/whats_new.html`** shows the release notes of every version, with the latest one open and the earlier ones collapsed. The text comes from GitHub releases when the page opens, so a new release appears without any change here, and corrections belong in the release on GitHub. Pre-releases are left out. In every language, only the notes themselves stay in English; the heading, labels, dates, and messages are translated, and the introduction says so. If GitHub does not answer within 10 seconds, or the visitor reaches its limit of 60 requests an hour, the page links to the releases on GitHub instead. The landing page and the footer link to it.
 
 **`pages/info/privacy.html`** is a short privacy notice, kept to what the GDPR expects plus a warning about sharing logs. Keep the person responsible, the contact address, the purposes and legal basis, the recipients, transfers outside the EU, how long data is kept, and the rights. It promises that the author keeps no copy of Buy Me a Coffee data and deletes emails that are no longer needed, so ask the author before changing that. Every statement must match the code: check it when a page starts loading something from another domain or storing something in the browser, and when the app gains a connection or changes its logs. The exact server addresses are on the Full Disk Access page, and the two must agree. Change the date at the bottom with each change in meaning. The footer links to it.
 
@@ -65,16 +79,17 @@ The page title, description, canonical URL, preview image, and JSON-LD data desc
 GitHub Pages shows this page at every address that does not exist. It says so plainly and offers one way back, to the homepage.
 
 - The missing address can be at any depth, so every path in the file starts with `/`.
+- The file holds a block of text for each language, because GitHub Pages allows only one such page. A script shows the language from the address, or else the visitor's own.
 - It uses the shared navbar and footer, but hides the closing section, because the page itself is one blue screen with its own button.
 - A simple local server such as `python3 -m http.server` does not serve it for missing addresses. Open `/404.html` directly to see it.
 
 ## Shared navbar, closing section, and footer
 
-They are written once and added to every page at runtime, so that a change appears everywhere:
+They are written once for each language and added to every page at runtime, so that a change appears everywhere:
 
 - `pages/partials.html`: navbar.
 - `pages/footer.html`: closing section and footer.
-- `assets/js/core/partials-nav-footer.js`: loads both.
+- `assets/js/core/partials-nav-footer.js`: loads both, in the language of the page.
 
 How it works:
 
@@ -91,6 +106,7 @@ How it works:
 
 | File | Role | Where |
 |---|---|---|
+| `core/language.js` | Opens the page in the visitor's language and remembers the choice | In `<head>`, after the `hreflang` links |
 | `core/theme.js` | Sets the theme before the first paint | In `<head>`, before the stylesheet |
 | `core/partials-nav-footer.js` | Shared parts, navbar state, theme toggle | Every page with shared parts |
 | `common/homebrew-toggle.js` | Opens the Homebrew panel and copies the command | Every page with shared parts |
