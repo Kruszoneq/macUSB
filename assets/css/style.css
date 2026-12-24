@@ -1571,6 +1571,13 @@ body.scrolled .theme-toggle::after {
   }
 }
 
+@media (max-width: 398px) {
+  /* The language links take a second row. */
+  .not-found-page #footer {
+    min-height: 336px;
+  }
+}
+
 /* Keep the brand and the links apart on narrow phones. */
 @media (max-width: 420px) {
   .logo-container {

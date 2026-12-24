@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Por qué macUSB requiere acceso total al disco - macUSB</title>
+  <meta name="description" content="Por qué macUSB necesita acceso total al disco, para qué lo usa y cómo activarlo en macOS 27.3. macUSB nunca lee ni almacena tus datos privados." />
+  <meta name="keywords" content="acceso total al disco macUSB, acceso total al disco macOS 27.3, eludir protecciones del sistema, privacidad macUSB, permisos macUSB">
+  <link rel="canonical" href="https://www.macusb.app/es/pages/info/full_disk_access.html">
+  <link rel="alternate" hreflang="en" href="https://www.macusb.app/pages/info/full_disk_access.html">
+  <link rel="alternate" hreflang="de" href="https://www.macusb.app/de/pages/info/full_disk_access.html">
+  <link rel="alternate" hreflang="es" href="https://www.macusb.app/es/pages/info/full_disk_access.html">
+  <link rel="alternate" hreflang="fr" href="https://www.macusb.app/fr/pages/info/full_disk_access.html">
+  <link rel="alternate" hreflang="pl" href="https://www.macusb.app/pl/pages/info/full_disk_access.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.macusb.app/pages/info/full_disk_access.html">
+  <script src="../../../assets/js/core/language.js"></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="macUSB">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Por qué macUSB requiere acceso total al disco">
+  <meta property="og:description" content="macUSB nunca lee ni almacena tus datos privados. Descubre por qué se requiere acceso total al disco y cómo activarlo en macOS 27.3.">
+  <meta property="og:url" content="https://www.macusb.app/es/pages/info/full_disk_access.html">
+  <meta property="og:image" content="https://www.macusb.app/assets/social/macusb-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Icono y nombre de la app macUSB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../../assets/icon/macUSBicon-96.png" />
+  <script src="../../../assets/js/core/theme.js"></script>
+  <link rel="preload" href="../../../assets/fonts/instrument-sans/latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../assets/css/style.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="page" id="top">
+    <header class="page-header">
+      <h1 class="page-title">Por qué macUSB requiere acceso total al disco</h1>
+      <p class="page-lead">
+        Qué es este permiso, para qué lo usa macUSB y cómo activarlo en macOS&nbsp;27.3.
+      </p>
+    </header>
+
+    <aside class="info-callout" aria-labelledby="privacy-promise">
+      <svg class="info-callout-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 3 5 6v5.5c0 4.2 2.8 7.9 7 9.5 4.2-1.6 7-5.3 7-9.5V6l-7-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="m9 12 2.2 2.2L15.2 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="info-callout-body">
+        <p class="info-callout-title" id="privacy-promise">macUSB nunca lee ni almacena tus datos privados.</p>
+        <p>La app trabaja únicamente con:</p>
+        <ul class="page-list">
+          <li>los archivos de origen que seleccionas (una app de instalación o una imagen de disco);</li>
+          <li>la unidad USB que seleccionas como destino;</li>
+          <li>los archivos de su propia ubicación temporal (<i>macUSB_temp</i>), que ella misma crea y elimina;</li>
+          <li>sus propios ajustes y registros de diagnóstico, que permanecen en tu Mac.</li>
+        </ul>
+        <p>
+          Cuando descargas macOS, la app también guarda en <i>/Applications</i>, o en la carpeta que elijas, el instalador que prepara. Aparte de eso, macUSB solo accede a ubicaciones protegidas para comprobar brevemente que el acceso total al disco está activado. Consulta <a href="#how-it-checks">cómo realiza macUSB esta comprobación</a>.
+        </p>
+      </div>
+    </aside>
+
+    <div class="info-toc" role="navigation" aria-label="En esta página">
+      <span class="section-kicker">En esta página</span>
+      <ul>
+        <li><a href="#what-it-is">Qué es el acceso total al disco</a></li>
+        <li><a href="#macos-27-3">El aviso de acceso total al disco en macOS&nbsp;27.3</a></li>
+        <li><a href="#how-to-enable">Cómo activarlo</a></li>
+        <li><a href="#how-it-checks">Cómo comprueba macUSB que está activado</a></li>
+        <li><a href="#network">A qué se conecta macUSB</a></li>
+        <li><a href="#how-it-works">Cómo crea macUSB una unidad</a></li>
+        <li><a href="#necessary">¿Es realmente necesario el acceso total al disco?</a></li>
+        <li><a href="#not-granted">Qué ocurre si no se concede</a></li>
+        <li><a href="#why-it-stays">Por qué se mantiene el requisito</a></li>
+      </ul>
+    </div>
+
+    <section class="page-section" id="what-it-is">
+      <span class="section-kicker">Descripción general</span>
+      <h2>Qué es el acceso total al disco</h2>
+      <div class="page-card">
+        <p>
+          El acceso total al disco es un ajuste de privacidad de macOS que se encuentra en <strong>Ajustes del Sistema → Privacidad y seguridad → Acceso total al disco</strong>. Cuando está activado para una app, macOS ya no le impide abrir ubicaciones protegidas, como las carpetas Escritorio, Documentos y Descargas, los datos de otras apps y las unidades extraíbles.
+        </p>
+        <p>
+          Al activar este ajuste, macOS muestra una advertencia contundente sobre todo aquello a lo que una app así <em>podría</em> acceder.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" id="macos-27-3">
+      <span class="section-kicker">macOS 27.3</span>
+      <h2>El aviso de acceso total al disco en macOS&nbsp;27.3</h2>
+      <div class="page-card">
+        <p>
+          Con macOS&nbsp;27.3, Apple ha cambiado la forma de conceder el acceso total al disco. Las apps ya no se añaden automáticamente a la lista Acceso total al disco y, antes de activarlo, macOS sugiere primero limitar la app a carpetas o apps concretas. Si eliges el acceso total, macOS muestra a continuación un resumen detallado de todo aquello a lo que <em>podría</em> acceder una app con este permiso: mensajes, correos, fotos, historial de navegación y datos de otras cuentas de usuario, a menudo con cantidades reales y previsualizaciones.
+        </p>
+        <p>
+          El aviso es el mismo para todas las apps que solicitan acceso total al disco, y su tono es deliberadamente firme. Enumera lo que el permiso hace <em>posible</em> en general. <strong>No es una lista de aquello a lo que macUSB accede realmente.</strong>
+        </p>
+
+        <figure class="info-figure">
+          <img src="../../../assets/screenshots/full-disk-access/05-protection-warning.webp" width="1480" height="1420" loading="lazy"
+               alt="Advertencia de macOS 27.3, en inglés, que indica que el Mac no podrá proteger tus datos de macUSB. Menciona la lectura, modificación, eliminación y exportación de todos tus datos, la visualización de las fotos ocultas y las eliminadas recientemente, y la consulta del historial y la navegación por los sitios web como si fueras tú." />
+          <figcaption>Advertencia de macOS&nbsp;27.3, aquí en inglés. Describe lo que el permiso autoriza a cualquier app, no lo que hace macUSB.</figcaption>
+        </figure>
+
+        <p>
+          Limitar el acceso a carpetas concretas no es suficiente para macUSB. Esa opción puede abarcar los archivos de origen de las carpetas elegidas, pero no la escritura directa en la unidad USB, que la herramienta auxiliar necesita para las imágenes sin procesar, su verificación y macUSBoot.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" id="how-to-enable">
+      <span class="section-kicker">Configuración</span>
+      <h2>Cómo activar el acceso total al disco en macOS&nbsp;27.3</h2>
+      <div class="page-card">
+        <ol class="page-list info-steps">
+          <li>
+            Abre <strong>Ajustes del Sistema → Privacidad y seguridad → Acceso total al disco</strong>. Es posible que el botón de macUSB solo te lleve a <strong>Privacidad y seguridad</strong>. En ese caso, abre <strong>Acceso total al disco</strong> en la lista.
+            <figure class="info-figure">
+              <img src="../../../assets/screenshots/full-disk-access/01-privacy-security.webp" width="1480" height="1250" loading="lazy"
+                   alt="Ajustes del Sistema, sección Privacidad y seguridad, con la fila Acceso total al disco en la lista de categorías de privacidad." />
+              <figcaption>Acceso total al disco aparece entre las demás categorías de Privacidad y seguridad. En las capturas de pantalla, macOS está en inglés.</figcaption>
+            </figure>
+          </li>
+          <li>
+            Si macUSB no aparece en la lista, haz clic en <strong>+</strong> debajo de ella, selecciona macUSB en la carpeta Aplicaciones y haz clic en <strong>Añadir</strong>. Ya no es posible arrastrar la app a la lista.
+            <figure class="info-figure">
+              <img src="../../../assets/screenshots/full-disk-access/02-full-disk-access-empty.webp" width="1480" height="1250" loading="lazy"
+                   alt="Sección Acceso total al disco con la lista vacía y un texto que indica que ahí aparecerán las apps que soliciten acceso total al disco." />
+              <figcaption>macOS&nbsp;27.3 ya no añade apps a esta lista automáticamente.</figcaption>
+            </figure>
+            <figure class="info-figure">
+              <img src="../../../assets/screenshots/full-disk-access/03-add-macusb.webp" width="1760" height="896" loading="lazy"
+                   alt="Ventana de selección de archivos con la carpeta Aplicaciones abierta, la app macUSB seleccionada y el botón Añadir resaltado." />
+              <figcaption>Selecciona macUSB en Aplicaciones y haz clic en Añadir.</figcaption>
+            </figure>
+          </li>
+          <li>
+            Cuando macOS te sugiera seleccionar carpetas o apps concretas en su lugar, haz clic en <strong>Eludir protecciones del sistema</strong>.
+            <figure class="info-figure">
+              <img src="../../../assets/screenshots/full-disk-access/04-bypass-system-protections.webp" width="1480" height="1250" loading="lazy"
+                   alt="Cuadro de diálogo que propone seleccionar las carpetas a las que macUSB podrá acceder en lugar de tener acceso total al disco, con los botones Eludir protecciones del sistema, Cancelar y Seleccionar carpetas." />
+              <figcaption>Elige <strong>Eludir protecciones del sistema</strong>, no Seleccionar carpetas.</figcaption>
+            </figure>
+          </li>
+          <li>
+            Revisa el resumen de lo que autoriza el permiso y haz clic en <strong>Aceptar</strong> en cada advertencia. Después, haz clic en <strong>Activar acceso total al disco</strong>.
+            <figure class="info-figure">
+              <img src="../../../assets/screenshots/full-disk-access/06-turn-on-full-disk-access.webp" width="1480" height="1420" loading="lazy"
+                   alt="Advertencia de macOS con todos los elementos confirmados y el botón Activar acceso total al disco ya disponible." />
+              <figcaption>Cuando se confirman todas las advertencias, el botón <strong>Activar acceso total al disco</strong> pasa a estar disponible.</figcaption>
+            </figure>
+          </li>
+          <li>Introduce la contraseña de administrador y haz clic en <strong>Modificar ajustes</strong>.</li>
+          <li>
+            Sal de macUSB y vuelve a abrir la app.
+            <figure class="info-figure">
+              <img src="../../../assets/screenshots/full-disk-access/07-macusb-enabled.webp" width="1480" height="1250" loading="lazy"
+                   alt="Lista Acceso total al disco con macUSB y su interruptor activado." />
+              <figcaption>macUSB aparece en la lista con su interruptor activado.</figcaption>
+            </figure>
+          </li>
+        </ol>
+        <p class="muted">En versiones anteriores de macOS, macUSB aparece en la lista automáticamente, por lo que el paso&nbsp;2 no es necesario.</p>
+      </div>
+    </section>
+
+    <aside class="info-callout" aria-labelledby="privacy-reminder">
+      <svg class="info-callout-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 3 5 6v5.5c0 4.2 2.8 7.9 7 9.5 4.2-1.6 7-5.3 7-9.5V6l-7-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="m9 12 2.2 2.2L15.2 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="info-callout-body">
+        <p class="info-callout-title" id="privacy-reminder">macUSB no lee ni almacena ninguno de tus datos privados.</p>
+        <p>
+          A pesar de lo que enumera el resumen de macOS, macUSB no lee tus mensajes, correos, fotos, historial de navegación, documentos ni ningún otro archivo personal. El acceso total al disco se usa únicamente para leer el origen que seleccionas, escribir en la unidad USB que seleccionas y gestionar los archivos temporales de macUSB.
+        </p>
+      </div>
+    </aside>
+
+    <section class="page-section" id="how-it-checks">
+      <span class="section-kicker">Privacidad</span>
+      <h2>Cómo comprueba macUSB que el acceso total al disco está activado</h2>
+      <div class="page-card">
+        <p>
+          Apple no permite que las apps lean la base de datos de privacidad (TCC), que registra qué apps tienen acceso total al disco. Por eso, la única forma de confirmar el ajuste es intentar acceder a una ubicación protegida. macUSB intenta primero leer un solo byte de un archivo del sistema con preferencias de Time Machine. Si el resultado no es concluyente, por ejemplo, porque el archivo no existe, comprueba si puede abrir las carpetas de Mail, Mensajes, Safari y HomeKit de tu carpeta Biblioteca y leer la primera entrada del directorio.
+        </p>
+        <p>
+          <strong>Es una simple prueba de acceso, cuyo resultado solo puede ser sí o no. macUSB no abre ni lee mensajes, correos, historial de navegación ni ningún otro contenido privado. Tampoco conserva ni muestra nada de aquello a lo que accede, ni envía nada a ninguna parte.</strong> El byte y la entrada del directorio se descartan de inmediato. El único dato que usa macUSB es si macOS ha permitido o no el intento.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" id="network">
+      <span class="section-kicker">Privacidad</span>
+      <h2>A qué se conecta macUSB</h2>
+      <div class="page-card">
+        <p><strong>macUSB no recopila ni envía datos de análisis,</strong> y no se envía nada a su autor. Sus únicas conexiones de red son las siguientes:</p>
+        <ul class="page-list">
+          <li><strong>Al abrir la app:</strong> Una solicitud a <i>raw.githubusercontent.com</i> para obtener un pequeño archivo con el número de la versión más reciente de macUSB, que sirve para avisarte cuando hay una actualización disponible. Puedes repetir esta comprobación desde el menú.</li>
+          <li><strong>Al abrir la ventana de descarga de macOS:</strong> Solicitudes a <i>swscan.apple.com</i> y <i>support.apple.com</i> para obtener la lista de instaladores y, después, a los servidores de Apple para comprobar el tamaño del instalador que elijas y descargarlo. Si optas por descargar archivos IPSW, la lista procede de <i>mesu.apple.com</i>.</li>
+          <li><strong>Cuando un instalador antiguo necesita Rosetta:</strong> Si aceptas instalar Rosetta, macOS lo descarga de Apple.</li>
+        </ul>
+        <p>
+          Los enlaces al sitio web, a GitHub y a las páginas de soporte solo se abren en tu navegador cuando haces clic en ellos. La <a href="privacy.html">página Privacidad</a> explica qué revelan estas conexiones y cuáles son tus derechos.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" id="how-it-works">
+      <span class="section-kicker">Funcionamiento interno</span>
+      <h2>Cómo crea macUSB una unidad</h2>
+      <div class="page-card">
+        <p>
+          Para crear una unidad de arranque se necesitan privilegios de administrador, ya sea para borrar y formatear la unidad, para escribir una imagen directamente en ella o para ejecutar la herramienta <i>createinstallmedia</i> de Apple. macUSB lo hace mediante su propia herramienta auxiliar, que macOS registra como un servicio del sistema en segundo plano (se aprueba en <strong>Actividad en segundo plano de las apps</strong>, dentro de <strong>Ítems de inicio y extensiones</strong>).
+        </p>
+        <p>
+          macOS considera que la herramienta auxiliar forma parte de macUSB, por lo que le aplica los ajustes de privacidad de macUSB. Sin embargo, un servicio en segundo plano <strong>no puede pedir permiso</strong>: macOS nunca muestra una solicitud de consentimiento para este tipo de servicio. Cuando la herramienta auxiliar intenta acceder a una ubicación protegida para la que macUSB no tiene permiso, macOS deniega el acceso de inmediato, sin mostrar ningún aviso.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" id="necessary">
+      <span class="section-kicker">Análisis</span>
+      <h2>¿Es realmente necesario el acceso total al disco?</h2>
+      <div class="page-card">
+        <p>
+          La posibilidad de eliminar este requisito se estudió en detalle en macOS&nbsp;27.3. El análisis abarcó los registros de privacidad del sistema para cada método de creación, pruebas realizadas tras retirar el permiso y una versión modificada de la app, creada específicamente para prescindir de él.
+        </p>
+
+        <h3>Los instaladores de macOS funcionan sin él</h3>
+        <p>
+          La herramienta <i>createinstallmedia</i> de Apple y la herramienta de restauración <i>asr</i>, que se usa para versiones anteriores de OS&nbsp;X, escriben en un <strong>volumen montado</strong> de la unidad USB. Para ese tipo de acceso, macOS acepta el permiso <strong>Volúmenes extraíbles</strong>, más limitado, que el sistema solicita cuando la app accede por primera vez a una unidad USB. Una vez concedido, los instaladores de macOS se crean correctamente sin acceso total al disco, siempre que el origen no esté en una carpeta protegida que la herramienta auxiliar deba leer por sí misma.
+        </p>
+
+        <h3>Sin él, se deniega la escritura directa</h3>
+        <p>
+          Las imágenes de Linux, otras imágenes de disco sin procesar y el cargador de arranque macUSBoot para Windows en modo BIOS se escriben bloque a bloque <strong>en el propio dispositivo</strong>, no en uno de sus volúmenes. Al verificar una imagen sin procesar, los datos también se leen directamente del dispositivo.
+        </p>
+        <p>
+          Para que un servicio en segundo plano acceda directamente al dispositivo, macOS solo acepta el acceso total al disco. El permiso Volúmenes extraíbles está vinculado a la cuenta de usuario y no se aplica en este caso, ni siquiera con privilegios de administrador. Sin acceso total al disco, se deniega cualquier intento de escribir directamente en el dispositivo.
+        </p>
+
+        <h3>La herramienta auxiliar no puede leer las carpetas protegidas</h3>
+        <p>
+          Cuando un archivo de origen está en la carpeta Escritorio, Documentos o Descargas y la herramienta auxiliar tiene que abrirlo por sí misma, macOS deniega el acceso. Esto afecta a las imágenes sin procesar, a las apps de instalación y las imágenes que la herramienta auxiliar copia antes de la escritura, y a las imágenes .iso de Windows que monta.
+        </p>
+
+        <h3>La solución alternativa que se probó</h3>
+        <p>Se creó una versión modificada de macUSB en la que la herramienta auxiliar nunca abría por sí misma un archivo de origen:</p>
+        <ul class="page-list">
+          <li>la app abría el origen seleccionado y se lo pasaba a la herramienta auxiliar como un archivo ya abierto;</li>
+          <li>la propia app montaba las imágenes .iso de Windows;</li>
+          <li>las apps de instalación guardadas en carpetas protegidas se bloqueaban durante el análisis, con la indicación de trasladarlas a la carpeta Aplicaciones;</li>
+          <li>ya no se requería acceso total al disco.</li>
+        </ul>
+        <p>
+          La lectura de archivos de origen en carpetas protegidas funcionó entonces según lo previsto. Sin embargo, la escritura de imágenes sin procesar en la unidad se seguía denegando, porque el acceso directo al dispositivo requiere acceso total al disco, independientemente de cómo se proporcione el origen. Para solucionarlo, haría falta otro mecanismo más, solo para abrir la unidad, y algunos casos seguirían siendo poco fiables: en una unidad vacía sin ningún volumen montado, macOS no solicita acceso a los volúmenes extraíbles, por lo que puede denegar el acceso a la herramienta auxiliar sin mostrar ningún aviso.
+        </p>
+
+        <h3>Resumen</h3>
+        <div class="info-table-wrap">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th scope="col">Operación</th>
+                <th scope="col">Sin acceso total al disco</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Crear un instalador de macOS con <i>createinstallmedia</i> o <i>asr</i></td>
+                <td>Funciona con el acceso a los volúmenes extraíbles</td>
+              </tr>
+              <tr>
+                <td>Escribir una imagen de Linux u otra imagen sin procesar en la unidad</td>
+                <td>Se deniega</td>
+              </tr>
+              <tr>
+                <td>Verificar una imagen sin procesar después de escribirla</td>
+                <td>Se deniega</td>
+              </tr>
+              <tr>
+                <td>Instalar el cargador de arranque macUSBoot para Windows en modo BIOS</td>
+                <td>Se deniega</td>
+              </tr>
+              <tr>
+                <td>Leer un origen que la herramienta auxiliar abre desde la carpeta Escritorio, Documentos o Descargas</td>
+                <td>Se deniega</td>
+              </tr>
+              <tr>
+                <td>Escribir en una unidad vacía sin ningún volumen montado</td>
+                <td>Poco fiable</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="not-granted">
+      <span class="section-kicker">Consecuencias</span>
+      <h2>Qué ocurre si no se concede el acceso total al disco</h2>
+      <div class="page-card">
+        <p>
+          Algunos procesos pueden funcionar igualmente. La creación de un instalador de macOS con <i>createinstallmedia</i> puede completarse correctamente. En cambio, macOS bloquea los procesos que escriben directamente en el dispositivo mediante <i>rdisk</i>, como la creación de una unidad USB de Linux o la instalación de macUSBoot, y estos terminan con un error.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" id="why-it-stays">
+      <span class="section-kicker">Decisión</span>
+      <h2>Por qué se mantiene el requisito</h2>
+      <div class="page-card">
+        <p>
+          Para que todos estos casos funcionaran sin acceso total al disco, haría falta una solución alternativa distinta para casi todos los métodos de creación, además de un mecanismo específico solo para abrir la unidad USB y escribir en ella. Esto añadiría complejidad y riesgo a la parte más delicada de la app, la que borra datos, y algunos casos seguirían fallando sin una explicación clara. Además, habría que sacar los instaladores de las carpetas Escritorio, Documentos y Descargas.
+        </p>
+        <p>
+          El acceso total al disco cubre todos los métodos de creación con un solo ajuste. Por eso, macUSB lo sigue requiriendo y lo usa únicamente para los archivos y la unidad que intervienen en la creación de una unidad USB de arranque.
+        </p>
+        <p class="muted">
+          Para obtener más información, consulta la <a href="https://support.apple.com/es-es/149699" target="_blank" rel="noopener">guía de Apple sobre el acceso total al disco</a>.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../../assets/js/core/partials-nav-footer.js" defer></script>
+  <script src="../../../assets/js/core/scroll-top-reload.js" defer></script>
+  <script src="../../../assets/js/common/homebrew-toggle.js" defer></script>
+  <script src="../../../assets/js/common/release-fetch.js" defer></script>
+</body>
+</html>
