@@ -150,7 +150,7 @@
             <figure class="info-figure">
               <img src="../../../assets/screenshots/full-disk-access/06-turn-on-full-disk-access.webp" width="1480" height="1420" loading="lazy"
                    alt="Die macOS-Warnung, nachdem alle Punkte bestätigt wurden, mit der nun aktiven Taste „Festplattenvollzugriff aktivieren“." />
-              <figcaption>Nachdem alle Warnungen bestätigt wurden, ist die Taste <strong>Festplattenvollzugriff aktivieren</strong> verfügbar.</figcaption>
+              <figcaption>Sobald alle Warnungen bestätigt sind, ist die Taste <strong>Festplattenvollzugriff aktivieren</strong> verfügbar.</figcaption>
             </figure>
           </li>
           <li>Gib das Administratorpasswort ein und klicke auf <strong>Einstellung verändern</strong>.</li>
@@ -185,7 +185,7 @@
       <h2>So prüft macUSB, ob Festplatten&shy;vollzugriff aktiviert ist</h2>
       <div class="page-card">
         <p>
-          Apple erlaubt Apps nicht, die Datenschutzdatenbank (TCC) zu lesen, in der steht, welche Apps Festplattenvollzugriff haben. Die Einstellung lässt sich daher nur bestätigen, indem die App versucht, auf einen geschützten Speicherort zuzugreifen. macUSB versucht zuerst, ein einziges Byte einer systemeigenen Einstellungsdatei von Time Machine zu lesen. Ist das Ergebnis nicht eindeutig, zum Beispiel weil die Datei nicht existiert, prüft macUSB, ob es die Ordner von Mail, Nachrichten, Safari und HomeKit in deinem Ordner „Library“ öffnen und den ersten Verzeichniseintrag lesen kann.
+          Apple erlaubt Apps nicht, die Datenschutzdatenbank (TCC) zu lesen, in der steht, welche Apps Festplattenvollzugriff haben. Die Einstellung lässt sich daher nur überprüfen, indem die App versucht, auf einen geschützten Speicherort zuzugreifen. macUSB versucht zuerst, ein einziges Byte einer systemeigenen Einstellungsdatei von Time Machine zu lesen. Ist das Ergebnis nicht eindeutig, zum Beispiel weil die Datei nicht existiert, prüft macUSB, ob es die Ordner von Mail, Nachrichten, Safari und HomeKit in deinem Ordner „Library“ öffnen und den ersten Verzeichniseintrag lesen kann.
         </p>
         <p>
           <strong>Das ist ein reiner Zugriffstest mit dem Ergebnis „Ja“ oder „Nein“. macUSB öffnet oder liest keine Nachrichten oder E-Mails, keinen Browserverlauf und keine anderen privaten Inhalte. Nichts, worauf die App dabei zugreift, wird aufbewahrt, angezeigt oder irgendwohin gesendet.</strong> Das Byte und der Verzeichniseintrag werden sofort verworfen. macUSB verwendet nur die Information, ob macOS den Versuch zugelassen hat.
@@ -204,7 +204,7 @@
           <li><strong>Wenn ein älteres Installationsprogramm Rosetta benötigt:</strong> Wenn du der Installation zustimmst, lädt macOS Rosetta von Apple.</li>
         </ul>
         <p>
-          Links zur Website, zu GitHub und zu Support-Seiten werden erst in deinem Browser geöffnet, wenn du darauf klickst. Die <a href="privacy.html">Datenschutzseite</a> erklärt, welche Daten bei diesen Verbindungen übermittelt werden und welche Rechte du hast.
+          Links zur Website, zu GitHub und zu Support-Seiten werden nur dann in deinem Browser geöffnet, wenn du darauf klickst. Die <a href="privacy.html">Datenschutzseite</a> erklärt, welche Daten bei diesen Verbindungen übermittelt werden und welche Rechte du hast.
         </p>
       </div>
     </section>
@@ -254,10 +254,10 @@
           <li>Die App öffnete die ausgewählte Quelle und übergab sie dem Hilfsprogramm als bereits geöffnete Datei.</li>
           <li>Die App aktivierte .iso-Images mit Windows selbst.</li>
           <li>Installations-Apps in geschützten Ordnern wurden bei der Analyse blockiert, mit der Bitte, sie in den Ordner „Programme“ zu bewegen.</li>
-          <li>Die Anforderung des Festplattenvollzugriffs wurde entfernt.</li>
+          <li>Festplattenvollzugriff war nicht mehr erforderlich.</li>
         </ul>
         <p>
-          Das Lesen von Quellen aus geschützten Ordnern funktionierte damit wie vorgesehen. Das Schreiben von Raw-Images auf das Laufwerk wurde weiterhin verweigert, weil der direkte Gerätezugriff Festplattenvollzugriff erfordert, unabhängig davon, wie die Quelle bereitgestellt wird. Um das zu lösen, wäre ein weiterer Mechanismus allein zum Öffnen des Laufwerks nötig, und einige Fälle blieben unzuverlässig: Bei einem leeren Laufwerk ohne aktiviertes Volume fordert macOS keinen Zugriff auf entfernbare Volumes an, sodass dem Hilfsprogramm der Zugriff ohne jede Abfrage verweigert werden kann.
+          Das Lesen von Quellen aus geschützten Ordnern funktionierte damit wie vorgesehen. Das Schreiben von Raw-Images auf das Laufwerk wurde jedoch weiterhin blockiert, weil der direkte Gerätezugriff Festplattenvollzugriff erfordert, unabhängig davon, wie die Quelle bereitgestellt wird. Um das zu lösen, wäre ein weiterer Mechanismus allein zum Öffnen des Laufwerks nötig, und einige Fälle blieben unzuverlässig: Bei einem leeren Laufwerk ohne aktiviertes Volume fordert macOS keinen Zugriff auf entfernbare Volumes an, sodass dem Hilfsprogramm der Zugriff ohne jede Abfrage verweigert werden kann.
         </p>
 
         <h3>Zusammenfassung</h3>
