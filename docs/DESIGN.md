@@ -42,6 +42,7 @@ When unsure, choose the simpler option.
 - A kicker is a short label that helps people find their place in a long page.
 - Reuse the existing components where they suit the content: callouts, contents lists, steps with figures, tables, and code blocks.
 - Use a callout for what the reader must not miss, such as the main privacy statement. Details can stay in the body text.
+- Show status messages in the same callout, for example when content can’t load or the page needs JavaScript. Use the exclamation mark icon, a short title that says what happened, and one sentence that says what to do next, with a link if there is another way to the content.
 - Write keys and buttons in bold, not in the code style. Add the symbol from the keyboard in parentheses when a key has one: **Option (⌥)**. The code style is for text the reader types or copies.
 
 ## Motion

@@ -1257,7 +1257,7 @@ body.scrolled .theme-toggle::after {
   border-top: 0;
 }
 
-.release-log > .info-callout {
+.release-log .info-callout {
   margin-top: 0;
 }
 
