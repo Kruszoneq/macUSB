@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Why macUSB Requires Full Disk Access - macUSB</title>
+  <title>Why macUSB requires Full Disk Access - macUSB</title>
   <meta name="description" content="Why macUSB needs Full Disk Access, what it does with it, and how to turn it on in macOS 27.3. macUSB never reads or stores any of your private data." />
   <meta name="keywords" content="macUSB Full Disk Access, macOS 27.3 Full Disk Access, Bypass System Protections, macUSB privacy, macUSB permissions">
   <link rel="canonical" href="https://www.macusb.app/pages/info/full_disk_access.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="macUSB">
-  <meta property="og:title" content="Why macUSB Requires Full Disk Access">
+  <meta property="og:title" content="Why macUSB requires Full Disk Access">
   <meta property="og:description" content="macUSB never reads or stores any of your private data. Learn why Full Disk Access is required and how to turn it on in macOS 27.3.">
   <meta property="og:url" content="https://www.macusb.app/pages/info/full_disk_access.html">
   <meta property="og:image" content="https://www.macusb.app/assets/social/macusb-preview.png">
@@ -28,7 +28,7 @@
 
   <main class="page" id="top">
     <header class="page-header">
-      <h1 class="page-title">Why macUSB Requires Full Disk Access</h1>
+      <h1 class="page-title">Why macUSB requires Full Disk Access</h1>
       <p class="page-lead">
         What the permission is, what macUSB does with it, and how to turn it on in macOS 27.3.
       </p>
@@ -43,7 +43,7 @@
         <p class="info-callout-title" id="privacy-promise">macUSB never reads or stores any of your private data.</p>
         <p>It works only with:</p>
         <ul class="page-list">
-          <li>the source files you select (an installer app, a disk image, or an ISO),</li>
+          <li>the source files you select (an installer app or a disk image),</li>
           <li>the USB drive you select as the target,</li>
           <li>files in its own temporary location (<i>macUSB_temp</i>), which it creates and cleans up itself,</li>
           <li>its own settings and diagnostic logs, which stay on your Mac.</li>
@@ -66,7 +66,7 @@
         <li><a href="#network">What macUSB connects to</a></li>
         <li><a href="#how-it-works">How macUSB creates a drive</a></li>
         <li><a href="#necessary">Is Full Disk Access really necessary?</a></li>
-        <li><a href="#not-granted">What happens if it is not granted</a></li>
+        <li><a href="#not-granted">What happens if it isn’t granted</a></li>
         <li><a href="#why-it-stays">Why the requirement stays</a></li>
       </ul>
     </div>
@@ -78,7 +78,7 @@
         <p>
           Full Disk Access is a macOS privacy setting in <strong>System Settings → Privacy &amp; Security → Full Disk Access</strong>.
           When it is turned on for an app, macOS no longer stops that app from opening protected locations, such as the Desktop,
-          Documents, and Downloads folders, other apps' data, and removable drives.
+          Documents, and Downloads folders, other apps’ data, and removable drives.
         </p>
         <p>
           When the setting is turned on, macOS shows a strong warning about what such an app <em>could</em> reach.
@@ -98,17 +98,17 @@
         </p>
         <p>
           The prompt is the same for every app that asks for Full Disk Access, and it is intentionally worded strongly. It lists what the
-          permission makes <em>possible</em> in general. <strong>It is not a list of what macUSB actually accesses.</strong>
+          permission makes <em>possible</em> in general. <strong>It isn’t a list of what macUSB actually accesses.</strong>
         </p>
 
         <figure class="info-figure">
           <img src="../../assets/screenshots/full-disk-access/05-protection-warning.webp" width="1480" height="1420" loading="lazy"
-               alt="The macOS 27.3 warning titled 'Your Mac will not be able to protect your data from macUSB', listing Read, Change, Delete, and Export All Your Data, View Hidden and Recently Deleted Photos, and View History and Browse As You on Websites." />
+               alt="The macOS 27.3 warning titled “Your Mac will not be able to protect your data from macUSB”, listing Read, Change, Delete, and Export All Your Data, View Hidden and Recently Deleted Photos, and View History and Browse As You on Websites." />
           <figcaption>The macOS 27.3 warning. It describes what the permission allows for any app, not what macUSB does.</figcaption>
         </figure>
 
         <p>
-          Limiting access to specific folders is not enough for macUSB. That option can cover source files in the chosen folders, but not
+          Limiting access to specific folders isn’t enough for macUSB. That option can cover source files in the chosen folders, but not
           direct writing to the USB drive, which the helper needs for raw images, their verification, and macUSBoot.
         </p>
       </div>
@@ -129,11 +129,11 @@
             </figure>
           </li>
           <li>
-            If macUSB is not on the list, click <strong>+</strong> below it, select macUSB in your Applications folder, and click
+            If macUSB isn’t on the list, click <strong>+</strong> below it, select macUSB in your Applications folder, and click
             <strong>Add</strong>. Dragging the app into the list no longer works.
             <figure class="info-figure">
               <img src="../../assets/screenshots/full-disk-access/02-full-disk-access-empty.webp" width="1480" height="1250" loading="lazy"
-                   alt="The Full Disk Access pane with an empty list that reads 'Apps that request Full Disk Access will appear here.'" />
+                   alt="The Full Disk Access pane with an empty list that reads “Apps that request Full Disk Access will appear here.”" />
               <figcaption>macOS 27.3 no longer adds apps to this list automatically.</figcaption>
             </figure>
             <figure class="info-figure">
@@ -146,7 +146,7 @@
             When macOS suggests choosing specific folders or apps instead, click <strong>Bypass System Protections</strong>.
             <figure class="info-figure">
               <img src="../../assets/screenshots/full-disk-access/04-bypass-system-protections.webp" width="1480" height="1250" loading="lazy"
-                   alt="A dialog titled 'Choose Folders for macUSB to Access Instead of Full Disk Access' with the buttons Bypass System Protections, Cancel, and Choose Folders." />
+                   alt="A dialog titled “Choose Folders for macUSB to Access Instead of Full Disk Access” with the buttons Bypass System Protections, Cancel, and Choose Folders." />
               <figcaption>Choose <strong>Bypass System Protections</strong>, not Choose Folders.</figcaption>
             </figure>
           </li>
@@ -169,7 +169,7 @@
             </figure>
           </li>
         </ol>
-        <p class="muted">On earlier versions of macOS, macUSB appears in the list by itself, so step 2 is not needed.</p>
+        <p class="muted">On earlier versions of macOS, macUSB appears in the list by itself, so step 2 isn’t needed.</p>
       </div>
     </section>
 
@@ -179,11 +179,11 @@
         <path d="m9 12 2.2 2.2L15.2 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <div class="info-callout-body">
-        <p class="info-callout-title" id="privacy-reminder">macUSB does not read or store any of your private data.</p>
+        <p class="info-callout-title" id="privacy-reminder">macUSB doesn’t read or store any of your private data.</p>
         <p>
-          Despite what the macOS summary lists, macUSB does not read your messages, email, photos, browsing history, documents, or any
+          Despite what the macOS summary lists, macUSB doesn’t read your messages, email, photos, browsing history, documents, or any
           other personal files. Full Disk Access is used only to read the source you select, write to the USB drive you select, and manage
-          macUSB's own temporary files.
+          macUSB’s own temporary files.
         </p>
       </div>
     </aside>
@@ -193,14 +193,14 @@
       <h2>How macUSB checks that Full Disk Access is on</h2>
       <div class="page-card">
         <p>
-          Apple does not let apps read the privacy database (TCC) that records which apps have Full Disk Access, so the only way to
+          Apple doesn’t let apps read the privacy database (TCC) that records which apps have Full Disk Access, so the only way to
           confirm the setting is to try to access a protected location. macUSB first tries to read a single byte of a system Time Machine
-          preferences file. If that result is inconclusive, for example because the file does not exist, it checks whether it can open the
+          preferences file. If that result is inconclusive, for example because the file doesn’t exist, it checks whether it can open the
           Mail, Messages, Safari, and HomeKit folders in your Library folder and read the first directory entry.
         </p>
         <p>
-          <strong>This is only a yes-or-no test of access. macUSB does not open or read any messages, email, browsing history, or other
-          private content, does not keep or display anything it touches, and does not send anything anywhere.</strong> The byte and the
+          <strong>This is only a yes-or-no test of access. macUSB doesn’t open or read any messages, email, browsing history, or other
+          private content, doesn’t keep or display anything it touches, and doesn’t send anything anywhere.</strong> The byte and the
           directory entry are discarded at once; the only outcome macUSB uses is whether macOS allowed the attempt.
         </p>
       </div>
@@ -210,11 +210,11 @@
       <span class="section-kicker">Privacy</span>
       <h2>What macUSB connects to</h2>
       <div class="page-card">
-        <p><strong>macUSB does not collect or send any analytics data,</strong> and nothing is sent to its author. Its only network connections are:</p>
+        <p><strong>macUSB doesn’t collect or send any analytics data,</strong> and nothing is sent to its author. Its only network connections are:</p>
         <ul class="page-list">
-          <li><strong>At launch:</strong> one request to <i>raw.githubusercontent.com</i> for a small file with the latest macUSB version number, used to tell you when an update is available. You can repeat it from the menu.</li>
-          <li><strong>In the macOS downloader, when you open it:</strong> requests to <i>swscan.apple.com</i> and <i>support.apple.com</i> for the list of installers, and then to Apple's servers to check the size of and download the installer you choose. If you switch the downloader to IPSW files, the list comes from <i>mesu.apple.com</i>.</li>
-          <li><strong>When an older installer needs Rosetta:</strong> if you agree to install it, macOS downloads it from Apple.</li>
+          <li><strong>At launch:</strong> One request to <i>raw.githubusercontent.com</i> for a small file with the latest macUSB version number, used to tell you when an update is available. You can repeat it from the menu.</li>
+          <li><strong>In the macOS downloader, when you open it:</strong> Requests to <i>swscan.apple.com</i> and <i>support.apple.com</i> for the list of installers, and then to Apple’s servers to check the size of and download the installer you choose. If you switch the downloader to IPSW files, the list comes from <i>mesu.apple.com</i>.</li>
+          <li><strong>When an older installer needs Rosetta:</strong> If you agree to install it, macOS downloads it from Apple.</li>
         </ul>
         <p>
           Links to the website, GitHub, and support pages open in your browser only when you click them. The
@@ -224,17 +224,17 @@
     </section>
 
     <section class="page-section" id="how-it-works">
-      <span class="section-kicker">Under the Hood</span>
+      <span class="section-kicker">Under the hood</span>
       <h2>How macUSB creates a drive</h2>
       <div class="page-card">
         <p>
           Creating a bootable drive requires administrator privileges: erasing and formatting the drive, writing an image directly to it,
-          or running Apple's <i>createinstallmedia</i>. macUSB does this through its own helper tool, which macOS registers as a
-          background system service (approved under <strong>Allow in the Background</strong> in <strong>Login Items &amp; Extensions</strong>).
+          or running Apple’s <i>createinstallmedia</i>. macUSB does this through its own helper tool, which macOS registers as a
+          background system service (approved under <strong>App Background Activity</strong> in <strong>Login Items &amp; Extensions</strong>).
         </p>
         <p>
-          macOS treats the helper as part of macUSB, so it uses macUSB's privacy settings. However, a background service
-          <strong>cannot ask for permission</strong>: macOS never shows a consent prompt for it. Whenever the helper reaches a protected
+          macOS treats the helper as part of macUSB, so it uses macUSB’s privacy settings. However, a background service
+          <strong>can’t ask for permission</strong>: macOS never shows a consent prompt for it. Whenever the helper reaches a protected
           location that macUSB has no permission for, macOS denies access immediately, without a prompt.
         </p>
       </div>
@@ -251,10 +251,10 @@
 
         <h3>macOS installers work without it</h3>
         <p>
-          Apple's <i>createinstallmedia</i> and the <i>asr</i> restore tool used for older OS X versions write to a
+          Apple’s <i>createinstallmedia</i> and the <i>asr</i> restore tool used for older OS X versions write to a
           <strong>mounted volume</strong> on the USB drive. For that kind of access, macOS accepts the narrower
           <strong>Removable Volumes</strong> permission, which it requests when the app first accesses a USB drive. With that permission
-          granted, macOS installers are created successfully without Full Disk Access, as long as the source is not stored in a protected
+          granted, macOS installers are created successfully without Full Disk Access, as long as the source isn’t stored in a protected
           folder that the helper has to read itself.
         </p>
 
@@ -265,14 +265,14 @@
         </p>
         <p>
           For a background service, macOS accepts only Full Disk Access for direct device access. The Removable Volumes permission belongs
-          to the user account and does not apply here, regardless of administrator privileges. Without Full Disk Access, every attempt to
+          to the user account and doesn’t apply here, regardless of administrator privileges. Without Full Disk Access, every attempt to
           write to the drive device is denied.
         </p>
 
-        <h3>Protected folders cannot be read by the helper</h3>
+        <h3>Protected folders can’t be read by the helper</h3>
         <p>
           When a source file is stored on the Desktop or in Documents or Downloads and the helper has to open it itself, macOS denies
-          access. This affects raw images, installer apps and images that the helper copies before writing, and Windows ISO images that the
+          access. This affects raw images, installer apps and images that the helper copies before writing, and Windows .iso images that the
           helper mounts.
         </p>
 
@@ -280,14 +280,14 @@
         <p>A reworked version of macUSB was built in which the helper never opens a source file on its own:</p>
         <ul class="page-list">
           <li>the app opened the selected source and passed it to the helper as an already open file,</li>
-          <li>the app mounted Windows ISO images itself,</li>
+          <li>the app mounted Windows .iso images itself,</li>
           <li>installer apps stored in protected folders were blocked during analysis, with a request to move them to Applications,</li>
           <li>the Full Disk Access requirement was removed.</li>
         </ul>
         <p>
           Reading sources from protected folders then worked as intended. Writing raw images to the drive was still denied, because direct
           device access requires Full Disk Access regardless of how the source is provided. Fixing that would need yet another mechanism
-          just to open the drive, and some cases would remain unreliable: on a blank drive with no mounted volume, macOS does not request
+          just to open the drive, and some cases would remain unreliable: on a blank drive with no mounted volume, macOS doesn’t request
           Removable Volumes access, so the helper may be denied without any prompt.
         </p>
 
@@ -333,11 +333,11 @@
 
     <section class="page-section" id="not-granted">
       <span class="section-kicker">Consequences</span>
-      <h2>What happens if Full Disk Access is not granted</h2>
+      <h2>What happens if Full Disk Access isn’t granted</h2>
       <div class="page-card">
         <p>
           Some workflows can still work without it. Creating a macOS installer with <i>createinstallmedia</i> can complete correctly.
-          Workflows that write to the drive device directly through <i>rdisk</i>, such as creating Linux media or installing
+          Workflows that write to the drive device directly through <i>rdisk</i>, such as creating a Linux USB drive or installing
           macUSBoot, are denied by macOS and end with an error.
         </p>
       </div>
@@ -355,10 +355,10 @@
         </p>
         <p>
           Full Disk Access covers every creation path with a single setting, so macUSB keeps requiring it and uses it only for the files
-          and drive involved in creating bootable media.
+          and drive involved in creating a bootable USB drive.
         </p>
         <p class="muted">
-          For more details, see <a href="https://support.apple.com/149699" target="_blank" rel="noopener">Apple's guide to Full Disk Access</a>.
+          For more details, see <a href="https://support.apple.com/149699" target="_blank" rel="noopener">Apple’s guide to Full Disk Access</a>.
         </p>
       </div>
     </section>

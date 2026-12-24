@@ -6,6 +6,13 @@ This document explains what each page is for and how the shared parts fit togeth
 
 Write for someone who wants a working USB drive, not a lesson in how it is made. Use plain language, explain a technical term when it cannot be avoided, and promise only what the app really does.
 
+The wording follows Apple's style, like the app itself, and every page uses the same terms:
+
+- Headings use sentence case and name a benefit where they can. Descriptions are two or three short sentences, addressed to the reader.
+- Write *Apple silicon*, *Mac computers*, *USB drive*, *turn on*, *choose*, and *14.6 or later*. Avoid *flash*, *media*, and *ISO* on its own: it is an *.iso image*.
+- Name settings and buttons exactly as macOS and the app do, for example *App Background Activity*.
+- Use contractions and curly apostrophes in the page text.
+
 ## Landing page (`index.html`)
 
 The page should answer three questions quickly: what macUSB does, why it is worth using, and how to get it.
@@ -16,10 +23,10 @@ The page should answer three questions quickly: what macUSB does, why it is wort
 | `#downloader` | Official macOS installers, directly from Apple |
 | `#platform-support` | Windows and Linux images are recognized before writing, and other images can be written as they are |
 | `#compatibility` | The range of supported systems, with a link to the page that lists them all |
-| `#why` | Older macOS installers work on Apple Silicon |
+| `#why` | Older macOS installers work on newer Mac computers, including those with Apple silicon |
 | `#windows-setup` | Optional simplifications of Windows installation |
 | `#native-performance` | A native, lightweight Mac app |
-| `#getting-started` | The whole process in four steps, including the permissions and the warning about erasing the drive |
+| `#getting-started` | The whole process in four steps, including the permissions, the external hard drive safeguard, and the warning about erasing the drive |
 | Closing section | Open source and free, with a second chance to download, notarization, and the number of downloads |
 
 The order and the set of sections can change as the app develops. The section `id`s may be linked from outside, so keep them where practical.

@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>macUSB - The all-in-one bootable USB creator for Mac</title>
-    <meta name="description" content="A clean, guided way to create bootable USB media on Mac. Built for simple workflows and recovery scenarios.">
+    <meta name="description" content="Create a bootable USB drive for macOS, Windows, or Linux on your Mac. Download macOS installers from Apple or use your own image. Free and open source.">
     <link rel="canonical" href="https://www.macusb.app/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="macUSB">
     <meta property="og:title" content="macUSB - The all-in-one bootable USB creator for Mac">
-    <meta property="og:description" content="A clean, guided way to create bootable USB media on Mac. Built for simple workflows and recovery scenarios.">
+    <meta property="og:description" content="Create a bootable USB drive for macOS, Windows, or Linux on your Mac. Download macOS installers from Apple or use your own image. Free and open source.">
     <meta property="og:url" content="https://www.macusb.app/">
     <meta property="og:image" content="https://www.macusb.app/assets/social/macusb-preview.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
             "@id": "https://www.macusb.app/#webpage",
             "url": "https://www.macusb.app/",
             "name": "macUSB - The all-in-one bootable USB creator for Mac",
-            "description": "A clean, guided way to create bootable USB media on Mac. Built for simple workflows and recovery scenarios.",
+            "description": "Create a bootable USB drive for macOS, Windows, or Linux on your Mac. Download macOS installers from Apple or use your own image. Free and open source.",
             "primaryImageOfPage": {
               "@type": "ImageObject",
               "url": "https://www.macusb.app/assets/social/macusb-search-preview.png",
@@ -126,7 +126,7 @@
                   </div>
                 </div>
                 <div class="requirements-info">
-                    <p>Free and open source. macOS 14.6 or newer.</p>
+                    <p>Free and open source. macOS 14.6 or later.</p>
                     <p><span data-latest-version>Latest release</span> · <a href="https://github.com/Kruszoneq/macUSB/releases/latest" target="_blank" rel="noopener">What’s new</a></p>
                 </div>
                 <div class="window-fan" id="screenshots">
@@ -140,8 +140,8 @@
         <section class="band band-sky" id="downloader" aria-labelledby="downloader-title">
             <div class="wrap feature">
                 <div class="feature-copy">
-                    <h2 id="downloader-title">Pull official macOS installers straight from Apple</h2>
-                    <p>Skip third-party mirrors. Select a release and download verified, official macOS installers directly within the app. Save them as .dmg files to use again later.</p>
+                    <h2 id="downloader-title">macOS installers, straight from Apple</h2>
+                    <p>Choose a version of macOS and download its official installer right in the app. macUSB gets it directly from Apple and verifies it for you. You can also save it as a disk image to use again later.</p>
                 </div>
                 <div class="feature-shot">
                     <img src="assets/screenshots/downloader/01-installer-list.webp" width="1100" height="1580" alt="List of macOS installers available from Apple" loading="lazy" decoding="async">
@@ -155,16 +155,16 @@
                     <img src="assets/screenshots/windows-linux/06-ubuntu.webp" width="1100" height="1580" alt="Ubuntu image detected by macUSB" loading="lazy" decoding="async">
                 </div>
                 <div class="feature-copy">
-                    <h2 id="platform-support-title">Smart Windows and Linux image validation</h2>
-                    <p>Drop a Windows or Linux ISO to instantly verify the exact OS release, edition, and architecture before flashing. Oversized .wim files are split automatically.<sup><a href="#footnote-wimlib" aria-label="Note about wimlib">1</a></sup></p>
-                    <p>Image not recognized? Write any .iso or .img file to a USB drive as it is. After writing a Linux or raw image, macUSB compares the drive with the source using SHA-256.</p>
+                    <h2 id="platform-support-title">Windows and Linux, recognized automatically</h2>
+                    <p>Choose a Windows or Linux .iso image, and macUSB shows you which system it contains before anything is written. If a Windows installation file is too large for the drive’s format, macUSB splits it for you.<sup><a href="#footnote-wimlib" aria-label="Note about wimlib">1</a></sup></p>
+                    <p>If an image isn’t recognized, you can still write any .iso or .img file to a USB drive as is. After writing a Linux or raw image, macUSB compares the drive with the original using SHA-256.</p>
                 </div>
             </div>
         </section>
 
         <section class="overview" id="compatibility" aria-labelledby="compatibility-title">
             <div class="wrap">
-                <h2 id="compatibility-title">Supports systems old and new</h2>
+                <h2 id="compatibility-title">macOS, Windows, and Linux. Old and new.</h2>
                 <div class="overview-grid">
                     <div>
                         <h3>macOS</h3>
@@ -176,7 +176,7 @@
                     </div>
                     <div>
                         <h3>Linux</h3>
-                        <p>Popular distributions, from their .iso images.</p>
+                        <p>Popular distributions, including their ARM versions.</p>
                     </div>
                 </div>
                 <p class="overview-note">Some versions have extra requirements. <a href="pages/info/compatibility.html">See all supported systems</a></p>
@@ -185,19 +185,19 @@
 
         <section class="band band-amber" id="why" aria-labelledby="why-title">
             <div class="wrap statement">
-                <h2 id="why-title">Bypass Apple Silicon restrictions</h2>
-                <p>Creating older macOS installers on Apple Silicon frequently fails due to expired certificates. macUSB handles the validation errors automatically.</p>
+                <h2 id="why-title">Older macOS, even on a new Mac</h2>
+                <p>Installers for older versions of macOS often fail on newer Mac computers, especially those with Apple silicon. macUSB makes the necessary adjustments automatically, so you can reinstall macOS on an older Mac.</p>
             </div>
         </section>
 
         <div class="wrap pair">
             <section id="windows-setup" aria-labelledby="windows-setup-title">
-                <h2 id="windows-setup-title">Simplify Windows installation</h2>
-                <p>Skip strict Windows 11 hardware checks, remove the mandatory Microsoft account requirement, and disable automatic BitLocker encryption.</p>
+                <h2 id="windows-setup-title">A simpler Windows setup</h2>
+                <p>For Windows 11 and 64-bit Windows 10, you can choose to bypass the Microsoft account requirement and prevent automatic BitLocker encryption. For Windows 11, you can also bypass the hardware requirements.</p>
             </section>
             <section id="native-performance" aria-labelledby="native-title">
-                <h2 id="native-title">Built natively with Swift</h2>
-                <p>No Electron, no web wrappers. A lightweight, natively compiled app designed exclusively for macOS, available in 15 languages.</p>
+                <h2 id="native-title">Native to the Mac</h2>
+                <p>macUSB is a lightweight, native app built with Swift and designed only for macOS. It’s available in 15 languages.</p>
             </section>
         </div>
 
@@ -210,16 +210,16 @@
                         <p>Download the app and move it to your Applications folder, or install it with Homebrew.</p>
                     </li>
                     <li>
-                        <h3>Get set up</h3>
-                        <p>Approve two macOS permissions, so macUSB can read your installer and write to your drive. <a href="pages/info/full_disk_access.html">How it works</a></p>
+                        <h3>Allow access</h3>
+                        <p>Turn on Full Disk Access and App Background Activity, so macUSB can read your installer and write to your drive. <a href="pages/info/full_disk_access.html">Why Full Disk Access is required</a></p>
                     </li>
                     <li>
-                        <h3>Pick a system and drive</h3>
-                        <p>Select a file or download macOS in the app, then pick a USB drive or SD card. <strong>Everything on the selected drive will be erased, so back up your files first.</strong></p>
+                        <h3>Choose a system</h3>
+                        <p>Choose a file or download macOS in the app, then select a USB drive or SD card. To help prevent mistakes, external hard drives are off by default. <strong>Everything on the selected drive will be erased, so back up your files first.</strong></p>
                     </li>
                     <li>
                         <h3>Create and eject</h3>
-                        <p>Check the details, start, and follow the progress. When it is done, eject the drive right from the app.</p>
+                        <p>Review the details, start, and follow the progress. When the drive is ready, eject it right in the app.</p>
                     </li>
                 </ol>
             </div>
@@ -228,7 +228,7 @@
 
     <!-- The note below is moved into the shared footer by partials-nav-footer.js. -->
     <div id="footer">
-        <p id="footnote-wimlib">1. Windows .wim files are split with <a href="https://wimlib.net/" target="_blank" rel="noopener">wimlib</a>, a separate open-source program included with macUSB under the GNU GPLv3 or later.</p>
+        <p id="footnote-wimlib">1. Large Windows installation files (.wim) are split with <a href="https://wimlib.net/" target="_blank" rel="noopener">wimlib</a>, a separate open-source program included with macUSB under the GNU GPLv3 or later.</p>
     </div>
 
     <script src="assets/js/core/partials-nav-footer.js" defer></script>

@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Open Firmware USB Booting for PowerPC Macs - macUSB</title>
-  <meta name="description" content="Step-by-step guide to booting a PowerPC Mac from a macUSB installer drive using Open Firmware." />
+  <title>Boot a PowerPC Mac from USB with Open Firmware - macUSB</title>
+  <meta name="description" content="Learn how to boot a PowerPC Mac from a USB drive created with macUSB, step by step, using Open Firmware." />
   <meta name="keywords" content="PowerPC USB boot, Mac OS X PowerPC install, Open Firmware boot USB, macUSB PowerPC, boot Mac OS X Tiger USB">
   <link rel="canonical" href="https://www.macusb.app/pages/guides/ppc_boot_instructions.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="macUSB">
-  <meta property="og:title" content="Open Firmware USB Booting for PowerPC Macs">
-  <meta property="og:description" content="Step-by-step guide to booting a PowerPC Mac from a macUSB installer drive using Open Firmware.">
+  <meta property="og:title" content="Boot a PowerPC Mac from USB with Open Firmware">
+  <meta property="og:description" content="Learn how to boot a PowerPC Mac from a USB drive created with macUSB, step by step, using Open Firmware.">
   <meta property="og:url" content="https://www.macusb.app/pages/guides/ppc_boot_instructions.html">
   <meta property="og:image" content="https://www.macusb.app/assets/social/macusb-preview.png">
   <meta property="og:image:type" content="image/png">
@@ -28,45 +28,45 @@
 
   <main class="page" id="top">
     <header class="page-header">
-      <h1 class="page-title">Open Firmware USB Booting for PowerPC Macs</h1>
+      <h1 class="page-title">Boot a PowerPC Mac from USB with Open Firmware</h1>
       <p class="page-lead">
-        This guide explains how to boot a PowerPC Mac from a USB installer using Open Firmware.
+        How to start the installer from a USB drive created with macUSB.
       </p>
     </header>
 
         <section class="page-section" id="prerequisites">
           <span class="section-kicker">Setup</span>
-          <h2>Prerequisites</h2>
+          <h2>What you need</h2>
           <div class="page-card">
-            <p>A USB installer drive created with <strong>macUSB</strong> is required to ensure reliable booting on PowerPC Macs.</p>
-            <p class="product-preview-note">Single-DVD and Multi-DVD editions are supported.</p>
+            <p>To boot a PowerPC Mac reliably, use a USB drive created with macUSB.</p>
+            <p class="product-preview-note">Single-DVD and multi-DVD editions are supported.</p>
           </div>
         </section>
 
         <section class="page-section" id="procedure">
-          <span class="section-kicker">Boot Entry</span>
+          <span class="section-kicker">Startup</span>
           <h2>Enter Open Firmware</h2>
           <div class="page-card">
             <ol class="page-list">
-              <li>Insert the USB drive into your Mac.</li>
-              <li>Power on the Mac and immediately press and hold: <strong>Command&nbsp;(⌘)</strong> + <strong>Option&nbsp;(⌥)</strong> + <strong>O</strong> + <strong>F</strong>.</li>
+              <li>Connect the USB drive to your Mac.</li>
+              <li>Turn on the Mac and immediately press and hold <strong>Command&nbsp;(⌘)</strong> + <strong>Option&nbsp;(⌥)</strong> + <strong>O</strong> + <strong>F</strong>.</li>
               <li>Release the keys when you see the white screen with the Open Firmware prompt.</li>
             </ol>
           </div>
         </section>
 
         <section class="page-section" id="step-1">
-          <span class="section-kicker">Device Discovery</span>
-          <h2>Identify the USB Disk Node</h2>
+          <span class="section-kicker">Device</span>
+          <h2>Find the USB drive</h2>
           <div class="page-card">
-            <p class="muted">Find the Open Firmware USB alias that maps to your installer drive.</p>
+            <p class="muted">Open Firmware uses its own names for USB ports and drives. Find the one for your drive.</p>
             <ol class="page-list">
-              <li>Type <span class="kbd">dev usb0</span> and press <strong>Enter&nbsp;(↩︎)</strong>.</li>
-              <li>Type <span class="kbd">ls</span> and press <strong>Enter&nbsp;(↩︎)</strong> to list connected devices.</li>
+              <li>Type <span class="kbd">dev usb0</span> and press <strong>Return&nbsp;(↩︎)</strong>.</li>
+              <li>Type <span class="kbd">ls</span> and press <strong>Return&nbsp;(↩︎)</strong> to see the connected devices.</li>
               <li>
-                Look for a disk entry in the output (typically <span class="kbd">disk@1</span>, <span class="kbd">disk@2</span>, etc.).
+                Look for a disk in the list, usually <span class="kbd">disk@1</span> or <span class="kbd">disk@2</span>.
                 <ul class="page-list">
-                  <li><strong>Note:</strong> If no disk entry appears, check other ports by typing <span class="kbd">dev usb1</span>, <span class="kbd">dev usb2</span>, etc., followed by <span class="kbd">ls</span>, until you locate the disk.</li>
+                  <li>If you don’t see a disk, check the other ports: type <span class="kbd">dev usb1</span>, <span class="kbd">dev usb2</span>, and so on, each followed by <span class="kbd">ls</span>, until you find it.</li>
                 </ul>
               </li>
             </ol>
@@ -74,39 +74,40 @@
         </section>
 
         <section class="page-section" id="step-2">
-          <span class="section-kicker">Path Resolution</span>
-          <h2>Resolve the Hardware Path</h2>
+          <span class="section-kicker">Path</span>
+          <h2>Find the hardware path</h2>
           <div class="page-card">
             <ol class="page-list">
-              <li>Select the disk using the identifier found in the previous step (e.g., <span class="kbd">dev disk@1</span>) and press <strong>Enter&nbsp;(↩︎)</strong>.</li>
-              <li>Type <span class="kbd">pwd</span> and press <strong>Enter&nbsp;(↩︎)</strong>.</li>
-              <li>The screen will display the full hardware path (e.g., <span class="kbd">/ht@0,f2000000/pci@2/usb@b/disk@1</span>). <strong>Note this path exactly as it appears.</strong></li>
+              <li>Select the disk you found, for example by typing <span class="kbd">dev disk@1</span>, and press <strong>Return&nbsp;(↩︎)</strong>.</li>
+              <li>Type <span class="kbd">pwd</span> and press <strong>Return&nbsp;(↩︎)</strong>.</li>
+              <li>The full hardware path appears, for example <span class="kbd">/ht@0,f2000000/pci@2/usb@b/disk@1</span>. <strong>Write it down exactly as shown.</strong></li>
             </ol>
           </div>
         </section>
 
         <section class="page-section" id="step-3">
-          <span class="section-kicker">Boot Invocation</span>
-          <h2>Execute the Boot Command</h2>
+          <span class="section-kicker">Command</span>
+          <h2>Enter the boot command</h2>
           <div class="page-card">
             <p>
-              Build the boot command from the hardware path obtained in Step 2 and the loader path. In most cases, the OS X loader (<span class="kbd">BootX</span>) is located on partition 3.
+              Combine the hardware path you wrote down with the path to the Mac OS X loader, which is usually on partition 3. Type the command and press <strong>Return&nbsp;(↩︎)</strong>.
             </p>
-            <pre class="code-block"><code>boot [your_hardware_path]:3,\System\Library\CoreServices\BootX</code></pre>
-            <p class="muted ppc-example-note">Example:</p>
-            <pre class="code-block"><code>boot /ht@0,f2000000/pci@2/usb@b/disk@1:3,\System\Library\CoreServices\BootX</code></pre>
+            <pre class="code-block"><code>boot <strong>[your_hardware_path]</strong>:3,\System\Library\CoreServices\BootX</code></pre>
+            <p class="muted ppc-example-note">For example:</p>
+            <pre class="code-block"><code>boot <strong>/ht@0,f2000000/pci@2/usb@b/disk@1</strong>:3,\System\Library\CoreServices\BootX</code></pre>
           </div>
         </section>
 
         <section class="page-section" id="compatibility">
-          <span class="section-kicker">Hardware Limitations</span>
+          <span class="section-kicker">Limitations</span>
           <h2>Compatibility</h2>
           <div class="page-card">
-            <p>USB booting capability is strictly dependent on the Open Firmware version and specific hardware architecture. This procedure may not be supported on all systems, particularly legacy PowerPC models.</p>
-            <p><strong>Field Test Results:</strong></p>
+            <p>Whether a Mac can boot from USB depends on its model and Open Firmware version. These steps may not work on every PowerPC Mac.</p>
+            <p><strong>Test results:</strong></p>
             <ul class="page-list">
-              <li><strong>iMac G5:</strong> Successfully tested; system boots correctly.</li>
-              <li><strong>iBook G4:</strong> Open Firmware identifies the USB media, but is unable to initiate the installer.</li>
+              <li><strong>iMac G3 (2001, Indigo):</strong> Boots from the USB drive correctly.</li>
+              <li><strong>iMac G5:</strong> Boots from the USB drive correctly.</li>
+              <li><strong>iBook G4:</strong> Open Firmware detects the USB drive but can’t start the installer.</li>
             </ul>
           </div>
         </section>

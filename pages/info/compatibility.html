@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Supported Systems - macUSB</title>
+  <title>Supported systems - macUSB</title>
   <meta name="description" content="Which macOS, Windows, and Linux versions you can put on a bootable USB drive with macUSB, and what to know before you start." />
   <link rel="canonical" href="https://www.macusb.app/pages/info/compatibility.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="macUSB">
-  <meta property="og:title" content="Supported Systems">
+  <meta property="og:title" content="Supported systems">
   <meta property="og:description" content="Which macOS, Windows, and Linux versions you can put on a bootable USB drive with macUSB, and what to know before you start.">
   <meta property="og:url" content="https://www.macusb.app/pages/info/compatibility.html">
   <meta property="og:image" content="https://www.macusb.app/assets/social/macusb-preview.png">
@@ -27,7 +27,7 @@
 
   <main class="page" id="top">
     <header class="page-header">
-      <h1 class="page-title">Supported Systems</h1>
+      <h1 class="page-title">Supported systems</h1>
       <p class="page-lead">
         The systems you can put on a USB drive or SD card with macUSB, and what to know before you start.
       </p>
@@ -40,7 +40,7 @@
       </svg>
       <div class="info-callout-body">
         <p class="info-callout-title" id="host-requirement">macUSB runs on macOS Sonoma 14.6 or later.</p>
-        <p>It works on Macs with Apple silicon or an Intel processor. The older systems below are for the drive you create, not for running the app.</p>
+        <p>It works on Mac computers with Apple silicon or an Intel processor. The older systems below are for the drive you create, not for running the app.</p>
       </div>
     </aside>
 
@@ -53,7 +53,7 @@
           Linux, use an .iso image.
         </p>
         <p>
-          macUSB also needs two macOS permissions: background activity and Full Disk Access. Here is
+          macUSB also needs two macOS permissions: Full Disk Access and App Background Activity. Learn
           <a href="full_disk_access.html">why Full Disk Access is required</a>.
         </p>
       </div>
@@ -165,12 +165,12 @@
         <h3>Rosetta for older installers</h3>
         <p>
           On a Mac with Apple silicon, installers from Yosemite to Catalina may need Rosetta, Apple’s software for running Intel apps.
-          If it is missing, macUSB offers to install it.
+          If it isn’t installed, macUSB offers to install it.
         </p>
 
-        <h3>PowerPC Macs</h3>
+        <h3>PowerPC Mac computers</h3>
         <p>
-          Not every PowerPC Mac can start from USB, and those that can need a few extra steps. Follow the
+          Not every PowerPC Mac can boot from USB, and those that can need a few extra steps. Follow the
           <a href="../guides/ppc_boot_instructions.html">PowerPC boot guide</a>.
         </p>
       </div>
@@ -180,8 +180,8 @@
       <h2>Windows</h2>
       <div class="page-card">
         <p>
-          Start with an original .iso image from Microsoft. Then think about the computer you are preparing the drive for: recent PCs
-          start through UEFI, while older ones rely on BIOS. If your image works with both, macUSB lets you pick.
+          Start with an original .iso image from Microsoft. Then consider the computer you’re preparing the drive for: recent PCs
+          start up using UEFI, while older ones use BIOS. If your image works with both, macUSB lets you choose.
         </p>
 
         <div class="info-table-wrap">
@@ -217,12 +217,12 @@
       <div class="page-card">
         <p>
           macUSB recognizes popular distributions, including their ARM versions. You can also create a drive from a Linux image whose
-          distribution it does not know.
+          distribution it doesn’t recognize.
         </p>
 
         <h3>Any other image</h3>
         <p>
-          The Tools menu lets you write any .iso or .img file to a drive as it is. Whether a computer can start from that drive depends
+          The Tools menu lets you write any .iso or .img file to a drive as is. Whether a computer can start up from that drive depends
           on the image.
         </p>
 
