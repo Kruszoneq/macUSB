@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PowerPC-Mac mit Open Firmware von USB starten - macUSB</title>
+  <meta name="description" content="So startest du einen PowerPC-Mac mit Open Firmware von einem USB-Laufwerk, das du mit macUSB erstellt hast. Schritt für Schritt erklärt." />
+  <meta name="keywords" content="PowerPC von USB starten, Mac OS X PowerPC installieren, Open Firmware USB booten, macUSB PowerPC, Mac OS X Tiger USB-Stick booten">
+  <link rel="canonical" href="https://www.macusb.app/de/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="en" href="https://www.macusb.app/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="de" href="https://www.macusb.app/de/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="pl" href="https://www.macusb.app/pl/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.macusb.app/pages/guides/ppc_boot_instructions.html">
+  <script src="../../../assets/js/core/language.js"></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="macUSB">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="PowerPC-Mac mit Open Firmware von USB starten">
+  <meta property="og:description" content="So startest du einen PowerPC-Mac mit Open Firmware von einem USB-Laufwerk, das du mit macUSB erstellt hast. Schritt für Schritt erklärt.">
+  <meta property="og:url" content="https://www.macusb.app/de/pages/guides/ppc_boot_instructions.html">
+  <meta property="og:image" content="https://www.macusb.app/assets/social/macusb-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Symbol und Name der App macUSB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../../assets/icon/macUSBicon-96.png" />
+  <script src="../../../assets/js/core/theme.js"></script>
+  <link rel="preload" href="../../../assets/fonts/instrument-sans/latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../assets/css/style.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="page" id="top">
+    <header class="page-header">
+      <h1 class="page-title">PowerPC-Mac mit Open Firmware von USB starten</h1>
+      <p class="page-lead">
+        So startest du das Installationsprogramm von einem USB-Laufwerk, das du mit macUSB erstellt hast.
+      </p>
+    </header>
+
+        <section class="page-section" id="prerequisites">
+          <span class="section-kicker">Vorbereitung</span>
+          <h2>Das brauchst du</h2>
+          <div class="page-card">
+            <p>Damit ein PowerPC-Mac zuverlässig startet, verwende ein mit macUSB erstelltes USB-Laufwerk.</p>
+            <p class="product-preview-note">Ausgaben auf einer oder mehreren DVDs werden unterstützt.</p>
+          </div>
+        </section>
+
+        <section class="page-section" id="procedure">
+          <span class="section-kicker">Start</span>
+          <h2>Open Firmware aufrufen</h2>
+          <div class="page-card">
+            <p>Versuche es zuerst auf dem einfacheren Weg: Schließe das USB-Laufwerk an und schalte den Mac ein, während du die <strong>Wahltaste&nbsp;(⌥)</strong> gedrückt hältst. Wenn das USB-Laufwerk auf dem Bildschirm erscheint, wähle es aus. Andernfalls verwende Open Firmware.</p>
+            <ol class="page-list">
+              <li>Schließe das USB-Laufwerk an deinen Mac an.</li>
+              <li>Schalte den Mac ein und halte sofort <strong>Befehlstaste&nbsp;(⌘)</strong> + <strong>Wahltaste&nbsp;(⌥)</strong> + <strong>O</strong> + <strong>F</strong> gedrückt.</li>
+              <li>Lass die Tasten los, sobald der weiße Bildschirm mit der Eingabeaufforderung von Open Firmware erscheint.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="page-section" id="step-1">
+          <span class="section-kicker">Gerät</span>
+          <h2>USB-Laufwerk finden</h2>
+          <div class="page-card">
+            <p class="muted">Open Firmware verwendet eigene Namen für USB-Anschlüsse und Laufwerke. Finde den Namen deines Laufwerks heraus.</p>
+            <ol class="page-list">
+              <li>Gib <span class="kbd">dev usb0</span> ein und drücke die <strong>Eingabetaste&nbsp;(↩︎)</strong>.</li>
+              <li>Gib <span class="kbd">ls</span> ein und drücke die <strong>Eingabetaste&nbsp;(↩︎)</strong>, um die angeschlossenen Geräte anzuzeigen.</li>
+              <li>
+                Suche in der Liste nach einem Laufwerk, meist <span class="kbd">disk@1</span> oder <span class="kbd">disk@2</span>.
+                <ul class="page-list">
+                  <li>Wenn du kein Laufwerk siehst, prüfe die anderen Anschlüsse: Gib nacheinander <span class="kbd">dev usb1</span>, <span class="kbd">dev usb2</span> usw. ein, jeweils gefolgt von <span class="kbd">ls</span>, bis du es findest.</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="page-section" id="step-2">
+          <span class="section-kicker">Pfad</span>
+          <h2>Hardwarepfad ermitteln</h2>
+          <div class="page-card">
+            <ol class="page-list">
+              <li>Wähle das gefundene Laufwerk aus, zum Beispiel mit <span class="kbd">dev disk@1</span>, und drücke die <strong>Eingabetaste&nbsp;(↩︎)</strong>.</li>
+              <li>Gib <span class="kbd">pwd</span> ein und drücke die <strong>Eingabetaste&nbsp;(↩︎)</strong>.</li>
+              <li>Der vollständige Hardwarepfad wird angezeigt, zum Beispiel <span class="kbd">/ht@0,f2000000/pci@2/usb@b/disk@1</span>. <strong>Notiere ihn genau so, wie er angezeigt wird.</strong></li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="page-section" id="step-3">
+          <span class="section-kicker">Befehl</span>
+          <h2>Startbefehl eingeben</h2>
+          <div class="page-card">
+            <p>
+              Kombiniere den notierten Hardwarepfad mit dem Pfad zum Bootloader von Mac OS&nbsp;X, der sich meist auf Partition&nbsp;3 befindet. Gib den Befehl ein und drücke die <strong>Eingabetaste&nbsp;(↩︎)</strong>.
+            </p>
+            <pre class="code-block"><code>boot <strong>[dein_hardwarepfad]</strong>:3,\System\Library\CoreServices\BootX</code></pre>
+            <p class="muted ppc-example-note">Zum Beispiel:</p>
+            <pre class="code-block"><code>boot <strong>/ht@0,f2000000/pci@2/usb@b/disk@1</strong>:3,\System\Library\CoreServices\BootX</code></pre>
+          </div>
+        </section>
+
+        <section class="page-section" id="compatibility">
+          <span class="section-kicker">Einschränkungen</span>
+          <h2>Kompatibilität</h2>
+          <div class="page-card">
+            <p>Ob ein Mac von USB starten kann, hängt vom Modell und von der Open Firmware-Version ab. Diese Schritte funktionieren möglicherweise nicht auf jedem PowerPC-Mac.</p>
+            <p><strong>Testergebnisse:</strong></p>
+            <ul class="page-list">
+              <li><strong>iMac G3 (2001, Indigo):</strong> Startet korrekt vom USB-Laufwerk, auch wenn du es mit der <strong>Wahltaste&nbsp;(⌥)</strong> auswählst, ohne einen Befehl einzugeben.</li>
+              <li><strong>iMac G5:</strong> Startet korrekt vom USB-Laufwerk.</li>
+              <li><strong>iBook G4:</strong> Open Firmware erkennt das USB-Laufwerk, kann das Installationsprogramm aber nicht starten.</li>
+            </ul>
+          </div>
+        </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../../assets/js/core/partials-nav-footer.js" defer></script>
+  <script src="../../../assets/js/core/scroll-top-reload.js" defer></script>
+  <script src="../../../assets/js/common/homebrew-toggle.js" defer></script>
+  <script src="../../../assets/js/common/release-fetch.js" defer></script>
+</body>
+</html>

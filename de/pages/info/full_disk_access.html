@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warum macUSB Festplattenvollzugriff benötigt - macUSB</title>
+  <meta name="description" content="Warum macUSB Festplattenvollzugriff benötigt, wofür die App ihn verwendet und wie du ihn in macOS 27.3 aktivierst. macUSB liest oder speichert niemals deine privaten Daten." />
+  <meta name="keywords" content="macUSB Festplattenvollzugriff, macOS 27.3 Festplattenvollzugriff, Schutzfunktionen des Systems umgehen, macUSB Datenschutz, macUSB Berechtigungen">
+  <link rel="canonical" href="https://www.macusb.app/de/pages/info/full_disk_access.html">
+  <link rel="alternate" hreflang="en" href="https://www.macusb.app/pages/info/full_disk_access.html">
+  <link rel="alternate" hreflang="de" href="https://www.macusb.app/de/pages/info/full_disk_access.html">
+  <link rel="alternate" hreflang="pl" href="https://www.macusb.app/pl/pages/info/full_disk_access.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.macusb.app/pages/info/full_disk_access.html">
+  <script src="../../../assets/js/core/language.js"></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="macUSB">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Warum macUSB Festplattenvollzugriff benötigt">
+  <meta property="og:description" content="macUSB liest oder speichert niemals deine privaten Daten. Erfahre, warum Festplattenvollzugriff erforderlich ist und wie du ihn in macOS 27.3 aktivierst.">
+  <meta property="og:url" content="https://www.macusb.app/de/pages/info/full_disk_access.html">
+  <meta property="og:image" content="https://www.macusb.app/assets/social/macusb-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Symbol und Name der App macUSB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../../assets/icon/macUSBicon-96.png" />
+  <script src="../../../assets/js/core/theme.js"></script>
+  <link rel="preload" href="../../../assets/fonts/instrument-sans/latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../assets/css/style.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="page" id="top">
+    <header class="page-header">
+      <h1 class="page-title">Warum macUSB Festplatten&shy;vollzugriff benötigt</h1>
+      <p class="page-lead">
+        Was diese Berechtigung bedeutet, wofür macUSB sie verwendet und wie du sie in macOS&nbsp;27.3 aktivierst.
+      </p>
+    </header>
+
+    <aside class="info-callout" aria-labelledby="privacy-promise">
+      <svg class="info-callout-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 3 5 6v5.5c0 4.2 2.8 7.9 7 9.5 4.2-1.6 7-5.3 7-9.5V6l-7-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="m9 12 2.2 2.2L15.2 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="info-callout-body">
+        <p class="info-callout-title" id="privacy-promise">macUSB liest oder speichert niemals deine privaten Daten.</p>
+        <p>Die App arbeitet nur mit:</p>
+        <ul class="page-list">
+          <li>den Quelldateien, die du auswählst (eine Installations-App oder ein Image),</li>
+          <li>dem USB-Laufwerk, das du als Ziel auswählst,</li>
+          <li>Dateien an einem eigenen temporären Speicherort (<i>macUSB_temp</i>), die sie selbst erstellt und wieder entfernt,</li>
+          <li>ihren eigenen Einstellungen und Diagnoseprotokollen, die auf deinem Mac bleiben.</li>
+        </ul>
+        <p>
+          Der macOS-Downloader sichert außerdem das erstellte Installationsprogramm in <i>/Applications</i> oder in einem Ordner deiner Wahl. Darüber hinaus greift macUSB nur für eine kurze Prüfung auf geschützte Speicherorte zu, um festzustellen, ob Festplattenvollzugriff aktiviert ist. Siehe <a href="#how-it-checks">So prüft macUSB, ob Festplattenvollzugriff aktiviert ist</a>.
+        </p>
+      </div>
+    </aside>
+
+    <div class="info-toc" role="navigation" aria-label="Auf dieser Seite">
+      <span class="section-kicker">Auf dieser Seite</span>
+      <ul>
+        <li><a href="#what-it-is">Was Festplattenvollzugriff ist</a></li>
+        <li><a href="#macos-27-3">Die Abfrage zum Festplattenvollzugriff in macOS&nbsp;27.3</a></li>
+        <li><a href="#how-to-enable">So aktivierst du ihn</a></li>
+        <li><a href="#how-it-checks">So prüft macUSB, ob er aktiviert ist</a></li>
+        <li><a href="#network">Womit sich macUSB verbindet</a></li>
+        <li><a href="#how-it-works">So erstellt macUSB ein Laufwerk</a></li>
+        <li><a href="#necessary">Ist Festplattenvollzugriff wirklich nötig?</a></li>
+        <li><a href="#not-granted">Was passiert, wenn er nicht gewährt wird</a></li>
+        <li><a href="#why-it-stays">Warum die Anforderung bestehen bleibt</a></li>
+      </ul>
+    </div>
+
+    <section class="page-section" id="what-it-is">
+      <span class="section-kicker">Überblick</span>
+      <h2>Was Festplatten&shy;vollzugriff ist</h2>
+      <div class="page-card">
+        <p>
+          Festplattenvollzugriff ist eine Datenschutzeinstellung von macOS unter <strong>Systemeinstellungen → Datenschutz &amp; Sicherheit → Festplattenvollzugriff</strong>. Wenn sie für eine App aktiviert ist, hindert macOS diese App nicht mehr daran, geschützte Speicherorte zu öffnen, zum Beispiel die Ordner „Schreibtisch“, „Dokumente“ und „Downloads“, Daten anderer Apps und Wechselmedien.
+        </p>
+        <p>
+          Beim Aktivieren dieser Einstellung zeigt macOS eine deutliche Warnung dazu an, worauf eine solche App zugreifen <em>könnte</em>.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" id="macos-27-3">
+      <span class="section-kicker">macOS 27.3</span>
+      <h2>Die Abfrage zum Festplatten&shy;vollzugriff in macOS&nbsp;27.3</h2>
+      <div class="page-card">
+        <p>
+          Mit macOS&nbsp;27.3 hat Apple geändert, wie Festplattenvollzugriff gewährt wird. Apps werden nicht mehr automatisch zur Liste „Festplattenvollzugriff“ hinzugefügt, und vor dem Aktivieren schlägt macOS zunächst vor, die App auf bestimmte Ordner oder Apps zu beschränken. Wird der vollständige Zugriff gewählt, zeigt macOS anschließend eine detaillierte Übersicht über alles, worauf eine App mit dieser Berechtigung zugreifen <em>könnte</em>: Nachrichten, E-Mails, Fotos, Browserverlauf und Daten anderer Benutzeraccounts, oft mit tatsächlichen Zahlen und Vorschauen.
+        </p>
+        <p>
+          Die Abfrage ist für jede App gleich, die Festplattenvollzugriff anfordert, und bewusst eindringlich formuliert. Sie listet auf, was die Berechtigung grundsätzlich <em>möglich</em> macht. <strong>Sie ist keine Liste dessen, worauf macUSB tatsächlich zugreift.</strong>
+        </p>
+
+        <figure class="info-figure">
+          <img src="../../../assets/screenshots/full-disk-access/05-protection-warning.webp" width="1480" height="1420" loading="lazy"
+               alt="Die englischsprachige Warnung in macOS 27.3, dass der Mac deine Daten nicht vor macUSB schützen kann. Aufgeführt sind das Lesen, Ändern, Löschen und Exportieren aller Daten, das Anzeigen ausgeblendeter und zuletzt gelöschter Fotos sowie das Anzeigen des Verlaufs und das Surfen im Web in deinem Namen." />
+          <figcaption>Die Warnung in macOS&nbsp;27.3, hier auf Englisch. Sie beschreibt, was die Berechtigung jeder beliebigen App erlaubt, und nicht, was macUSB tut.</figcaption>
+        </figure>
+
+        <p>
+          Den Zugriff auf bestimmte Ordner zu beschränken, reicht für macUSB nicht aus. Diese Option kann Quelldateien in den ausgewählten Ordnern abdecken, nicht aber das direkte Schreiben auf das USB-Laufwerk. Genau das benötigt das Hilfsprogramm jedoch für Raw-Images, deren Überprüfung und macUSBoot.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" id="how-to-enable">
+      <span class="section-kicker">Einrichtung</span>
+      <h2>So aktivierst du Festplatten&shy;vollzugriff in macOS&nbsp;27.3</h2>
+      <div class="page-card">
+        <ol class="page-list info-steps">
+          <li>
+            Öffne <strong>Systemeinstellungen → Datenschutz &amp; Sicherheit → Festplattenvollzugriff</strong>. Die Taste in macUSB führt dich möglicherweise nur zu <strong>Datenschutz &amp; Sicherheit</strong>. Öffne in diesem Fall dort in der Liste <strong>Festplattenvollzugriff</strong>.
+            <figure class="info-figure">
+              <img src="../../../assets/screenshots/full-disk-access/01-privacy-security.webp" width="1480" height="1250" loading="lazy"
+                   alt="Systemeinstellungen, Bereich „Datenschutz &amp; Sicherheit“ mit dem Eintrag „Festplattenvollzugriff“ in der Liste der Datenschutzkategorien." />
+              <figcaption>„Festplattenvollzugriff“ befindet sich unter „Datenschutz &amp; Sicherheit“ bei den anderen Datenschutzkategorien. Die Bildschirmfotos zeigen macOS auf Englisch.</figcaption>
+            </figure>
+          </li>
+          <li>
+            Wenn macUSB nicht in der Liste steht, klicke darunter auf <strong>+</strong>, wähle macUSB im Ordner „Programme“ aus und klicke auf <strong>Hinzufügen</strong>. Die App in die Liste zu ziehen, funktioniert nicht mehr.
+            <figure class="info-figure">
+              <img src="../../../assets/screenshots/full-disk-access/02-full-disk-access-empty.webp" width="1480" height="1250" loading="lazy"
+                   alt="Der Bereich „Festplattenvollzugriff“ mit einer leeren Liste und dem Hinweis, dass hier Apps angezeigt werden, die Zugriff auf die gesamte Festplatte anfordern." />
+              <figcaption>macOS&nbsp;27.3 fügt Apps nicht mehr automatisch zu dieser Liste hinzu.</figcaption>
+            </figure>
+            <figure class="info-figure">
+              <img src="../../../assets/screenshots/full-disk-access/03-add-macusb.webp" width="1760" height="896" loading="lazy"
+                   alt="Ein Dateiauswahlfenster mit dem Ordner „Programme“, der ausgewählten App macUSB und der hervorgehobenen Taste „Hinzufügen“." />
+              <figcaption>Wähle macUSB im Ordner „Programme“ aus und klicke auf „Hinzufügen“.</figcaption>
+            </figure>
+          </li>
+          <li>
+            Wenn macOS vorschlägt, stattdessen bestimmte Ordner oder Apps auszuwählen, klicke auf <strong>Schutzfunktionen des Systems umgehen</strong>.
+            <figure class="info-figure">
+              <img src="../../../assets/screenshots/full-disk-access/04-bypass-system-protections.webp" width="1480" height="1250" loading="lazy"
+                   alt="Ein Dialogfenster mit dem Vorschlag, Ordner auszuwählen, auf die macUSB zugreifen darf, anstatt Festplattenvollzugriff zu gewähren, mit den Tasten „Schutzfunktionen des Systems umgehen“, „Abbrechen“ und „Ordner auswählen“." />
+              <figcaption>Wähle <strong>Schutzfunktionen des Systems umgehen</strong>, nicht „Ordner auswählen“.</figcaption>
+            </figure>
+          </li>
+          <li>
+            Lies die Übersicht darüber, was die Berechtigung erlaubt, und klicke bei jeder Warnung auf <strong>OK</strong>. Klicke dann auf <strong>Festplattenvollzugriff aktivieren</strong>.
+            <figure class="info-figure">
+              <img src="../../../assets/screenshots/full-disk-access/06-turn-on-full-disk-access.webp" width="1480" height="1420" loading="lazy"
+                   alt="Die macOS-Warnung, nachdem alle Punkte bestätigt wurden, mit der nun aktiven Taste „Festplattenvollzugriff aktivieren“." />
+              <figcaption>Nachdem alle Warnungen bestätigt wurden, ist die Taste <strong>Festplattenvollzugriff aktivieren</strong> verfügbar.</figcaption>
+            </figure>
+          </li>
+          <li>Gib das Administratorpasswort ein und klicke auf <strong>Einstellung verändern</strong>.</li>
+          <li>
+            Beende macUSB und öffne die App erneut.
+            <figure class="info-figure">
+              <img src="../../../assets/screenshots/full-disk-access/07-macusb-enabled.webp" width="1480" height="1250" loading="lazy"
+                   alt="Die Liste „Festplattenvollzugriff“ mit macUSB und aktiviertem Schalter." />
+              <figcaption>macUSB erscheint in der Liste, und der Schalter ist aktiviert.</figcaption>
+            </figure>
+          </li>
+        </ol>
+        <p class="muted">In früheren macOS-Versionen erscheint macUSB von selbst in der Liste, sodass Schritt&nbsp;2 entfällt.</p>
+      </div>
+    </section>
+
+    <aside class="info-callout" aria-labelledby="privacy-reminder">
+      <svg class="info-callout-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 3 5 6v5.5c0 4.2 2.8 7.9 7 9.5 4.2-1.6 7-5.3 7-9.5V6l-7-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="m9 12 2.2 2.2L15.2 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="info-callout-body">
+        <p class="info-callout-title" id="privacy-reminder">macUSB liest oder speichert keine deiner privaten Daten.</p>
+        <p>
+          Ungeachtet dessen, was die Übersicht von macOS aufführt, liest macUSB keine Nachrichten, E-Mails, Fotos oder Dokumente, keinen Browserverlauf und keine anderen persönlichen Dateien. Festplattenvollzugriff wird nur verwendet, um die ausgewählte Quelle zu lesen, auf das ausgewählte USB-Laufwerk zu schreiben und die eigenen temporären Dateien von macUSB zu verwalten.
+        </p>
+      </div>
+    </aside>
+
+    <section class="page-section" id="how-it-checks">
+      <span class="section-kicker">Datenschutz</span>
+      <h2>So prüft macUSB, ob Festplatten&shy;vollzugriff aktiviert ist</h2>
+      <div class="page-card">
+        <p>
+          Apple erlaubt Apps nicht, die Datenschutzdatenbank (TCC) zu lesen, in der steht, welche Apps Festplattenvollzugriff haben. Die Einstellung lässt sich daher nur bestätigen, indem die App versucht, auf einen geschützten Speicherort zuzugreifen. macUSB versucht zuerst, ein einziges Byte einer systemeigenen Einstellungsdatei von Time Machine zu lesen. Ist das Ergebnis nicht eindeutig, zum Beispiel weil die Datei nicht existiert, prüft macUSB, ob es die Ordner von Mail, Nachrichten, Safari und HomeKit in deinem Ordner „Library“ öffnen und den ersten Verzeichniseintrag lesen kann.
+        </p>
+        <p>
+          <strong>Das ist ein reiner Zugriffstest mit dem Ergebnis „Ja“ oder „Nein“. macUSB öffnet oder liest keine Nachrichten, E-Mails, keinen Browserverlauf und keine anderen privaten Inhalte, bewahrt nichts davon auf, zeigt nichts davon an und sendet nichts irgendwohin.</strong> Das Byte und der Verzeichniseintrag werden sofort verworfen. macUSB verwendet nur die Information, ob macOS den Versuch zugelassen hat.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" id="network">
+      <span class="section-kicker">Datenschutz</span>
+      <h2>Womit sich macUSB verbindet</h2>
+      <div class="page-card">
+        <p><strong>macUSB erfasst oder sendet keine Analysedaten,</strong> und nichts wird an den Autor gesendet. Die App stellt nur diese Netzwerkverbindungen her:</p>
+        <ul class="page-list">
+          <li><strong>Beim Öffnen der App:</strong> Eine Anfrage an <i>raw.githubusercontent.com</i> nach einer kleinen Datei mit der Nummer der neuesten macUSB-Version, um dich über verfügbare Updates zu informieren. Du kannst sie über das Menü wiederholen.</li>
+          <li><strong>Im macOS-Downloader, wenn du ihn öffnest:</strong> Anfragen an <i>swscan.apple.com</i> und <i>support.apple.com</i> nach der Liste der Installationsprogramme und anschließend an Apple-Server, um die Größe des ausgewählten Installationsprogramms zu prüfen und es zu laden. Wenn du den Downloader auf IPSW-Dateien umstellst, stammt die Liste von <i>mesu.apple.com</i>.</li>
+          <li><strong>Wenn ein älteres Installationsprogramm Rosetta benötigt:</strong> Wenn du der Installation zustimmst, lädt macOS Rosetta von Apple.</li>
+        </ul>
+        <p>
+          Links zur Website, zu GitHub und zu Support-Seiten werden erst in deinem Browser geöffnet, wenn du darauf klickst. Die <a href="privacy.html">Datenschutzseite</a> erklärt, welche Daten bei diesen Verbindungen übermittelt werden und welche Rechte du hast.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" id="how-it-works">
+      <span class="section-kicker">Hinter den Kulissen</span>
+      <h2>So erstellt macUSB ein Laufwerk</h2>
+      <div class="page-card">
+        <p>
+          Zum Erstellen eines startfähigen Laufwerks sind Administratorrechte erforderlich: um das Laufwerk zu löschen und zu formatieren, ein Image direkt darauf zu schreiben oder das Apple-Tool <i>createinstallmedia</i> auszuführen. macUSB verwendet dafür ein eigenes Hilfsprogramm, das macOS als im Hintergrund laufenden Systemdienst registriert (genehmigt über <strong>App-Hintergrundaktivitäten</strong> unter <strong>Anmeldeobjekte &amp; Erweiterungen</strong>).
+        </p>
+        <p>
+          macOS behandelt das Hilfsprogramm als Teil von macUSB, daher gelten dafür die Datenschutzeinstellungen von macUSB. Ein Hintergrunddienst <strong>kann jedoch nicht um Erlaubnis bitten</strong>: macOS zeigt für ihn nie eine Zustimmungsabfrage an. Sobald das Hilfsprogramm auf einen geschützten Speicherort zugreift, für den macUSB keine Berechtigung hat, verweigert macOS den Zugriff sofort und ohne Abfrage.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" id="necessary">
+      <span class="section-kicker">Analyse</span>
+      <h2>Ist Festplatten&shy;vollzugriff wirklich nötig?</h2>
+      <div class="page-card">
+        <p>
+          Ob macUSB auf diese Anforderung verzichten könnte, wurde unter macOS&nbsp;27.3 eingehend untersucht. Die Analyse umfasste die Datenschutzprotokolle des Systems für jede Art der Laufwerkserstellung, Testläufe mit entzogener Berechtigung und eine überarbeitete Version der App, die eigens dafür entwickelt wurde, ohne diese Berechtigung auszukommen.
+        </p>
+
+        <h3>macOS-Installations&shy;programme funktionieren ohne ihn</h3>
+        <p>
+          Das Apple-Tool <i>createinstallmedia</i> und das Wiederherstellungstool <i>asr</i>, das für ältere OS&nbsp;X-Versionen verwendet wird, schreiben auf ein <strong>aktiviertes (gemountetes) Volume</strong> auf dem USB-Laufwerk. Für diese Art von Zugriff genügt macOS die enger gefasste Berechtigung <strong>Entfernbare Volumes</strong>, die das System anfordert, wenn die App zum ersten Mal auf ein USB-Laufwerk zugreift. Mit dieser Berechtigung werden macOS-Installationsprogramme auch ohne Festplattenvollzugriff erfolgreich erstellt, solange die Quelle nicht in einem geschützten Ordner liegt, den das Hilfsprogramm selbst lesen muss.
+        </p>
+
+        <h3>Direktes Schreiben wird ohne ihn verweigert</h3>
+        <p>
+          Linux-Images, andere Raw-Images und der Bootloader macUSBoot für Windows im BIOS-Modus werden Block für Block <strong>direkt auf das Laufwerksgerät</strong> geschrieben, nicht auf ein Volume darauf. Auch bei der Überprüfung eines Raw-Image wird direkt vom Laufwerksgerät gelesen.
+        </p>
+        <p>
+          Bei einem Hintergrunddienst akzeptiert macOS für den direkten Gerätezugriff nur Festplattenvollzugriff. Die Berechtigung „Entfernbare Volumes“ gehört zum Benutzeraccount und gilt hier nicht, unabhängig von Administratorrechten. Ohne Festplattenvollzugriff wird jeder Versuch verweigert, auf das Laufwerksgerät zu schreiben.
+        </p>
+
+        <h3>Das Hilfsprogramm kann geschützte Ordner nicht lesen</h3>
+        <p>
+          Wenn eine Quelldatei in den Ordnern „Schreibtisch“, „Dokumente“ oder „Downloads“ liegt und das Hilfsprogramm sie selbst öffnen muss, verweigert macOS den Zugriff. Das betrifft Raw-Images, Installations-Apps und Images, die das Hilfsprogramm vor dem Schreiben kopiert, sowie .iso-Images von Windows, die es aktiviert.
+        </p>
+
+        <h3>Die getestete Alternativlösung</h3>
+        <p>Es wurde eine überarbeitete Version von macUSB entwickelt, in der das Hilfsprogramm eine Quelldatei nie selbst öffnet:</p>
+        <ul class="page-list">
+          <li>Die App öffnete die ausgewählte Quelle und übergab sie dem Hilfsprogramm als bereits geöffnete Datei.</li>
+          <li>Die App aktivierte .iso-Images von Windows selbst.</li>
+          <li>Installations-Apps in geschützten Ordnern wurden bei der Analyse blockiert, mit der Bitte, sie in den Ordner „Programme“ zu bewegen.</li>
+          <li>Die Anforderung des Festplattenvollzugriffs wurde entfernt.</li>
+        </ul>
+        <p>
+          Das Lesen von Quellen aus geschützten Ordnern funktionierte damit wie vorgesehen. Das Schreiben von Raw-Images auf das Laufwerk wurde weiterhin verweigert, weil der direkte Gerätezugriff Festplattenvollzugriff erfordert, unabhängig davon, wie die Quelle bereitgestellt wird. Um das zu lösen, wäre ein weiterer Mechanismus allein zum Öffnen des Laufwerks nötig, und einige Fälle blieben unzuverlässig: Bei einem leeren Laufwerk ohne aktiviertes Volume fordert macOS keinen Zugriff auf entfernbare Volumes an, sodass dem Hilfsprogramm der Zugriff ohne jede Abfrage verweigert werden kann.
+        </p>
+
+        <h3>Zusammenfassung</h3>
+        <div class="info-table-wrap">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th scope="col">Vorgang</th>
+                <th scope="col">Ohne Festplatten&shy;vollzugriff</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>macOS-Installationsprogramm mit <i>createinstallmedia</i> oder <i>asr</i> erstellen</td>
+                <td>Funktioniert mit Zugriff auf entfernbare Volumes</td>
+              </tr>
+              <tr>
+                <td>Linux-Image oder anderes Raw-Image auf das Laufwerk schreiben</td>
+                <td>Verweigert</td>
+              </tr>
+              <tr>
+                <td>Raw-Image nach dem Schreiben überprüfen</td>
+                <td>Verweigert</td>
+              </tr>
+              <tr>
+                <td>Bootloader macUSBoot für Windows im BIOS-Modus installieren</td>
+                <td>Verweigert</td>
+              </tr>
+              <tr>
+                <td>Quelle lesen, die das Hilfsprogramm aus „Schreibtisch“, „Dokumente“ oder „Downloads“ öffnet</td>
+                <td>Verweigert</td>
+              </tr>
+              <tr>
+                <td>Auf ein leeres Laufwerk ohne aktiviertes Volume schreiben</td>
+                <td>Unzuverlässig</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="not-granted">
+      <span class="section-kicker">Folgen</span>
+      <h2>Was passiert, wenn Festplatten&shy;vollzugriff nicht gewährt wird</h2>
+      <div class="page-card">
+        <p>
+          Einige Vorgänge können auch ohne ihn funktionieren. Das Erstellen eines macOS-Installationsprogramms mit <i>createinstallmedia</i> kann korrekt abgeschlossen werden. Vorgänge, die über <i>rdisk</i> direkt auf das Laufwerksgerät schreiben, etwa das Erstellen eines USB-Laufwerks mit Linux oder die Installation von macUSBoot, werden von macOS verweigert und enden mit einem Fehler.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" id="why-it-stays">
+      <span class="section-kicker">Entscheidung</span>
+      <h2>Warum die Anforderung bestehen bleibt</h2>
+      <div class="page-card">
+        <p>
+          Um all diese Fälle ohne Festplattenvollzugriff zu unterstützen, wäre für fast jede Art der Laufwerkserstellung eine eigene Behelfslösung nötig, dazu ein spezieller Mechanismus allein zum Öffnen des USB-Laufwerks für den Schreibzugriff. Das erhöht die Komplexität und das Risiko im sensibelsten Teil der App, der Daten löscht, und einige Fälle würden weiterhin ohne klare Erklärung fehlschlagen. Außerdem müssten Installationsprogramme aus den Ordnern „Schreibtisch“, „Dokumente“ und „Downloads“ bewegt werden.
+        </p>
+        <p>
+          Festplattenvollzugriff deckt jede Art der Laufwerkserstellung mit einer einzigen Einstellung ab. Deshalb setzt macUSB ihn weiterhin voraus und verwendet ihn nur für die Dateien und das Laufwerk, die am Erstellen eines startfähigen USB-Laufwerks beteiligt sind.
+        </p>
+        <p class="muted">
+          Weitere Informationen findest du im <a href="https://support.apple.com/de-de/149699" target="_blank" rel="noopener">Apple Support-Artikel zum Festplattenvollzugriff</a>.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../../assets/js/core/partials-nav-footer.js" defer></script>
+  <script src="../../../assets/js/core/scroll-top-reload.js" defer></script>
+  <script src="../../../assets/js/common/homebrew-toggle.js" defer></script>
+  <script src="../../../assets/js/common/release-fetch.js" defer></script>
+</body>
+</html>
