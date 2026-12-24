@@ -214,7 +214,7 @@
       <h2>Jak macUSB tworzy nośnik</h2>
       <div class="page-card">
         <p>
-          Utworzenie nośnika startowego wymaga uprawnień administratora: do wymazania i&nbsp;sformatowania nośnika, bezpośredniego zapisania na nim obrazu lub uruchomienia narzędzia Apple <i>createinstallmedia</i>. macUSB robi to za pomocą własnego narzędzia pomocniczego, które macOS rejestruje jako usługę systemową działającą w&nbsp;tle (zatwierdzaną jako <strong>Aktywność aplikacji w&nbsp;tle</strong> w&nbsp;sekcji <strong>Rzeczy i&nbsp;rozszerzenia otwierane podczas logowania</strong>).
+          Utworzenie nośnika rozruchowego wymaga uprawnień administratora: do wymazania i&nbsp;sformatowania nośnika, bezpośredniego zapisania na nim obrazu lub uruchomienia narzędzia Apple <i>createinstallmedia</i>. macUSB robi to za pomocą własnego narzędzia pomocniczego, które macOS rejestruje jako usługę systemową działającą w&nbsp;tle (zatwierdzaną jako <strong>Aktywność aplikacji w&nbsp;tle</strong> w&nbsp;sekcji <strong>Rzeczy i&nbsp;rozszerzenia otwierane podczas logowania</strong>).
         </p>
         <p>
           macOS traktuje narzędzie pomocnicze jako część macUSB, więc korzysta ono z&nbsp;ustawień prywatności macUSB. Usługa działająca w&nbsp;tle <strong>nie może jednak poprosić o&nbsp;uprawnienie</strong>: macOS nigdy nie wyświetla dla niej prośby o&nbsp;zgodę. Gdy narzędzie pomocnicze sięga do chronionego miejsca, do którego macUSB nie ma uprawnień, macOS od razu odmawia dostępu bez wyświetlania komunikatu.
@@ -237,7 +237,7 @@
 
         <h3>Bez niego surowy zapis jest blokowany</h3>
         <p>
-          Obrazy Linux, inne surowe obrazy dysków oraz program ładujący macUSBoot dla Windows w&nbsp;trybie BIOS są zapisywane blok po bloku <strong>bezpośrednio na urządzeniu</strong>, a&nbsp;nie na znajdującym się na nim woluminie. Weryfikacja surowego obrazu również wymaga odczytania danych bezpośrednio z&nbsp;urządzenia.
+          Obrazy Linux, inne surowe obrazy dysków oraz program rozruchowy macUSBoot dla Windows w&nbsp;trybie BIOS są zapisywane blok po bloku <strong>bezpośrednio na urządzeniu</strong>, a&nbsp;nie na znajdującym się na nim woluminie. Weryfikacja surowego obrazu również wymaga odczytania danych bezpośrednio z&nbsp;urządzenia.
         </p>
         <p>
           W&nbsp;przypadku usługi działającej w&nbsp;tle macOS zezwala na bezpośredni dostęp do urządzenia tylko z&nbsp;pełnym dostępem do dysku. Uprawnienie Woluminy wymienne jest przypisane do konta użytkownika i&nbsp;nie ma tu zastosowania, niezależnie od uprawnień administratora. Bez pełnego dostępu do dysku każda próba zapisu na urządzeniu jest odrzucana.
@@ -283,7 +283,7 @@
                 <td>Odmowa dostępu</td>
               </tr>
               <tr>
-                <td>Instalacja programu ładującego macUSBoot dla Windows w&nbsp;trybie BIOS</td>
+                <td>Instalacja programu rozruchowego macUSBoot dla Windows w&nbsp;trybie BIOS</td>
                 <td>Odmowa dostępu</td>
               </tr>
               <tr>
@@ -318,7 +318,7 @@
           Obsługa wszystkich tych przypadków bez pełnego dostępu do dysku wymagałaby osobnego obejścia dla niemal każdego sposobu tworzenia nośnika, a&nbsp;także specjalnego mechanizmu tylko do otwierania nośnika USB do zapisu. Zwiększyłoby to złożoność i&nbsp;ryzyko w&nbsp;najbardziej wrażliwej części aplikacji, odpowiedzialnej za usuwanie danych, a&nbsp;niektóre przypadki nadal kończyłyby się niepowodzeniem bez jasnego wyjaśnienia. Trzeba by też przenosić instalatory z&nbsp;folderów Biurko, Dokumenty i&nbsp;Pobrane rzeczy.
         </p>
         <p>
-          Pełny dostęp do dysku obejmuje każdy sposób tworzenia nośnika jednym ustawieniem, dlatego macUSB nadal go wymaga i&nbsp;używa go tylko do plików i&nbsp;nośnika potrzebnych do utworzenia startowego nośnika USB.
+          Pełny dostęp do dysku obejmuje każdy sposób tworzenia nośnika jednym ustawieniem, dlatego macUSB nadal go wymaga i&nbsp;używa go tylko do plików i&nbsp;nośnika potrzebnych do utworzenia rozruchowego nośnika USB.
         </p>
         <p class="muted">
           Więcej informacji znajdziesz w&nbsp;<a href="https://support.apple.com/pl-pl/149699" target="_blank" rel="noopener">poradniku Apple dotyczącym pełnego dostępu do dysku</a>.
