@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Démarrer un Mac PowerPC depuis un support USB avec Open Firmware - macUSB</title>
+  <meta name="description" content="Découvrez étape par étape comment démarrer un Mac PowerPC depuis un support USB créé avec macUSB, à l’aide d’Open Firmware." />
+  <meta name="keywords" content="démarrage USB PowerPC, installer Mac OS X PowerPC, Open Firmware démarrage USB, macUSB PowerPC, démarrer Mac OS X Tiger USB">
+  <link rel="canonical" href="https://www.macusb.app/fr/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="en" href="https://www.macusb.app/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="de" href="https://www.macusb.app/de/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="fr" href="https://www.macusb.app/fr/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="pl" href="https://www.macusb.app/pl/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.macusb.app/pages/guides/ppc_boot_instructions.html">
+  <script src="../../../assets/js/core/language.js"></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="macUSB">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Démarrer un Mac PowerPC depuis un support USB avec Open Firmware">
+  <meta property="og:description" content="Découvrez étape par étape comment démarrer un Mac PowerPC depuis un support USB créé avec macUSB, à l’aide d’Open Firmware.">
+  <meta property="og:url" content="https://www.macusb.app/fr/pages/guides/ppc_boot_instructions.html">
+  <meta property="og:image" content="https://www.macusb.app/assets/social/macusb-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Icône et nom de l’app macUSB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../../assets/icon/macUSBicon-96.png" />
+  <script src="../../../assets/js/core/theme.js"></script>
+  <link rel="preload" href="../../../assets/fonts/instrument-sans/latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../assets/css/style.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="page" id="top">
+    <header class="page-header">
+      <h1 class="page-title">Démarrer un Mac PowerPC depuis un support USB avec Open Firmware</h1>
+      <p class="page-lead">
+        Comment lancer le programme d’installation depuis un support USB créé avec macUSB.
+      </p>
+    </header>
+
+        <section class="page-section" id="prerequisites">
+          <span class="section-kicker">Préparation</span>
+          <h2>Ce dont vous avez besoin</h2>
+          <div class="page-card">
+            <p>Pour démarrer un Mac PowerPC de manière fiable, utilisez un support USB créé avec macUSB.</p>
+            <p class="product-preview-note">Les éditions sur un ou plusieurs DVD sont prises en charge.</p>
+          </div>
+        </section>
+
+        <section class="page-section" id="procedure">
+          <span class="section-kicker">Démarrage</span>
+          <h2>Accéder à Open Firmware</h2>
+          <div class="page-card">
+            <p>Essayez d’abord la méthode la plus simple&nbsp;: connectez le support USB et allumez le Mac en maintenant la touche <strong>Option&nbsp;(⌥)</strong> enfoncée. Si le support USB apparaît à l’écran, choisissez-le. Sinon, utilisez Open Firmware.</p>
+            <ol class="page-list">
+              <li>Connectez le support USB à votre Mac.</li>
+              <li>Allumez le Mac et maintenez immédiatement enfoncées les touches <strong>Commande&nbsp;(⌘)</strong> + <strong>Option&nbsp;(⌥)</strong> + <strong>O</strong> + <strong>F</strong>.</li>
+              <li>Relâchez les touches lorsque l’écran blanc avec l’invite d’Open Firmware apparaît.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="page-section" id="step-1">
+          <span class="section-kicker">Périphérique</span>
+          <h2>Trouver le support USB</h2>
+          <div class="page-card">
+            <p class="muted">Open Firmware utilise ses propres noms pour les ports USB et les supports. Trouvez celui de votre support.</p>
+            <ol class="page-list">
+              <li>Saisissez <span class="kbd">dev usb0</span>, puis appuyez sur la touche <strong>Retour&nbsp;(↩︎)</strong>.</li>
+              <li>Saisissez <span class="kbd">ls</span>, puis appuyez sur la touche <strong>Retour&nbsp;(↩︎)</strong> pour afficher les périphériques connectés.</li>
+              <li>
+                Cherchez un disque dans la liste, généralement <span class="kbd">disk@1</span> ou <span class="kbd">disk@2</span>.
+                <ul class="page-list">
+                  <li>Si vous ne voyez aucun disque, vérifiez les autres ports&nbsp;: saisissez successivement <span class="kbd">dev usb1</span>, <span class="kbd">dev usb2</span>, etc., chacun suivi de <span class="kbd">ls</span>, jusqu’à trouver le disque.</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="page-section" id="step-2">
+          <span class="section-kicker">Chemin</span>
+          <h2>Trouver le chemin matériel</h2>
+          <div class="page-card">
+            <ol class="page-list">
+              <li>Sélectionnez le disque trouvé, par exemple en saisissant <span class="kbd">dev disk@1</span>, puis appuyez sur la touche <strong>Retour&nbsp;(↩︎)</strong>.</li>
+              <li>Saisissez <span class="kbd">pwd</span>, puis appuyez sur la touche <strong>Retour&nbsp;(↩︎)</strong>.</li>
+              <li>Le chemin matériel complet s’affiche, par exemple <span class="kbd">/ht@0,f2000000/pci@2/usb@b/disk@1</span>. <strong>Notez-le exactement tel qu’il apparaît.</strong></li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="page-section" id="step-3">
+          <span class="section-kicker">Commande</span>
+          <h2>Saisir la commande de démarrage</h2>
+          <div class="page-card">
+            <p>
+              Combinez le chemin matériel que vous avez noté avec le chemin du chargeur d’amorçage de Mac OS&nbsp;X, qui se trouve généralement sur la partition&nbsp;3. Saisissez la commande, puis appuyez sur la touche <strong>Retour&nbsp;(↩︎)</strong>.
+            </p>
+            <pre class="code-block"><code>boot <strong>[votre_chemin_matériel]</strong>:3,\System\Library\CoreServices\BootX</code></pre>
+            <p class="muted ppc-example-note">Par exemple&nbsp;:</p>
+            <pre class="code-block"><code>boot <strong>/ht@0,f2000000/pci@2/usb@b/disk@1</strong>:3,\System\Library\CoreServices\BootX</code></pre>
+          </div>
+        </section>
+
+        <section class="page-section" id="compatibility">
+          <span class="section-kicker">Limites</span>
+          <h2>Compatibilité</h2>
+          <div class="page-card">
+            <p>La possibilité de démarrer depuis un support USB dépend du modèle de Mac et de la version d’Open Firmware. Il se peut que ces étapes ne fonctionnent pas sur tous les Mac PowerPC.</p>
+            <p><strong>Résultats des tests&nbsp;:</strong></p>
+            <ul class="page-list">
+              <li><strong>iMac G3 (2001, Indigo)&nbsp;:</strong> démarre correctement depuis le support USB, y compris lorsque vous le choisissez avec la touche <strong>Option&nbsp;(⌥)</strong>, sans saisir de commande.</li>
+              <li><strong>iMac G5&nbsp;:</strong> démarre correctement depuis le support USB.</li>
+              <li><strong>iBook G4&nbsp;:</strong> Open Firmware détecte le support USB, mais ne parvient pas à lancer le programme d’installation.</li>
+            </ul>
+          </div>
+        </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../../assets/js/core/partials-nav-footer.js" defer></script>
+  <script src="../../../assets/js/core/scroll-top-reload.js" defer></script>
+  <script src="../../../assets/js/common/homebrew-toggle.js" defer></script>
+  <script src="../../../assets/js/common/release-fetch.js" defer></script>
+</body>
+</html>
