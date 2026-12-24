@@ -21,7 +21,7 @@ When unsure, choose the simpler option.
 
 ## Typography
 
-- One typeface, Instrument Sans, keeps the pages consistent. Hierarchy comes from size and weight.
+- One typeface, Instrument Sans, keeps the pages consistent. It has no Cyrillic letters, so Russian pages use the system font throughout instead of mixing the two. Hierarchy comes from size and weight.
 - Headings are large and tightly set. Body text is comfortable to read on any screen, and small sizes are for short supporting labels.
 - Secondary pages use a narrower column, because people read them rather than scan them.
 

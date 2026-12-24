@@ -25,7 +25,7 @@ English is the original. Its pages keep addresses without a language, and every 
 
 When the English text changes, change the translations too. `python3 tools/check_translations.py` compares the structure and links of all versions, but not their wording.
 
-To add a language, copy the pages from an existing one and translate them. Then add its `hreflang` link to every page, its link to every footer, its block to `404.html`, and its addresses to `sitemap.xml`. The check reports what is missing. Instrument Sans has only Latin letters here, so other scripts use the system font.
+To add a language, copy the pages from an existing one and translate them. Then add its `hreflang` link to every page, its link to every footer, its block to `404.html`, and its addresses to `sitemap.xml`. The check reports what is missing. Instrument Sans has only Latin letters here, so a language in another script, such as Russian, uses the system font for the whole page. Add it to the `:root:lang()` rule at the top of the stylesheet, and leave out the font preload.
 
 ## Landing page (`index.html`)
 

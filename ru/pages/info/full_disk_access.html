@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Почему macUSB нужен полный доступ к диску - macUSB</title>
+  <meta name="description" content="Почему macUSB нужен полный доступ к диску, как он используется и как его включить в macOS 27.3. macUSB никогда не читает и не хранит ваши личные данные." />
+  <meta name="keywords" content="macUSB полный доступ к диску, macOS 27.3 полный доступ к диску, обойти системные механизмы защиты, macUSB конфиденциальность, macUSB разрешения">
+  <link rel="canonical" href="https://www.macusb.app/ru/pages/info/full_disk_access.html">
+  <link rel="alternate" hreflang="en" href="https://www.macusb.app/pages/info/full_disk_access.html">
+  <link rel="alternate" hreflang="de" href="https://www.macusb.app/de/pages/info/full_disk_access.html">
+  <link rel="alternate" hreflang="es" href="https://www.macusb.app/es/pages/info/full_disk_access.html">
+  <link rel="alternate" hreflang="fr" href="https://www.macusb.app/fr/pages/info/full_disk_access.html">
+  <link rel="alternate" hreflang="pl" href="https://www.macusb.app/pl/pages/info/full_disk_access.html">
+  <link rel="alternate" hreflang="ru" href="https://www.macusb.app/ru/pages/info/full_disk_access.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.macusb.app/pages/info/full_disk_access.html">
+  <script src="../../../assets/js/core/language.js"></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="macUSB">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Почему macUSB нужен полный доступ к диску">
+  <meta property="og:description" content="macUSB никогда не читает и не хранит ваши личные данные. Узнайте, почему нужен полный доступ к диску и как включить его в macOS 27.3.">
+  <meta property="og:url" content="https://www.macusb.app/ru/pages/info/full_disk_access.html">
+  <meta property="og:image" content="https://www.macusb.app/assets/social/macusb-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Значок и название приложения macUSB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../../assets/icon/macUSBicon-96.png" />
+  <script src="../../../assets/js/core/theme.js"></script>
+  <link rel="stylesheet" href="../../../assets/css/style.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="page" id="top">
+    <header class="page-header">
+      <h1 class="page-title">Почему macUSB нужен полный доступ к&nbsp;диску</h1>
+      <p class="page-lead">
+        Что это за разрешение, как его использует macUSB и&nbsp;как включить его в&nbsp;macOS&nbsp;27.3.
+      </p>
+    </header>
+
+    <aside class="info-callout" aria-labelledby="privacy-promise">
+      <svg class="info-callout-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 3 5 6v5.5c0 4.2 2.8 7.9 7 9.5 4.2-1.6 7-5.3 7-9.5V6l-7-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="m9 12 2.2 2.2L15.2 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="info-callout-body">
+        <p class="info-callout-title" id="privacy-promise">macUSB никогда не читает и&nbsp;не хранит ваши личные данные.</p>
+        <p>Приложение работает только с:</p>
+        <ul class="page-list">
+          <li>исходными файлами, которые вы выбираете (приложением-установщиком или образом диска);</li>
+          <li>USB-накопителем, который вы выбираете как целевой;</li>
+          <li>файлами в&nbsp;собственном временном расположении (<i>macUSB_temp</i>), которые приложение само создает и&nbsp;удаляет;</li>
+          <li>собственными настройками и&nbsp;журналами диагностики, которые остаются на вашем Mac.</li>
+        </ul>
+        <p>
+          Кроме того, при загрузке macOS приложение сохраняет подготовленный установщик в&nbsp;папку <i>/Applications</i> («Программы») или в&nbsp;папку, которую вы выберете. В&nbsp;остальном macUSB обращается к&nbsp;защищенным расположениям только для короткой проверки того, включен ли полный доступ к&nbsp;диску. Подробнее о&nbsp;том, <a href="#how-it-checks">как macUSB это проверяет</a>.
+        </p>
+      </div>
+    </aside>
+
+    <div class="info-toc" role="navigation" aria-label="На этой странице">
+      <span class="section-kicker">На этой странице</span>
+      <ul>
+        <li><a href="#what-it-is">Что такое полный доступ к&nbsp;диску</a></li>
+        <li><a href="#macos-27-3">Запрос полного доступа к&nbsp;диску в&nbsp;macOS&nbsp;27.3</a></li>
+        <li><a href="#how-to-enable">Как его включить</a></li>
+        <li><a href="#how-it-checks">Как macUSB проверяет, что он включен</a></li>
+        <li><a href="#network">К&nbsp;чему подключается macUSB</a></li>
+        <li><a href="#how-it-works">Как macUSB создает накопитель</a></li>
+        <li><a href="#necessary">Действительно ли нужен полный доступ к&nbsp;диску?</a></li>
+        <li><a href="#not-granted">Что будет, если его не предоставить</a></li>
+        <li><a href="#why-it-stays">Почему это требование остается</a></li>
+      </ul>
+    </div>
+
+    <section class="page-section" id="what-it-is">
+      <span class="section-kicker">Обзор</span>
+      <h2>Что такое полный доступ к&nbsp;диску</h2>
+      <div class="page-card">
+        <p>
+          Полный доступ к&nbsp;диску&nbsp;— это настройка конфиденциальности macOS, которая находится в&nbsp;разделе <strong>Системные настройки → Конфиденциальность и&nbsp;безопасность → Полный доступ к&nbsp;диску</strong>. Если она включена для приложения, macOS больше не мешает ему открывать защищенные расположения, например папки «Рабочий стол», «Документы» и&nbsp;«Загрузки», данные других приложений и&nbsp;съемные накопители.
+        </p>
+        <p>
+          При включении этой настройки macOS показывает строгое предупреждение о&nbsp;том, к&nbsp;чему такое приложение <em>могло бы</em> получить доступ.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" id="macos-27-3">
+      <span class="section-kicker">macOS 27.3</span>
+      <h2>Запрос полного доступа к&nbsp;диску в&nbsp;macOS&nbsp;27.3</h2>
+      <div class="page-card">
+        <p>
+          В&nbsp;macOS&nbsp;27.3 компания Apple изменила порядок предоставления полного доступа к&nbsp;диску. Приложения больше не добавляются в&nbsp;список «Полный доступ к&nbsp;диску» автоматически, а&nbsp;перед включением macOS сначала предлагает ограничить доступ отдельными папками или приложениями. Если выбрать полный доступ, macOS покажет подробную сводку всего, к&nbsp;чему приложение с&nbsp;этим разрешением <em>могло бы</em> получить доступ: сообщения, электронная почта, фотографии, история просмотров и&nbsp;данные других учетных записей пользователей, часто с&nbsp;реальным количеством объектов и&nbsp;предварительным просмотром.
+        </p>
+        <p>
+          Этот запрос одинаков для всех приложений, которым нужен полный доступ к&nbsp;диску, и&nbsp;намеренно сформулирован строго. В&nbsp;нем перечислено то, что разрешение делает <em>возможным</em> в&nbsp;принципе. <strong>Это не список того, к&nbsp;чему macUSB обращается на самом деле.</strong>
+        </p>
+
+        <figure class="info-figure">
+          <img src="../../../assets/screenshots/full-disk-access/05-protection-warning.webp" width="1480" height="1420" loading="lazy"
+               alt="Предупреждение macOS 27.3 на английском языке о том, что Mac не сможет защитить ваши данные от приложения macUSB. В нем перечислены чтение, изменение, удаление и экспорт всех ваших данных, просмотр скрытых и недавно удаленных фото, а также просмотр истории и сайтов от вашего имени." />
+          <figcaption>Предупреждение macOS&nbsp;27.3, здесь на английском языке. Оно описывает, что разрешение позволяет любому приложению, а&nbsp;не то, что делает macUSB.</figcaption>
+        </figure>
+
+        <p>
+          Ограничить доступ отдельными папками для macUSB недостаточно. Этот вариант подходит для исходных файлов в&nbsp;выбранных папках, но не для прямой записи на USB-накопитель, которая нужна вспомогательному инструменту для необработанных образов, их проверки и&nbsp;установки macUSBoot.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" id="how-to-enable">
+      <span class="section-kicker">Настройка</span>
+      <h2>Как включить полный доступ к&nbsp;диску в&nbsp;macOS&nbsp;27.3</h2>
+      <div class="page-card">
+        <ol class="page-list info-steps">
+          <li>
+            Откройте <strong>Системные настройки → Конфиденциальность и&nbsp;безопасность → Полный доступ к&nbsp;диску</strong>. Кнопка в&nbsp;macUSB может открыть только раздел <strong>Конфиденциальность и&nbsp;безопасность</strong>. В&nbsp;этом случае выберите в&nbsp;списке <strong>Полный доступ к&nbsp;диску</strong>.
+            <figure class="info-figure">
+              <img src="../../../assets/screenshots/full-disk-access/01-privacy-security.webp" width="1480" height="1250" loading="lazy"
+                   alt="Системные настройки, раздел «Конфиденциальность и безопасность» со строкой «Полный доступ к диску» в списке категорий конфиденциальности." />
+              <figcaption>Строка «Полный доступ к&nbsp;диску» находится среди других категорий в&nbsp;разделе «Конфиденциальность и&nbsp;безопасность». На снимках экрана показана macOS на английском языке.</figcaption>
+            </figure>
+          </li>
+          <li>
+            Если macUSB нет в&nbsp;списке, нажмите под ним кнопку <strong>+</strong>, выберите macUSB в&nbsp;папке «Программы» и&nbsp;нажмите <strong>Добавить</strong>. Перетянуть приложение в&nbsp;список больше нельзя.
+            <figure class="info-figure">
+              <img src="../../../assets/screenshots/full-disk-access/02-full-disk-access-empty.webp" width="1480" height="1250" loading="lazy"
+                   alt="Раздел «Полный доступ к диску» с пустым списком и надписью о том, что здесь появятся приложения, запрашивающие полный доступ к диску." />
+              <figcaption>macOS&nbsp;27.3 больше не добавляет приложения в&nbsp;этот список автоматически.</figcaption>
+            </figure>
+            <figure class="info-figure">
+              <img src="../../../assets/screenshots/full-disk-access/03-add-macusb.webp" width="1760" height="896" loading="lazy"
+                   alt="Окно выбора файла с папкой «Программы», выбранным приложением macUSB и выделенной кнопкой «Добавить»." />
+              <figcaption>Выберите macUSB в&nbsp;папке «Программы» и&nbsp;нажмите «Добавить».</figcaption>
+            </figure>
+          </li>
+          <li>
+            Когда macOS предложит вместо этого выбрать отдельные папки или приложения, нажмите <strong>Обойти системные механизмы защиты</strong>.
+            <figure class="info-figure">
+              <img src="../../../assets/screenshots/full-disk-access/04-bypass-system-protections.webp" width="1480" height="1250" loading="lazy"
+                   alt="Диалоговое окно с предложением выбрать папки, доступные приложению macUSB вместо всего диска, и с кнопками «Обойти системные механизмы защиты», «Отменить» и «Выбрать папки»." />
+              <figcaption>Выберите <strong>Обойти системные механизмы защиты</strong>, а&nbsp;не «Выбрать папки».</figcaption>
+            </figure>
+          </li>
+          <li>
+            Просмотрите сводку того, что позволяет разрешение, и&nbsp;нажмите <strong>OK</strong> в&nbsp;каждом предупреждении. Затем нажмите <strong>Включить полный доступ к&nbsp;диску</strong>.
+            <figure class="info-figure">
+              <img src="../../../assets/screenshots/full-disk-access/06-turn-on-full-disk-access.webp" width="1480" height="1420" loading="lazy"
+                   alt="Предупреждение macOS после подтверждения всех пунктов с активной кнопкой «Включить полный доступ к диску»." />
+              <figcaption>После подтверждения всех предупреждений станет доступна кнопка <strong>Включить полный доступ к&nbsp;диску</strong>.</figcaption>
+            </figure>
+          </li>
+          <li>Введите пароль администратора и&nbsp;нажмите <strong>Изменить настройки</strong>.</li>
+          <li>
+            Завершите macUSB и&nbsp;снова откройте приложение.
+            <figure class="info-figure">
+              <img src="../../../assets/screenshots/full-disk-access/07-macusb-enabled.webp" width="1480" height="1250" loading="lazy"
+                   alt="Список «Полный доступ к диску» с приложением macUSB и включенным переключателем." />
+              <figcaption>macUSB есть в&nbsp;списке, а&nbsp;переключатель рядом включен.</figcaption>
+            </figure>
+          </li>
+        </ol>
+        <p class="muted">В&nbsp;более ранних версиях macOS приложение macUSB появляется в&nbsp;списке само, поэтому шаг&nbsp;2 не нужен.</p>
+      </div>
+    </section>
+
+    <aside class="info-callout" aria-labelledby="privacy-reminder">
+      <svg class="info-callout-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 3 5 6v5.5c0 4.2 2.8 7.9 7 9.5 4.2-1.6 7-5.3 7-9.5V6l-7-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="m9 12 2.2 2.2L15.2 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="info-callout-body">
+        <p class="info-callout-title" id="privacy-reminder">macUSB не читает и&nbsp;не хранит ваши личные данные.</p>
+        <p>
+          Что бы ни было перечислено в&nbsp;сводке macOS, macUSB не читает ваши сообщения, электронную почту, фотографии, историю просмотров, документы и&nbsp;другие личные файлы. Полный доступ к&nbsp;диску используется только для чтения выбранного источника, записи на выбранный USB-накопитель и&nbsp;управления собственными временными файлами macUSB.
+        </p>
+      </div>
+    </aside>
+
+    <section class="page-section" id="how-it-checks">
+      <span class="section-kicker">Конфиденциальность</span>
+      <h2>Как macUSB проверяет, что полный доступ к&nbsp;диску включен</h2>
+      <div class="page-card">
+        <p>
+          Apple не позволяет приложениям читать базу данных конфиденциальности (TCC), в&nbsp;которой записано, каким приложениям предоставлен полный доступ к&nbsp;диску. Поэтому единственный способ проверить эту настройку&nbsp;— попытаться обратиться к&nbsp;защищенному расположению. macUSB сначала пытается прочитать один байт системного файла настроек Time Machine. Если результат неоднозначен, например потому, что такого файла нет, приложение проверяет, может ли оно открыть папки Почты, Сообщений, Safari и&nbsp;HomeKit в&nbsp;вашей папке «Библиотека» и&nbsp;прочитать первую запись каталога.
+        </p>
+        <p>
+          <strong>Это лишь проверка доступа с&nbsp;результатом «да» или «нет». macUSB не открывает и&nbsp;не читает сообщения, электронную почту, историю просмотров и&nbsp;другие личные материалы, не сохраняет и&nbsp;не показывает ничего из того, к&nbsp;чему обращается, и&nbsp;никуда ничего не отправляет.</strong> Байт и&nbsp;запись каталога сразу отбрасываются. macUSB использует только один результат: разрешила ли macOS эту попытку.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" id="network">
+      <span class="section-kicker">Конфиденциальность</span>
+      <h2>К&nbsp;чему подключается macUSB</h2>
+      <div class="page-card">
+        <p><strong>macUSB не собирает и&nbsp;не отправляет аналитические данные,</strong> и&nbsp;ничего не передается автору приложения. Подключение к&nbsp;сети происходит только в&nbsp;следующих случаях:</p>
+        <ul class="page-list">
+          <li><strong>При запуске:</strong> один запрос к&nbsp;<i>raw.githubusercontent.com</i> для получения небольшого файла с&nbsp;номером последней версии macUSB, чтобы сообщить вам о&nbsp;доступном обновлении. Проверку можно повторить из меню.</li>
+          <li><strong>При открытии окна загрузки macOS:</strong> запросы к&nbsp;<i>swscan.apple.com</i> и&nbsp;<i>support.apple.com</i> для получения списка установщиков, а&nbsp;затем к&nbsp;серверам Apple, чтобы проверить размер выбранного установщика и&nbsp;загрузить его. Если переключиться на файлы IPSW, список поступает с&nbsp;<i>mesu.apple.com</i>.</li>
+          <li><strong>Когда старому установщику нужна Rosetta:</strong> если вы согласитесь установить Rosetta, macOS загрузит ее с&nbsp;серверов Apple.</li>
+        </ul>
+        <p>
+          Ссылки на веб-сайт, GitHub и&nbsp;страницы поддержки открываются в&nbsp;браузере, только когда вы на них нажимаете. На <a href="privacy.html">странице «Конфиденциальность»</a> объясняется, какие данные раскрывают эти подключения и&nbsp;какие у&nbsp;вас есть права.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" id="how-it-works">
+      <span class="section-kicker">Как это устроено</span>
+      <h2>Как macUSB создает накопитель</h2>
+      <div class="page-card">
+        <p>
+          Для создания загрузочного накопителя нужны права администратора: чтобы стереть и&nbsp;отформатировать накопитель, записать на него образ напрямую или запустить инструмент Apple <i>createinstallmedia</i>. macUSB делает это с&nbsp;помощью собственного вспомогательного инструмента, который macOS регистрирует как фоновую системную службу (ее работу разрешает параметр <strong>Фоновая активность приложений</strong> в&nbsp;разделе <strong>Объекты входа и&nbsp;расширения</strong>).
+        </p>
+        <p>
+          macOS считает вспомогательный инструмент частью macUSB, поэтому на него распространяются настройки конфиденциальности macUSB. Однако фоновая служба <strong>не может запросить разрешение</strong>: macOS никогда не показывает для нее запрос на доступ. Когда вспомогательный инструмент обращается к&nbsp;защищенному расположению, для которого у&nbsp;macUSB нет разрешения, macOS сразу отказывает в&nbsp;доступе, не показывая никаких запросов.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" id="necessary">
+      <span class="section-kicker">Анализ</span>
+      <h2>Действительно ли нужен полный доступ к&nbsp;диску?</h2>
+      <div class="page-card">
+        <p>
+          Возможность отказаться от этого требования была подробно изучена в&nbsp;macOS&nbsp;27.3. Анализ охватывал системные журналы конфиденциальности для каждого способа создания накопителя, тестовые запуски с&nbsp;отозванным разрешением и&nbsp;переработанную версию приложения, созданную специально для того, чтобы обойтись без него.
+        </p>
+
+        <h3>Установщики macOS создаются и&nbsp;без него</h3>
+        <p>
+          Инструмент Apple <i>createinstallmedia</i> и&nbsp;инструмент восстановления <i>asr</i>, который используется для более старых версий OS X, записывают данные на <strong>подключенный том</strong> USB-накопителя. Для такого доступа macOS достаточно более узкого разрешения <strong>Съемные тома</strong>, которое система запрашивает, когда приложение впервые обращается к&nbsp;USB-накопителю. С&nbsp;этим разрешением установщики macOS успешно создаются без полного доступа к&nbsp;диску, если источник не находится в&nbsp;защищенной папке, которую вспомогательный инструмент должен читать сам.
+        </p>
+
+        <h3>Без него прямая запись запрещена</h3>
+        <p>
+          Образы Linux, другие необработанные образы дисков и&nbsp;загрузчик macUSBoot для Windows в&nbsp;режиме BIOS записываются блок за блоком <strong>на само устройство</strong>, а&nbsp;не на один из его томов. При проверке необработанного образа данные также считываются непосредственно с&nbsp;устройства.
+        </p>
+        <p>
+          Для прямого доступа фоновой службы к&nbsp;устройству macOS принимает только полный доступ к&nbsp;диску. Разрешение «Съемные тома» привязано к&nbsp;учетной записи пользователя и&nbsp;здесь не действует, даже при наличии прав администратора. Без полного доступа к&nbsp;диску любая попытка записи на устройство отклоняется.
+        </p>
+
+        <h3>Вспомогательный инструмент не может читать защищенные папки</h3>
+        <p>
+          Если исходный файл находится в&nbsp;папке «Рабочий стол», «Документы» или «Загрузки» и&nbsp;вспомогательный инструмент должен открыть его сам, macOS отказывает в&nbsp;доступе. Это касается необработанных образов, приложений-установщиков и&nbsp;образов, которые вспомогательный инструмент копирует перед записью, а&nbsp;также образов .iso с&nbsp;Windows, которые он подключает.
+        </p>
+
+        <h3>Опробованное обходное решение</h3>
+        <p>Была создана переработанная версия macUSB, в&nbsp;которой вспомогательный инструмент никогда не открывает исходный файл сам:</p>
+        <ul class="page-list">
+          <li>приложение открывало выбранный источник и&nbsp;передавало его вспомогательному инструменту как уже открытый файл;</li>
+          <li>приложение само подключало образы .iso с&nbsp;Windows;</li>
+          <li>приложения-установщики в&nbsp;защищенных папках блокировались во время анализа с&nbsp;просьбой переместить их в&nbsp;папку «Программы»;</li>
+          <li>полный доступ к&nbsp;диску больше не требовался.</li>
+        </ul>
+        <p>
+          После этого чтение источников из защищенных папок работало как задумано. Однако запись необработанных образов на накопитель по-прежнему отклонялась, так как для прямого доступа к&nbsp;устройству нужен полный доступ к&nbsp;диску независимо от того, как передан источник. Для решения этой проблемы потребовался бы еще один механизм только для открытия накопителя, а&nbsp;в&nbsp;некоторых случаях работа все равно оставалась бы ненадежной: если на пустом накопителе нет подключенного тома, macOS не запрашивает доступ к&nbsp;съемным томам, поэтому вспомогательный инструмент может получить отказ без какого-либо запроса.
+        </p>
+
+        <h3>Итоги</h3>
+        <div class="info-table-wrap">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th scope="col">Операция</th>
+                <th scope="col">Без полного доступа к&nbsp;диску</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Создание установщика macOS с&nbsp;помощью <i>createinstallmedia</i> или <i>asr</i></td>
+                <td>Работает с&nbsp;доступом к&nbsp;съемным томам</td>
+              </tr>
+              <tr>
+                <td>Запись образа Linux или другого необработанного образа на накопитель</td>
+                <td>Запрещено</td>
+              </tr>
+              <tr>
+                <td>Проверка необработанного образа после записи</td>
+                <td>Запрещено</td>
+              </tr>
+              <tr>
+                <td>Установка загрузчика macUSBoot для Windows в&nbsp;режиме BIOS</td>
+                <td>Запрещено</td>
+              </tr>
+              <tr>
+                <td>Чтение источника, который вспомогательный инструмент открывает из папки «Рабочий стол», «Документы» или «Загрузки»</td>
+                <td>Запрещено</td>
+              </tr>
+              <tr>
+                <td>Запись на пустой накопитель без подключенного тома</td>
+                <td>Работает ненадежно</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="not-granted">
+      <span class="section-kicker">Последствия</span>
+      <h2>Что будет, если не предоставить полный доступ к&nbsp;диску</h2>
+      <div class="page-card">
+        <p>
+          Некоторые операции могут работать и&nbsp;без него. Создание установщика macOS с&nbsp;помощью <i>createinstallmedia</i> может завершиться успешно. Операции, которые записывают данные напрямую на устройство через <i>rdisk</i>, например создание USB-накопителя Linux или установку macUSBoot, macOS блокирует, и&nbsp;они завершаются ошибкой.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" id="why-it-stays">
+      <span class="section-kicker">Решение</span>
+      <h2>Почему это требование остается</h2>
+      <div class="page-card">
+        <p>
+          Чтобы поддержать все эти случаи без полного доступа к&nbsp;диску, потребовалось бы отдельное обходное решение почти для каждого способа создания накопителя, а&nbsp;также специальный механизм только для того, чтобы открыть USB-накопитель для записи. Это добавило бы сложности и&nbsp;риска самой ответственной части приложения, которая стирает данные, а&nbsp;в&nbsp;некоторых случаях операция по-прежнему завершалась бы ошибкой без понятного объяснения. Кроме того, установщики пришлось бы перемещать из папок «Рабочий стол», «Документы» и&nbsp;«Загрузки».
+        </p>
+        <p>
+          Полный доступ к&nbsp;диску охватывает все способы создания накопителя одной настройкой. Поэтому macUSB по-прежнему требует его и&nbsp;использует только для файлов и&nbsp;накопителя, необходимых для создания загрузочного USB-накопителя.
+        </p>
+        <p class="muted">
+          Подробнее см. в&nbsp;<a href="https://support.apple.com/ru-ru/149699" target="_blank" rel="noopener">статье Apple о&nbsp;полном доступе к&nbsp;диску</a>.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../../assets/js/core/partials-nav-footer.js" defer></script>
+  <script src="../../../assets/js/core/scroll-top-reload.js" defer></script>
+  <script src="../../../assets/js/common/homebrew-toggle.js" defer></script>
+  <script src="../../../assets/js/common/release-fetch.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Загрузка с USB на Mac с процессором PowerPC через Open Firmware - macUSB</title>
+  <meta name="description" content="Пошаговая инструкция: как с помощью Open Firmware загрузить Mac с процессором PowerPC с USB-накопителя, созданного в macUSB." />
+  <meta name="keywords" content="загрузка PowerPC с USB, установка Mac OS X на PowerPC, Open Firmware загрузка с USB, macUSB PowerPC, загрузка Mac OS X Tiger с флешки">
+  <link rel="canonical" href="https://www.macusb.app/ru/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="en" href="https://www.macusb.app/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="de" href="https://www.macusb.app/de/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="es" href="https://www.macusb.app/es/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="fr" href="https://www.macusb.app/fr/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="pl" href="https://www.macusb.app/pl/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="ru" href="https://www.macusb.app/ru/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.macusb.app/pages/guides/ppc_boot_instructions.html">
+  <script src="../../../assets/js/core/language.js"></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="macUSB">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Загрузка с USB на Mac с процессором PowerPC через Open Firmware">
+  <meta property="og:description" content="Пошаговая инструкция: как с помощью Open Firmware загрузить Mac с процессором PowerPC с USB-накопителя, созданного в macUSB.">
+  <meta property="og:url" content="https://www.macusb.app/ru/pages/guides/ppc_boot_instructions.html">
+  <meta property="og:image" content="https://www.macusb.app/assets/social/macusb-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Значок и название приложения macUSB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../../assets/icon/macUSBicon-96.png" />
+  <script src="../../../assets/js/core/theme.js"></script>
+  <link rel="stylesheet" href="../../../assets/css/style.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="page" id="top">
+    <header class="page-header">
+      <h1 class="page-title">Загрузка с&nbsp;USB на Mac с&nbsp;процессором PowerPC через Open Firmware</h1>
+      <p class="page-lead">
+        Как запустить установщик с&nbsp;USB-накопителя, созданного в&nbsp;macUSB.
+      </p>
+    </header>
+
+        <section class="page-section" id="prerequisites">
+          <span class="section-kicker">Подготовка</span>
+          <h2>Что понадобится</h2>
+          <div class="page-card">
+            <p>Чтобы Mac с&nbsp;процессором PowerPC надежно загрузился, используйте USB-накопитель, созданный в&nbsp;macUSB.</p>
+            <p class="product-preview-note">Поддерживаются издания на одном и&nbsp;нескольких DVD.</p>
+          </div>
+        </section>
+
+        <section class="page-section" id="procedure">
+          <span class="section-kicker">Запуск</span>
+          <h2>Войдите в&nbsp;Open Firmware</h2>
+          <div class="page-card">
+            <p>Сначала попробуйте более простой способ: подключите USB-накопитель и&nbsp;включите Mac, удерживая клавишу <strong>Option&nbsp;(⌥)</strong>. Если USB-накопитель появится на экране, выберите его. Если нет, используйте Open Firmware.</p>
+            <ol class="page-list">
+              <li>Подключите USB-накопитель к&nbsp;Mac.</li>
+              <li>Включите Mac и&nbsp;сразу нажмите и&nbsp;удерживайте клавиши <strong>Command&nbsp;(⌘)</strong> + <strong>Option&nbsp;(⌥)</strong> + <strong>O</strong> + <strong>F</strong>.</li>
+              <li>Отпустите клавиши, когда появится белый экран с&nbsp;командной строкой Open Firmware.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="page-section" id="step-1">
+          <span class="section-kicker">Устройство</span>
+          <h2>Найдите USB-накопитель</h2>
+          <div class="page-card">
+            <p class="muted">Open Firmware использует собственные имена для USB-портов и&nbsp;накопителей. Найдите имя своего накопителя.</p>
+            <ol class="page-list">
+              <li>Введите <span class="kbd">dev usb0</span> и&nbsp;нажмите клавишу <strong>Return&nbsp;(↩︎)</strong>.</li>
+              <li>Введите <span class="kbd">ls</span> и&nbsp;нажмите клавишу <strong>Return&nbsp;(↩︎)</strong>, чтобы увидеть подключенные устройства.</li>
+              <li>
+                Найдите в&nbsp;списке диск. Обычно это <span class="kbd">disk@1</span> или <span class="kbd">disk@2</span>.
+                <ul class="page-list">
+                  <li>Если диска в&nbsp;списке нет, проверьте другие порты: вводите <span class="kbd">dev usb1</span>, <span class="kbd">dev usb2</span> и&nbsp;т.&nbsp;д., а&nbsp;после каждой команды&nbsp;— <span class="kbd">ls</span>, пока не найдете диск.</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="page-section" id="step-2">
+          <span class="section-kicker">Путь</span>
+          <h2>Определите аппаратный путь</h2>
+          <div class="page-card">
+            <ol class="page-list">
+              <li>Выберите найденный диск: например, введите <span class="kbd">dev disk@1</span> и&nbsp;нажмите клавишу <strong>Return&nbsp;(↩︎)</strong>.</li>
+              <li>Введите <span class="kbd">pwd</span> и&nbsp;нажмите клавишу <strong>Return&nbsp;(↩︎)</strong>.</li>
+              <li>Появится полный аппаратный путь, например <span class="kbd">/ht@0,f2000000/pci@2/usb@b/disk@1</span>. <strong>Запишите его точно в&nbsp;том виде, в&nbsp;каком он показан.</strong></li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="page-section" id="step-3">
+          <span class="section-kicker">Команда</span>
+          <h2>Введите команду загрузки</h2>
+          <div class="page-card">
+            <p>
+              Объедините записанный аппаратный путь с&nbsp;путем к&nbsp;загрузчику Mac OS&nbsp;X, который обычно находится в&nbsp;разделе&nbsp;3. Введите команду и&nbsp;нажмите клавишу <strong>Return&nbsp;(↩︎)</strong>.
+            </p>
+            <pre class="code-block"><code>boot <strong>[ваш_аппаратный_путь]</strong>:3,\System\Library\CoreServices\BootX</code></pre>
+            <p class="muted ppc-example-note">Например:</p>
+            <pre class="code-block"><code>boot <strong>/ht@0,f2000000/pci@2/usb@b/disk@1</strong>:3,\System\Library\CoreServices\BootX</code></pre>
+          </div>
+        </section>
+
+        <section class="page-section" id="compatibility">
+          <span class="section-kicker">Ограничения</span>
+          <h2>Совместимость</h2>
+          <div class="page-card">
+            <p>Возможность загрузки с&nbsp;USB-накопителя зависит от модели Mac и&nbsp;версии Open Firmware. Эти шаги могут сработать не на каждом Mac с&nbsp;процессором PowerPC.</p>
+            <p><strong>Результаты проверки:</strong></p>
+            <ul class="page-list">
+              <li><strong>iMac G3 (2001, Indigo):</strong> правильно загружается с&nbsp;USB-накопителя, в&nbsp;том числе если выбрать его с&nbsp;помощью клавиши <strong>Option&nbsp;(⌥)</strong>, не вводя команду.</li>
+              <li><strong>iMac G5:</strong> правильно загружается с&nbsp;USB-накопителя.</li>
+              <li><strong>iBook G4:</strong> Open Firmware обнаруживает USB-накопитель, но не может запустить установщик.</li>
+            </ul>
+          </div>
+        </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../../assets/js/core/partials-nav-footer.js" defer></script>
+  <script src="../../../assets/js/core/scroll-top-reload.js" defer></script>
+  <script src="../../../assets/js/common/homebrew-toggle.js" defer></script>
+  <script src="../../../assets/js/common/release-fetch.js" defer></script>
+</body>
+</html>
