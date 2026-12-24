@@ -138,7 +138,8 @@ a {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
@@ -1241,6 +1242,114 @@ body.scrolled .theme-toggle::after {
 
 .page-card .info-table-caption {
   margin-top: 14px;
+}
+
+/* --- What's new: release notes loaded from GitHub --- */
+
+/* Keeps the closing section off the screen until the notes arrive. */
+.release-log[aria-busy="true"] {
+  min-height: 100vh;
+}
+
+.release-log > .page-section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.release-log > .info-callout {
+  margin-top: 0;
+}
+
+.page-section .release-title {
+  margin-bottom: 8px;
+}
+
+.release-meta {
+  color: var(--color-muted);
+  font-size: 16px;
+}
+
+.release-meta a {
+  color: var(--color-link);
+  text-underline-offset: 0.16em;
+}
+
+.release-meta + .release-notes {
+  margin-top: 32px;
+}
+
+.release-notes {
+  overflow-wrap: break-word;
+}
+
+.release-notes code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.release-notes h4 {
+  margin: 28px 0 8px;
+  color: var(--color-ink);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.release-notes > :first-child {
+  margin-top: 0;
+}
+
+.release-item {
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.release-item summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  padding: 18px 0;
+  color: var(--color-muted);
+  font-size: 16px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.release-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.release-item summary h3 {
+  margin: 0;
+}
+
+.release-item summary:hover h3 {
+  color: var(--color-link);
+}
+
+/* Chevron: points down when closed and up when open. Only the transform changes, so it stays in place. */
+.release-item summary::after {
+  content: "";
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-3px) rotate(45deg);
+}
+
+.release-item[open] summary::after {
+  transform: translateY(3px) rotate(225deg);
+}
+
+.release-item > .release-notes {
+  padding-top: 14px;
+}
+
+.release-item > .release-meta {
+  padding: 24px 0 32px;
 }
 
 /* --- Responsive --- */

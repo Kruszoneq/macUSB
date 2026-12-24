@@ -56,6 +56,8 @@ The page title, description, canonical URL, preview image, and JSON-LD data desc
 
 **`pages/info/compatibility.html`** is a short overview of the systems macUSB can create drives for. It opens with the macOS version the app itself needs, because people confuse the two, and then lists what the user needs. The macOS table lists every version, and an exception goes under the version it concerns. Keep longer instructions for using the app out of it. The facts must agree with the app's README, and the text below the macOS table says which installers the app cannot download, so check it when Apple's offer or the downloader changes. The landing page and the footer link to it.
 
+**`pages/info/whats_new.html`** shows the release notes of every version, with the latest one open and the earlier ones collapsed. The text comes from GitHub releases when the page opens, so a new release appears without any change here, and corrections belong in the release on GitHub. Pre-releases are left out. If GitHub does not answer within 10 seconds, or the visitor reaches its limit of 60 requests an hour, the page links to the releases on GitHub instead. The landing page and the footer link to it.
+
 **`pages/info/privacy.html`** is a short privacy notice, kept to what the GDPR expects plus a warning about sharing logs. Keep the person responsible, the contact address, the purposes and legal basis, the recipients, transfers outside the EU, how long data is kept, and the rights. It promises that the author keeps no copy of Buy Me a Coffee data and deletes emails that are no longer needed, so ask the author before changing that. Every statement must match the code: check it when a page starts loading something from another domain or storing something in the browser, and when the app gains a connection or changes its logs. The exact server addresses are on the Full Disk Access page, and the two must agree. Change the date at the bottom with each change in meaning. The footer links to it.
 
 ## Page not found (`404.html`)
@@ -93,6 +95,7 @@ How it works:
 | `core/partials-nav-footer.js` | Shared parts, navbar state, theme toggle | Every page with shared parts |
 | `common/homebrew-toggle.js` | Opens the Homebrew panel and copies the command | Every page with shared parts |
 | `common/release-fetch.js` | Shows the latest version and, on desktop, links download buttons directly to the `.dmg` | Every page with shared parts |
+| `common/release-notes.js` | Loads the release notes from GitHub and fits them to the page's headings and lists | `whats_new.html` |
 | `core/scroll-top-reload.js` | Returns to the top after a reload | Content pages |
 
 Paths are relative to `assets/js/`. The easiest start for a new page is an existing one of the same kind, because it already includes the fonts, styles, and scripts.
