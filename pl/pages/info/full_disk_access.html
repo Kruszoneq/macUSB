@@ -51,11 +51,11 @@
         <ul class="page-list">
           <li>wybranych przez Ciebie plików źródłowych (aplikacji instalatora lub obrazu dysku),</li>
           <li>nośnika USB wybranego jako docelowy,</li>
-          <li>plików we własnej lokalizacji tymczasowej (<i>macUSB_temp</i>), którą sama tworzy i czyści,</li>
-          <li>własnych ustawień i logów diagnostycznych, które pozostają na Twoim Macu.</li>
+          <li>plików we własnej lokalizacji tymczasowej (<i>macUSB_temp</i>), którą sama tworzy i&nbsp;czyści,</li>
+          <li>własnych ustawień i&nbsp;logów diagnostycznych, które pozostają na Twoim Macu.</li>
         </ul>
         <p>
-          Moduł pobierania macOS dodatkowo zapisuje utworzony instalator w folderze <i>/Applications</i> (Aplikacje) lub w folderze wybranym przez Ciebie. Poza tym macUSB sięga do chronionych miejsc tylko po to, aby krótko sprawdzić, czy pełny dostęp do dysku jest włączony. Zobacz, <a href="#how-it-checks">jak macUSB sprawdza pełny dostęp do dysku</a>.
+          Moduł pobierania macOS dodatkowo zapisuje utworzony instalator w&nbsp;folderze <i>/Applications</i> (Aplikacje) lub w&nbsp;folderze wybranym przez Ciebie. Poza tym macUSB sięga do chronionych miejsc tylko po to, aby krótko sprawdzić, czy pełny dostęp do dysku jest włączony. Zobacz, <a href="#how-it-checks">jak macUSB sprawdza pełny dostęp do dysku</a>.
         </p>
       </div>
     </aside>
@@ -64,10 +64,10 @@
       <span class="section-kicker">Na tej stronie</span>
       <ul>
         <li><a href="#what-it-is">Czym jest pełny dostęp do dysku</a></li>
-        <li><a href="#macos-27-3">Prośba o pełny dostęp do dysku w macOS 27.3</a></li>
+        <li><a href="#macos-27-3">Prośba o&nbsp;pełny dostęp do dysku w&nbsp;macOS 27.3</a></li>
         <li><a href="#how-to-enable">Jak go włączyć</a></li>
         <li><a href="#how-it-checks">Jak macUSB sprawdza, czy jest włączony</a></li>
-        <li><a href="#network">Z czym łączy się macUSB</a></li>
+        <li><a href="#network">Z&nbsp;czym łączy się macUSB</a></li>
         <li><a href="#how-it-works">Jak macUSB tworzy nośnik</a></li>
         <li><a href="#necessary">Czy pełny dostęp do dysku jest naprawdę konieczny?</a></li>
         <li><a href="#not-granted">Co się stanie, jeśli go nie przyznasz</a></li>
@@ -80,10 +80,10 @@
       <h2>Czym jest pełny dostęp do dysku</h2>
       <div class="page-card">
         <p>
-          Pełny dostęp do dysku to ustawienie prywatności macOS, które znajdziesz w sekcji <strong>Ustawienia systemowe → Prywatność i ochrona → Pełny dostęp do dysku</strong>. Gdy jest włączone dla aplikacji, macOS nie blokuje jej już dostępu do chronionych miejsc, takich jak foldery Biurko, Dokumenty i Pobrane rzeczy, dane innych aplikacji oraz nośniki wymienne.
+          Pełny dostęp do dysku to ustawienie prywatności macOS, które znajdziesz w&nbsp;sekcji <strong>Ustawienia systemowe → Prywatność i&nbsp;ochrona → Pełny dostęp do dysku</strong>. Gdy jest włączone dla aplikacji, macOS nie blokuje jej już dostępu do chronionych miejsc, takich jak foldery Biurko, Dokumenty i&nbsp;Pobrane rzeczy, dane innych aplikacji oraz nośniki wymienne.
         </p>
         <p>
-          Podczas włączania tego ustawienia macOS wyświetla stanowcze ostrzeżenie o tym, do czego taka aplikacja <em>mogłaby</em> uzyskać dostęp.
+          Podczas włączania tego ustawienia macOS wyświetla stanowcze ostrzeżenie o&nbsp;tym, do czego taka aplikacja <em>mogłaby</em> uzyskać dostęp.
         </p>
       </div>
     </section>
@@ -93,20 +93,20 @@
       <h2>Prośba o&nbsp;pełny dostęp do dysku w&nbsp;macOS 27.3</h2>
       <div class="page-card">
         <p>
-          Od wersji macOS 27.3 firma Apple zmieniła sposób przyznawania pełnego dostępu do dysku. Aplikacje nie są już automatycznie dodawane do listy Pełny dostęp do dysku, a przed włączeniem tego ustawienia macOS najpierw proponuje ograniczenie aplikacji do określonych folderów lub aplikacji. Jeśli wybierzesz pełny dostęp, macOS wyświetli szczegółowe podsumowanie wszystkiego, do czego aplikacja z tym uprawnieniem <em>mogłaby</em> uzyskać dostęp: wiadomości, poczty, zdjęć, historii przeglądania i danych z innych kont użytkowników, często z rzeczywistą liczbą elementów i podglądem.
+          W&nbsp;macOS 27.3 firma Apple zmieniła sposób przyznawania pełnego dostępu do dysku. Aplikacje nie są już automatycznie dodawane do listy Pełny dostęp do dysku, a&nbsp;przed włączeniem tego ustawienia macOS najpierw proponuje ograniczenie aplikacji do określonych folderów lub aplikacji. Jeśli wybierzesz pełny dostęp, macOS wyświetli szczegółowe podsumowanie wszystkiego, do czego aplikacja z&nbsp;tym uprawnieniem <em>mogłaby</em> uzyskać dostęp: wiadomości, poczty, zdjęć, historii przeglądania i&nbsp;danych z&nbsp;innych kont użytkowników, często z&nbsp;rzeczywistą liczbą elementów i&nbsp;podglądem.
         </p>
         <p>
-          Komunikat jest taki sam dla każdej aplikacji, która prosi o pełny dostęp do dysku, i celowo sformułowano go stanowczo. Wymienia to, co uprawnienie ogólnie <em>umożliwia</em>. <strong>Nie jest to lista danych, z których macUSB faktycznie korzysta.</strong>
+          Komunikat jest taki sam dla każdej aplikacji, która prosi o&nbsp;pełny dostęp do dysku, i&nbsp;celowo sformułowano go stanowczo. Wymienia to, co uprawnienie ogólnie <em>umożliwia</em>. <strong>Nie jest to lista danych, z&nbsp;których macUSB faktycznie korzysta.</strong>
         </p>
 
         <figure class="info-figure">
           <img src="../../../assets/screenshots/full-disk-access/05-protection-warning.webp" width="1480" height="1420" loading="lazy"
                alt="Ostrzeżenie macOS 27.3 w języku angielskim, informujące, że Mac nie będzie mógł chronić danych użytkownika przed aplikacją macUSB. Wymienia odczytywanie, zmienianie, usuwanie i eksportowanie wszystkich danych, wyświetlanie ukrytych i ostatnio usuniętych zdjęć oraz wyświetlanie historii i przeglądanie witryn w imieniu użytkownika." />
-          <figcaption>Ostrzeżenie w macOS 27.3, tutaj w języku angielskim. Opisuje, na co uprawnienie pozwala dowolnej aplikacji, a nie to, co robi macUSB.</figcaption>
+          <figcaption>Ostrzeżenie w&nbsp;macOS 27.3, tutaj w&nbsp;języku angielskim. Opisuje, na co uprawnienie pozwala dowolnej aplikacji, a&nbsp;nie to, co robi macUSB.</figcaption>
         </figure>
 
         <p>
-          Ograniczenie dostępu do określonych folderów nie wystarcza macUSB. Taka opcja może objąć pliki źródłowe w wybranych folderach, ale nie bezpośredni zapis na nośniku USB, którego narzędzie pomocnicze potrzebuje do surowych obrazów, ich weryfikacji i programu macUSBoot.
+          Ograniczenie dostępu do określonych folderów nie wystarcza macUSB. Taka opcja może objąć pliki źródłowe w&nbsp;wybranych folderach, ale nie bezpośredni zapis na nośniku USB, którego narzędzie pomocnicze potrzebuje do surowych obrazów, ich weryfikacji i&nbsp;programu macUSBoot.
         </p>
       </div>
     </section>
@@ -117,15 +117,15 @@
       <div class="page-card">
         <ol class="page-list info-steps">
           <li>
-            Otwórz <strong>Ustawienia systemowe → Prywatność i ochrona → Pełny dostęp do dysku</strong>. Przycisk w macUSB może otworzyć tylko sekcję <strong>Prywatność i ochrona</strong>. W takim przypadku wybierz na liście <strong>Pełny dostęp do dysku</strong>.
+            Otwórz <strong>Ustawienia systemowe → Prywatność i&nbsp;ochrona → Pełny dostęp do dysku</strong>. Przycisk w&nbsp;macUSB może otworzyć tylko sekcję <strong>Prywatność i&nbsp;ochrona</strong>. W&nbsp;takim przypadku wybierz na liście <strong>Pełny dostęp do dysku</strong>.
             <figure class="info-figure">
               <img src="../../../assets/screenshots/full-disk-access/01-privacy-security.webp" width="1480" height="1250" loading="lazy"
                    alt="Ustawienia systemowe, sekcja Prywatność i ochrona z pozycją Pełny dostęp do dysku na liście kategorii prywatności." />
-              <figcaption>Pełny dostęp do dysku znajduje się wśród innych kategorii w sekcji Prywatność i ochrona. Zrzuty ekranu przedstawiają system w języku angielskim.</figcaption>
+              <figcaption>Pełny dostęp do dysku znajduje się wśród innych kategorii w&nbsp;sekcji Prywatność i&nbsp;ochrona. Zrzuty ekranu przedstawiają system w&nbsp;języku angielskim.</figcaption>
             </figure>
           </li>
           <li>
-            Jeśli macUSB nie ma na liście, kliknij pod nią <strong>+</strong>, wybierz macUSB w folderze Aplikacje i kliknij <strong>Dodaj</strong>. Przeciąganie aplikacji na listę już nie działa.
+            Jeśli macUSB nie ma na liście, kliknij pod nią <strong>+</strong>, wybierz macUSB w&nbsp;folderze Aplikacje i&nbsp;kliknij <strong>Dodaj</strong>. Przeciąganie aplikacji na listę już nie działa.
             <figure class="info-figure">
               <img src="../../../assets/screenshots/full-disk-access/02-full-disk-access-empty.webp" width="1480" height="1250" loading="lazy"
                    alt="Sekcja Pełny dostęp do dysku z pustą listą i informacją, że w tym miejscu pojawią się aplikacje, które prosiły o pełny dostęp do dysku." />
@@ -134,7 +134,7 @@
             <figure class="info-figure">
               <img src="../../../assets/screenshots/full-disk-access/03-add-macusb.webp" width="1760" height="896" loading="lazy"
                    alt="Okno wyboru pliku z folderem Aplikacje, zaznaczoną aplikacją macUSB i wyróżnionym przyciskiem Dodaj." />
-              <figcaption>Wybierz macUSB w folderze Aplikacje i kliknij Dodaj.</figcaption>
+              <figcaption>Wybierz macUSB w&nbsp;folderze Aplikacje i&nbsp;kliknij Dodaj.</figcaption>
             </figure>
           </li>
           <li>
@@ -142,24 +142,24 @@
             <figure class="info-figure">
               <img src="../../../assets/screenshots/full-disk-access/04-bypass-system-protections.webp" width="1480" height="1250" loading="lazy"
                    alt="Okno z propozycją wybrania folderów, do których macUSB będzie mieć dostęp zamiast pełnego dostępu do dysku, z przyciskami Ominięcie ochrony systemowej, Anuluj i Wybierz foldery." />
-              <figcaption>Wybierz <strong>Ominięcie ochrony systemowej</strong>, a nie Wybierz foldery.</figcaption>
+              <figcaption>Wybierz <strong>Ominięcie ochrony systemowej</strong>, a&nbsp;nie Wybierz foldery.</figcaption>
             </figure>
           </li>
           <li>
-            Przejrzyj podsumowanie tego, na co pozwala uprawnienie, i kliknij <strong>OK</strong> przy każdym ostrzeżeniu, a następnie kliknij <strong>Włącz pełny dostęp do dysku</strong>.
+            Przejrzyj podsumowanie tego, na co pozwala uprawnienie, i&nbsp;kliknij <strong>OK</strong> przy każdym ostrzeżeniu, a&nbsp;następnie kliknij <strong>Włącz pełny dostęp do dysku</strong>.
             <figure class="info-figure">
               <img src="../../../assets/screenshots/full-disk-access/06-turn-on-full-disk-access.webp" width="1480" height="1420" loading="lazy"
                    alt="Ostrzeżenie macOS po potwierdzeniu wszystkich pozycji, z aktywnym przyciskiem Włącz pełny dostęp do dysku." />
               <figcaption>Po potwierdzeniu wszystkich ostrzeżeń przycisk <strong>Włącz pełny dostęp do dysku</strong> staje się dostępny.</figcaption>
             </figure>
           </li>
-          <li>Wpisz hasło administratora i kliknij <strong>Modyfikuj ustawienia</strong>.</li>
+          <li>Wpisz hasło administratora i&nbsp;kliknij <strong>Modyfikuj ustawienia</strong>.</li>
           <li>
-            Zakończ macUSB i otwórz aplikację ponownie.
+            Zakończ macUSB i&nbsp;otwórz aplikację ponownie.
             <figure class="info-figure">
               <img src="../../../assets/screenshots/full-disk-access/07-macusb-enabled.webp" width="1480" height="1250" loading="lazy"
                    alt="Lista Pełny dostęp do dysku z aplikacją macUSB i włączonym przełącznikiem." />
-              <figcaption>macUSB jest na liście, a przełącznik obok jest włączony.</figcaption>
+              <figcaption>macUSB jest na liście, a&nbsp;przełącznik obok jest włączony.</figcaption>
             </figure>
           </li>
         </ol>
@@ -175,7 +175,7 @@
       <div class="info-callout-body">
         <p class="info-callout-title" id="privacy-reminder">macUSB nie odczytuje ani nie przechowuje Twoich prywatnych danych.</p>
         <p>
-          Niezależnie od tego, co wymienia podsumowanie macOS, macUSB nie odczytuje Twoich wiadomości, poczty, zdjęć, historii przeglądania, dokumentów ani żadnych innych osobistych plików. Pełny dostęp do dysku służy wyłącznie do odczytu wybranego źródła, zapisu na wybranym nośniku USB i zarządzania własnymi plikami tymczasowymi macUSB.
+          Niezależnie od tego, co wymienia podsumowanie macOS, macUSB nie odczytuje Twoich wiadomości, poczty, zdjęć, historii przeglądania, dokumentów ani żadnych innych osobistych plików. Pełny dostęp do dysku służy wyłącznie do odczytu wybranego źródła, zapisu na wybranym nośniku USB i&nbsp;zarządzania własnymi plikami tymczasowymi macUSB.
         </p>
       </div>
     </aside>
@@ -185,10 +185,10 @@
       <h2>Jak macUSB sprawdza, czy pełny dostęp do dysku jest włączony</h2>
       <div class="page-card">
         <p>
-          Apple nie pozwala aplikacjom odczytywać bazy danych prywatności (TCC), w której zapisano, które aplikacje mają pełny dostęp do dysku. Ustawienie można więc potwierdzić tylko przez próbę uzyskania dostępu do chronionego miejsca. macUSB najpierw próbuje odczytać jeden bajt systemowego pliku preferencji Time Machine. Jeśli wynik nie jest jednoznaczny, na przykład dlatego, że plik nie istnieje, sprawdza, czy może otworzyć foldery aplikacji Mail, Wiadomości i Safari oraz usługi HomeKit w folderze Biblioteka i odczytać pierwszy wpis katalogu.
+          Apple nie pozwala aplikacjom odczytywać bazy danych prywatności (TCC), w&nbsp;której zapisano, które aplikacje mają pełny dostęp do dysku. Ustawienie można więc potwierdzić tylko przez próbę uzyskania dostępu do chronionego miejsca. macUSB najpierw próbuje odczytać jeden bajt systemowego pliku preferencji Time Machine. Jeśli wynik nie jest jednoznaczny, na przykład dlatego, że plik nie istnieje, sprawdza, czy może otworzyć foldery aplikacji Mail, Wiadomości i&nbsp;Safari oraz usługi HomeKit w&nbsp;folderze Biblioteka i&nbsp;odczytać pierwszy wpis katalogu.
         </p>
         <p>
-          <strong>To tylko test dostępu z wynikiem „tak” lub „nie”. macUSB nie otwiera ani nie odczytuje wiadomości, poczty, historii przeglądania ani innych prywatnych treści, nie zachowuje i nie wyświetla niczego, do czego sięga, i niczego nigdzie nie wysyła.</strong> Bajt i wpis katalogu są natychmiast odrzucane. macUSB wykorzystuje tylko informację, czy macOS zezwolił na próbę.
+          <strong>To tylko test dostępu z&nbsp;wynikiem „tak” lub „nie”. macUSB nie otwiera ani nie odczytuje wiadomości, poczty, historii przeglądania ani innych prywatnych treści, nie zachowuje i&nbsp;nie wyświetla niczego, do czego sięga, i&nbsp;niczego nigdzie nie wysyła.</strong> Bajt i&nbsp;wpis katalogu są natychmiast odrzucane. macUSB wykorzystuje tylko informację, czy macOS zezwolił na próbę.
         </p>
       </div>
     </section>
@@ -197,14 +197,14 @@
       <span class="section-kicker">Prywatność</span>
       <h2>Z&nbsp;czym łączy się macUSB</h2>
       <div class="page-card">
-        <p><strong>macUSB nie zbiera ani nie wysyła żadnych danych analitycznych</strong> i nic nie trafia do autora aplikacji. Łączy się z siecią tylko w tych przypadkach:</p>
+        <p><strong>macUSB nie zbiera ani nie wysyła żadnych danych analitycznych</strong> i&nbsp;nic nie trafia do autora aplikacji. Łączy się z&nbsp;siecią tylko w&nbsp;tych przypadkach:</p>
         <ul class="page-list">
-          <li><strong>Po uruchomieniu:</strong> jedno żądanie do <i>raw.githubusercontent.com</i> o mały plik z numerem najnowszej wersji macUSB, aby poinformować Cię o dostępnym uaktualnieniu. Możesz je powtórzyć z menu.</li>
-          <li><strong>W module pobierania macOS, gdy go otworzysz:</strong> żądania do <i>swscan.apple.com</i> i <i>support.apple.com</i> o listę instalatorów, a następnie do serwerów Apple, aby sprawdzić rozmiar wybranego instalatora i go pobrać. Jeśli przełączysz moduł na pliki IPSW, lista pochodzi z <i>mesu.apple.com</i>.</li>
+          <li><strong>Po uruchomieniu:</strong> jedno żądanie do <i>raw.githubusercontent.com</i> o&nbsp;mały plik z&nbsp;numerem najnowszej wersji macUSB, aby poinformować Cię o&nbsp;dostępnym uaktualnieniu. Możesz je powtórzyć z&nbsp;menu.</li>
+          <li><strong>W&nbsp;module pobierania macOS, gdy go otworzysz:</strong> żądania do <i>swscan.apple.com</i> i&nbsp;<i>support.apple.com</i> o&nbsp;listę instalatorów, a&nbsp;następnie do serwerów Apple, aby sprawdzić rozmiar wybranego instalatora i&nbsp;go pobrać. Jeśli przełączysz moduł na pliki IPSW, lista pochodzi z&nbsp;<i>mesu.apple.com</i>.</li>
           <li><strong>Gdy starszy instalator wymaga Rosetty:</strong> jeśli zgodzisz się na jej instalację, macOS pobierze ją od Apple.</li>
         </ul>
         <p>
-          Linki do witryny, serwisu GitHub i stron pomocy otwierają się w przeglądarce tylko wtedy, gdy je klikniesz. <a href="privacy.html">Strona o prywatności</a> wyjaśnia, co ujawniają te połączenia i jakie masz prawa.
+          Linki do witryny, serwisu GitHub i&nbsp;stron pomocy otwierają się w&nbsp;przeglądarce tylko wtedy, gdy je klikniesz. <a href="privacy.html">Strona o&nbsp;prywatności</a> wyjaśnia, co ujawniają te połączenia i&nbsp;jakie masz prawa.
         </p>
       </div>
     </section>
@@ -214,10 +214,10 @@
       <h2>Jak macUSB tworzy nośnik</h2>
       <div class="page-card">
         <p>
-          Utworzenie nośnika startowego wymaga uprawnień administratora: do wymazania i sformatowania nośnika, bezpośredniego zapisania na nim obrazu lub uruchomienia narzędzia Apple <i>createinstallmedia</i>. macUSB robi to za pomocą własnego narzędzia pomocniczego, które macOS rejestruje jako usługę systemową działającą w tle (zatwierdzaną jako <strong>Aktywność aplikacji w tle</strong> w sekcji <strong>Rzeczy i rozszerzenia otwierane podczas logowania</strong>).
+          Utworzenie nośnika startowego wymaga uprawnień administratora: do wymazania i&nbsp;sformatowania nośnika, bezpośredniego zapisania na nim obrazu lub uruchomienia narzędzia Apple <i>createinstallmedia</i>. macUSB robi to za pomocą własnego narzędzia pomocniczego, które macOS rejestruje jako usługę systemową działającą w&nbsp;tle (zatwierdzaną jako <strong>Aktywność aplikacji w&nbsp;tle</strong> w&nbsp;sekcji <strong>Rzeczy i&nbsp;rozszerzenia otwierane podczas logowania</strong>).
         </p>
         <p>
-          macOS traktuje narzędzie pomocnicze jako część macUSB, więc korzysta ono z ustawień prywatności macUSB. Usługa działająca w tle <strong>nie może jednak poprosić o uprawnienie</strong>: macOS nigdy nie wyświetla dla niej prośby o zgodę. Gdy narzędzie pomocnicze sięga do chronionego miejsca, do którego macUSB nie ma uprawnień, macOS od razu odmawia dostępu bez wyświetlania komunikatu.
+          macOS traktuje narzędzie pomocnicze jako część macUSB, więc korzysta ono z&nbsp;ustawień prywatności macUSB. Usługa działająca w&nbsp;tle <strong>nie może jednak poprosić o&nbsp;uprawnienie</strong>: macOS nigdy nie wyświetla dla niej prośby o&nbsp;zgodę. Gdy narzędzie pomocnicze sięga do chronionego miejsca, do którego macUSB nie ma uprawnień, macOS od razu odmawia dostępu bez wyświetlania komunikatu.
         </p>
       </div>
     </section>
@@ -227,37 +227,37 @@
       <h2>Czy pełny dostęp do dysku jest naprawdę konieczny?</h2>
       <div class="page-card">
         <p>
-          To, czy macUSB może zrezygnować z tego wymogu, zostało szczegółowo sprawdzone w macOS 27.3. Analiza objęła systemowe logi prywatności dla każdego sposobu tworzenia nośnika, testy po odebraniu uprawnienia oraz przebudowaną wersję aplikacji, przygotowaną specjalnie po to, aby go uniknąć.
+          To, czy macUSB może zrezygnować z&nbsp;tego wymogu, zostało szczegółowo sprawdzone w&nbsp;macOS 27.3. Analiza objęła systemowe logi prywatności dla każdego sposobu tworzenia nośnika, testy po odebraniu uprawnienia oraz przebudowaną wersję aplikacji, przygotowaną specjalnie po to, aby go uniknąć.
         </p>
 
         <h3>Instalatory macOS działają bez niego</h3>
         <p>
-          Narzędzie Apple <i>createinstallmedia</i> oraz narzędzie do odtwarzania <i>asr</i>, używane w przypadku starszych wersji OS X, zapisują dane na <strong>zamontowanym woluminie</strong> nośnika USB. Do takiego dostępu macOS wystarcza węższe uprawnienie <strong>Woluminy wymienne</strong>, o które system prosi, gdy aplikacja po raz pierwszy uzyskuje dostęp do nośnika USB. Po jego przyznaniu instalatory macOS są tworzone prawidłowo bez pełnego dostępu do dysku, o ile źródło nie znajduje się w chronionym folderze, który narzędzie pomocnicze musi samo odczytać.
+          Narzędzie Apple <i>createinstallmedia</i> oraz narzędzie do odtwarzania <i>asr</i>, używane w&nbsp;przypadku starszych wersji OS X, zapisują dane na <strong>zamontowanym woluminie</strong> nośnika USB. Do takiego dostępu macOS wystarcza węższe uprawnienie <strong>Woluminy wymienne</strong>, o&nbsp;które system prosi, gdy aplikacja po raz pierwszy uzyskuje dostęp do nośnika USB. Po jego przyznaniu instalatory macOS są tworzone prawidłowo bez pełnego dostępu do dysku, o&nbsp;ile źródło nie znajduje się w&nbsp;chronionym folderze, który narzędzie pomocnicze musi samo odczytać.
         </p>
 
         <h3>Bez niego surowy zapis jest blokowany</h3>
         <p>
-          Obrazy Linux, inne surowe obrazy dysków oraz program ładujący macUSBoot dla Windows w trybie BIOS są zapisywane blok po bloku <strong>bezpośrednio na urządzeniu</strong>, a nie na znajdującym się na nim woluminie. Weryfikacja surowego obrazu również wymaga odczytania danych bezpośrednio z urządzenia.
+          Obrazy Linux, inne surowe obrazy dysków oraz program ładujący macUSBoot dla Windows w&nbsp;trybie BIOS są zapisywane blok po bloku <strong>bezpośrednio na urządzeniu</strong>, a&nbsp;nie na znajdującym się na nim woluminie. Weryfikacja surowego obrazu również wymaga odczytania danych bezpośrednio z&nbsp;urządzenia.
         </p>
         <p>
-          W przypadku usługi działającej w tle macOS zezwala na bezpośredni dostęp do urządzenia tylko z pełnym dostępem do dysku. Uprawnienie Woluminy wymienne jest przypisane do konta użytkownika i nie ma tu zastosowania, niezależnie od uprawnień administratora. Bez pełnego dostępu do dysku każda próba zapisu na urządzeniu jest odrzucana.
+          W&nbsp;przypadku usługi działającej w&nbsp;tle macOS zezwala na bezpośredni dostęp do urządzenia tylko z&nbsp;pełnym dostępem do dysku. Uprawnienie Woluminy wymienne jest przypisane do konta użytkownika i&nbsp;nie ma tu zastosowania, niezależnie od uprawnień administratora. Bez pełnego dostępu do dysku każda próba zapisu na urządzeniu jest odrzucana.
         </p>
 
         <h3>Narzędzie pomocnicze nie może odczytać chronionych folderów</h3>
         <p>
-          Gdy plik źródłowy znajduje się w folderze Biurko, Dokumenty lub Pobrane rzeczy, a narzędzie pomocnicze musi otworzyć go samodzielnie, macOS odmawia dostępu. Dotyczy to surowych obrazów, aplikacji instalatorów i obrazów kopiowanych przez narzędzie przed zapisem oraz obrazów .iso systemu Windows, które narzędzie montuje.
+          Gdy plik źródłowy znajduje się w&nbsp;folderze Biurko, Dokumenty lub Pobrane rzeczy, a&nbsp;narzędzie pomocnicze musi otworzyć go samodzielnie, macOS odmawia dostępu. Dotyczy to surowych obrazów, aplikacji instalatorów i&nbsp;obrazów kopiowanych przez narzędzie przed zapisem oraz obrazów .iso systemu Windows, które narzędzie montuje.
         </p>
 
         <h3>Sprawdzone obejście</h3>
-        <p>Powstała przebudowana wersja macUSB, w której narzędzie pomocnicze nigdy samo nie otwiera pliku źródłowego:</p>
+        <p>Powstała przebudowana wersja macUSB, w&nbsp;której narzędzie pomocnicze nigdy samo nie otwiera pliku źródłowego:</p>
         <ul class="page-list">
-          <li>aplikacja otwierała wybrane źródło i przekazywała je narzędziu pomocniczemu jako już otwarty plik,</li>
+          <li>aplikacja otwierała wybrane źródło i&nbsp;przekazywała je narzędziu pomocniczemu jako już otwarty plik,</li>
           <li>aplikacja sama montowała obrazy .iso systemu Windows,</li>
-          <li>aplikacje instalatorów w chronionych folderach były blokowane podczas analizy z prośbą o przeniesienie ich do folderu Aplikacje,</li>
+          <li>aplikacje instalatorów w&nbsp;chronionych folderach były blokowane podczas analizy z&nbsp;prośbą o&nbsp;przeniesienie ich do folderu Aplikacje,</li>
           <li>wymóg pełnego dostępu do dysku został usunięty.</li>
         </ul>
         <p>
-          Odczytywanie źródeł z chronionych folderów działało wtedy zgodnie z oczekiwaniami. Zapis surowych obrazów na nośniku nadal był jednak blokowany, ponieważ bezpośredni dostęp do urządzenia wymaga pełnego dostępu do dysku bez względu na sposób przekazania źródła. Rozwiązanie tego problemu wymagałoby kolejnego mechanizmu tylko do otwierania nośnika, a niektóre przypadki nadal byłyby zawodne: gdy pusty nośnik nie ma zamontowanego woluminu, macOS nie prosi o dostęp do woluminów wymiennych, więc narzędzie pomocnicze może otrzymać odmowę bez żadnego komunikatu.
+          Odczytywanie źródeł z&nbsp;chronionych folderów działało wtedy zgodnie z&nbsp;oczekiwaniami. Zapis surowych obrazów na nośniku nadal był jednak blokowany, ponieważ bezpośredni dostęp do urządzenia wymaga pełnego dostępu do dysku bez względu na sposób przekazania źródła. Rozwiązanie tego problemu wymagałoby kolejnego mechanizmu tylko do otwierania nośnika, a&nbsp;niektóre przypadki nadal byłyby zawodne: gdy pusty nośnik nie ma zamontowanego woluminu, macOS nie prosi o&nbsp;dostęp do woluminów wymiennych, więc narzędzie pomocnicze może otrzymać odmowę bez żadnego komunikatu.
         </p>
 
         <h3>Podsumowanie</h3>
@@ -272,7 +272,7 @@
             <tbody>
               <tr>
                 <td>Tworzenie instalatora macOS za pomocą <i>createinstallmedia</i> lub <i>asr</i></td>
-                <td>Działa z dostępem do woluminów wymiennych</td>
+                <td>Działa z&nbsp;dostępem do woluminów wymiennych</td>
               </tr>
               <tr>
                 <td>Zapis obrazu Linux lub innego surowego obrazu na nośniku</td>
@@ -283,11 +283,11 @@
                 <td>Odmowa dostępu</td>
               </tr>
               <tr>
-                <td>Instalacja programu ładującego macUSBoot dla Windows w trybie BIOS</td>
+                <td>Instalacja programu ładującego macUSBoot dla Windows w&nbsp;trybie BIOS</td>
                 <td>Odmowa dostępu</td>
               </tr>
               <tr>
-                <td>Odczyt źródła, które narzędzie pomocnicze otwiera z folderu Biurko, Dokumenty lub Pobrane rzeczy</td>
+                <td>Odczyt źródła, które narzędzie pomocnicze otwiera z&nbsp;folderu Biurko, Dokumenty lub Pobrane rzeczy</td>
                 <td>Odmowa dostępu</td>
               </tr>
               <tr>
@@ -305,7 +305,7 @@
       <h2>Co się stanie, jeśli nie przyznasz pełnego dostępu do dysku</h2>
       <div class="page-card">
         <p>
-          Niektóre operacje nadal mogą działać. Tworzenie instalatora macOS za pomocą <i>createinstallmedia</i> może zakończyć się prawidłowo. Operacje, które zapisują dane bezpośrednio na urządzeniu przez <i>rdisk</i>, takie jak tworzenie nośnika USB z systemem Linux lub instalacja macUSBoot, są blokowane przez macOS i kończą się błędem.
+          Niektóre operacje nadal mogą działać. Tworzenie instalatora macOS za pomocą <i>createinstallmedia</i> może zakończyć się prawidłowo. Operacje, które zapisują dane bezpośrednio na urządzeniu przez <i>rdisk</i>, takie jak tworzenie nośnika USB z&nbsp;systemem Linux lub instalacja macUSBoot, są blokowane przez macOS i&nbsp;kończą się błędem.
         </p>
       </div>
     </section>
@@ -315,13 +315,13 @@
       <h2>Dlaczego ten wymóg pozostaje</h2>
       <div class="page-card">
         <p>
-          Obsługa wszystkich tych przypadków bez pełnego dostępu do dysku wymagałaby osobnego obejścia dla niemal każdego sposobu tworzenia nośnika, a także specjalnego mechanizmu tylko do otwierania nośnika USB do zapisu. Zwiększyłoby to złożoność i ryzyko w najbardziej wrażliwej części aplikacji, która usuwa dane, a niektóre przypadki nadal kończyłyby się niepowodzeniem bez jasnego wyjaśnienia. Trzeba by też przenosić instalatory z folderów Biurko, Dokumenty i Pobrane rzeczy.
+          Obsługa wszystkich tych przypadków bez pełnego dostępu do dysku wymagałaby osobnego obejścia dla niemal każdego sposobu tworzenia nośnika, a&nbsp;także specjalnego mechanizmu tylko do otwierania nośnika USB do zapisu. Zwiększyłoby to złożoność i&nbsp;ryzyko w&nbsp;najbardziej wrażliwej części aplikacji, odpowiedzialnej za usuwanie danych, a&nbsp;niektóre przypadki nadal kończyłyby się niepowodzeniem bez jasnego wyjaśnienia. Trzeba by też przenosić instalatory z&nbsp;folderów Biurko, Dokumenty i&nbsp;Pobrane rzeczy.
         </p>
         <p>
-          Pełny dostęp do dysku obejmuje każdy sposób tworzenia nośnika jednym ustawieniem, dlatego macUSB nadal go wymaga i używa go tylko do plików i nośnika potrzebnych do utworzenia startowego nośnika USB.
+          Pełny dostęp do dysku obejmuje każdy sposób tworzenia nośnika jednym ustawieniem, dlatego macUSB nadal go wymaga i&nbsp;używa go tylko do plików i&nbsp;nośnika potrzebnych do utworzenia startowego nośnika USB.
         </p>
         <p class="muted">
-          Więcej informacji znajdziesz w <a href="https://support.apple.com/pl-pl/149699" target="_blank" rel="noopener">poradniku Apple dotyczącym pełnego dostępu do dysku</a>.
+          Więcej informacji znajdziesz w&nbsp;<a href="https://support.apple.com/pl-pl/149699" target="_blank" rel="noopener">poradniku Apple dotyczącym pełnego dostępu do dysku</a>.
         </p>
       </div>
     </section>

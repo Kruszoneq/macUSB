@@ -44,18 +44,18 @@
           <span class="section-kicker">Przygotowanie</span>
           <h2>Czego potrzebujesz</h2>
           <div class="page-card">
-            <p>Aby Mac z procesorem PowerPC uruchomił się prawidłowo, użyj nośnika USB utworzonego w macUSB.</p>
-            <p class="product-preview-note">Obsługiwane są wydania na jednej płycie DVD i na kilku płytach DVD.</p>
+            <p>Aby Mac z&nbsp;procesorem PowerPC uruchomił się prawidłowo, użyj nośnika USB utworzonego w&nbsp;macUSB.</p>
+            <p class="product-preview-note">Obsługiwane są wydania na jednej płycie DVD i&nbsp;na kilku płytach DVD.</p>
           </div>
         </section>
 
         <section class="page-section" id="procedure">
           <span class="section-kicker">Uruchamianie</span>
-          <h2>Otwórz Open Firmware</h2>
+          <h2>Uruchom Open Firmware</h2>
           <div class="page-card">
             <ol class="page-list">
               <li>Podłącz nośnik USB do Maca.</li>
-              <li>Włącz Maca i od razu naciśnij oraz przytrzymaj <strong>Command&nbsp;(⌘)</strong> + <strong>Option&nbsp;(⌥)</strong> + <strong>O</strong> + <strong>F</strong>.</li>
+              <li>Włącz Maca i&nbsp;od razu naciśnij oraz przytrzymaj <strong>Command&nbsp;(⌘)</strong> + <strong>Option&nbsp;(⌥)</strong> + <strong>O</strong> + <strong>F</strong>.</li>
               <li>Puść klawisze, gdy zobaczysz biały ekran ze znakiem zachęty Open Firmware.</li>
             </ol>
           </div>
@@ -65,14 +65,14 @@
           <span class="section-kicker">Urządzenie</span>
           <h2>Znajdź nośnik USB</h2>
           <div class="page-card">
-            <p class="muted">Open Firmware używa własnych nazw portów i nośników USB. Znajdź tę, która odpowiada Twojemu nośnikowi.</p>
+            <p class="muted">Open Firmware używa własnych nazw portów i&nbsp;nośników USB. Znajdź tę, która odpowiada Twojemu nośnikowi.</p>
             <ol class="page-list">
-              <li>Wpisz <span class="kbd">dev usb0</span> i naciśnij <strong>Return&nbsp;(↩︎)</strong>.</li>
-              <li>Wpisz <span class="kbd">ls</span> i naciśnij <strong>Return&nbsp;(↩︎)</strong>, aby zobaczyć podłączone urządzenia.</li>
+              <li>Wpisz <span class="kbd">dev usb0</span> i&nbsp;naciśnij <strong>Return&nbsp;(↩︎)</strong>.</li>
+              <li>Wpisz <span class="kbd">ls</span> i&nbsp;naciśnij <strong>Return&nbsp;(↩︎)</strong>, aby zobaczyć podłączone urządzenia.</li>
               <li>
                 Poszukaj na liście dysku, zwykle <span class="kbd">disk@1</span> lub <span class="kbd">disk@2</span>.
                 <ul class="page-list">
-                  <li>Jeśli nie widzisz dysku, sprawdź pozostałe porty: wpisuj kolejno <span class="kbd">dev usb1</span>, <span class="kbd">dev usb2</span> i tak dalej, a po każdym z nich <span class="kbd">ls</span>, aż go znajdziesz.</li>
+                  <li>Jeśli nie widzisz dysku, sprawdź pozostałe porty: wpisuj kolejno <span class="kbd">dev usb1</span>, <span class="kbd">dev usb2</span> i&nbsp;tak dalej, a&nbsp;po każdym z&nbsp;nich <span class="kbd">ls</span>, aż go znajdziesz.</li>
                 </ul>
               </li>
             </ol>
@@ -84,8 +84,8 @@
           <h2>Znajdź ścieżkę sprzętową</h2>
           <div class="page-card">
             <ol class="page-list">
-              <li>Wybierz znaleziony dysk, na przykład wpisując <span class="kbd">dev disk@1</span>, i naciśnij <strong>Return&nbsp;(↩︎)</strong>.</li>
-              <li>Wpisz <span class="kbd">pwd</span> i naciśnij <strong>Return&nbsp;(↩︎)</strong>.</li>
+              <li>Wybierz znaleziony dysk, na przykład wpisując <span class="kbd">dev disk@1</span>, i&nbsp;naciśnij <strong>Return&nbsp;(↩︎)</strong>.</li>
+              <li>Wpisz <span class="kbd">pwd</span> i&nbsp;naciśnij <strong>Return&nbsp;(↩︎)</strong>.</li>
               <li>Pojawi się pełna ścieżka sprzętowa, na przykład <span class="kbd">/ht@0,f2000000/pci@2/usb@b/disk@1</span>. <strong>Zapisz ją dokładnie tak, jak jest wyświetlana.</strong></li>
             </ol>
           </div>
@@ -96,7 +96,7 @@
           <h2>Wpisz polecenie uruchamiania</h2>
           <div class="page-card">
             <p>
-              Połącz zapisaną ścieżkę sprzętową ze ścieżką do programu ładującego Mac OS X, który zwykle znajduje się na partycji 3. Wpisz polecenie i naciśnij <strong>Return&nbsp;(↩︎)</strong>.
+              Połącz zapisaną ścieżkę sprzętową ze ścieżką do programu ładującego Mac OS X, który zwykle znajduje się na partycji 3. Wpisz polecenie i&nbsp;naciśnij <strong>Return&nbsp;(↩︎)</strong>.
             </p>
             <pre class="code-block"><code>boot <strong>[twoja_ścieżka_sprzętowa]</strong>:3,\System\Library\CoreServices\BootX</code></pre>
             <p class="muted ppc-example-note">Na przykład:</p>
@@ -108,11 +108,11 @@
           <span class="section-kicker">Ograniczenia</span>
           <h2>Zgodność</h2>
           <div class="page-card">
-            <p>To, czy Mac może uruchomić się z nośnika USB, zależy od modelu i wersji Open Firmware. Te kroki mogą nie zadziałać na każdym Macu z procesorem PowerPC.</p>
+            <p>To, czy Mac może uruchomić się z&nbsp;nośnika USB, zależy od modelu i&nbsp;wersji Open Firmware. Te kroki mogą nie zadziałać na każdym Macu z&nbsp;procesorem PowerPC.</p>
             <p><strong>Wyniki testów:</strong></p>
             <ul class="page-list">
-              <li><strong>iMac G3 (2001, Indigo):</strong> uruchamia się prawidłowo z nośnika USB.</li>
-              <li><strong>iMac G5:</strong> uruchamia się prawidłowo z nośnika USB.</li>
+              <li><strong>iMac G3 (2001, Indigo):</strong> uruchamia się prawidłowo z&nbsp;nośnika USB.</li>
+              <li><strong>iMac G5:</strong> uruchamia się prawidłowo z&nbsp;nośnika USB.</li>
               <li><strong>iBook G4:</strong> Open Firmware wykrywa nośnik USB, ale nie może uruchomić instalatora.</li>
             </ul>
           </div>
