@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Поддерживаемые системы - macUSB</title>
-  <meta name="description" content="Какие версии macOS, Windows и Linux можно записать на загрузочный USB-накопитель с помощью macUSB и что стоит знать перед началом." />
+  <meta name="description" content="Какие версии macOS, Windows и Linux можно записать на загрузочный USB-накопитель с помощью macUSB и что стоит знать заранее." />
   <link rel="canonical" href="https://www.macusb.app/ru/pages/info/compatibility.html">
   <link rel="alternate" hreflang="en" href="https://www.macusb.app/pages/info/compatibility.html">
   <link rel="alternate" hreflang="de" href="https://www.macusb.app/de/pages/info/compatibility.html">
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="macUSB">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Поддерживаемые системы">
-  <meta property="og:description" content="Какие версии macOS, Windows и Linux можно записать на загрузочный USB-накопитель с помощью macUSB и что стоит знать перед началом.">
+  <meta property="og:description" content="Какие версии macOS, Windows и Linux можно записать на загрузочный USB-накопитель с помощью macUSB и что стоит знать заранее.">
   <meta property="og:url" content="https://www.macusb.app/ru/pages/info/compatibility.html">
   <meta property="og:image" content="https://www.macusb.app/assets/social/macusb-preview.png">
   <meta property="og:image:type" content="image/png">
@@ -37,7 +37,7 @@
     <header class="page-header">
       <h1 class="page-title">Поддерживаемые системы</h1>
       <p class="page-lead">
-        Системы, которые можно записать на USB-накопитель или SD-карту с&nbsp;помощью macUSB, и&nbsp;что стоит знать перед началом.
+        Какие системы можно записать на USB-накопитель или SD-карту с&nbsp;помощью macUSB и&nbsp;что стоит знать заранее.
       </p>
     </header>
 
@@ -48,7 +48,7 @@
       </svg>
       <div class="info-callout-body">
         <p class="info-callout-title" id="host-requirement">Для работы macUSB требуется macOS Sonoma&nbsp;14.6 или новее.</p>
-        <p>Приложение работает на компьютерах Mac с&nbsp;чипом Apple или процессором Intel. Более старые системы из списка ниже предназначены для создаваемого накопителя, а&nbsp;не для Mac, на котором запущено приложение.</p>
+        <p>Приложение работает на компьютерах Mac с&nbsp;чипом Apple или процессором Intel. Более старые системы из списка ниже можно записать на накопитель, но само приложение в&nbsp;них не работает.</p>
       </div>
     </aside>
 
@@ -72,7 +72,7 @@
             <thead>
               <tr>
                 <th scope="col">Версия</th>
-                <th scope="col">Поддерживается</th>
+                <th scope="col">Поддержка</th>
               </tr>
             </thead>
             <tbody>
@@ -149,14 +149,14 @@
                 <td>Да</td>
               </tr>
               <tr>
-                <th scope="row">Mac OS X Tiger 10.4 <span class="info-table-note">Если система записана на нескольких дисках, распознается только первый. Для остальных выберите Параметры → Пропустить анализ файла.</span></th>
+                <th scope="row">Mac OS X Tiger 10.4 <span class="info-table-note">Если система поставляется на нескольких дисках, распознается только первый. Для остальных выберите Параметры → Пропустить анализ файла.</span></th>
                 <td>Да</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="info-table-caption">
-          Большинство этих систем можно загрузить прямо в&nbsp;macUSB. Для Mavericks, Snow Leopard, Leopard и&nbsp;Tiger понадобится собственный установщик или образ диска.
+          Большинство этих систем можно загрузить прямо в&nbsp;macUSB. Для Mavericks, Snow Leopard, Leopard и&nbsp;Tiger понадобится свой установщик или образ диска.
         </p>
 
         <h3>Стирание одного тома, а&nbsp;не всего накопителя</h3>
@@ -171,7 +171,7 @@
 
         <h3>Компьютеры Mac с&nbsp;процессором PowerPC</h3>
         <p>
-          Не каждый Mac с&nbsp;процессором PowerPC может загружаться с&nbsp;USB-накопителя, а&nbsp;если может, для этого нужно несколько дополнительных шагов. Следуйте <a href="../guides/ppc_boot_instructions.html">инструкции для PowerPC</a>.
+          Не каждый Mac с&nbsp;процессором PowerPC может загружаться с&nbsp;USB-накопителя. Если ваша модель это поддерживает, потребуется несколько дополнительных действий: следуйте <a href="../guides/ppc_boot_instructions.html">инструкции для PowerPC</a>.
         </p>
       </div>
     </section>
@@ -180,7 +180,7 @@
       <h2>Windows</h2>
       <div class="page-card">
         <p>
-          Начните с&nbsp;оригинального образа .iso от Microsoft. Затем учтите, для какого компьютера вы готовите накопитель: современные ПК загружаются в&nbsp;режиме UEFI, а&nbsp;более старые&nbsp;— в&nbsp;режиме BIOS. Если образ поддерживает оба режима, macUSB позволит выбрать нужный.
+          Используйте оригинальный образ .iso от Microsoft и&nbsp;учитывайте, для какого компьютера вы готовите накопитель: современные ПК загружаются в&nbsp;режиме UEFI, а&nbsp;более старые&nbsp;— в&nbsp;режиме BIOS. Если образ поддерживает оба режима, macUSB позволит выбрать нужный.
         </p>
 
         <div class="info-table-wrap">
@@ -215,12 +215,12 @@
       <h2>Linux и&nbsp;другие образы</h2>
       <div class="page-card">
         <p>
-          macUSB распознает популярные дистрибутивы, включая версии для ARM. Можно также создать накопитель из образа Linux, дистрибутив которого не распознан.
+          macUSB распознает популярные дистрибутивы, включая версии для ARM. Записать можно и&nbsp;образ Linux, дистрибутив которого не распознан.
         </p>
 
         <h3>Любой другой образ</h3>
         <p>
-          С&nbsp;помощью меню «Инструменты» можно записать на накопитель любой файл .iso или .img без изменений. Сможет ли компьютер загрузиться с&nbsp;такого накопителя, зависит от образа.
+          Через меню «Инструменты» можно записать на накопитель любой файл .iso или .img без изменений. Сможет ли компьютер загрузиться с&nbsp;такого накопителя, зависит от образа.
         </p>
 
         <h3>Проверенные дистрибутивы</h3>

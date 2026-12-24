@@ -141,7 +141,7 @@
                 <div class="window-fan" id="screenshots">
                     <img src="../assets/screenshots/app-v2/02-source-target-analysis.webp" class="window-left" width="1100" height="1580" alt="Окно выбора источника и целевого накопителя">
                     <img src="../assets/screenshots/app-v2/05-operation-result.webp" class="window-right" width="1100" height="1580" alt="Окно с результатом операции">
-                    <img src="../assets/screenshots/app-v2/04-creation-progress.webp" width="1100" height="1580" alt="Окно с ходом создания накопителя" fetchpriority="high">
+                    <img src="../assets/screenshots/app-v2/04-creation-progress.webp" width="1100" height="1580" alt="Окно, в котором отображается ход создания накопителя" fetchpriority="high">
                 </div>
             </div>
         </section>
@@ -150,10 +150,10 @@
             <div class="wrap feature">
                 <div class="feature-copy">
                     <h2 id="downloader-title">Установщики macOS напрямую от Apple</h2>
-                    <p>Выберите версию macOS и&nbsp;загрузите ее официальный установщик прямо в&nbsp;приложении. macUSB получает его напрямую от Apple и&nbsp;проверяет за вас. Установщик также можно сохранить как образ диска, чтобы использовать позже.</p>
+                    <p>Выберите версию macOS и&nbsp;загрузите ее официальный установщик прямо в&nbsp;приложении. macUSB получает его напрямую от Apple и&nbsp;автоматически проверяет. Установщик также можно сохранить как образ диска, чтобы использовать его повторно.</p>
                 </div>
                 <div class="feature-shot">
-                    <img src="../assets/screenshots/downloader/01-installer-list.webp" width="1100" height="1580" alt="Список установщиков macOS, доступных у Apple" loading="lazy" decoding="async">
+                    <img src="../assets/screenshots/downloader/01-installer-list.webp" width="1100" height="1580" alt="Список установщиков macOS, доступных на серверах Apple" loading="lazy" decoding="async">
                 </div>
             </div>
         </section>
@@ -165,15 +165,15 @@
                 </div>
                 <div class="feature-copy">
                     <h2 id="platform-support-title">Windows и&nbsp;Linux распознаются автоматически</h2>
-                    <p>Выберите образ .iso с&nbsp;Windows или Linux, и&nbsp;macUSB покажет, какую систему он содержит, еще до начала записи. Если установочный файл Windows слишком велик для формата накопителя, macUSB разделит его на части.<sup><a href="#footnote-wimlib" aria-label="Примечание о wimlib">1</a></sup></p>
-                    <p>Даже если образ не распознан, любой файл .iso или .img можно записать на USB-накопитель без изменений. После записи образа Linux или необработанного образа macUSB сверяет накопитель с&nbsp;исходным файлом по контрольной сумме SHA-256.</p>
+                    <p>Выберите образ .iso с&nbsp;Windows или Linux, и&nbsp;macUSB еще до начала записи покажет, какую систему он содержит. Если установочный файл Windows слишком велик для файловой системы накопителя, macUSB разделит его на части.<sup><a href="#footnote-wimlib" aria-label="Примечание о wimlib">1</a></sup></p>
+                    <p>Если образ не распознан, его все равно можно записать на USB-накопитель без изменений: подойдет любой файл .iso или .img. После записи образа Linux или необработанного образа macUSB сверяет данные на накопителе с&nbsp;исходным файлом по контрольной сумме SHA-256.</p>
                 </div>
             </div>
         </section>
 
         <section class="overview" id="compatibility" aria-labelledby="compatibility-title">
             <div class="wrap">
-                <h2 id="compatibility-title">macOS, Windows и&nbsp;Linux. Старые и&nbsp;новые.</h2>
+                <h2 id="compatibility-title">macOS, Windows и&nbsp;Linux. Старые и&nbsp;новые версии.</h2>
                 <div class="overview-grid">
                     <div>
                         <h3>macOS</h3>
@@ -188,7 +188,7 @@
                         <p>Популярные дистрибутивы, включая версии для ARM.</p>
                     </div>
                 </div>
-                <p class="overview-note">Для некоторых версий есть дополнительные требования. <a href="pages/info/compatibility.html">Посмотреть все поддерживаемые системы</a></p>
+                <p class="overview-note">Для некоторых версий действуют дополнительные требования. <a href="pages/info/compatibility.html">Посмотреть все поддерживаемые системы</a></p>
             </div>
         </section>
 
@@ -201,12 +201,12 @@
 
         <div class="wrap pair">
             <section id="windows-setup" aria-labelledby="windows-setup-title">
-                <h2 id="windows-setup-title">Более простая установка Windows</h2>
-                <p>Для Windows&nbsp;11 и&nbsp;64-разрядной версии Windows&nbsp;10 можно обойти требование учетной записи Microsoft и&nbsp;запретить автоматическое шифрование BitLocker. Для Windows&nbsp;11 можно также обойти требования к&nbsp;оборудованию.</p>
+                <h2 id="windows-setup-title">Упрощенная установка Windows</h2>
+                <p>Для Windows&nbsp;11 и&nbsp;64-разрядной версии Windows&nbsp;10 можно обойти требование использовать учетную запись Microsoft и&nbsp;запретить автоматическое шифрование BitLocker. Для Windows&nbsp;11 можно также обойти требования к&nbsp;оборудованию.</p>
             </section>
             <section id="native-performance" aria-labelledby="native-title">
                 <h2 id="native-title">Нативное приложение для Mac</h2>
-                <p>macUSB&nbsp;— легкое нативное приложение, написанное на Swift и&nbsp;созданное только для macOS. Оно доступно на 15&nbsp;языках.</p>
+                <p>macUSB&nbsp;— легкое нативное приложение, написанное на Swift специально для macOS. Оно доступно на 15&nbsp;языках.</p>
             </section>
         </div>
 
@@ -224,11 +224,11 @@
                     </li>
                     <li>
                         <h3>Выберите систему</h3>
-                        <p>Выберите файл или загрузите macOS в&nbsp;приложении, затем укажите USB-накопитель или SD-карту. Чтобы снизить риск ошибки, поддержка внешних жестких дисков по умолчанию выключена. <strong>Все данные на выбранном накопителе будут стерты, поэтому сначала создайте резервную копию файлов.</strong></p>
+                        <p>Выберите файл или загрузите macOS в&nbsp;приложении, затем укажите USB-накопитель или SD-карту. Во избежание ошибок поддержка внешних жестких дисков по умолчанию выключена. <strong>Все данные на выбранном накопителе будут стерты, поэтому сначала создайте резервную копию файлов.</strong></p>
                     </li>
                     <li>
-                        <h3>Создайте накопитель</h3>
-                        <p>Проверьте сведения, начните создание и&nbsp;следите за его ходом. Когда накопитель будет готов, извлеките его прямо в&nbsp;приложении.</p>
+                        <h3>Создайте загрузочный накопитель</h3>
+                        <p>Проверьте сведения, запустите запись и&nbsp;следите за ее ходом. Когда накопитель будет готов, извлеките его прямо в&nbsp;приложении.</p>
                     </li>
                 </ol>
             </div>

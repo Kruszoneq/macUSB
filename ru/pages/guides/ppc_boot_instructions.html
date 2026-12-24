@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Загрузка с USB на Mac с процессором PowerPC через Open Firmware - macUSB</title>
-  <meta name="description" content="Пошаговая инструкция: как с помощью Open Firmware загрузить Mac с процессором PowerPC с USB-накопителя, созданного в macUSB." />
+  <title>Загрузка Mac на базе PowerPC с USB-накопителя через Open Firmware - macUSB</title>
+  <meta name="description" content="Пошаговая инструкция по загрузке Mac на базе PowerPC с USB-накопителя, созданного в macUSB, с помощью Open Firmware." />
   <meta name="keywords" content="загрузка PowerPC с USB, установка Mac OS X на PowerPC, Open Firmware загрузка с USB, macUSB PowerPC, загрузка Mac OS X Tiger с флешки">
   <link rel="canonical" href="https://www.macusb.app/ru/pages/guides/ppc_boot_instructions.html">
   <link rel="alternate" hreflang="en" href="https://www.macusb.app/pages/guides/ppc_boot_instructions.html">
@@ -18,8 +18,8 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="macUSB">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Загрузка с USB на Mac с процессором PowerPC через Open Firmware">
-  <meta property="og:description" content="Пошаговая инструкция: как с помощью Open Firmware загрузить Mac с процессором PowerPC с USB-накопителя, созданного в macUSB.">
+  <meta property="og:title" content="Загрузка Mac на базе PowerPC с USB-накопителя через Open Firmware">
+  <meta property="og:description" content="Пошаговая инструкция по загрузке Mac на базе PowerPC с USB-накопителя, созданного в macUSB, с помощью Open Firmware.">
   <meta property="og:url" content="https://www.macusb.app/ru/pages/guides/ppc_boot_instructions.html">
   <meta property="og:image" content="https://www.macusb.app/assets/social/macusb-preview.png">
   <meta property="og:image:type" content="image/png">
@@ -36,7 +36,7 @@
 
   <main class="page" id="top">
     <header class="page-header">
-      <h1 class="page-title">Загрузка с&nbsp;USB на Mac с&nbsp;процессором PowerPC через Open Firmware</h1>
+      <h1 class="page-title">Загрузка Mac на базе PowerPC с&nbsp;USB-&NoBreak;накопителя через Open Firmware</h1>
       <p class="page-lead">
         Как запустить установщик с&nbsp;USB-накопителя, созданного в&nbsp;macUSB.
       </p>
@@ -46,8 +46,8 @@
           <span class="section-kicker">Подготовка</span>
           <h2>Что понадобится</h2>
           <div class="page-card">
-            <p>Чтобы Mac с&nbsp;процессором PowerPC надежно загрузился, используйте USB-накопитель, созданный в&nbsp;macUSB.</p>
-            <p class="product-preview-note">Поддерживаются издания на одном и&nbsp;нескольких DVD.</p>
+            <p>Для надежной загрузки Mac с&nbsp;процессором PowerPC используйте USB-накопитель, созданный в&nbsp;macUSB.</p>
+            <p class="product-preview-note">Поддерживаются издания как на одном, так и&nbsp;на нескольких DVD.</p>
           </div>
         </section>
 
@@ -84,12 +84,12 @@
 
         <section class="page-section" id="step-2">
           <span class="section-kicker">Путь</span>
-          <h2>Определите аппаратный путь</h2>
+          <h2>Определите путь к&nbsp;устройству</h2>
           <div class="page-card">
             <ol class="page-list">
               <li>Выберите найденный диск: например, введите <span class="kbd">dev disk@1</span> и&nbsp;нажмите клавишу <strong>Return&nbsp;(↩︎)</strong>.</li>
               <li>Введите <span class="kbd">pwd</span> и&nbsp;нажмите клавишу <strong>Return&nbsp;(↩︎)</strong>.</li>
-              <li>Появится полный аппаратный путь, например <span class="kbd">/ht@0,f2000000/pci@2/usb@b/disk@1</span>. <strong>Запишите его точно в&nbsp;том виде, в&nbsp;каком он показан.</strong></li>
+              <li>Появится полный путь к&nbsp;устройству, например <span class="kbd">/ht@0,f2000000/pci@2/usb@b/disk@1</span>. <strong>Запишите его точно в&nbsp;том виде, в&nbsp;каком он показан.</strong></li>
             </ol>
           </div>
         </section>
@@ -99,9 +99,9 @@
           <h2>Введите команду загрузки</h2>
           <div class="page-card">
             <p>
-              Объедините записанный аппаратный путь с&nbsp;путем к&nbsp;загрузчику Mac OS&nbsp;X, который обычно находится в&nbsp;разделе&nbsp;3. Введите команду и&nbsp;нажмите клавишу <strong>Return&nbsp;(↩︎)</strong>.
+              Объедините записанный путь к&nbsp;устройству с&nbsp;путем к&nbsp;загрузчику Mac OS&nbsp;X, который обычно находится на разделе&nbsp;3 этого диска. Введите команду и&nbsp;нажмите клавишу <strong>Return&nbsp;(↩︎)</strong>.
             </p>
-            <pre class="code-block"><code>boot <strong>[ваш_аппаратный_путь]</strong>:3,\System\Library\CoreServices\BootX</code></pre>
+            <pre class="code-block"><code>boot <strong>[путь_к_устройству]</strong>:3,\System\Library\CoreServices\BootX</code></pre>
             <p class="muted ppc-example-note">Например:</p>
             <pre class="code-block"><code>boot <strong>/ht@0,f2000000/pci@2/usb@b/disk@1</strong>:3,\System\Library\CoreServices\BootX</code></pre>
           </div>
@@ -114,8 +114,8 @@
             <p>Возможность загрузки с&nbsp;USB-накопителя зависит от модели Mac и&nbsp;версии Open Firmware. Эти шаги могут сработать не на каждом Mac с&nbsp;процессором PowerPC.</p>
             <p><strong>Результаты проверки:</strong></p>
             <ul class="page-list">
-              <li><strong>iMac G3 (2001, Indigo):</strong> правильно загружается с&nbsp;USB-накопителя, в&nbsp;том числе если выбрать его с&nbsp;помощью клавиши <strong>Option&nbsp;(⌥)</strong>, не вводя команду.</li>
-              <li><strong>iMac G5:</strong> правильно загружается с&nbsp;USB-накопителя.</li>
+              <li><strong>iMac G3 (2001, Indigo):</strong> успешно загружается с&nbsp;USB-накопителя, в&nbsp;том числе при его выборе с&nbsp;помощью клавиши <strong>Option&nbsp;(⌥)</strong>, без ввода команды.</li>
+              <li><strong>iMac G5:</strong> успешно загружается с&nbsp;USB-накопителя.</li>
               <li><strong>iBook G4:</strong> Open Firmware обнаруживает USB-накопитель, но не может запустить установщик.</li>
             </ul>
           </div>
