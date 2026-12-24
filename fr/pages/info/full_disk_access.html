@@ -56,7 +56,7 @@
           <li>ses propres réglages et journaux de diagnostic, qui restent sur votre Mac.</li>
         </ul>
         <p>
-          L’outil de téléchargement de macOS enregistre également, dans <i>/Applications</i> ou dans un dossier de votre choix, le programme d’installation qu’il crée. En dehors de cela, macUSB n’accède aux emplacements protégés que pour vérifier brièvement si l’accès complet au disque est activé. Découvrez <a href="#how-it-checks">comment macUSB effectue cette vérification</a>.
+          Lorsque vous téléchargez macOS, l’app enregistre également, dans <i>/Applications</i> ou dans un dossier de votre choix, le programme d’installation qu’elle crée. En dehors de cela, macUSB n’accède aux emplacements protégés que pour vérifier brièvement si l’accès complet au disque est activé. Découvrez <a href="#how-it-checks">comment macUSB effectue cette vérification</a>.
         </p>
       </div>
     </aside>
@@ -68,7 +68,7 @@
         <li><a href="#macos-27-3">La demande d’accès complet au disque dans macOS&nbsp;27.3</a></li>
         <li><a href="#how-to-enable">Comment l’activer</a></li>
         <li><a href="#how-it-checks">Comment macUSB vérifie qu’il est activé</a></li>
-        <li><a href="#network">À quoi macUSB se connecte</a></li>
+        <li><a href="#network">Les connexions réseau de macUSB</a></li>
         <li><a href="#how-it-works">Comment macUSB crée un support</a></li>
         <li><a href="#necessary">L’accès complet au disque est-il vraiment nécessaire&nbsp;?</a></li>
         <li><a href="#not-granted">Que se passe-t-il s’il n’est pas accordé&nbsp;?</a></li>
@@ -84,7 +84,7 @@
           L’accès complet au disque est un réglage de confidentialité de macOS qui se trouve dans <strong>Réglages Système → Confidentialité et sécurité → Accès complet au disque</strong>. Lorsqu’il est activé pour une app, macOS n’empêche plus celle-ci d’ouvrir des emplacements protégés, tels que les dossiers Bureau, Documents et Téléchargements, les données d’autres apps et les supports amovibles.
         </p>
         <p>
-          Lorsque vous activez ce réglage, macOS affiche une mise en garde appuyée sur tout ce à quoi une telle app <em>pourrait</em> accéder.
+          Lorsque vous activez ce réglage, macOS affiche un avertissement explicite sur tout ce à quoi une telle app <em>pourrait</em> accéder.
         </p>
       </div>
     </section>
@@ -94,10 +94,10 @@
       <h2>La demande d’accès complet au disque dans macOS&nbsp;27.3</h2>
       <div class="page-card">
         <p>
-          Avec macOS&nbsp;27.3, Apple a modifié la façon dont l’accès complet au disque est accordé. Les apps ne sont plus ajoutées automatiquement à la liste Accès complet au disque et, avant l’activation, macOS propose d’abord de limiter l’app à certains dossiers ou à certaines apps. Si l’accès complet est choisi, macOS affiche ensuite un résumé détaillé de tout ce à quoi une app disposant de cette autorisation <em>pourrait</em> accéder&nbsp;: messages, e-mails, photos, historique de navigation et données d’autres comptes utilisateur, souvent avec le nombre réel d’éléments et des aperçus.
+          Avec macOS&nbsp;27.3, Apple a modifié la façon dont l’accès complet au disque est accordé. Les apps ne sont plus ajoutées automatiquement à la liste Accès complet au disque et, avant l’activation, macOS propose d’abord de limiter l’app à certains dossiers ou à certaines apps. Si vous choisissez l’accès complet, macOS affiche ensuite un résumé détaillé de tout ce à quoi une app disposant de cette autorisation <em>pourrait</em> accéder&nbsp;: messages, e-mails, photos, historique de navigation et données d’autres comptes utilisateur, souvent avec le nombre réel d’éléments et des aperçus.
         </p>
         <p>
-          Cette demande est la même pour toutes les apps qui demandent l’accès complet au disque, et elle est volontairement formulée en termes forts. Elle énumère ce que l’autorisation rend <em>possible</em> en général. <strong>Ce n’est pas la liste de ce à quoi macUSB accède réellement.</strong>
+          Cette demande est la même pour toutes les apps qui demandent l’accès complet au disque, et son ton est volontairement ferme. Elle énumère ce que l’autorisation rend <em>possible</em> en général. <strong>Ce n’est pas la liste de ce à quoi macUSB accède réellement.</strong>
         </p>
 
         <figure class="info-figure">
@@ -107,7 +107,7 @@
         </figure>
 
         <p>
-          Limiter l’accès à certains dossiers ne suffit pas pour macUSB. Cette option peut couvrir les fichiers source situés dans les dossiers choisis, mais pas l’écriture directe sur le support USB. Or, l’outil auxiliaire en a besoin pour les images brutes, leur vérification et macUSBoot.
+          Limiter l’accès à certains dossiers ne suffit pas pour macUSB. Cette option peut couvrir les fichiers source situés dans les dossiers choisis, mais pas l’écriture directe sur le support USB. Or l’outil auxiliaire en a besoin pour les images brutes, leur vérification et macUSBoot.
         </p>
       </div>
     </section>
@@ -176,7 +176,7 @@
       <div class="info-callout-body">
         <p class="info-callout-title" id="privacy-reminder">macUSB ne lit ni ne stocke aucune de vos données privées.</p>
         <p>
-          Malgré ce qu’énumère le résumé de macOS, macUSB ne lit ni vos messages, ni vos e-mails, ni vos photos, ni votre historique de navigation, ni vos documents, ni aucun autre fichier personnel. L’accès complet au disque sert uniquement à lire la source que vous sélectionnez, à écrire sur le support USB que vous sélectionnez et à gérer les fichiers temporaires de macUSB.
+          Contrairement à ce que le résumé de macOS peut laisser penser, macUSB ne lit ni vos messages, ni vos e-mails, ni vos photos, ni votre historique de navigation, ni vos documents, ni aucun autre fichier personnel. L’accès complet au disque sert uniquement à lire la source que vous sélectionnez, à écrire sur le support USB que vous sélectionnez et à gérer les fichiers temporaires de macUSB.
         </p>
       </div>
     </aside>
@@ -189,19 +189,19 @@
           Apple n’autorise pas les apps à lire la base de données de confidentialité (TCC), qui indique quelles apps disposent de l’accès complet au disque. Le seul moyen de vérifier ce réglage est donc d’essayer d’accéder à un emplacement protégé. macUSB essaie d’abord de lire un seul octet d’un fichier système contenant des préférences de Time Machine. Si le résultat n’est pas concluant, par exemple parce que le fichier n’existe pas, l’app vérifie si elle peut ouvrir les dossiers de Mail, Messages, Safari et HomeKit dans votre dossier Bibliothèque et lire la première entrée du répertoire.
         </p>
         <p>
-          <strong>Il s’agit uniquement d’un test d’accès, dont le résultat est oui ou non. macUSB n’ouvre ni ne lit aucun message, aucun e-mail, aucun historique de navigation ni aucun autre contenu privé. L’app ne conserve et n’affiche rien de ce à quoi elle accède, et n’envoie rien nulle part.</strong> L’octet et l’entrée du répertoire sont aussitôt oubliés. macUSB n’utilise qu’une seule information&nbsp;: le fait que macOS a autorisé ou refusé la tentative.
+          <strong>Il s’agit d’un simple test d’accès&nbsp;: autorisé ou refusé. macUSB n’ouvre ni ne lit aucun message, aucun e-mail, aucun historique de navigation ni aucun autre contenu privé. L’app ne conserve et n’affiche rien de ce à quoi elle accède, et n’envoie rien à qui que ce soit.</strong> L’octet et l’entrée du répertoire sont aussitôt oubliés. macUSB n’utilise qu’une seule information&nbsp;: le fait que macOS a autorisé ou refusé la tentative.
         </p>
       </div>
     </section>
 
     <section class="page-section" id="network">
       <span class="section-kicker">Confidentialité</span>
-      <h2>À quoi macUSB se connecte</h2>
+      <h2>Les connexions réseau de macUSB</h2>
       <div class="page-card">
         <p><strong>macUSB ne collecte et n’envoie aucune donnée d’analyse,</strong> et rien n’est transmis à son auteur. Ses seules connexions réseau sont les suivantes&nbsp;:</p>
         <ul class="page-list">
           <li><strong>À l’ouverture de l’app&nbsp;:</strong> une requête à <i>raw.githubusercontent.com</i> pour récupérer un petit fichier contenant le numéro de la dernière version de macUSB, afin de vous informer lorsqu’une mise à jour est disponible. Vous pouvez relancer cette vérification depuis le menu.</li>
-          <li><strong>Dans l’outil de téléchargement de macOS, lorsque vous l’ouvrez&nbsp;:</strong> des requêtes à <i>swscan.apple.com</i> et à <i>support.apple.com</i> pour obtenir la liste des programmes d’installation, puis aux serveurs d’Apple pour vérifier la taille du programme d’installation choisi et le télécharger. Si vous choisissez de télécharger des fichiers IPSW, la liste provient de <i>mesu.apple.com</i>.</li>
+          <li><strong>À l’ouverture de la fenêtre de téléchargement de macOS&nbsp;:</strong> des requêtes à <i>swscan.apple.com</i> et à <i>support.apple.com</i> pour obtenir la liste des programmes d’installation, puis aux serveurs d’Apple pour vérifier la taille du programme d’installation choisi et le télécharger. Si vous choisissez de télécharger des fichiers IPSW, la liste provient de <i>mesu.apple.com</i>.</li>
           <li><strong>Lorsqu’un ancien programme d’installation nécessite Rosetta&nbsp;:</strong> si vous acceptez de l’installer, macOS télécharge Rosetta auprès d’Apple.</li>
         </ul>
         <p>

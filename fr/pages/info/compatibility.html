@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Systèmes pris en charge - macUSB</title>
-  <meta name="description" content="Découvrez quelles versions de macOS, Windows et Linux vous pouvez placer sur un support USB démarrable avec macUSB, et ce qu’il faut savoir avant de commencer." />
+  <meta name="description" content="Découvrez les versions de macOS, Windows et Linux pour lesquelles macUSB peut créer un support USB démarrable, et ce qu’il faut savoir avant de commencer." />
   <link rel="canonical" href="https://www.macusb.app/fr/pages/info/compatibility.html">
   <link rel="alternate" hreflang="en" href="https://www.macusb.app/pages/info/compatibility.html">
   <link rel="alternate" hreflang="de" href="https://www.macusb.app/de/pages/info/compatibility.html">
@@ -16,7 +16,7 @@
   <meta property="og:site_name" content="macUSB">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Systèmes pris en charge">
-  <meta property="og:description" content="Découvrez quelles versions de macOS, Windows et Linux vous pouvez placer sur un support USB démarrable avec macUSB, et ce qu’il faut savoir avant de commencer.">
+  <meta property="og:description" content="Découvrez les versions de macOS, Windows et Linux pour lesquelles macUSB peut créer un support USB démarrable, et ce qu’il faut savoir avant de commencer.">
   <meta property="og:url" content="https://www.macusb.app/fr/pages/info/compatibility.html">
   <meta property="og:image" content="https://www.macusb.app/assets/social/macusb-preview.png">
   <meta property="og:image:type" content="image/png">
@@ -36,7 +36,7 @@
     <header class="page-header">
       <h1 class="page-title">Systèmes pris en charge</h1>
       <p class="page-lead">
-        Les systèmes que vous pouvez placer sur un support USB ou une carte SD avec macUSB, et ce qu’il faut savoir avant de commencer.
+        Les systèmes pour lesquels macUSB peut préparer un support USB ou une carte SD démarrable, et ce qu’il faut savoir avant de commencer.
       </p>
     </header>
 
@@ -155,22 +155,22 @@
           </table>
         </div>
         <p class="info-table-caption">
-          Vous pouvez télécharger la plupart de ces systèmes directement dans macUSB. Pour Mavericks, Snow Leopard, Leopard et Tiger, vous devez disposer de votre propre programme d’installation ou image disque.
+          Vous pouvez télécharger la plupart de ces systèmes directement dans macUSB. Pour Mavericks, Snow Leopard, Leopard et Tiger, vous devez fournir vous-même le programme d’installation ou l’image disque.
         </p>
 
         <h3>Effacer un seul volume, pas tout le support</h3>
         <p>
-          Normalement, macUSB efface l’intégralité du support. À partir de Lion, vous pouvez n’utiliser qu’un seul volume et conserver les autres. Maintenez la touche <strong>Option&nbsp;(⌥)</strong> enfoncée lorsque vous sélectionnez le support pour afficher les volumes compatibles dans la liste. Le volume doit être au format Mac OS étendu (HFS+), sur un support qui utilise la table de partition GUID.
+          Par défaut, macUSB efface l’intégralité du support. Pour Lion et les versions ultérieures, vous pouvez n’utiliser qu’un seul volume et conserver les autres. Pour afficher les volumes compatibles dans la liste, maintenez la touche <strong>Option&nbsp;(⌥)</strong> enfoncée lorsque vous sélectionnez le support. Le volume doit être au format Mac OS étendu (HFS+), sur un support qui utilise la table de partition GUID.
         </p>
 
-        <h3>Rosetta pour les anciens programmes d’installation</h3>
+        <h3>Quand Rosetta est nécessaire</h3>
         <p>
-          Sur un Mac avec puce Apple, les programmes d’installation de Yosemite à Catalina peuvent nécessiter Rosetta, le logiciel d’Apple qui permet d’exécuter les apps basées sur Intel. Si Rosetta n’est pas installé, macUSB vous propose de l’installer.
+          Sur un Mac avec puce Apple, les programmes d’installation des versions Yosemite à Catalina peuvent nécessiter Rosetta, le logiciel d’Apple qui permet d’utiliser les apps Intel. S’il n’est pas installé, macUSB vous propose de l’installer.
         </p>
 
         <h3>Mac PowerPC</h3>
         <p>
-          Certains Mac PowerPC ne peuvent pas démarrer depuis un support USB, et les autres nécessitent quelques étapes supplémentaires. Suivez le <a href="../guides/ppc_boot_instructions.html">guide de démarrage PowerPC</a>.
+          Certains Mac PowerPC ne peuvent pas démarrer depuis un support USB. Pour les autres, quelques étapes supplémentaires sont nécessaires&nbsp;: suivez le <a href="../guides/ppc_boot_instructions.html">guide pour démarrer un Mac PowerPC</a>.
         </p>
       </div>
     </section>
@@ -179,7 +179,7 @@
       <h2>Windows</h2>
       <div class="page-card">
         <p>
-          Commencez par vous procurer une image .iso originale de Microsoft. Tenez ensuite compte de l’ordinateur auquel vous destinez le support&nbsp;: les PC récents démarrent en mode UEFI, les plus anciens en mode BIOS. Si votre image prend en charge les deux, macUSB vous laisse choisir.
+          Commencez par vous procurer une image .iso officielle de Microsoft. Le mode de démarrage dépend ensuite de l’ordinateur auquel vous destinez le support&nbsp;: les PC récents démarrent en mode UEFI, les plus anciens en mode BIOS. Si votre image prend en charge les deux, macUSB vous laisse choisir.
         </p>
 
         <div class="info-table-wrap">
@@ -217,7 +217,7 @@
           macUSB reconnaît les distributions populaires, y compris leurs versions ARM. Vous pouvez aussi créer un support à partir d’une image Linux dont la distribution n’est pas reconnue.
         </p>
 
-        <h3>Toute autre image</h3>
+        <h3>Écrire une autre image</h3>
         <p>
           Le menu Outils vous permet d’écrire n’importe quel fichier .iso ou .img tel quel sur un support. C’est l’image qui détermine si un ordinateur peut démarrer depuis ce support.
         </p>
