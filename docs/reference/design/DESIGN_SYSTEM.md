@@ -25,6 +25,15 @@ Use spacing/radius tokens from `MacUSBDesignTokens`.
 Use `BottomActionBar` with `safeAreaInset(edge: .bottom)` for bottom action zones.
 Use global in-app toasts only for transient, non-blocking state changes; they should use a neutral native SwiftUI glass surface on systems that support Liquid Glass and a neutral fallback surface on older macOS versions.
 
+## Status Text Colors
+
+- Colored text on a tinted `StatusCard`, on a tinted badge, or in an inline validation message uses `.foregroundStyle(.macUSBStatusText(tone))` with the tone that matches its status. Do not use plain `.orange`, `.green`, `.red`, or `.accentColor` for such text, and do not lower its opacity to create hierarchy; use font size and weight instead.
+- The style keeps the status hue in a darker shade in light mode and a lighter shade in dark mode, with a stronger variant of each for the system Increase Contrast setting. Target contrast is at least `4.5:1` for regular text and `3:1` for bold text.
+- The `.active` tone derives its shade from the accent color selected in System Settings, so the text matches the card tint.
+- On a tinted surface, warning and error descriptions use the same `macUSBStatusText(tone)` as their title. Other supporting text, such as captions, stage details, sizes, and metric labels, uses `.foregroundStyle(.macUSBStatusSecondaryText)`, a gray stronger than the system secondary color.
+- Neutral and subtle surfaces keep the system `.secondary` color. A view whose surface changes tone must switch its secondary text accordingly.
+- Icons, progress indicators, card tints, and badge fills and strokes keep the plain system colors. Interactive accent-colored text, such as links, is not status text and keeps `.accentColor`.
+
 ## Window/Layout Contract
 
 - Main flow window assumptions: `550 x 750`.

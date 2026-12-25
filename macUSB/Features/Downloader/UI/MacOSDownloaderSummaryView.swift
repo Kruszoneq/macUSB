@@ -66,9 +66,10 @@ extension MacOSDownloaderWindowShellView {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(isPartial ? String(localized: "downloader.summary.status.label", table: "Downloader") : String(localized: "downloader.summary.details.label", table: "Downloader"))
                         .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.macUSBStatusText(isPartial ? .warning : .error))
                     Text(failureMessage)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.macUSBStatusText(isPartial ? .warning : .error))
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -88,7 +89,7 @@ extension MacOSDownloaderWindowShellView {
                         )
                     )
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.macUSBStatusSecondaryText)
                     .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -182,7 +183,7 @@ extension MacOSDownloaderWindowShellView {
         HStack {
             Text(title)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.macUSBStatusSecondaryText)
             Spacer()
             Text(value)
                 .font(.subheadline.monospacedDigit().weight(.semibold))
@@ -219,7 +220,7 @@ extension MacOSDownloaderWindowShellView {
 
             Text(message)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.macUSBStatusSecondaryText)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(10)

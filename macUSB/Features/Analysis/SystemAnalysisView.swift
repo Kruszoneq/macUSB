@@ -369,7 +369,7 @@ struct SystemAnalysisView: View {
                     VStack(alignment: .leading, spacing: 5) {
                         Text("analysis.running.title", tableName: "Analysis").font(.headline)
                         HStack(spacing: 8) {
-                            Text("analysis.running.description", tableName: "Analysis").font(.subheadline).foregroundColor(.secondary)
+                            Text("analysis.running.description", tableName: "Analysis").font(.subheadline).foregroundStyle(.macUSBStatusSecondaryText)
                             ProgressView().controlSize(.small)
                         }
                     }
@@ -440,13 +440,13 @@ struct SystemAnalysisView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(LocalizedStringKey(logic.isRawImageSelection ? "analysis.raw_image.result.selected.title" : (isValid ? "analysis.result.success.title" : "analysis.result.failure.title")), tableName: "Analysis")
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(logic.isRawImageSelection ? AnyShapeStyle(Color.secondary) : AnyShapeStyle(.macUSBStatusSecondaryText))
                         HStack(spacing: 8) {
                             Text(isValid ? (logic.recognizedVersion.isEmpty ? String(localized: "analysis.result.compatible.description", table: "Analysis") : logic.recognizedVersion) : unsupportedText)
                                 .font(.headline)
-                                .foregroundColor(logic.isRawImageSelection ? .primary : (isValid ? .green : .red))
+                                .foregroundStyle(.macUSBStatusText(logic.isRawImageSelection ? .neutral : (isValid ? .success : .error)))
                             if isValid, !logic.isRawImageSelection, logic.isBetaInstaller {
-                                MacOSBetaBadge(tint: .green)
+                                MacOSBetaBadge(tint: .green, textTone: .success)
                             }
                         }
                     }
@@ -494,7 +494,7 @@ struct SystemAnalysisView: View {
                             .frame(width: MacUSBDesignTokens.iconColumnWidth)
                         Text(unsupportedText)
                             .font(.subheadline)
-                            .foregroundColor(logic.isWindowsDetected ? .orange : .secondary)
+                            .foregroundStyle(logic.isWindowsDetected ? AnyShapeStyle(.macUSBStatusText(.warning)) : AnyShapeStyle(Color.secondary))
                         Spacer()
                     }
                 }
@@ -511,10 +511,10 @@ struct SystemAnalysisView: View {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(architectureBlockReason.titleLocalizationResource)
                                 .font(.headline)
-                                .foregroundColor(.orange)
+                                .foregroundStyle(.macUSBStatusText(.warning))
                             Text(architectureBlockReason.descriptionLocalizationResource)
                                 .font(.subheadline)
-                                .foregroundColor(.orange.opacity(0.8))
+                                .foregroundStyle(.macUSBStatusText(.warning))
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         Spacer()

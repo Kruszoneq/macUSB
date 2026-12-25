@@ -479,6 +479,7 @@
 				Shared/UI/DesignTokens.swift,
 				Shared/UI/LiquidGlassCompatibility.swift,
 				Shared/UI/StatusCard.swift,
+				Shared/UI/StatusTextStyle.swift,
 				Shared/UI/TouchBar/TouchbarSupport.swift,
 			);
 			target = 0F94F4A42EDE3E510019F69A /* macUSB */;
@@ -611,6 +612,7 @@
 				Shared/UI/DesignTokens.swift,
 				Shared/UI/LiquidGlassCompatibility.swift,
 				Shared/UI/StatusCard.swift,
+				Shared/UI/StatusTextStyle.swift,
 				Shared/UI/TouchBar/TouchbarSupport.swift,
 			);
 			target = 0F94F4BD2EDE3E520019F69A /* macUSBUITests */;

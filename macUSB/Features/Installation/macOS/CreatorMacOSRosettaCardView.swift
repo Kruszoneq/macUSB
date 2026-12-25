@@ -79,10 +79,10 @@ struct CreatorMacOSRosettaCardView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(String(localized: String.LocalizationValue(titleKey), table: "Summary"))
                             .font(.headline)
-                            .foregroundColor(tint)
+                            .foregroundStyle(.macUSBStatusText(tone))
                         Text(String(localized: String.LocalizationValue(descriptionKey), table: "Summary"))
                             .font(.subheadline)
-                            .foregroundColor(tint.opacity(0.8))
+                            .foregroundStyle(.macUSBStatusText(tone))
                             .fixedSize(horizontal: false, vertical: true)
                     }
 

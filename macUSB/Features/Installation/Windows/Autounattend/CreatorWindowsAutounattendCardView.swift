@@ -35,15 +35,15 @@ struct CreatorWindowsAutounattendCardView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(String(localized: "summary.windows.autounattend.card.title", table: "Summary"))
                             .font(.headline)
-                            .foregroundColor(.accentColor)
+                            .foregroundStyle(.macUSBStatusText(.active))
                         Text(String(localized: "summary.windows.autounattend.card.body", table: "Summary"))
                             .font(.subheadline)
-                            .foregroundColor(.accentColor)
+                            .foregroundStyle(.macUSBStatusText(.active))
                     }
 
                     Text(selectedSummary)
                         .font(.caption.weight(.medium))
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.macUSBStatusSecondaryText)
 
                     Button(action: { isOptionsPresented = true }) {
                         HStack {

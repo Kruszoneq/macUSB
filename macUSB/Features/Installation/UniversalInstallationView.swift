@@ -261,12 +261,12 @@ struct UniversalInstallationView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(LocalizedStringKey(isRawImageWorkflow ? "summary.raw_image.unreadable.title" : "summary.linux.unreadable.title"), tableName: "Summary")
                                         .font(.headline)
-                                        .foregroundColor(.accentColor)
+                                        .foregroundStyle(.macUSBStatusText(.active))
                                     Text(LocalizedStringKey(isRawImageWorkflow
                                          ? "summary.raw_image.unreadable.description"
                                          : "summary.linux.unreadable.description"), tableName: "Summary")
                                         .font(.subheadline)
-                                        .foregroundColor(.accentColor)
+                                        .foregroundStyle(.macUSBStatusText(.active))
                                 }
                                 Spacer()
                             }
@@ -304,10 +304,10 @@ struct UniversalInstallationView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(LocalizedStringKey("summary.permissions.warning.title"), tableName: "Summary")
                                         .font(.headline)
-                                        .foregroundColor(.orange)
+                                        .foregroundStyle(.macUSBStatusText(.warning))
                                     Text(requiredPermissionsWarningMessage)
                                         .font(.subheadline)
-                                        .foregroundColor(.orange.opacity(0.8))
+                                        .foregroundStyle(.macUSBStatusText(.warning))
                                 }
                                 Spacer()
                             }
@@ -325,12 +325,12 @@ struct UniversalInstallationView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(LocalizedStringKey("summary.usb_legacy.title"), tableName: "Summary")
                                         .font(.headline)
-                                        .foregroundColor(.orange)
+                                        .foregroundStyle(.macUSBStatusText(.warning))
                                     Text(LocalizedStringKey(isRawImageWorkflow
                                          ? "summary.raw_image.usb_legacy.description"
                                          : "summary.usb_legacy.description"), tableName: "Summary")
                                         .font(.subheadline)
-                                        .foregroundColor(.orange.opacity(0.8))
+                                        .foregroundStyle(.macUSBStatusText(.warning))
                                 }
                                 Spacer()
                             }
@@ -407,10 +407,10 @@ struct UniversalInstallationView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(LocalizedStringKey("summary.error.card.title"), tableName: "Summary")
                                         .font(.headline)
-                                        .foregroundColor(.red)
+                                        .foregroundStyle(.macUSBStatusText(.error))
                                     Text(errorMessage)
                                         .font(.subheadline)
-                                        .foregroundColor(.red.opacity(0.8))
+                                        .foregroundStyle(.macUSBStatusText(.error))
                                 }
                                 Spacer()
                             }
@@ -461,10 +461,10 @@ struct UniversalInstallationView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(LocalizedStringKey("summary.cancelling.card.title"), tableName: "Summary")
                                     .font(.headline)
-                                    .foregroundColor(.orange)
+                                    .foregroundStyle(.macUSBStatusText(.warning))
                                 Text(LocalizedStringKey("summary.wait.description"), tableName: "Summary")
                                     .font(.caption)
-                                    .foregroundColor(.orange.opacity(0.8))
+                                    .foregroundStyle(.macUSBStatusText(.warning))
                             }
                             Spacer()
                             ProgressView().controlSize(.small)
@@ -483,10 +483,10 @@ struct UniversalInstallationView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(LocalizedStringKey("summary.cancelled.card.title"), tableName: "Summary")
                                     .font(.headline)
-                                    .foregroundColor(.orange)
+                                    .foregroundStyle(.macUSBStatusText(.warning))
                                 Text(LocalizedStringKey("summary.cancelled.card.description"), tableName: "Summary")
                                     .font(.caption)
-                                    .foregroundColor(.orange.opacity(0.8))
+                                    .foregroundStyle(.macUSBStatusText(.warning))
                             }
                             Spacer()
                         }

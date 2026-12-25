@@ -104,6 +104,7 @@
 - `macUSB/Shared/UI/DesignTokens.swift` — `MacUSBDesignTokens` spacing, corner radii, and scale values.
 - `macUSB/Shared/UI/BottomActionBar.swift` — shared bottom action zone container.
 - `macUSB/Shared/UI/StatusCard.swift` — shared status card and macOS beta badge.
+- `macUSB/Shared/UI/StatusTextStyle.swift` — `macUSBStatusText` and `macUSBStatusSecondaryText` text colors for tinted status cards and badges.
 - `macUSB/Shared/UI/AppToastCenter.swift` — app-wide toast state and overlay for helper auto-update progress.
 
 ### Shared models

@@ -155,8 +155,8 @@ struct SystemAnalysisUSBSectionView: View {
                             HStack {
                                 Image(systemName: "externaldrive.badge.xmark").font(sectionIconFont).foregroundColor(.red).frame(width: MacUSBDesignTokens.iconColumnWidth)
                                 VStack(alignment: .leading) {
-                                    Text("analysis.usb.missing.title", tableName: "Analysis").font(.headline).foregroundColor(.red)
-                                    Text("analysis.usb.missing.description", tableName: "Analysis").font(.caption).foregroundColor(.red.opacity(0.8))
+                                    Text("analysis.usb.missing.title", tableName: "Analysis").font(.headline).foregroundStyle(.macUSBStatusText(.error))
+                                    Text("analysis.usb.missing.description", tableName: "Analysis").font(.caption).foregroundStyle(.macUSBStatusText(.error))
                                 }
                             }
                         }
@@ -187,10 +187,10 @@ struct SystemAnalysisUSBSectionView: View {
                             VStack(alignment: .leading) {
                                 if logic.selectedDrive?.isWholeDiskTarget == false {
                                     Text("analysis.usb.volume_capacity_too_small.title", tableName: "Analysis")
-                                        .font(.headline).foregroundColor(.red)
+                                        .font(.headline).foregroundStyle(.macUSBStatusText(.error))
                                 } else {
                                     Text("analysis.usb.capacity_too_small.title", tableName: "Analysis")
-                                        .font(.headline).foregroundColor(.red)
+                                        .font(.headline).foregroundStyle(.macUSBStatusText(.error))
                                 }
                                 Text(
                                     String(
@@ -201,7 +201,7 @@ struct SystemAnalysisUSBSectionView: View {
                                     )
                                 )
                                 .font(.caption)
-                                .foregroundColor(.red.opacity(0.8))
+                                .foregroundStyle(.macUSBStatusText(.error))
                             }
                         }
                     }
@@ -212,8 +212,8 @@ struct SystemAnalysisUSBSectionView: View {
                         HStack(alignment: .center) {
                             Image(systemName: "exclamationmark.triangle.fill").font(sectionIconFont).foregroundColor(.orange).frame(width: MacUSBDesignTokens.iconColumnWidth)
                             VStack(alignment: .leading) {
-                                Text("analysis.usb.discovery.availability.title", tableName: "Analysis").font(.headline).foregroundColor(.orange)
-                                Text("analysis.usb.discovery.availability.description", tableName: "Analysis").font(.subheadline).foregroundColor(.orange.opacity(0.8))
+                                Text("analysis.usb.discovery.availability.title", tableName: "Analysis").font(.headline).foregroundStyle(.macUSBStatusText(.warning))
+                                Text("analysis.usb.discovery.availability.description", tableName: "Analysis").font(.subheadline).foregroundStyle(.macUSBStatusText(.warning))
                             }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -226,8 +226,8 @@ struct SystemAnalysisUSBSectionView: View {
                             HStack(alignment: .center) {
                                 Image(systemName: "exclamationmark.triangle.fill").font(sectionIconFont).foregroundColor(.orange).frame(width: MacUSBDesignTokens.iconColumnWidth)
                                 VStack(alignment: .leading) {
-                                    Text(destructiveWarningTitle).font(.headline).foregroundColor(.orange)
-                                    Text(destructiveWarningDescription).font(.subheadline).foregroundColor(.orange.opacity(0.8))
+                                    Text(destructiveWarningTitle).font(.headline).foregroundStyle(.macUSBStatusText(.warning))
+                                    Text(destructiveWarningDescription).font(.subheadline).foregroundStyle(.macUSBStatusText(.warning))
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)

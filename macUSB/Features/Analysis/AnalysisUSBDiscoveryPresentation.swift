@@ -176,19 +176,19 @@ struct AnalysisUSBDiscoveryNoticeView: View {
                 VStack(alignment: .leading) {
                     Text(LocalizedStringKey(notice.titleKey), tableName: "Analysis")
                         .font(.headline)
-                        .foregroundColor(notice.waiting ? .primary : .orange)
+                        .foregroundStyle(.macUSBStatusText(notice.waiting ? .neutral : .warning))
                     Text(LocalizedStringKey(notice.descriptionKey), tableName: "Analysis")
                         .font(.subheadline)
-                        .foregroundColor(notice.waiting ? .secondary : .orange.opacity(0.8))
+                        .foregroundStyle(notice.waiting ? AnyShapeStyle(Color.secondary) : AnyShapeStyle(.macUSBStatusText(.warning)))
                     if logic.usbDiscoveryPresentationState.activity == .waiting && !notice.waiting {
                         Text("analysis.usb.discovery.waiting.description", tableName: "Analysis")
                             .font(.subheadline)
-                            .foregroundColor(.orange.opacity(0.8))
+                            .foregroundStyle(.macUSBStatusText(.warning))
                     }
                     if notice.offersVerifiedAlternative {
                         Text("analysis.usb.discovery.partial.alternative", tableName: "Analysis")
                             .font(.subheadline)
-                            .foregroundColor(notice.waiting ? .secondary : .orange.opacity(0.8))
+                            .foregroundStyle(notice.waiting ? AnyShapeStyle(Color.secondary) : AnyShapeStyle(.macUSBStatusText(.warning)))
                     }
                 }
                 .fixedSize(horizontal: false, vertical: true)

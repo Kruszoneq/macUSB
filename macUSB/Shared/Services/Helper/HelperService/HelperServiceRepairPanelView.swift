@@ -63,6 +63,18 @@ struct HelperRepairPanelView: View {
         }
     }
 
+    private var statusTitleStyle: AnyShapeStyle {
+        model.statusResult == false ? AnyShapeStyle(.macUSBStatusText(.error)) : AnyShapeStyle(.primary)
+    }
+
+    private var statusDetailStyle: AnyShapeStyle {
+        switch model.statusResult {
+        case .some(true): return AnyShapeStyle(.macUSBStatusSecondaryText)
+        case .some(false): return AnyShapeStyle(.macUSBStatusText(.error))
+        case .none: return AnyShapeStyle(.secondary)
+        }
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: MacUSBDesignTokens.sectionGroupSpacing) {
             StatusCard(tone: .subtle, density: .compact) {
@@ -106,9 +118,10 @@ struct HelperRepairPanelView: View {
                             Text(model.statusTitle)
                                 .font(.headline)
                                 .fontWeight(.semibold)
+                                .foregroundStyle(statusTitleStyle)
                             Text(model.statusDetail)
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(statusDetailStyle)
                         }
                     }
 

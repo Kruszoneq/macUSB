@@ -56,9 +56,10 @@ extension MacOSDownloaderWindowShellView {
                                             VStack(alignment: .leading, spacing: 4) {
                                                 Text(String(localized: "downloader.network.warning.title", table: "Downloader"))
                                                     .font(.subheadline.weight(.semibold))
+                                                    .foregroundStyle(.macUSBStatusText(.warning))
                                                 Text(networkWarningMessage)
                                                     .font(.caption)
-                                                    .foregroundStyle(.secondary)
+                                                    .foregroundStyle(.macUSBStatusText(.warning))
                                             }
                                             Spacer(minLength: 0)
                                         }
@@ -72,9 +73,10 @@ extension MacOSDownloaderWindowShellView {
                                         VStack(alignment: .leading, spacing: 4) {
                                             Text(String(localized: "downloader.summary.failed.title", table: "Downloader"))
                                                 .font(.subheadline.weight(.semibold))
+                                                .foregroundStyle(.macUSBStatusText(.warning))
                                             Text(failureMessage)
                                                 .font(.caption)
-                                                .foregroundStyle(.secondary)
+                                                .foregroundStyle(.macUSBStatusText(.warning))
                                         }
                                     }
                                 }
@@ -167,14 +169,14 @@ extension MacOSDownloaderWindowShellView {
                                 Text(downloadProgressText())
                                     .font(.title3.monospacedDigit())
                                     .fontWeight(.semibold)
-                                    .foregroundColor(.accentColor)
+                                    .foregroundStyle(.macUSBStatusText(.active))
                             }
                         }
 
                         if let description = downloadStageDescription(for: stage) {
                             Text(description)
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.macUSBStatusSecondaryText)
                         }
 
                         if let progress = downloadStageProgress(for: stage) {
@@ -189,16 +191,16 @@ extension MacOSDownloaderWindowShellView {
                             HStack {
                                 Text(verbatim: downloadSpeedLabelText())
                                     .font(.subheadline.monospacedDigit())
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.macUSBStatusSecondaryText)
                                 Spacer()
                                 Text(downloadFlowModel.downloadTransferredText)
                                     .font(.caption.monospacedDigit())
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.macUSBStatusSecondaryText)
                             }
 
                             Text(verbatim: downloadRemainingTimeLabelText())
                                 .font(.subheadline.monospacedDigit())
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.macUSBStatusSecondaryText)
                                 .contentTransition(.opacity)
                                 .animation(
                                     .easeInOut(duration: 0.24),

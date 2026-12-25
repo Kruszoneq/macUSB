@@ -94,12 +94,12 @@ struct AnalysisCreateInstallMediaVerificationCard: View {
                         ? LocalizedStringResource("analysis.macos.createinstallmedia.changed.title", table: "Analysis")
                         : LocalizedStringResource("analysis.macos.createinstallmedia.declined.title", table: "Analysis"))
                         .font(.headline)
-                        .foregroundColor(.orange)
+                        .foregroundStyle(.macUSBStatusText(.warning))
                     Text(changedDuringCheck
                         ? LocalizedStringResource("analysis.macos.createinstallmedia.changed.message", table: "Analysis")
                         : LocalizedStringResource("analysis.macos.createinstallmedia.declined.description", table: "Analysis"))
                         .font(.subheadline)
-                        .foregroundColor(.orange.opacity(0.8))
+                        .foregroundStyle(.macUSBStatusText(.warning))
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()

@@ -93,7 +93,7 @@ struct CreatorWindowsAutounattendOptionsSheetView: View {
                     if shouldShowLocalAccountDisplayNameInvalidCharacters {
                         Text(String(localized: "summary.windows.autounattend.account_name.invalid_characters", table: "Summary"))
                             .font(.caption)
-                            .foregroundColor(.orange)
+                            .foregroundStyle(.macUSBStatusText(.warning))
                     }
 
                     Text(String(localized: "summary.windows.autounattend.account_name.first_boot_password_note", table: "Summary"))

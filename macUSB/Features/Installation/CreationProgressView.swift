@@ -267,12 +267,12 @@ struct CreationProgressView: View {
                                 Text(copyProgressText())
                                     .font(.title3.monospacedDigit())
                                     .fontWeight(.semibold)
-                                    .foregroundColor(.accentColor)
+                                    .foregroundStyle(.macUSBStatusText(.active))
                             }
                         }
                         Text(LocalizedStringKey(effectiveStatusKey(for: stage.key)), tableName: "Creator")
                             .font(.subheadline)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.macUSBStatusSecondaryText)
                         if shouldShowCopyProgress(for: stage.key) {
                             ProgressView(value: boundedCopyProgressPercent() / 100.0)
                                 .progressViewStyle(.linear)
@@ -283,7 +283,7 @@ struct CreationProgressView: View {
                         if shouldShowWriteSpeed(for: stage.key) {
                             Text(verbatim: writeSpeedLabelText())
                                 .font(.subheadline.monospacedDigit())
-                                .foregroundColor(.secondary)
+                                .foregroundStyle(.macUSBStatusSecondaryText)
                         }
                     }
                 }
