@@ -20,6 +20,7 @@ These guidelines explain what we care about and why. Use judgment: a guideline t
 
 - [DESIGN.md](DESIGN.md): the visual idea, and the reasons behind it.
 - [SITE.md](SITE.md): what each page is for, and how the shared parts work.
+- [GLOSSARY.md](GLOSSARY.md): the terms used in each translation.
 
 Read what the task needs. The code is the source of truth for exact wording, sizes, and colors, so the documents do not repeat them. Update a document in the same change when its description would otherwise become untrue: a new page, a different purpose of a section, a new shared component, or a changed integration. Ordinary wording and styling edits need no documentation update.
 
@@ -28,6 +29,13 @@ Read what the task needs. The code is the source of truth for exact wording, siz
 **Text.** Edit freely within the request, then show the important wording changes in the summary. Ask first when a change would alter what the website promises: privacy, permissions, system requirements, compatibility, licensing, or price. Check such claims against the app rather than guessing.
 
 **Languages.** The website is translated. Apply each change of text or structure to every language, and run `python3 tools/check_translations.py`. See [SITE.md](SITE.md#languages).
+
+Whenever you write new content or edit existing content, check its translations in every supported language, in two passes:
+
+1. **Coverage and meaning.** Every language has the text, and it says what the English says now. With existing content, check the translations of the whole passage you edit, not only the words you changed.
+2. **Terminology and naturalness.** Review the translations again. Terms must match [GLOSSARY.md](GLOSSARY.md) and the sources it names, and each sentence should read as if it were written in that language, not as a word-for-word copy of the English. Rebuild the sentence where the English word order, idiom, or punctuation shows through.
+
+The check script does not compare wording, so it replaces neither pass.
 
 **Design.** Adjust layout, spacing, sizes, and components as the task requires. Ask first when the result would change the overall visual direction described in `DESIGN.md`.
 

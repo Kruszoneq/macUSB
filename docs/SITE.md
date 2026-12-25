@@ -21,11 +21,18 @@ English is the original. Its pages keep addresses without a language, and every 
 - **Manual choice:** The language links in the footer lead to the same page in another language and save the choice in the browser. A small note below them says so.
 - **Search engines:** The `hreflang` links in `<head>` list every version of a page, with the English one as `x-default`. `language.js` reads them too, so it must come after them. A page without them stays in English.
 - **Text in scripts:** Texts that scripts show on translated pages come from `data-` attributes in the HTML, so a translation needs no change in the scripts.
-- **Wording:** Use the names from the app's own localization and from macOS in that language, and the form of address from the app's `LOCALIZATION_CONTRACT.md` on `development`.
+- **Wording:** Use the terms and the form of address in [GLOSSARY.md](GLOSSARY.md), which follows the app's localization and macOS.
 
-When the English text changes, change the translations too. `python3 tools/check_translations.py` compares the structure and links of all versions, but not their wording.
+When the English text changes, change the translations too. `python3 tools/check_translations.py` cannot judge the wording, but it reports:
 
-To add a language, copy the pages from an existing one and translate them. Then add its `hreflang` link to every page, its link to every footer, its block to `404.html`, and its addresses to `sitemap.xml`. The check reports what is missing. Instrument Sans has only Latin letters here, so a language in another script, such as Russian, uses the system font for the whole page. Add it to the `:root:lang()` rule at the top of the stylesheet, and leave out the font preload.
+- structure or links that differ from the English page,
+- numbers that differ, such as the minimum macOS version, the download count, or the copyright years,
+- text left in English,
+- search descriptions longer than 160 characters.
+
+Text that is right to keep in English goes into `NAMES` (names, the same in every language) or `SAME_AS_ENGLISH` (words of one language) in the script. Commands to type belong in `<code>` or `<span class="kbd">`, which the script leaves alone.
+
+To add a language, copy the pages from an existing one and translate them. Then add its `hreflang` link to every page, its link to every footer, its block to `404.html`, and its addresses to `sitemap.xml`. The check reports what is missing. Also add its column to [GLOSSARY.md](GLOSSARY.md) and its words to `SAME_AS_ENGLISH`. Instrument Sans has only Latin letters here, so a language in another script, such as Russian, uses the system font for the whole page. Add it to the `:root:lang()` rule at the top of the stylesheet, and leave out the font preload.
 
 ## Landing page (`index.html`)
 

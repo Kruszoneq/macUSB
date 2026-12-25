@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Checks that every translated page has the same structure as its English original.
+"""Checks every translated page against its English original.
 
 Run it from anywhere, without arguments: python3 tools/check_translations.py
-It compares elements, attributes, and links, not the wording. It finds the languages
-by looking for folders with their own footer, such as pl/pages/footer.html.
+It compares elements, attributes, links, and numbers, and reports text left in English
+and search descriptions that are too long. It cannot judge the wording. It finds the
+languages by looking for folders with their own footer, such as pl/pages/footer.html.
 """
 
 import posixpath
@@ -20,6 +21,29 @@ SITE = "https://www.macusb.app/"
 INLINE = {"a", "strong", "em", "i", "sup", "span", "code", "br"}
 # Attributes with text for people, which differ on purpose. So do all that start with "data-label-".
 TEXT_ATTRIBUTES = {"alt", "title", "aria-label", "content", "lang", "hreflang", "data-latest-version"}
+# Search engines cut off longer descriptions.
+DESCRIPTION_LIMIT = 160
+# <meta> names and properties whose content people read.
+TEXT_META = {"description", "twitter:title", "twitter:description", "og:title", "og:description", "og:image:alt"}
+# Names that stay the same in every language. Text made only of these is not reported as English.
+NAMES = re.compile(
+    r"macUSB_temp|(?:Mac OS X|OS X|macOS)(?: (?:Tiger|Leopard|Snow Leopard|Lion|Mountain Lion|Mavericks|Yosemite|El Capitan"
+    r"|Sierra|High Sierra|Mojave|Catalina|Big Sur|Monterey|Ventura|Sonoma|Sequoia|Tahoe|Golden Gate))?"
+    r"|Windows(?: Server)?(?: R2)?|Linux|macUSB|wimlib|GitHub|Apple|Buy Me a Coffee|Mavericks Forever"
+    r"|Krystian Pierz|Copyright|English|Polski|Deutsch|Français|Español|Русский|Italiano|BIOS|UEFI"
+    r"|iBook G4|iMac G[35]|Indigo|createinstallmedia|asr|rdisk|brew install --cask macusb"
+    r"|(?:Option|Command|Return) \([⌥⌘↩︎]+\)"
+    r"|[\w.+-]*@?[\w-]+(?:\.[\w-]+)*\.(?:com|app)|/Applications"
+)
+# Words that really are the same as in English in that language.
+SAME_AS_ENGLISH = {
+    "de": {"App", "OK", "Version", "Website"},
+    "es": {"App", "OK"},
+    "fr": {"OK", "Version", "possible"},
+    "it": {"App", "OK", "Privacy", "Privacy - macUSB"},
+    "pl": {"OK"},
+    "ru": set(),
+}
 
 
 class Page(HTMLParser):
@@ -31,6 +55,8 @@ class Page(HTMLParser):
         self.blocks, self.inline, self.links = [], Counter(), []
         self.html_lang, self.canonical, self.og_url, self.alternates = None, None, None, {}
         self.in_body = "<body" not in code
+        self.texts, self.description = [], None
+        self.in_code, self.spans, self.hidden = 0, [], None
         self.feed(code)
 
     def resolve(self, url):
@@ -50,6 +76,22 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attributes):
         attributes = dict(attributes)
+        # Commands and device paths, in <code> or <span class="kbd">, are typed as they are.
+        if tag == "code":
+            self.in_code += 1
+        if tag == "span":
+            self.spans.append(attributes.get("class") == "kbd")
+            self.in_code += self.spans[-1]
+        if tag in ("script", "style", "svg"):
+            # Structured data repeats facts such as the minimum macOS version, so its numbers count.
+            self.hidden = "data" if attributes.get("type") == "application/ld+json" else "skip"
+        for name, value in attributes.items():
+            if value and (name in ("alt", "title", "aria-label") or name.startswith("data-label-")):
+                self.add_text(value)
+        if tag == "meta" and (attributes.get("name") or attributes.get("property")) in TEXT_META:
+            self.add_text(attributes["content"])
+        if tag == "meta" and attributes.get("name") == "description":
+            self.description = attributes["content"]
         if tag == "html":
             self.html_lang = attributes.get("lang")
         if tag == "link" and attributes.get("rel") == "canonical":
@@ -73,6 +115,43 @@ class Page(HTMLParser):
             self.inline[(tag, kept)] += 1
         else:
             self.blocks.append((tag, kept, self.getpos()[0]))
+
+
+    def handle_endtag(self, tag):
+        if tag == "code":
+            self.in_code -= 1
+        if tag == "span" and self.spans:
+            self.in_code -= self.spans.pop()
+        if tag in ("script", "style", "svg"):
+            self.hidden = None
+
+    def handle_data(self, data):
+        if self.hidden != "skip":
+            self.add_text(data, translatable=not self.hidden)
+
+    def add_text(self, text, translatable=True):
+        text = " ".join(text.split())
+        if text:
+            self.texts.append((text, translatable and not self.in_code, self.getpos()[0]))
+
+    def numbers(self):
+        found = Counter()
+        for text, _, _ in self.texts:
+            # "170,000", "170.000" and "170 000" are one number. Legal references are written
+            # as "6(1)", "6.1" or "6 Abs. 1", so two single digits count separately.
+            text = re.sub(r"(?<=\d)[,.\s](?=\d{3}\b)", "", text)
+            text = re.sub(r"(?<![\d.])(\d)\.(\d)(?!\.?\d)", r"\1 \2", text)
+            found.update(re.findall(r"\d+(?:\.\d+)*", text))
+        return found
+
+
+def left_in_english(english, page):
+    originals = {text for text, translatable, _ in english.texts if translatable}
+    for text, translatable, line in page.texts:
+        if (translatable and text in originals
+                and text.strip(" :.,") not in SAME_AS_ENGLISH.get(page.language, set())
+                and re.search(r"[A-Za-z]{2}", NAMES.sub("", text))):
+            yield line, text
 
 
 def describe(tag, attributes):
@@ -118,12 +197,22 @@ def main():
                 problems.append(f"{page.path}: missing {describe(*item)}")
             for item in (page.inline - english.inline):
                 problems.append(f"{page.path}: unexpected {describe(*item)}")
+            expected_numbers, numbers = english.numbers(), page.numbers()
+            if expected_numbers != numbers:
+                missing = ", ".join((expected_numbers - numbers).elements()) or "none"
+                extra = ", ".join((numbers - expected_numbers).elements()) or "none"
+                problems.append(f"{page.path}: numbers differ from {path} (missing: {missing}; extra: {extra})")
+            for line, text in left_in_english(english, page):
+                problems.append(f"{page.path}:{line}: still in English: {text[:80]!r}")
 
         for language, page in versions.items():
             for link in page.links:
                 target = ROOT / link
                 if not (target.is_file() or (target / "index.html").is_file()):
                     problems.append(f"{page.path}: link to a missing file: {link}")
+            if page.description and len(page.description) > DESCRIPTION_LIMIT:
+                problems.append(f"{page.path}: description has {len(page.description)} characters, "
+                                f"over {DESCRIPTION_LIMIT}")
             if not page.html_lang:
                 continue
             own = address(path, language)
