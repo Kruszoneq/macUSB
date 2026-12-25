@@ -118,7 +118,7 @@
 - `macUSB/Shared/Services/MenuState.swift` — observable menu state for external drives, downloader access, language locking, and DEBUG counters.
 - `macUSB/Shared/Services/NotificationPermissionManager.swift` — notification authorization state, menu-initiated permission prompt, and delivery gating.
 - `macUSB/Shared/Services/SystemSleepBlocker.swift` — token-counted idle-sleep prevention for long operations.
-- `macUSB/Shared/Services/UpdateChecker.swift` — menu-initiated update check against `version.json`.
+- `macUSB/Shared/Services/UpdateChecker.swift` — menu-initiated update check against `version.json`: uncached request, response validation, and separate alerts for an available update, no newer version, and a failed check with retry.
 
 - `macUSB/Shared/Services/AppActiveOperationRegistry.swift` — thread-safe token registry and diagnostic snapshots for protected runtime work.
 - `macUSB/Shared/Services/AppTerminationCoordinator.swift` — shared quit and main-window close decision, blocked-exit alert, and diagnostic reporting.
