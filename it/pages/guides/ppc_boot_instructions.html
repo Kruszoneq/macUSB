@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avviare un Mac PowerPC da un’unità USB con Open Firmware - macUSB</title>
+  <meta name="description" content="Scopri passo dopo passo come avviare un Mac PowerPC da un’unità USB creata con macUSB, usando Open Firmware." />
+  <meta name="keywords" content="avvio USB PowerPC, installare Mac OS X PowerPC, Open Firmware avvio da USB, macUSB PowerPC, avviare Mac OS X Tiger da USB">
+  <link rel="canonical" href="https://www.macusb.app/it/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="en" href="https://www.macusb.app/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="de" href="https://www.macusb.app/de/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="es" href="https://www.macusb.app/es/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="fr" href="https://www.macusb.app/fr/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="it" href="https://www.macusb.app/it/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="pl" href="https://www.macusb.app/pl/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="ru" href="https://www.macusb.app/ru/pages/guides/ppc_boot_instructions.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.macusb.app/pages/guides/ppc_boot_instructions.html">
+  <script src="../../../assets/js/core/language.js"></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="macUSB">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Avviare un Mac PowerPC da un’unità USB con Open Firmware">
+  <meta property="og:description" content="Scopri passo dopo passo come avviare un Mac PowerPC da un’unità USB creata con macUSB, usando Open Firmware.">
+  <meta property="og:url" content="https://www.macusb.app/it/pages/guides/ppc_boot_instructions.html">
+  <meta property="og:image" content="https://www.macusb.app/assets/social/macusb-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Icona e nome dell’app macUSB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../../assets/icon/macUSBicon-96.png" />
+  <script src="../../../assets/js/core/theme.js"></script>
+  <link rel="preload" href="../../../assets/fonts/instrument-sans/latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../assets/css/style.css" />
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="page" id="top">
+    <header class="page-header">
+      <h1 class="page-title">Avviare un Mac PowerPC da un’unità USB con Open Firmware</h1>
+      <p class="page-lead">
+        Come avviare il programma di installazione da un’unità USB creata con macUSB.
+      </p>
+    </header>
+
+        <section class="page-section" id="prerequisites">
+          <span class="section-kicker">Preparazione</span>
+          <h2>Cosa ti serve</h2>
+          <div class="page-card">
+            <p>Per avviare un Mac PowerPC in modo affidabile, usa un’unità USB creata con macUSB.</p>
+            <p class="product-preview-note">Sono supportate le edizioni su uno o più DVD.</p>
+          </div>
+        </section>
+
+        <section class="page-section" id="procedure">
+          <span class="section-kicker">Avvio</span>
+          <h2>Accedere a Open Firmware</h2>
+          <div class="page-card">
+            <p>Prova prima il metodo più semplice: collega l’unità USB e accendi il Mac tenendo premuto il tasto <strong>Opzione&nbsp;(⌥)</strong>. Se l’unità USB appare sullo schermo, sceglila. Se non appare, usa Open Firmware.</p>
+            <ol class="page-list">
+              <li>Collega l’unità USB al Mac.</li>
+              <li>Accendi il Mac e tieni subito premuti i tasti <strong>Comando&nbsp;(⌘)</strong> + <strong>Opzione&nbsp;(⌥)</strong> + <strong>O</strong> + <strong>F</strong>.</li>
+              <li>Rilascia i tasti quando vedi la schermata bianca con il prompt di Open Firmware.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="page-section" id="step-1">
+          <span class="section-kicker">Dispositivo</span>
+          <h2>Trovare l’unità USB</h2>
+          <div class="page-card">
+            <p class="muted">Open Firmware usa nomi propri per le porte USB e le unità. Trova quello della tua unità.</p>
+            <ol class="page-list">
+              <li>Digita <span class="kbd">dev usb0</span> e premi <strong>Invio&nbsp;(↩︎)</strong>.</li>
+              <li>Digita <span class="kbd">ls</span> e premi <strong>Invio&nbsp;(↩︎)</strong> per vedere i dispositivi collegati.</li>
+              <li>
+                Cerca un disco nell’elenco, di solito <span class="kbd">disk@1</span> o <span class="kbd">disk@2</span>.
+                <ul class="page-list">
+                  <li>Se non vedi nessun disco, controlla le altre porte: digita <span class="kbd">dev usb1</span>, <span class="kbd">dev usb2</span> e così via, ogni volta seguito da <span class="kbd">ls</span>, finché non lo trovi.</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="page-section" id="step-2">
+          <span class="section-kicker">Percorso</span>
+          <h2>Trovare il percorso hardware</h2>
+          <div class="page-card">
+            <ol class="page-list">
+              <li>Seleziona il disco che hai trovato, ad esempio digitando <span class="kbd">dev disk@1</span>, e premi <strong>Invio&nbsp;(↩︎)</strong>.</li>
+              <li>Digita <span class="kbd">pwd</span> e premi <strong>Invio&nbsp;(↩︎)</strong>.</li>
+              <li>Viene mostrato il percorso hardware completo, ad esempio <span class="kbd">/ht@0,f2000000/pci@2/usb@b/disk@1</span>. <strong>Annotalo esattamente come appare.</strong></li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="page-section" id="step-3">
+          <span class="section-kicker">Comando</span>
+          <h2>Inserire il comando di avvio</h2>
+          <div class="page-card">
+            <p>
+              Unisci il percorso hardware che hai annotato al percorso del boot loader di Mac OS&nbsp;X, che di solito si trova nella partizione&nbsp;3. Digita il comando e premi <strong>Invio&nbsp;(↩︎)</strong>.
+            </p>
+            <pre class="code-block"><code>boot <strong>[il_tuo_percorso_hardware]</strong>:3,\System\Library\CoreServices\BootX</code></pre>
+            <p class="muted ppc-example-note">Ad esempio:</p>
+            <pre class="code-block"><code>boot <strong>/ht@0,f2000000/pci@2/usb@b/disk@1</strong>:3,\System\Library\CoreServices\BootX</code></pre>
+          </div>
+        </section>
+
+        <section class="page-section" id="compatibility">
+          <span class="section-kicker">Limitazioni</span>
+          <h2>Compatibilità</h2>
+          <div class="page-card">
+            <p>La possibilità di avviare un Mac da un’unità USB dipende dal modello e dalla versione di Open Firmware. Questi passaggi potrebbero non funzionare su tutti i Mac PowerPC.</p>
+            <p><strong>Risultati dei test:</strong></p>
+            <ul class="page-list">
+              <li><strong>iMac G3 (2001, Indigo):</strong> si avvia correttamente dall’unità USB, anche quando la scegli con il tasto <strong>Opzione&nbsp;(⌥)</strong>, senza inserire alcun comando.</li>
+              <li><strong>iMac G5:</strong> si avvia correttamente dall’unità USB.</li>
+              <li><strong>iBook G4:</strong> Open Firmware rileva l’unità USB, ma non riesce ad avviare il programma di installazione.</li>
+            </ul>
+          </div>
+        </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../../../assets/js/core/partials-nav-footer.js" defer></script>
+  <script src="../../../assets/js/core/scroll-top-reload.js" defer></script>
+  <script src="../../../assets/js/common/homebrew-toggle.js" defer></script>
+  <script src="../../../assets/js/common/release-fetch.js" defer></script>
+</body>
+</html>

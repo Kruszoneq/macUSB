@@ -1569,7 +1569,7 @@ body.scrolled .theme-toggle::after {
   }
 }
 
-@media (max-width: 483px) {
+@media (max-width: 557px) {
   /* The language links take a second row. */
   .not-found-page #footer {
     min-height: 304px;
@@ -1580,6 +1580,13 @@ body.scrolled .theme-toggle::after {
   /* The footer links take a third row. */
   .not-found-page #footer {
     min-height: 336px;
+  }
+}
+
+@media (max-width: 320px) {
+  /* The language links take a third row. */
+  .not-found-page #footer {
+    min-height: 368px;
   }
 }
 
