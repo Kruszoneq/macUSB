@@ -18,7 +18,7 @@ struct CreatorWindowsAutounattendOptionsSheetView: View {
                 HStack(spacing: 10) {
                     Image(systemName: "slider.horizontal.3")
                         .font(.title3)
-                        .foregroundColor(.white)
+                        .foregroundColor(.secondary)
                     Text(String(localized: "summary.windows.autounattend.card.title", table: "Summary"))
                         .font(.headline)
                     Spacer()
