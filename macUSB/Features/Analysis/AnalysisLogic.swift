@@ -144,6 +144,7 @@ final class AnalysisLogic: ObservableObject {
         guard isPPC else { return installationDrive }
         return USBDrive(
             name: installationDrive.name,
+            hardwareName: installationDrive.hardwareName,
             device: installationDrive.device,
             size: installationDrive.size,
             url: installationDrive.url,

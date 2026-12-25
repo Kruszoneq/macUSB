@@ -39,11 +39,9 @@ struct SystemAnalysisUSBSectionView: View {
 
     private func pickerDisplayName(for drive: USBDrive) -> String {
         if logic.usbDiscoveryPresentationState.failure != nil || logic.usbDiscoveryPresentationState.snapshot?.verification[drive.selectionID]?.problem != nil {
-            let mediaSuffix = drive.mediaKind == .sdCard ? " - \(drive.mediaDisplayName)" : ""
-            return "\(drive.device) - " + String(localized: "analysis.usb.discovery.unavailable.label", table: "Analysis") + mediaSuffix
+            return drive.displayName(detail: String(localized: "analysis.usb.discovery.unavailable.label", table: "Analysis"))
         }
-        guard drive.isWholeDiskTarget else { return drive.displayName }
-        return drive.wholeDiskDisplayName
+        return drive.displayName
     }
 
     private var preservedPickerSelection: USBDrive? {

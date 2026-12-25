@@ -10,7 +10,6 @@ struct UniversalInstallationView: View {
     /// Registry identity verified at the analysis handoff.
     let targetDriveIdentity: String?
     let usbMonitor: USBTargetMonitor?
-    let targetDriveDisplayName: String?
     let systemName: String
     let detectedSystemIcon: NSImage?
     let isBetaInstaller: Bool
@@ -116,12 +115,6 @@ struct UniversalInstallationView: View {
     }
     var isRawImageWorkflow: Bool {
         linuxFlowContext?.isRawImageSelection == true
-    }
-    private var selectedDriveSummaryName: String? {
-        if let drive = targetDrive, drive.isWholeDiskTarget {
-            return drive.wholeDiskDisplayName
-        }
-        return targetDriveDisplayName ?? targetDrive?.displayName
     }
     /// An Option-selected volume is erased on its own; the rest of its disk stays intact.
     var isTargetVolumeSelection: Bool {
@@ -231,7 +224,7 @@ struct UniversalInstallationView: View {
                                 Spacer()
                             }
 
-                            if let name = selectedDriveSummaryName {
+                            if let name = targetDrive?.displayName {
                                 Divider()
                                     .overlay(Color.secondary.opacity(0.18))
 

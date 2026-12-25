@@ -20,7 +20,6 @@ struct SystemAnalysisView: View {
     @StateObject private var logic = AnalysisLogic()
     @State private var shouldResetToStart: Bool = false
     
-    @State private var selectedDriveDisplayNameSnapshot: String? = nil
     @State private var selectedDriveForInstallationSnapshot: USBDrive? = nil
     @State private var usbMonitor: USBTargetMonitor?
     @State private var selectedTargetIdentitySnapshot: String? = nil
@@ -203,7 +202,6 @@ struct SystemAnalysisView: View {
         logic.resetAll()
         isTabLocked = false
         navigateToInstall = false
-        selectedDriveDisplayNameSnapshot = nil
         selectedDriveForInstallationSnapshot = nil
         usbMonitor?.close()
         usbMonitor = nil
@@ -545,7 +543,6 @@ struct SystemAnalysisView: View {
                         targetDrive: selectedDriveForInstallationSnapshot,
                         targetDriveIdentity: selectedTargetIdentitySnapshot,
                         usbMonitor: usbMonitor,
-                        targetDriveDisplayName: selectedDriveDisplayNameSnapshot,
                         systemName: logic.recognizedVersion,
                         detectedSystemIcon: logic.detectedSystemIcon,
                         isBetaInstaller: isBetaInstallerSnapshot,
@@ -614,7 +611,6 @@ struct SystemAnalysisView: View {
 
     private func completeProceedToInstall() {
         guard canProceedToInstall else { return }
-        selectedDriveDisplayNameSnapshot = logic.selectedDrive?.displayName
         selectedDriveForInstallationSnapshot = logic.selectedDriveForInstallation
         selectedTargetIdentitySnapshot = logic.selectedTargetIdentity
         isBetaInstallerSnapshot = logic.isBetaInstaller

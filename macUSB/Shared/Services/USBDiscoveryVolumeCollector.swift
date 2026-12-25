@@ -57,7 +57,7 @@ enum USBDiscoveryVolumeCollector {
             let identity = media.flatMap { media in parentProof.identity.map { "\($0):\(media.identity)" } }
             if identity == nil { problem = .identityUnavailable }
             let drive = USBDrive(
-                name: values?.volumeName ?? url.lastPathComponent, device: device,
+                name: values?.volumeName ?? url.lastPathComponent, hardwareName: parent.hardwareName, device: device,
                 size: capacity.map { ByteCountFormatter.string(fromByteCount: $0, countStyle: .file) } ?? "--",
                 url: url, usbSpeed: parent.usbSpeed, mediaKind: parent.mediaKind, partitionScheme: .gpt, fileSystemFormat: .hfsPlus
             )

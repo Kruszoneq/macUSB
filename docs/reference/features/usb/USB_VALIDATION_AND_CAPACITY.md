@@ -26,7 +26,7 @@ Temporary export space is a separate requirement on the app's temporary volume. 
 ## macOS Target Selection and Formatting
 
 Recognized macOS workflows use physical whole-disk (`diskX`) targets by default:
-- target labels use `diskX - <size> - <USB standard>` for USB or `diskX - <size> - SD CARD` for SD cards,
+- target labels use `<drive name> - <size> - diskX` for USB and SD targets,
 - APFS and other existing formats remain selectable,
 - every non-PPC whole-disk target is passed to automatic GPT/HFS+ preparation with the `mac_USB` label,
 - PPC remains a specialized whole-disk path and keeps its existing APM/HFS+ formatting.
@@ -80,7 +80,7 @@ The registry probe stops at the nearest block-storage device. Device display nam
 
 Scan qualification reads removable status from `RemovableMedia`, then `Removable`, then the current same-identity registry media property when the preceding field is absent. Cards qualify only with confirmed removable status, including when external HDD/SSD support is enabled. Internal fixed disks, virtual devices, and unsupported registry transports remain excluded.
 
-Identified SD cards use the verbatim `SD CARD` hardware label in analysis and installation summaries and do not display the USB 2.0 warning. SD classification is retained through whole-disk selection, Option-volume selection, selection normalization, and PPC handoff.
+Identified SD cards use the same target label as USB drives and do not display the USB 2.0 warning. SD classification is retained through whole-disk selection, Option-volume selection, selection normalization, and PPC handoff.
 
 SD targets use the existing source-specific creation workflows. macOS workflows support whole-disk preparation and eligible GPT/HFS+ volumes selected through Option. Linux, Windows, and manual raw-image workflows use physical whole disks. Boot compatibility is determined by the source image and the destination computer's firmware and reader support.
 
@@ -129,8 +129,12 @@ UI rules:
 - while the initial target snapshot is being prepared, analysis UI shows the neutral waiting state,
 - when at least one physical USB or SD target is present but source recognition is still pending, the neutral waiting card remains visible instead of target-selection controls,
 - when the current presentation is empty and the snapshot has no issues, the UI shows `Nie wykryto nośnika USB`; this existing localized wording also covers an empty USB/SD catalog,
-- physical USB targets use `diskX - <size> - <USB standard>`; SD targets use `diskX - <size> - SD CARD`,
-- Option-selected HFS+ volumes use `diskXsY - <size> - <USB standard> - <volume name>` with `SD CARD` replacing the USB standard for SD cards,
+- physical USB and SD targets use `<drive name> - <size> - diskX`; without a reported name the label is `<size> - diskX`,
+- the drive name joins the vendor and product strings of the storage device in the current registry entry, without repeating a vendor the product already starts with; when the product is missing, it uses the diskutil `MediaName`, then the vendor,
+- Option-selected HFS+ volumes use `<volume name> (<drive name>) - <size> - diskXsY`,
+- unavailable targets show the localized unavailable label in place of the size,
+- target labels never show the USB standard or an SD marker; the detected USB standard appears only as the USB 2.0 warning card in the installation summary, and diagnostic logs keep both values,
+- the installation summary shows the same target label as the picker,
 - releasing Option restores the physical presentation; if an eligible volume remains selected, the picker keeps that one selected-volume entry visible until the selection changes,
 - when workflow routing changes to PPC, any selected volume is normalized to its parent physical `diskX` target; restore-legacy and Mavericks retain eligible volume selections.
 

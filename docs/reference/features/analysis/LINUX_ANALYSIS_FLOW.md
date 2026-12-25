@@ -118,7 +118,7 @@ Linux recognition is shown as successful detection in analysis UI and enables in
 - `linuxSourceURL` is assigned,
 - target selection uses physical external USB or positively identified removable SD whole disks (`diskX`) from the shared discovery snapshot,
 - Linux picker includes physical USB/SD media regardless of mountable volume presence,
-- Linux picker labels use `diskX - <size> - <USB standard>` for USB and `diskX - <size> - SD CARD` for identified SD cards (no volume-name suffix),
+- Linux picker labels use `<drive name> - <size> - diskX` for USB and identified SD cards (no volume name),
 - non-removable external USB disks stay gated by existing `AllowExternalDrives` preference,
 - identified SD cards always require confirmed removable status and may qualify in built-in readers reporting `Internal=true`, independently of `AllowExternalDrives`,
 - proceed is available after Linux capacity validation (APFS does not block Linux flow),
