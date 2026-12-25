@@ -55,11 +55,11 @@
         <ul class="page-list">
           <li>i file sorgente che selezioni (un’app di installazione o un’immagine disco);</li>
           <li>l’unità USB che selezioni come destinazione;</li>
-          <li>i file nella propria posizione temporanea (<i>macUSB_temp</i>), che crea e rimuove autonomamente;</li>
+          <li>i file nella propria cartella temporanea (<i>macUSB_temp</i>), che crea e rimuove autonomamente;</li>
           <li>le proprie impostazioni e i propri log di diagnostica, che restano sul tuo Mac.</li>
         </ul>
         <p>
-          Quando scarichi macOS, l’app salva inoltre in <i>/Applications</i>, o in una cartella scelta da te, il programma di installazione che crea. Per il resto, macUSB accede a posizioni protette solo per verificare rapidamente che l’accesso completo al disco sia attivo. Scopri <a href="#how-it-checks">come macUSB esegue questa verifica</a>.
+          Quando scarichi macOS, l’app salva inoltre il programma di installazione in <i>/Applications</i> o in una cartella a tua scelta. Per il resto, macUSB accede a posizioni protette solo per verificare rapidamente che l’accesso completo al disco sia attivo. Scopri <a href="#how-it-checks">come macUSB esegue questa verifica</a>.
         </p>
       </div>
     </aside>
@@ -84,7 +84,7 @@
       <h2>Cos’è l’accesso completo al disco</h2>
       <div class="page-card">
         <p>
-          L’accesso completo al disco è un’impostazione sulla privacy di macOS che si trova in <strong>Impostazioni di Sistema → Privacy e sicurezza → Accesso completo al disco</strong>. Quando è attivo per un’app, macOS non le impedisce più di aprire posizioni protette, come le cartelle Scrivania, Documenti e Download, i dati di altre app e le unità rimovibili.
+          L’accesso completo al disco è un’impostazione della privacy di macOS che si trova in <strong>Impostazioni di Sistema → Privacy e sicurezza → Accesso completo al disco</strong>. Quando è attivo per un’app, macOS non le impedisce più di accedere a posizioni protette, come le cartelle Scrivania, Documenti e Download, i dati di altre app e le unità rimovibili.
         </p>
         <p>
           Quando attivi questa impostazione, macOS mostra un avviso molto esplicito su tutto ciò a cui un’app di questo tipo <em>potrebbe</em> accedere.
@@ -97,7 +97,7 @@
       <h2>L’avviso sull’accesso completo al disco in macOS&nbsp;27.3</h2>
       <div class="page-card">
         <p>
-          A partire da macOS&nbsp;27.3, Apple ha cambiato il modo in cui viene concesso l’accesso completo al disco. Le app non vengono più aggiunte automaticamente all’elenco Accesso completo al disco e, prima di attivare il permesso, macOS suggerisce di limitare l’app a cartelle o app specifiche. Se scegli l’accesso completo, macOS mostra poi un riepilogo dettagliato di tutto ciò a cui un’app con questo permesso <em>potrebbe</em> accedere: messaggi, email, foto, cronologia di navigazione e dati di altri account utente, spesso con anteprime e con il numero reale di elementi.
+          Con macOS&nbsp;27.3, Apple ha cambiato il modo in cui viene concesso l’accesso completo al disco. Le app non vengono più aggiunte automaticamente all’elenco Accesso completo al disco e, prima dell’attivazione del permesso, macOS suggerisce di limitare l’accesso a cartelle o app specifiche. Se scegli l’accesso completo, macOS mostra poi un riepilogo dettagliato di tutto ciò a cui un’app con questo permesso <em>potrebbe</em> accedere: messaggi, email, foto, cronologia di navigazione e dati di altri account utente, spesso con anteprime e con il numero reale di elementi.
         </p>
         <p>
           L’avviso è lo stesso per tutte le app che richiedono l’accesso completo al disco e il suo tono è volutamente severo. Elenca ciò che il permesso rende <em>possibile</em> in generale. <strong>Non è un elenco di ciò a cui macUSB accede realmente.</strong>
@@ -110,7 +110,7 @@
         </figure>
 
         <p>
-          Limitare l’accesso a cartelle specifiche non è sufficiente per macUSB. Questa opzione può includere i file sorgente nelle cartelle scelte, ma non consente l’accesso diretto all’unità USB, di cui lo strumento di supporto di macUSB ha bisogno per scrivere e verificare le immagini raw e per installare macUSBoot.
+          Limitare l’accesso a cartelle specifiche non è sufficiente per macUSB. Questa opzione può bastare per i file sorgente che si trovano nelle cartelle scelte, ma non consente l’accesso diretto all’unità USB, di cui lo strumento di supporto di macUSB ha bisogno per scrivere e verificare le immagini raw e per installare macUSBoot.
         </p>
       </div>
     </section>
@@ -157,7 +157,7 @@
               <figcaption>Dopo la conferma di tutti gli avvisi, il pulsante <strong>Attiva l’accesso completo al disco</strong> diventa disponibile.</figcaption>
             </figure>
           </li>
-          <li>Inserisci la password di amministratore e fai clic su <strong>Modifica impostazioni</strong>.</li>
+          <li>Inserisci la password dell’amministratore e fai clic su <strong>Modifica impostazioni</strong>.</li>
           <li>
             Esci da macUSB e riapri l’app.
             <figure class="info-figure">
@@ -189,10 +189,10 @@
       <h2>Come macUSB verifica che l’accesso completo al disco sia attivo</h2>
       <div class="page-card">
         <p>
-          Apple non consente alle app di leggere il database della privacy (TCC), che registra quali app hanno l’accesso completo al disco. L’unico modo per sapere se il permesso è attivo è quindi provare ad accedere a una posizione protetta. macUSB prova prima a leggere un solo byte di un file di sistema con le preferenze di Time Machine. Se il risultato non è conclusivo, ad esempio perché il file non esiste, verifica se può aprire le cartelle di Mail, Messaggi, Safari e HomeKit nella tua cartella Libreria e leggere la prima voce della directory.
+          Apple non consente alle app di leggere il database della privacy (TCC), che registra quali app hanno l’accesso completo al disco. L’unico modo per sapere se il permesso è attivo è quindi provare ad accedere a una posizione protetta. macUSB prova prima a leggere un solo byte di un file di sistema con le preferenze di Time Machine. Se il risultato non è conclusivo, ad esempio perché il file non esiste, verifica se può aprire le cartelle di Mail, Messaggi, Safari e HomeKit nella tua cartella Libreria e leggerne la prima voce.
         </p>
         <p>
-          <strong>È una semplice verifica dell’accesso, che può dare come risultato solo sì o no. macUSB non apre né legge messaggi, email, cronologia di navigazione o altri contenuti privati, non conserva né mostra nulla di ciò a cui accede e non invia nulla da nessuna parte.</strong> Il byte e la voce della directory vengono scartati subito. L’unica informazione usata da macUSB è se macOS ha consentito o meno l’accesso.
+          <strong>È una semplice verifica dell’accesso, che può dare come risultato solo sì o no. macUSB non apre né legge messaggi, email, cronologia di navigazione o altri contenuti privati, non conserva né mostra nulla di ciò a cui accede e non invia nulla a nessuno.</strong> Il byte e la voce letti vengono scartati subito. L’unica informazione usata da macUSB è se macOS ha consentito o meno l’accesso.
         </p>
       </div>
     </section>
@@ -201,10 +201,10 @@
       <span class="section-kicker">Privacy</span>
       <h2>A cosa si connette macUSB</h2>
       <div class="page-card">
-        <p><strong>macUSB non raccoglie né invia dati di analisi</strong> e nulla viene inviato al suo autore. Le sue uniche connessioni di rete sono:</p>
+        <p><strong>macUSB non raccoglie né invia dati di analisi</strong> e nulla viene inviato al suo autore. Le uniche connessioni di rete dell’app sono:</p>
         <ul class="page-list">
-          <li><strong>All’avvio:</strong> una richiesta a <i>raw.githubusercontent.com</i> per un piccolo file con il numero della versione più recente di macUSB, usato per avvisarti quando è disponibile un aggiornamento. Puoi ripetere questa verifica dal menu.</li>
-          <li><strong>Quando apri la finestra di download di macOS:</strong> richieste a <i>swscan.apple.com</i> e <i>support.apple.com</i> per l’elenco dei programmi di installazione, poi ai server Apple per verificare le dimensioni del programma di installazione che scegli e scaricarlo. Se scegli di scaricare i file IPSW, l’elenco proviene da <i>mesu.apple.com</i>.</li>
+          <li><strong>All’avvio:</strong> una richiesta a <i>raw.githubusercontent.com</i> per ottenere un piccolo file con il numero della versione più recente di macUSB, usato per avvisarti quando è disponibile un aggiornamento. Puoi ripetere questa verifica dal menu.</li>
+          <li><strong>Quando apri la finestra di download di macOS:</strong> richieste a <i>swscan.apple.com</i> e <i>support.apple.com</i> per ottenere l’elenco dei programmi di installazione, poi ai server Apple per verificare le dimensioni del programma di installazione che scegli e scaricarlo. Se scegli di scaricare i file IPSW, l’elenco proviene da <i>mesu.apple.com</i>.</li>
           <li><strong>Quando un programma di installazione meno recente richiede Rosetta:</strong> se accetti di installare Rosetta, macOS lo scarica da Apple.</li>
         </ul>
         <p>
@@ -221,7 +221,7 @@
           Per creare un’unità avviabile servono i privilegi di amministratore: per inizializzare e formattare l’unità, per scrivervi direttamente un’immagine o per eseguire lo strumento <i>createinstallmedia</i> di Apple. macUSB lo fa tramite il proprio strumento di supporto, che macOS registra come servizio di sistema in background (approvato in <strong>Attività app in background</strong>, all’interno di <strong>Elementi login ed estensioni</strong>).
         </p>
         <p>
-          macOS considera lo strumento di supporto parte di macUSB, quindi gli applica le impostazioni sulla privacy di macUSB. Tuttavia, un servizio in background <strong>non può chiedere il permesso</strong>: macOS non mostra mai una richiesta di consenso per questo tipo di servizio. Quando lo strumento di supporto prova ad accedere a una posizione protetta per cui macUSB non ha il permesso, macOS nega subito l’accesso, senza mostrare alcuna richiesta.
+          macOS considera lo strumento di supporto parte di macUSB, quindi gli applica le impostazioni della privacy di macUSB. Tuttavia, un servizio in background <strong>non può chiedere il permesso</strong>: macOS non mostra mai una richiesta di consenso per questo tipo di servizio. Quando lo strumento di supporto prova ad accedere a una posizione protetta per cui macUSB non ha il permesso, macOS nega subito l’accesso, senza mostrare alcuna richiesta.
         </p>
       </div>
     </section>
@@ -231,7 +231,7 @@
       <h2>L’accesso completo al disco è davvero necessario?</h2>
       <div class="page-card">
         <p>
-          La possibilità di eliminare questo requisito è stata esaminata in dettaglio in macOS&nbsp;27.3. L’analisi ha incluso i log di sistema relativi alla privacy per ogni metodo di creazione, test eseguiti dopo aver revocato il permesso e una versione modificata dell’app, creata appositamente per farne a meno.
+          La possibilità di eliminare questo requisito è stata esaminata in dettaglio su macOS&nbsp;27.3. L’analisi ha riguardato i log di sistema relativi alla privacy per ogni metodo di creazione, i test eseguiti dopo aver revocato il permesso e una versione modificata dell’app, creata appositamente per farne a meno.
         </p>
 
         <h3>I programmi di installazione di macOS funzionano anche senza</h3>
@@ -241,15 +241,15 @@
 
         <h3>Senza accesso completo al disco, la scrittura diretta viene negata</h3>
         <p>
-          Le immagini Linux, altre immagini disco raw e il boot loader macUSBoot per Windows in modalità BIOS vengono scritti blocco per blocco <strong>direttamente sul dispositivo</strong>, non su uno dei suoi volumi. Anche durante la verifica di un’immagine raw, i dati vengono letti direttamente dal dispositivo.
+          Le immagini Linux, le altre immagini disco raw e il boot loader macUSBoot per Windows in modalità BIOS vengono scritti blocco per blocco <strong>direttamente sul dispositivo</strong>, non su uno dei suoi volumi. Anche durante la verifica di un’immagine raw, i dati vengono letti direttamente dal dispositivo.
         </p>
         <p>
-          Per consentire a un servizio in background di accedere direttamente al dispositivo, macOS accetta solo l’accesso completo al disco. Il permesso Volumi rimovibili è legato all’account utente e in questo caso non si applica, nemmeno con i privilegi di amministratore. Senza l’accesso completo al disco, ogni tentativo di scrivere direttamente sul dispositivo viene negato.
+          Un servizio in background può accedere direttamente al dispositivo solo con l’accesso completo al disco. Il permesso Volumi rimovibili è legato all’account utente e in questo caso non si applica, nemmeno con i privilegi di amministratore. Senza l’accesso completo al disco, ogni tentativo di scrivere direttamente sul dispositivo viene negato.
         </p>
 
         <h3>Lo strumento di supporto non può leggere le cartelle protette</h3>
         <p>
-          Quando un file sorgente si trova nella cartella Scrivania, Documenti o Download e lo strumento di supporto deve aprirlo direttamente, macOS nega l’accesso. Questo riguarda le immagini raw, le app di installazione e le immagini che lo strumento di supporto copia prima della scrittura e le immagini .iso di Windows che monta.
+          Quando un file sorgente si trova nella cartella Scrivania, Documenti o Download e lo strumento di supporto deve aprirlo direttamente, macOS nega l’accesso. Questo vale per le immagini raw, per le app di installazione e le immagini che lo strumento di supporto copia prima della scrittura e per le immagini .iso di Windows che monta.
         </p>
 
         <h3>La soluzione alternativa testata</h3>
@@ -319,7 +319,7 @@
       <h2>Perché il requisito rimane</h2>
       <div class="page-card">
         <p>
-          Per supportare tutti questi casi senza l’accesso completo al disco, servirebbe una soluzione alternativa diversa per quasi ogni metodo di creazione, oltre a un meccanismo dedicato solo per aprire l’unità USB in scrittura. Questo aggiungerebbe complessità e rischi alla parte più delicata dell’app, quella che cancella i dati, e alcuni casi continuerebbero a non funzionare senza una spiegazione chiara. Inoltre, sarebbe necessario spostare i programmi di installazione fuori dalle cartelle Scrivania, Documenti e Download.
+          Per supportare tutti questi casi senza l’accesso completo al disco, servirebbe una soluzione alternativa diversa per quasi ogni metodo di creazione, oltre a un meccanismo dedicato solo per aprire l’unità USB in scrittura. Questo aggiungerebbe complessità e rischi alla parte più delicata dell’app, quella che cancella i dati, e in alcuni casi l’operazione continuerebbe a non riuscire, senza una spiegazione chiara. Inoltre, sarebbe necessario spostare i programmi di installazione fuori dalle cartelle Scrivania, Documenti e Download.
         </p>
         <p>
           L’accesso completo al disco copre tutti i metodi di creazione con una sola impostazione. Per questo macUSB continua a richiederlo e lo usa solo per i file e l’unità coinvolti nella creazione di un’unità USB avviabile.

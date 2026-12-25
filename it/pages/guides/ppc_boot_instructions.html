@@ -70,14 +70,14 @@
           <span class="section-kicker">Dispositivo</span>
           <h2>Trovare l’unità USB</h2>
           <div class="page-card">
-            <p class="muted">Open Firmware usa nomi propri per le porte USB e le unità. Trova quello della tua unità.</p>
+            <p class="muted">Open Firmware assegna nomi specifici alle porte USB e alle unità. Trova quello della tua unità.</p>
             <ol class="page-list">
               <li>Digita <span class="kbd">dev usb0</span> e premi <strong>Invio&nbsp;(↩︎)</strong>.</li>
               <li>Digita <span class="kbd">ls</span> e premi <strong>Invio&nbsp;(↩︎)</strong> per vedere i dispositivi collegati.</li>
               <li>
                 Cerca un disco nell’elenco, di solito <span class="kbd">disk@1</span> o <span class="kbd">disk@2</span>.
                 <ul class="page-list">
-                  <li>Se non vedi nessun disco, controlla le altre porte: digita <span class="kbd">dev usb1</span>, <span class="kbd">dev usb2</span> e così via, ogni volta seguito da <span class="kbd">ls</span>, finché non lo trovi.</li>
+                  <li>Se non vedi nessun disco, controlla le altre porte: digita <span class="kbd">dev usb1</span>, <span class="kbd">dev usb2</span> e così via, ciascuno seguito da <span class="kbd">ls</span>, finché non trovi il disco.</li>
                 </ul>
               </li>
             </ol>
@@ -116,7 +116,7 @@
             <p>La possibilità di avviare un Mac da un’unità USB dipende dal modello e dalla versione di Open Firmware. Questi passaggi potrebbero non funzionare su tutti i Mac PowerPC.</p>
             <p><strong>Risultati dei test:</strong></p>
             <ul class="page-list">
-              <li><strong>iMac G3 (2001, Indigo):</strong> si avvia correttamente dall’unità USB, anche quando la scegli con il tasto <strong>Opzione&nbsp;(⌥)</strong>, senza inserire alcun comando.</li>
+              <li><strong>iMac G3 (2001, Indigo):</strong> si avvia correttamente dall’unità USB, anche quando la scegli con il tasto <strong>Opzione&nbsp;(⌥)</strong>, senza bisogno di inserire alcun comando.</li>
               <li><strong>iMac G5:</strong> si avvia correttamente dall’unità USB.</li>
               <li><strong>iBook G4:</strong> Open Firmware rileva l’unità USB, ma non riesce ad avviare il programma di installazione.</li>
             </ul>
