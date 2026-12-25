@@ -223,4 +223,14 @@ extension View {
     func macUSBSecondaryButtonStyle(isEnabled: Bool = true) -> some View {
         modifier(MacUSBSecondaryButtonStyleModifier(isEnabled: isEnabled))
     }
+
+    /// Use when the same button is the next step only in some states of its screen.
+    @ViewBuilder
+    func macUSBButtonStyle(isPrimary: Bool) -> some View {
+        if isPrimary {
+            macUSBPrimaryButtonStyle()
+        } else {
+            macUSBSecondaryButtonStyle()
+        }
+    }
 }

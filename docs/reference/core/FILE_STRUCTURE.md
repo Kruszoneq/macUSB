@@ -100,7 +100,7 @@
 ### Shared UI layout
 
 - `macUSB/Shared/UI/TouchBar/TouchbarSupport.swift` — global, fixed Touch Bar configuration (app branding).
-- `macUSB/Shared/UI/LiquidGlassCompatibility.swift` — visual-mode detection and the `macUSBPanelSurface`, `macUSBDockedBarSurface`, `macUSBPrimaryButtonStyle`, and `macUSBSecondaryButtonStyle` wrappers.
+- `macUSB/Shared/UI/LiquidGlassCompatibility.swift` — visual-mode detection and the `macUSBPanelSurface`, `macUSBDockedBarSurface`, `macUSBPrimaryButtonStyle`, `macUSBSecondaryButtonStyle`, and `macUSBButtonStyle(isPrimary:)` wrappers.
 - `macUSB/Shared/UI/DesignTokens.swift` — `MacUSBDesignTokens` spacing, corner radii, and scale values.
 - `macUSB/Shared/UI/BottomActionBar.swift` — shared bottom action zone container.
 - `macUSB/Shared/UI/StatusCard.swift` — shared status card and macOS beta badge.

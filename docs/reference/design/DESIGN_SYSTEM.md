@@ -20,10 +20,20 @@ Use wrappers from `LiquidGlassCompatibility.swift`:
 - `macUSBDockedBarSurface`
 - `macUSBPrimaryButtonStyle`
 - `macUSBSecondaryButtonStyle`
+- `macUSBButtonStyle(isPrimary:)`
 
 Use spacing/radius tokens from `MacUSBDesignTokens`.
 Use `BottomActionBar` with `safeAreaInset(edge: .bottom)` for bottom action zones.
 Use global in-app toasts only for transient, non-blocking state changes; they should use a neutral native SwiftUI glass surface on systems that support Liquid Glass and a neutral fallback surface on older macOS versions.
+
+## Button Emphasis
+
+- `macUSBPrimaryButtonStyle` marks the most likely next step on a screen. Buttons that leave a screen, quit the app, or cancel a running operation use `macUSBSecondaryButtonStyle` when they appear beside a next step or while work is in progress.
+- A screen without a clear next step has no primary button. A sheet's final `Close` or `Done` button can stay primary.
+- Use `macUSBButtonStyle(isPrimary:)` when the same button changes emphasis with the screen state.
+- Finish screen: `Eject Drive` is primary after success, and `Start Over` is primary after failure, cancellation, or drive loss during creation. `Quit macUSB` is always secondary.
+- Downloader: `Download` is primary in the list, and `Create a USB drive with this installer` is primary in the summary. The bottom `Close`/`Cancel` button is always secondary.
+- Checksum sheet: `Cancel` is secondary while the checksum is calculated, and `Close` is primary afterwards.
 
 ## Status Text Colors
 

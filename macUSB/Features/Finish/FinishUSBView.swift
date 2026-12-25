@@ -418,7 +418,7 @@ struct FinishUSBView: View {
                             .frame(maxWidth: .infinity)
                             .padding(8)
                         }
-                        .macUSBSecondaryButtonStyle()
+                        .macUSBButtonStyle(isPrimary: !isSuccessResult)
 
                         Button(action: { NSApplication.shared.terminate(nil) }) {
                             HStack {
@@ -428,7 +428,7 @@ struct FinishUSBView: View {
                             .frame(maxWidth: .infinity)
                             .padding(8)
                         }
-                        .macUSBPrimaryButtonStyle()
+                        .macUSBSecondaryButtonStyle()
                     }
                     .transition(.opacity.combined(with: .move(edge: .bottom)))
                 }

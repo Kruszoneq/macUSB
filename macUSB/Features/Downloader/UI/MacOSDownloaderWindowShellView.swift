@@ -65,7 +65,7 @@ struct MacOSDownloaderWindowShellView: View {
                     .frame(maxWidth: .infinity)
                     .padding(8)
                 }
-                .macUSBPrimaryButtonStyle()
+                .macUSBSecondaryButtonStyle()
             }
         }
         .sheet(isPresented: $isOptionsPresented, onDismiss: applySelectedDownloadKind) {

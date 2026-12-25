@@ -109,7 +109,7 @@ extension MacOSDownloaderWindowShellView {
                             .padding(.vertical, 6)
                         }
                         .frame(maxWidth: .infinity)
-                        .macUSBSecondaryButtonStyle()
+                        .macUSBPrimaryButtonStyle()
                         .help(String(localized: "downloader.summary.analyze.help", table: "Downloader"))
                     }
                     
