@@ -14,10 +14,12 @@ extension AnalysisLogic {
     private func loadWindowsDetectedSystemIcon(for family: WindowsFamily) -> NSImage? {
         let iconName: String
         switch family {
+        case .xp, .vista, .seven, .server2003, .server2008R2:
+            iconName = "Win7"
+        case .eight, .eightOne, .ten, .server2012, .server2012R2, .server2016, .server2019, .server2022:
+            iconName = "Win10"
         case .eleven, .server2025:
             iconName = "Win11"
-        default:
-            iconName = "Win10"
         }
 
         let iconURL =

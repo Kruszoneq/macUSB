@@ -42,7 +42,6 @@
 		A10000012F0000010000005D /* Workflow/Windows/HelperWorkflowWindowsTargetResolution.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000012F0000010000005E /* Workflow/Windows/HelperWorkflowWindowsTargetResolution.swift */; };
 		B10000012F00000100000001 /* macUSB/Resources/Sounds/burn_complete.aif in Resources */ = {isa = PBXBuildFile; fileRef = B10000012F00000100000002 /* macUSB/Resources/Sounds/burn_complete.aif */; };
 		C10000012F00000100000001 /* ../macUSB/Shared/Localization/HelperWorkflowLocalizationKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000012F00000100000002 /* ../macUSB/Shared/Localization/HelperWorkflowLocalizationKeys.swift */; };
-		D10000012F00000100000001 /* macUSB/Resources/Icons/Linux/Distros in Resources */ = {isa = PBXBuildFile; fileRef = D10000012F00000100000002 /* macUSB/Resources/Icons/Linux/Distros */; };
 		DD0000012F00000100000001 /* ../macUSB/Shared/Services/USBTargetMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000012F00000100000002 /* ../macUSB/Shared/Services/USBTargetMonitor.swift */; };
 		DD0000032F00000100000001 /* Service/HelperTargetRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000032F00000100000002 /* Service/HelperTargetRegistry.swift */; };
 		DD0000052F00000100000001 /* Workflow/HelperWorkflowTargetGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000052F00000100000002 /* Workflow/HelperWorkflowTargetGuard.swift */; };
@@ -203,7 +202,6 @@
 		A10000012F0000010000005E /* Workflow/Windows/HelperWorkflowWindowsTargetResolution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/Windows/HelperWorkflowWindowsTargetResolution.swift; sourceTree = "<group>"; };
 		B10000012F00000100000002 /* macUSB/Resources/Sounds/burn_complete.aif */ = {isa = PBXFileReference; lastKnownFileType = audio.aiff; path = macUSB/Resources/Sounds/burn_complete.aif; sourceTree = "<group>"; };
 		C10000012F00000100000002 /* ../macUSB/Shared/Localization/HelperWorkflowLocalizationKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../macUSB/Shared/Localization/HelperWorkflowLocalizationKeys.swift; sourceTree = "<group>"; };
-		D10000012F00000100000002 /* macUSB/Resources/Icons/Linux/Distros */ = {isa = PBXFileReference; lastKnownFileType = folder; path = macUSB/Resources/Icons/Linux/Distros; sourceTree = "<group>"; };
 		DD0000012F00000100000002 /* ../macUSB/Shared/Services/USBTargetMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../macUSB/Shared/Services/USBTargetMonitor.swift; sourceTree = "<group>"; };
 		DD0000032F00000100000002 /* Service/HelperTargetRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Service/HelperTargetRegistry.swift; sourceTree = "<group>"; };
 		DD0000052F00000100000002 /* Workflow/HelperWorkflowTargetGuard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow/HelperWorkflowTargetGuard.swift; sourceTree = "<group>"; };
@@ -402,6 +400,8 @@
 				Resources/Creator.xcstrings,
 				Resources/Downloader.xcstrings,
 				Resources/FinishUSB.xcstrings,
+				Resources/Icons/Linux/TUX_SOURCE_AND_LICENSE.md,
+				Resources/Icons/Linux/Tux.svg,
 				Resources/Icons/OS/os_10_7_lion.icns,
 				Resources/Icons/OS/os_10_8_mountain_lion.icns,
 				Resources/Icons/OS/os_10_9_maverics.icns,
@@ -418,7 +418,8 @@
 				Resources/Icons/OS/os_15_7_sequoia.icns,
 				Resources/Icons/OS/os_26_2_tahoe.icns,
 				Resources/Icons/OS/os_27_0_golden_gate.icns,
-				Resources/Icons/Windows/SOURCE_AND_LICENSE.txt,
+				Resources/Icons/Windows/SOURCE_AND_LICENSE.md,
+				Resources/Icons/Windows/Win7.svg,
 				Resources/Icons/Windows/Win10.svg,
 				Resources/Icons/Windows/Win11.svg,
 				Resources/Localizable.xcstrings,
@@ -712,7 +713,6 @@
 				A10000012F00000100000007 /* macUSB/Resources/LaunchDaemons/com.kruszoneq.macusb.helper.plist */,
 				A10000012F00000100000042 /* macUSB/Resources/LaunchDaemons/com.kruszoneq.macusb.helper.debug.plist */,
 				B10000012F00000100000002 /* macUSB/Resources/Sounds/burn_complete.aif */,
-				D10000012F00000100000002 /* macUSB/Resources/Icons/Linux/Distros */,
 				E10000012F00000100000002 /* macUSB/Resources/Bootloaders/macUSBoot */,
 			);
 			name = "Recovered References";
@@ -977,7 +977,6 @@
 			files = (
 				0F0460D42EF45FFC00C6F937 /* version.json in Resources */,
 				B10000012F00000100000001 /* macUSB/Resources/Sounds/burn_complete.aif in Resources */,
-				D10000012F00000100000001 /* macUSB/Resources/Icons/Linux/Distros in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
