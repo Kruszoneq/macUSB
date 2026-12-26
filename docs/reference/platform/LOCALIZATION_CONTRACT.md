@@ -22,6 +22,8 @@ Supported language handling must remain coherent between runtime behavior and lo
 
 `LanguageManager` resolves the effective language from the saved selection or system-language detection in automatic mode. Its `locale` and `layoutDirection` describe that same language; layout direction follows Foundation's character direction for the locale's language, including right-to-left Persian (`fa`).
 
+`Options → Language` is a single picker bound to the saved selection, so only the chosen item is checked: `Automatic` or one language. The detected language is not marked separately. The relaunch prompt appears only when the effective language after the change differs from the language the current process runs in, so switching between `Automatic` and the same language chosen manually needs no relaunch.
+
 The main SwiftUI flow explicitly injects both values into its root environment and refreshes them when the selected language changes. The downloader coordinator injects both values into its separate `NSHostingController` root when the window opens; language changes are locked while that window is open. SwiftUI sheets and child views inherit the values from their owning root. Native menus and AppKit alerts continue to use the existing `AppleLanguages` and language-change restart flow.
 
 ## Catalog and Table Map

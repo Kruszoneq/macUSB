@@ -136,122 +136,24 @@ struct macUSBApp: App {
                     Label(String(localized: "app.external_drives.permissions.reset.menu", table: "App"), systemImage: "arrow.clockwise.circle")
                 }
                 Divider()
-                Menu {
-                    Button {
-                        languageManager.currentLanguage = "auto"
-                    } label: {
-                        if languageManager.isAuto {
-                            Label(String(localized: "app.language.automatic", table: "App"), systemImage: "checkmark")
-                        } else {
-                            Text(String(localized: "app.language.automatic", table: "App"))
-                        }
-                    }
+                Picker(selection: $languageManager.selectedLanguage) {
+                    Text("app.language.automatic", tableName: "App").tag(LanguageManager.automaticSelection)
                     Divider()
-                    Button { languageManager.currentLanguage = "pl" } label: {
-                        if languageManager.currentLanguage == "pl" {
-                            Label(String(localized: "app.language.name.pl", table: "App"), systemImage: "checkmark")
-                        } else {
-                            Text("app.language.name.pl", tableName: "App")
-                        }
-                    }
-                    Button { languageManager.currentLanguage = "en" } label: {
-                        if languageManager.currentLanguage == "en" {
-                            Label(String(localized: "app.language.name.en", table: "App"), systemImage: "checkmark")
-                        } else {
-                            Text("app.language.name.en", tableName: "App")
-                        }
-                    }
-                    Button { languageManager.currentLanguage = "de" } label: {
-                        if languageManager.currentLanguage == "de" {
-                            Label(String(localized: "app.language.name.de", table: "App"), systemImage: "checkmark")
-                        } else {
-                            Text("app.language.name.de", tableName: "App")
-                        }
-                    }
-                    Button { languageManager.currentLanguage = "fr" } label: {
-                        if languageManager.currentLanguage == "fr" {
-                            Label(String(localized: "app.language.name.fr", table: "App"), systemImage: "checkmark")
-                        } else {
-                            Text("app.language.name.fr", tableName: "App")
-                        }
-                    }
-                    Button { languageManager.currentLanguage = "es" } label: {
-                        if languageManager.currentLanguage == "es" {
-                            Label(String(localized: "app.language.name.es", table: "App"), systemImage: "checkmark")
-                        } else {
-                            Text("app.language.name.es", tableName: "App")
-                        }
-                    }
-                    Button { languageManager.currentLanguage = "pt-BR" } label: {
-                        if languageManager.currentLanguage == "pt-BR" {
-                            Label(String(localized: "app.language.name.pt_br", table: "App"), systemImage: "checkmark")
-                        } else {
-                            Text("app.language.name.pt_br", tableName: "App")
-                        }
-                    }
-                    Button { languageManager.currentLanguage = "ru" } label: {
-                        if languageManager.currentLanguage == "ru" {
-                            Label(String(localized: "app.language.name.ru", table: "App"), systemImage: "checkmark")
-                        } else {
-                            Text("app.language.name.ru", tableName: "App")
-                        }
-                    }
-                    Button { languageManager.currentLanguage = "zh-Hans" } label: {
-                        if languageManager.currentLanguage == "zh-Hans" {
-                            Label(String(localized: "app.language.name.zh_hans", table: "App"), systemImage: "checkmark")
-                        } else {
-                            Text("app.language.name.zh_hans", tableName: "App")
-                        }
-                    }
-                    Button { languageManager.currentLanguage = "ja" } label: {
-                        if languageManager.currentLanguage == "ja" {
-                            Label(String(localized: "app.language.name.ja", table: "App"), systemImage: "checkmark")
-                        } else {
-                            Text("app.language.name.ja", tableName: "App")
-                        }
-                    }
-                    Button { languageManager.currentLanguage = "it" } label: {
-                        if languageManager.currentLanguage == "it" {
-                            Label(String(localized: "app.language.name.it", table: "App"), systemImage: "checkmark")
-                        } else {
-                            Text("app.language.name.it", tableName: "App")
-                        }
-                    }
-                    Button { languageManager.currentLanguage = "uk" } label: {
-                        if languageManager.currentLanguage == "uk" {
-                            Label(String(localized: "app.language.name.uk", table: "App"), systemImage: "checkmark")
-                        } else {
-                            Text("app.language.name.uk", tableName: "App")
-                        }
-                    }
-                    Button { languageManager.currentLanguage = "vi" } label: {
-                        if languageManager.currentLanguage == "vi" {
-                            Label(String(localized: "app.language.name.vi", table: "App"), systemImage: "checkmark")
-                        } else {
-                            Text("app.language.name.vi", tableName: "App")
-                        }
-                    }
-                    Button { languageManager.currentLanguage = "tr" } label: {
-                        if languageManager.currentLanguage == "tr" {
-                            Label(String(localized: "app.language.name.tr", table: "App"), systemImage: "checkmark")
-                        } else {
-                            Text("app.language.name.tr", tableName: "App")
-                        }
-                    }
-                    Button { languageManager.currentLanguage = "nl" } label: {
-                        if languageManager.currentLanguage == "nl" {
-                            Label(String(localized: "app.language.name.nl", table: "App"), systemImage: "checkmark")
-                        } else {
-                            Text("app.language.name.nl", tableName: "App")
-                        }
-                    }
-                    Button { languageManager.currentLanguage = "fa" } label: {
-                        if languageManager.currentLanguage == "fa" {
-                            Label(String(localized: "app.language.name.fa", table: "App"), systemImage: "checkmark")
-                        } else {
-                            Text("app.language.name.fa", tableName: "App")
-                        }
-                    }
+                    Text("app.language.name.pl", tableName: "App").tag("pl")
+                    Text("app.language.name.en", tableName: "App").tag("en")
+                    Text("app.language.name.de", tableName: "App").tag("de")
+                    Text("app.language.name.fr", tableName: "App").tag("fr")
+                    Text("app.language.name.es", tableName: "App").tag("es")
+                    Text("app.language.name.pt_br", tableName: "App").tag("pt-BR")
+                    Text("app.language.name.ru", tableName: "App").tag("ru")
+                    Text("app.language.name.zh_hans", tableName: "App").tag("zh-Hans")
+                    Text("app.language.name.ja", tableName: "App").tag("ja")
+                    Text("app.language.name.it", tableName: "App").tag("it")
+                    Text("app.language.name.uk", tableName: "App").tag("uk")
+                    Text("app.language.name.vi", tableName: "App").tag("vi")
+                    Text("app.language.name.tr", tableName: "App").tag("tr")
+                    Text("app.language.name.nl", tableName: "App").tag("nl")
+                    Text("app.language.name.fa", tableName: "App").tag("fa")
                 } label: {
                     Label(String(localized: "app.language.menu.title", table: "App"), systemImage: "globe")
                 }
