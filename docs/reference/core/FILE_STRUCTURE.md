@@ -21,7 +21,7 @@
 
 ### Welcome layout
 
-- `macUSB/Features/Welcome/AppBranding.swift` — app name and slogan constants for the welcome screen and Touch Bar.
+- `macUSB/Features/Welcome/AppBranding.swift` — app name and Touch Bar slogan text.
 - `macUSB/Features/Welcome/WelcomeView.swift` — welcome UI, manual and optional automatic analysis navigation.
 - `macUSB/Features/Welcome/WelcomeAutoSkipPreferences.swift` — NSAlert confirmation before persisting the automatic welcome-skip preference.
 - `macUSB/Features/Welcome/WelcomeStartupCoordinator.swift` — session-owned startup orchestration, prerequisite gating, and one-shot automatic navigation.

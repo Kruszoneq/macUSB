@@ -16717,6 +16717,100 @@
         }
       }
     },
+    "app.welcome.hero.slogan" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Komplettlösung zum Erstellen\nstartfähiger USB-Laufwerke am Mac"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The all-in-one bootable USB creator for Mac"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La app todo en uno para crear\nunidades USB de arranque desde tu Mac"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابزاری کامل برای ساخت\nدرایوهای USB قابل راه‌اندازی در Mac"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app Mac tout-en-un\npour créer des supports USB démarrables"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app Mac tutto in uno\nper creare unità USB avviabili"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "起動可能なUSBドライブを作成できる\nMac用オールインワンアプリ"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De alles-in-één-app\nom opstartbare USB-schijven te maken op je Mac"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kompletne narzędzie do tworzenia\nrozruchowych nośników USB na Macu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O app completo para criar\nunidades USB inicializáveis no Mac"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Универсальный инструмент для создания\nзагрузочных USB-накопителей на Mac"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac için hepsi bir arada\nönyüklenebilir USB sürücü oluşturma aracı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Універсальний інструмент для створення\nзавантажувальних USB-накопичувачів на Mac"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ứng dụng tất cả trong một dành cho máy Mac\nđể tạo ổ USB có thể khởi động"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Mac 上创建可引导 USB 驱动器的\n一站式工具"
+          }
+        }
+      }
+    },
     "app.welcome.navigation.title" : {
       "extractionState" : "manual",
       "localizations" : {
