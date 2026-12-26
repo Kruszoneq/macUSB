@@ -402,7 +402,7 @@ struct SystemAnalysisView: View {
                             .font(sectionIconFont)
                             .foregroundColor(.secondary)
                             .frame(width: MacUSBDesignTokens.iconColumnWidth)
-                    } else if isValid, logic.isWindowsDetected, let detectedIcon = logic.detectedSystemIcon {
+                    } else if isValid, logic.isWindowsDetected || logic.isLinuxDetected, let detectedIcon = logic.detectedSystemIcon {
                         Image(nsImage: detectedIcon)
                             .renderingMode(.template)
                             .resizable()

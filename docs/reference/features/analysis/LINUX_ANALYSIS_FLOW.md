@@ -85,7 +85,7 @@ Detection result must produce:
 Classification uses two layers:
 
 - dedicated high-confidence rules for popular distros (for example Ubuntu/Xubuntu, Debian, Kali, Arch, Manjaro, openSUSE, Fedora),
-- catalog-based signal matching for additional distros available in icon resources (based on bounded metadata fields, without recursive filesystem scans).
+- catalog-based signal matching for additional distros (based on bounded metadata fields, without recursive filesystem scans).
 
 Dedicated Linux rules include:
 
@@ -101,7 +101,6 @@ Dedicated Linux rules include:
   - version is the highest `openmediavault-installer` upstream version (Debian revision dropped), compared numerically,
   - the version stays unresolved when no installer package is present or any installer version is not purely numeric,
   - the installer package version stands in for the release version, because the release package itself is only inside `live/filesystem.squashfs`, which is not unpacked; a release whose ISO keeps an older installer package shows the installer version.
-- Proxmox, TrueNAS, XCP-ng, and openmediavault have no dedicated icon and use the generic `linux.png`.
 
 If Linux signals are present but distro cannot be matched, result is still Linux and displayed as unknown distro.
 
@@ -139,12 +138,12 @@ Manual raw-image selection sets Linux workflow state without distro recognition:
 
 Required USB/SD capacity is the selected source file's logical size plus 5%, rounded up to a byte. The UI presents the smallest fitting 2/4/8/16/32/64 GB (or larger doubling) class, while physical USB/SD validation uses the exact byte requirement. If the source size cannot be resolved, analysis alerts the user and applies the `16 GB` class with a `15_000_000_000`-byte threshold. This rule also applies to manual raw `.iso` and `.img` selection.
 
-Linux detected state uses icon fallback chain:
+System icon:
 
-- first: distro-specific icon from `macUSB/Resources/Icons/Linux/Distros/*.png` when distro is recognized and mapped,
-  runtime lookup supports `Icons/Linux/Distros`, bundled `Distros`, and bundle-root variants,
-- second: generic Linux icon `macUSB/Resources/Icons/Linux/Distros/linux.png`, resolved through the same lookup variants,
-- third: SF Symbol fallback in UI when no file icon could be loaded.
+- every recognized Linux image, including an unknown distribution, uses the same `Tux.svg` icon,
+- the icon is stored in `macUSB/Resources/Icons/Linux/` and loaded as a template image, so each screen can apply its own color,
+- the author acknowledgment required by the Tux license is kept in `TUX_SOURCE_AND_LICENSE.md` and in the `Tux.svg` comment; both files ship in the app bundle,
+- when the icon file cannot be loaded, the UI uses an SF Symbol.
 
 ## Logging Contract
 
