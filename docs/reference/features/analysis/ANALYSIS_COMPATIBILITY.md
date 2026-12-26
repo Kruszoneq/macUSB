@@ -28,6 +28,8 @@ The open panel, drag and drop, and the downloader handoff accept `.dmg`, `.iso`,
 
 A drag is validated before it is dropped. Only a drag with exactly one supported file highlights the source section and can be dropped. Any other drag, including several files at once, is refused without a highlight or message.
 
+Selecting or dropping a different file while analysis is running ends that analysis: `isAnalyzing` and its operation token are cleared, the late result is ignored, and an image mounted for the replaced source is detached. The new file then waits for `Analyze`. Selecting the file that is already being analyzed keeps the current analysis running.
+
 The highlight extends `10 pt` past the sides of the source section, so the section content keeps the same width as the USB section.
 
 ## Detection Source of Truth
