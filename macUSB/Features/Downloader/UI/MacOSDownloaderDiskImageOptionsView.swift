@@ -62,7 +62,7 @@ struct MacOSDownloaderDiskImageOptionsView: View {
                 Button {
                     dismiss()
                 } label: {
-                    Text(String(localized: "downloader.action.ok", table: "Downloader"))
+                    Text(String(localized: "downloader.options.done.action", table: "Downloader"))
                         .padding(.horizontal, 16)
                         .padding(.vertical, 6)
                 }

@@ -26,13 +26,20 @@ final class NotificationPermissionManager {
         refreshState()
     }
 
-    func handleMenuNotificationsTapped() {
+    /// The menu checkmark follows the effective state, so it appears only after the system
+    /// grants permission. Turning notifications off never needs permission.
+    func setEnabledFromMenu(_ enabled: Bool) {
+        guard enabled else {
+            setEnabledInApp(false)
+            refreshState()
+            return
+        }
+
         UNUserNotificationCenter.current().getNotificationSettings { settings in
             let status = settings.authorizationStatus
 
             if self.isSystemAuthorized(status) {
-                let currentlyEnabled = self.isEnabledInApp()
-                self.setEnabledInApp(!currentlyEnabled)
+                self.setEnabledInApp(true)
                 self.refreshState()
                 return
             }

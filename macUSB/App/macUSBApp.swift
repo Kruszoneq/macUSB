@@ -159,20 +159,11 @@ struct macUSBApp: App {
                 }
                 .disabled(!menuState.isLanguageChangeEnabled)
                 Divider()
-                Button {
-                    NotificationPermissionManager.shared.handleMenuNotificationsTapped()
-                } label: {
-                    if menuState.notificationsEnabled {
-                        Label(
-                            String(localized: "app.notifications.menu.enabled", table: "App"),
-                            systemImage: "bell.and.waves.left.and.right"
-                        )
-                    } else {
-                        Label(
-                            String(localized: "app.notifications.menu.disabled", table: "App"),
-                            systemImage: "bell.slash"
-                        )
-                    }
+                Toggle(isOn: Binding(
+                    get: { menuState.notificationsEnabled },
+                    set: { NotificationPermissionManager.shared.setEnabledFromMenu($0) }
+                )) {
+                    Label(String(localized: "app.notifications.menu.show", table: "App"), systemImage: "bell")
                 }
             }
             CommandMenu(String(localized: "app.menu.tools.title", table: "App")) {
@@ -275,13 +266,13 @@ struct macUSBApp: App {
                 Button {
                     exportDiagnosticLogs(previousSession: false)
                 } label: {
-                    Label(String(localized: "app.diagnostics.export.current.menu", table: "App"), systemImage: "square.and.arrow.down")
+                    Label(String(localized: "app.diagnostics.export.current.menu", table: "App"), systemImage: "square.and.arrow.up")
                 }
                 .keyboardShortcut("l", modifiers: [.option])
                 Button {
                     exportDiagnosticLogs(previousSession: true)
                 } label: {
-                    Label(String(localized: "app.diagnostics.export.previous.menu", table: "App"), systemImage: "square.and.arrow.down")
+                    Label(String(localized: "app.diagnostics.export.previous.menu", table: "App"), systemImage: "square.and.arrow.up")
                 }
                 .disabled(!AppLogging.hasPreviousSessionLogs)
             }
