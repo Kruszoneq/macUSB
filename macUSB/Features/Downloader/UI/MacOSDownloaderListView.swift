@@ -14,19 +14,16 @@ extension MacOSDownloaderWindowShellView {
                     Button {
                         handlePrerequisiteWarningTap()
                     } label: {
+                        // The system does not dim an explicit color in a disabled button.
                         Image(systemName: "exclamationmark.triangle.fill")
                             .foregroundStyle(.orange)
+                            .opacity(isDiscoveryInProgress || prerequisiteController.isChecking ? 0.5 : 1)
                             .padding(.horizontal, 10)
                             .padding(.vertical, 6)
                     }
                     .macUSBSecondaryButtonStyle()
                     .tint(.orange)
                     .disabled(isDiscoveryInProgress || prerequisiteController.isChecking)
-                    .opacity(
-                        isDiscoveryInProgress || prerequisiteController.isChecking
-                            ? 0.65
-                            : 1.0
-                    )
                     .help(String(localized: "downloader.prerequisites.warning_help", table: "Downloader"))
                     .transition(.scale(scale: 0.85).combined(with: .opacity))
                 }
@@ -40,7 +37,6 @@ extension MacOSDownloaderWindowShellView {
                 }
                 .macUSBSecondaryButtonStyle()
                 .disabled(isDiscoveryInProgress)
-                .opacity(isDiscoveryInProgress ? 0.65 : 1.0)
                 .help(String(localized: "downloader.selection.refresh.help", table: "Downloader"))
 
                 Button {
@@ -55,7 +51,6 @@ extension MacOSDownloaderWindowShellView {
                 }
                 .macUSBSecondaryButtonStyle()
                 .disabled(isDiscoveryInProgress)
-                .opacity(isDiscoveryInProgress ? 0.65 : 1.0)
             }
             .animation(
                 .easeInOut(duration: 0.22),
@@ -185,10 +180,10 @@ extension MacOSDownloaderWindowShellView {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(.macUSBStatusText(.warning))
                     Text(description)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.macUSBStatusText(.warning))
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -271,7 +266,7 @@ extension MacOSDownloaderWindowShellView {
                     if let secondaryText = entrySecondaryText(for: entry) {
                         Text(secondaryText)
                             .font(.caption2.italic())
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(isSelected ? AnyShapeStyle(.macUSBStatusSecondaryText) : AnyShapeStyle(.secondary))
                     }
 
                     if isSelected, entry.isModelSpecific {
@@ -283,7 +278,7 @@ extension MacOSDownloaderWindowShellView {
                             entry.compatibleModelIDs.joined(separator: ", ")
                         ))
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.macUSBStatusSecondaryText)
                             .fixedSize(horizontal: false, vertical: true)
                             .padding(.top, 2)
                             .transition(.move(edge: .top).combined(with: .opacity))
@@ -311,11 +306,6 @@ extension MacOSDownloaderWindowShellView {
                     .macUSBPrimaryButtonStyle()
                     .disabled(
                         !supportsProductionDownload || prerequisiteController.isChecking
-                    )
-                    .opacity(
-                        supportsProductionDownload && !prerequisiteController.isChecking
-                            ? 1
-                            : 0.6
                     )
                 }
                 .transition(.opacity.combined(with: .move(edge: .top)))
@@ -472,7 +462,7 @@ extension MacOSDownloaderWindowShellView {
         if entry.isBeta {
             Text(verbatim: "BETA")
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
+                .foregroundStyle(isSelected ? AnyShapeStyle(.macUSBStatusText(.active)) : AnyShapeStyle(Color.secondary))
                 .padding(.horizontal, 7)
                 .padding(.vertical, 2)
                 .background(
@@ -500,7 +490,7 @@ extension MacOSDownloaderWindowShellView {
         if entry.isDownloaded {
             Text(String(localized: "downloader.local_installers.downloaded_badge", table: "Downloader"))
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(Color.accentColor)
+                .foregroundStyle(.macUSBStatusText(.active))
                 .padding(.horizontal, 7)
                 .padding(.vertical, 2)
                 .background(
@@ -519,7 +509,7 @@ extension MacOSDownloaderWindowShellView {
         if entry.isModelSpecific {
             Text(String(localized: "downloader.model_specific.badge", table: "Downloader"))
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(Color.orange)
+                .foregroundStyle(.macUSBStatusText(.warning))
                 .lineLimit(1)
                 .fixedSize()
                 .padding(.horizontal, 7)

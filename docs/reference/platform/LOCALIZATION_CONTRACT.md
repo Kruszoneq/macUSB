@@ -22,6 +22,8 @@ Supported language handling must remain coherent between runtime behavior and lo
 
 `LanguageManager` resolves the effective language from the saved selection or system-language detection in automatic mode. Its `locale` and `layoutDirection` describe that same language; layout direction follows Foundation's character direction for the locale's language, including right-to-left Persian (`fa`).
 
+`Options → Language` is a single picker bound to the saved selection, so only the chosen item is checked: `Automatic` or one language. The detected language is not marked separately. The relaunch prompt appears only when the effective language after the change differs from the language the current process runs in, so switching between `Automatic` and the same language chosen manually needs no relaunch.
+
 The main SwiftUI flow explicitly injects both values into its root environment and refreshes them when the selected language changes. The downloader coordinator injects both values into its separate `NSHostingController` root when the window opens; language changes are locked while that window is open. SwiftUI sheets and child views inherit the values from their owning root. Native menus and AppKit alerts continue to use the existing `AppleLanguages` and language-change restart flow.
 
 ## Catalog and Table Map
@@ -131,6 +133,10 @@ All localized UI text follows the Apple Human Interface Guidelines for [Writing]
 - Format specifiers keep their type and meaning. Use positional specifiers (`%1$@`) whenever a language reorders them. Check every text after substitution of long drive names, paths, and version names.
 - In Persian, wrap every substituted value (`%@`, `%1$@`, `%d`) in First Strong Isolate (U+2068) and Pop Directional Isolate (U+2069), so left-to-right names, paths, versions, and numbers keep their order inside right-to-left text.
 - Numbers in UI text use Latin digits (0–9) in every language, including Persian, so they match sizes, speeds, versions, and other values shown next to them. When a number is formatted with a locale, for example to select plural forms, use that language's locale with the `@numbers=latn` keyword.
+- Sizes, decimal numbers, and durations in UI text are formatted only through `LocalizedValueFormatter`. Decimal separators follow the region selected in System Settings, as the HIG requires, and byte units follow the app language (`18,41 GB`, French `18,41 Go`). A size always has a space before its unit, and its unit is part of the formatted value, never of the surrounding catalog text. Values that change live keep a fixed number of fraction digits.
+- Durations use the abbreviated macOS style of the app language, including hours: Polish „7 min i 42 sek.”, English "7 min, 42 sec". Catalog texts insert the whole formatted duration through `%@`.
+- Partial and total sizes use the macOS wording of `%@ of %@` in each language: Polish „3,7 GB z 12,4 GB”, English "3.7 GB of 12.4 GB". Persian has no macOS localization and uses `از`.
+- Diagnostic logs do not use this formatting.
 
 ### Forms of address
 

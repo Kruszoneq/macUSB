@@ -39,11 +39,9 @@ struct SystemAnalysisUSBSectionView: View {
 
     private func pickerDisplayName(for drive: USBDrive) -> String {
         if logic.usbDiscoveryPresentationState.failure != nil || logic.usbDiscoveryPresentationState.snapshot?.verification[drive.selectionID]?.problem != nil {
-            let mediaSuffix = drive.mediaKind == .sdCard ? " - \(drive.mediaDisplayName)" : ""
-            return "\(drive.device) - " + String(localized: "analysis.usb.discovery.unavailable.label", table: "Analysis") + mediaSuffix
+            return drive.displayName(detail: String(localized: "analysis.usb.discovery.unavailable.label", table: "Analysis"))
         }
-        guard drive.isWholeDiskTarget else { return drive.displayName }
-        return drive.wholeDiskDisplayName
+        return drive.displayName
     }
 
     private var preservedPickerSelection: USBDrive? {
@@ -153,13 +151,22 @@ struct SystemAnalysisUSBSectionView: View {
                             .controlSize(.small)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     } else if logic.presentedUSBTargets.isEmpty && logic.usbDiscoveryPresentationState.hasCurrentSnapshot && logic.usbDiscoveryPresentationState.snapshot?.issues.isEmpty == true {
-                        StatusCard(tone: .error, density: .compact) {
-                            HStack {
-                                Image(systemName: "externaldrive.badge.xmark").font(sectionIconFont).foregroundColor(.red).frame(width: MacUSBDesignTokens.iconColumnWidth)
-                                VStack(alignment: .leading) {
-                                    Text("analysis.usb.missing.title", tableName: "Analysis").font(.headline).foregroundColor(.red)
-                                    Text("analysis.usb.missing.description", tableName: "Analysis").font(.caption).foregroundColor(.red.opacity(0.8))
+                        StatusCard(tone: .subtle, density: .compact) {
+                            HStack(alignment: .center, spacing: 10) {
+                                Image(systemName: "externaldrive.badge.questionmark")
+                                    .font(sectionIconFont)
+                                    .foregroundColor(.secondary)
+                                    .frame(width: MacUSBDesignTokens.iconColumnWidth)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("analysis.usb.missing.title", tableName: "Analysis")
+                                        .font(.headline)
+                                        .foregroundColor(.primary)
+                                    Text("analysis.usb.missing.description", tableName: "Analysis")
+                                        .font(.subheadline)
+                                        .foregroundColor(.secondary)
+                                        .fixedSize(horizontal: false, vertical: true)
                                 }
+                                Spacer()
                             }
                         }
                     } else if !logic.presentedUSBTargets.isEmpty {
@@ -174,7 +181,6 @@ struct SystemAnalysisUSBSectionView: View {
                 }
             }
             .disabled(!isSelectionEnabled)
-            .opacity(isSelectionEnabled ? 1.0 : 0.5)
 
             if let notice = logic.usbDiscoveryNotice {
                 AnalysisUSBDiscoveryNoticeView(logic: logic, notice: notice, sectionIconFont: sectionIconFont)
@@ -189,10 +195,10 @@ struct SystemAnalysisUSBSectionView: View {
                             VStack(alignment: .leading) {
                                 if logic.selectedDrive?.isWholeDiskTarget == false {
                                     Text("analysis.usb.volume_capacity_too_small.title", tableName: "Analysis")
-                                        .font(.headline).foregroundColor(.red)
+                                        .font(.headline).foregroundStyle(.macUSBStatusText(.error))
                                 } else {
                                     Text("analysis.usb.capacity_too_small.title", tableName: "Analysis")
-                                        .font(.headline).foregroundColor(.red)
+                                        .font(.headline).foregroundStyle(.macUSBStatusText(.error))
                                 }
                                 Text(
                                     String(
@@ -203,7 +209,7 @@ struct SystemAnalysisUSBSectionView: View {
                                     )
                                 )
                                 .font(.caption)
-                                .foregroundColor(.red.opacity(0.8))
+                                .foregroundStyle(.macUSBStatusText(.error))
                             }
                         }
                     }
@@ -214,8 +220,8 @@ struct SystemAnalysisUSBSectionView: View {
                         HStack(alignment: .center) {
                             Image(systemName: "exclamationmark.triangle.fill").font(sectionIconFont).foregroundColor(.orange).frame(width: MacUSBDesignTokens.iconColumnWidth)
                             VStack(alignment: .leading) {
-                                Text("analysis.usb.discovery.availability.title", tableName: "Analysis").font(.headline).foregroundColor(.orange)
-                                Text("analysis.usb.discovery.availability.description", tableName: "Analysis").font(.subheadline).foregroundColor(.orange.opacity(0.8))
+                                Text("analysis.usb.discovery.availability.title", tableName: "Analysis").font(.headline).foregroundStyle(.macUSBStatusText(.warning))
+                                Text("analysis.usb.discovery.availability.description", tableName: "Analysis").font(.subheadline).foregroundStyle(.macUSBStatusText(.warning))
                             }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -228,8 +234,8 @@ struct SystemAnalysisUSBSectionView: View {
                             HStack(alignment: .center) {
                                 Image(systemName: "exclamationmark.triangle.fill").font(sectionIconFont).foregroundColor(.orange).frame(width: MacUSBDesignTokens.iconColumnWidth)
                                 VStack(alignment: .leading) {
-                                    Text(destructiveWarningTitle).font(.headline).foregroundColor(.orange)
-                                    Text(destructiveWarningDescription).font(.subheadline).foregroundColor(.orange.opacity(0.8))
+                                    Text(destructiveWarningTitle).font(.headline).foregroundStyle(.macUSBStatusText(.warning))
+                                    Text(destructiveWarningDescription).font(.subheadline).foregroundStyle(.macUSBStatusText(.warning))
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)

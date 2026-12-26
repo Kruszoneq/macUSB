@@ -20,7 +20,6 @@ struct SystemAnalysisView: View {
     @StateObject private var logic = AnalysisLogic()
     @State private var shouldResetToStart: Bool = false
     
-    @State private var selectedDriveDisplayNameSnapshot: String? = nil
     @State private var selectedDriveForInstallationSnapshot: USBDrive? = nil
     @State private var usbMonitor: USBTargetMonitor?
     @State private var selectedTargetIdentitySnapshot: String? = nil
@@ -203,7 +202,6 @@ struct SystemAnalysisView: View {
         logic.resetAll()
         isTabLocked = false
         navigateToInstall = false
-        selectedDriveDisplayNameSnapshot = nil
         selectedDriveForInstallationSnapshot = nil
         usbMonitor?.close()
         usbMonitor = nil
@@ -326,21 +324,26 @@ struct SystemAnalysisView: View {
     }
 
     private var fileSelectionSection: some View {
-        VStack(alignment: .leading, spacing: MacUSBDesignTokens.sectionGroupSpacing) {
+        // The drop area is wider than its content, so the highlight surrounds the section
+        // while the content keeps the same width as the USB section.
+        let dropAreaOutset: CGFloat = 10
+        let dropAreaShape = RoundedRectangle(cornerRadius: MacUSBDesignTokens.panelCornerRadius(for: visualMode))
+
+        return VStack(alignment: .leading, spacing: MacUSBDesignTokens.sectionGroupSpacing) {
             sectionDivider(LocalizedStringResource("analysis.source.section.title", table: "Analysis"))
             fileRequirementsBox
             fileSelectionControls
         }
-        .padding(10)
+        .padding(dropAreaOutset)
         .background(
-            RoundedRectangle(cornerRadius: 12)
-                .stroke(isDragTargeted ? Color.accentColor : Color.clear, lineWidth: isDragTargeted ? 3 : 0)
-                .background(isDragTargeted ? Color.accentColor.opacity(0.1) : Color.clear)
+            dropAreaShape
+                .fill(isDragTargeted ? Color.accentColor.opacity(0.1) : Color.clear)
+                .overlay(dropAreaShape.strokeBorder(isDragTargeted ? Color.accentColor : Color.clear, lineWidth: 3))
         )
-        .cornerRadius(MacUSBDesignTokens.panelCornerRadius(for: visualMode))
-        .onDrop(of: [.fileURL], isTargeted: $isDragTargeted) { providers in
-            logic.handleDrop(providers: providers)
-        }
+        .onDrop(of: [.fileURL], delegate: AnalysisSourceFileDropDelegate(isTargeted: $isDragTargeted) { url in
+            logic.processDroppedURL(url)
+        })
+        .padding(.horizontal, -dropAreaOutset)
     }
 
     private var waitingForFileHint: some View {
@@ -359,7 +362,6 @@ struct SystemAnalysisView: View {
                 Spacer()
             }
         }
-        .opacity(0.5)
         .transition(.opacity)
     }
 
@@ -371,7 +373,7 @@ struct SystemAnalysisView: View {
                     VStack(alignment: .leading, spacing: 5) {
                         Text("analysis.running.title", tableName: "Analysis").font(.headline)
                         HStack(spacing: 8) {
-                            Text("analysis.running.description", tableName: "Analysis").font(.subheadline).foregroundColor(.secondary)
+                            Text("analysis.running.description", tableName: "Analysis").font(.subheadline).foregroundStyle(.macUSBStatusSecondaryText)
                             ProgressView().controlSize(.small)
                         }
                     }
@@ -442,13 +444,13 @@ struct SystemAnalysisView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(LocalizedStringKey(logic.isRawImageSelection ? "analysis.raw_image.result.selected.title" : (isValid ? "analysis.result.success.title" : "analysis.result.failure.title")), tableName: "Analysis")
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(logic.isRawImageSelection ? AnyShapeStyle(Color.secondary) : AnyShapeStyle(.macUSBStatusSecondaryText))
                         HStack(spacing: 8) {
                             Text(isValid ? (logic.recognizedVersion.isEmpty ? String(localized: "analysis.result.compatible.description", table: "Analysis") : logic.recognizedVersion) : unsupportedText)
                                 .font(.headline)
-                                .foregroundColor(logic.isRawImageSelection ? .primary : (isValid ? .green : .red))
+                                .foregroundStyle(.macUSBStatusText(logic.isRawImageSelection ? .neutral : (isValid ? .success : .error)))
                             if isValid, !logic.isRawImageSelection, logic.isBetaInstaller {
-                                MacOSBetaBadge(tint: .green)
+                                MacOSBetaBadge(tint: .green, textTone: .success)
                             }
                         }
                     }
@@ -496,7 +498,7 @@ struct SystemAnalysisView: View {
                             .frame(width: MacUSBDesignTokens.iconColumnWidth)
                         Text(unsupportedText)
                             .font(.subheadline)
-                            .foregroundColor(logic.isWindowsDetected ? .orange : .secondary)
+                            .foregroundStyle(logic.isWindowsDetected ? AnyShapeStyle(.macUSBStatusText(.warning)) : AnyShapeStyle(Color.secondary))
                         Spacer()
                     }
                 }
@@ -513,10 +515,10 @@ struct SystemAnalysisView: View {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(architectureBlockReason.titleLocalizationResource)
                                 .font(.headline)
-                                .foregroundColor(.orange)
+                                .foregroundStyle(.macUSBStatusText(.warning))
                             Text(architectureBlockReason.descriptionLocalizationResource)
                                 .font(.subheadline)
-                                .foregroundColor(.orange.opacity(0.8))
+                                .foregroundStyle(.macUSBStatusText(.warning))
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         Spacer()
@@ -545,7 +547,6 @@ struct SystemAnalysisView: View {
                         targetDrive: selectedDriveForInstallationSnapshot,
                         targetDriveIdentity: selectedTargetIdentitySnapshot,
                         usbMonitor: usbMonitor,
-                        targetDriveDisplayName: selectedDriveDisplayNameSnapshot,
                         systemName: logic.recognizedVersion,
                         detectedSystemIcon: logic.detectedSystemIcon,
                         isBetaInstaller: isBetaInstallerSnapshot,
@@ -614,7 +615,6 @@ struct SystemAnalysisView: View {
 
     private func completeProceedToInstall() {
         guard canProceedToInstall else { return }
-        selectedDriveDisplayNameSnapshot = logic.selectedDrive?.displayName
         selectedDriveForInstallationSnapshot = logic.selectedDriveForInstallation
         selectedTargetIdentitySnapshot = logic.selectedTargetIdentity
         isBetaInstallerSnapshot = logic.isBetaInstaller
@@ -675,7 +675,7 @@ struct SystemAnalysisView: View {
                     .frame(maxWidth: .infinity)
                     .padding(8)
             }
-            .macUSBPrimaryButtonStyle(isEnabled: canProceedToInstall)
+            .macUSBPrimaryButtonStyle()
             .disabled(!canProceedToInstall)
         }
     }

@@ -41,15 +41,31 @@ extension UniversalInstallationView {
 
     private func showConfirmedStartCreationAlert() {
         guard usbMonitor?.check(original: true) == true else { return }
+        guard let drive = targetDrive else {
+            finishUSBCreationOperationIfNeeded()
+            return
+        }
         let alert = NSAlert()
         alert.icon = NSApp.applicationIconImage
         alert.alertStyle = .warning
         if isTargetVolumeSelection {
-            alert.messageText = String(localized: "summary.macos.start.alert.volume.title", table: "Summary")
-            alert.informativeText = String(localized: "summary.macos.start.alert.volume.description", table: "Summary")
+            alert.messageText = String(
+                format: String(localized: "summary.macos.start.alert.volume.title", table: "Summary"),
+                drive.name
+            )
+            alert.informativeText = String(
+                format: String(localized: "summary.macos.start.alert.volume.description", table: "Summary"),
+                drive.name, drive.device, drive.physicalDriveName
+            )
         } else {
-            alert.messageText = String(localized: "summary.start.alert.title", table: "Summary")
-            alert.informativeText = String(localized: "summary.start.alert.description", table: "Summary")
+            alert.messageText = String(
+                format: String(localized: "summary.start.alert.title", table: "Summary"),
+                drive.physicalDriveName
+            )
+            alert.informativeText = String(
+                format: String(localized: "summary.start.alert.description", table: "Summary"),
+                drive.physicalDriveName, drive.device
+            )
         }
         // No default button: erasing the drive must be chosen deliberately, and Escape cancels.
         let eraseButton = alert.addButton(withTitle: String(localized: "summary.start.alert.confirm", table: "Summary"))

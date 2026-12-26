@@ -11,6 +11,8 @@ nonisolated enum USBDiscoveryRegistryProbe {
         let mediaKind: USBTargetMediaKind?
         let busProtocol: String?
         let capacityBytes: Int64?
+        let vendorName: String?
+        let productName: String?
         let typeEvidence: String
     }
 
@@ -54,9 +56,11 @@ nonisolated enum USBDiscoveryRegistryProbe {
             // Intel built-in readers report USB/Internal and need not expose
             // SD.icns on these nodes. Match their hardware inquiry fields,
             // never a user-controlled volume label or diskutil MediaName.
-            let vendor = (storage?.device[kIOPropertyVendorNameKey as String] as? String)?
+            let vendorName = storage?.device[kIOPropertyVendorNameKey as String] as? String
+            let productName = storage?.device[kIOPropertyProductNameKey as String] as? String
+            let vendor = vendorName?
                 .trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
-            let product = (storage?.device[kIOPropertyProductNameKey as String] as? String)?
+            let product = productName?
                 .trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
             let isAppleSDReader = vendor == "APPLE" && product == "SD CARD READER"
             let mediaKind: USBTargetMediaKind?
@@ -74,6 +78,8 @@ nonisolated enum USBDiscoveryRegistryProbe {
                 capacityBytes: (property(service, kIOMediaSizeKey as String) as? NSNumber).flatMap {
                     Int64($0.stringValue).flatMap { $0 > 0 ? $0 : nil }
                 },
+                vendorName: vendorName,
+                productName: productName,
                 typeEvidence: "transport=\(bus ?? "unknown"), location=\(location ?? "unknown"), sdIcon=\(isSDIcon), vendor=\(vendor ?? "unknown"), product=\(product ?? "unknown"), appleSDReader=\(isAppleSDReader)"
             )
         }

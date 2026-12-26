@@ -40,6 +40,8 @@ enum FileSystemFormat: String, Equatable {
 // Struktura pomocnicza dla dysków USB
 struct USBDrive: Hashable, Identifiable {
     let name: String
+    /// Nazwa sprzętowa fizycznego nośnika; dla woluminu jest to nazwa nośnika nadrzędnego.
+    let hardwareName: String?
     let device: String  // np. disk2s1
     let size: String    // np. 16 GB
     let url: URL
@@ -51,6 +53,7 @@ struct USBDrive: Hashable, Identifiable {
     
     init(
         name: String,
+        hardwareName: String? = nil,
         device: String,
         size: String,
         url: URL,
@@ -61,6 +64,7 @@ struct USBDrive: Hashable, Identifiable {
         needsFormatting: Bool? = nil
     ) {
         self.name = name
+        self.hardwareName = hardwareName
         self.device = device
         self.size = size
         self.url = url
@@ -73,18 +77,28 @@ struct USBDrive: Hashable, Identifiable {
         self.needsFormatting = needsFormatting ?? computedRequiresFormatting
     }
     
-    // Format wyświetlania: disk1s1 - 16GB - SANDISK
-    var displayName: String {
-        return "\(device) - \(size) - \(mediaDisplayName) - \(name)"
+    /// Format wyświetlania: „SanDisk Ultra - 16 GB - disk7”, a dla woluminu
+    /// „Instalator (SanDisk Ultra) - 16 GB - disk7s2”.
+    var displayName: String { displayName(detail: size) }
+
+    /// Etykieta z innym opisem w miejscu pojemności, np. dla niedostępnego nośnika.
+    func displayName(detail: String) -> String {
+        [targetName, detail, device].compactMap { $0 }.joined(separator: " - ")
     }
 
-    /// Hardware labels are verbatim, like the existing USB version labels.
+    private var targetName: String? {
+        guard !isWholeDiskTarget else { return hardwareName }
+        return hardwareName.map { "\(name) (\($0))" } ?? name
+    }
+
+    /// Nazwa fizycznego nośnika do użycia w zdaniu; identyfikator zastępuje brakującą nazwę.
+    var physicalDriveName: String { hardwareName ?? USBDriveLogic.wholeDiskName(from: device) }
+
+    /// Hardware label used only in diagnostic logs.
     var mediaDisplayName: String {
         mediaKind == .sdCard ? mediaKind.rawValue : (usbSpeed?.rawValue ?? "USB")
     }
 
-    var wholeDiskDisplayName: String { "\(device) - \(size) - \(mediaDisplayName)" }
-    
     /// Czy nośnik pracuje w standardzie USB 2.0
     var isUSB2: Bool { mediaKind == .usb && usbSpeed?.isUSB2 == true }
 

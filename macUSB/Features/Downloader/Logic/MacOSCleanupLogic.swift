@@ -101,13 +101,12 @@ extension MontereyDownloadFlowModel {
     }
 
     func updateSummaryMetrics() {
-        let totalDownloadedGB = Double(totalDownloadedBytes) / 1_000_000_000
-        summaryTotalDownloadedText = "\(formatDecimal(totalDownloadedGB, fractionDigits: 1)) GB"
+        summaryTotalDownloadedText = LocalizedValueFormatter.gigabytes(totalDownloadedBytes, fractionDigits: 1)
 
         let averageSpeed = speedSamplesMBps.isEmpty
             ? 0
             : speedSamplesMBps.reduce(0, +) / Double(speedSamplesMBps.count)
-        summaryAverageSpeedText = "\(formatDecimal(averageSpeed, fractionDigits: 1)) MB/s"
+        summaryAverageSpeedText = Self.formatTransferSpeed(averageSpeed)
 
         let durationSeconds: TimeInterval
         if let processStartedAt {
@@ -115,20 +114,9 @@ extension MontereyDownloadFlowModel {
         } else {
             durationSeconds = 0
         }
-        summaryDurationText = formatDuration(durationSeconds)
+        summaryDurationText = LocalizedValueFormatter.duration(seconds: Int(durationSeconds.rounded()))
         summaryCreatedFileText = finalOutputURL?.lastPathComponent ?? String(localized: "downloader.summary.value.no_installer", table: "Downloader")
         summaryLocationText = finalOutputURL?.deletingLastPathComponent().path ?? String(localized: "downloader.summary.value.unavailable", table: "Downloader")
-    }
-
-    func formatDuration(_ seconds: TimeInterval) -> String {
-        let totalSeconds = Int(seconds.rounded())
-        let minutes = totalSeconds / 60
-        let remainder = totalSeconds % 60
-        return String(
-            format: String(localized: "downloader.summary.duration.format", table: "Downloader"),
-            minutes,
-            remainder
-        )
     }
 
     func playCompletionSound(success: Bool) {

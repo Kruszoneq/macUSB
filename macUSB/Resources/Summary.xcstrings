@@ -3902,91 +3902,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alle Daten auf diesem Volume werden vor dem Schreiben dauerhaft gelöscht. Andere Volumes auf dem Laufwerk werden nicht verändert. Dieser Vorgang kann nicht widerrufen werden."
+            "value" : "Alle Daten auf dem Volume „%1$@“ (%2$@) auf dem Laufwerk „%3$@“ werden vor dem Schreiben dauerhaft gelöscht. Andere Volumes auf dem Laufwerk werden nicht verändert. Dieser Vorgang kann nicht widerrufen werden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "All data on this volume will be permanently erased before writing begins. Other volumes on the drive won’t be changed. You can’t undo this action."
+            "value" : "All data on the volume “%1$@” (%2$@) on the drive “%3$@” will be permanently erased before writing begins. Other volumes on the drive won’t be changed. You can’t undo this action."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todos los datos de este volumen se borrarán de forma permanente antes de empezar a escribir. Los demás volúmenes de la unidad no se modificarán. Esta acción no se puede deshacer."
+            "value" : "Todos los datos del volumen “%1$@” (%2$@) de la unidad “%3$@” se borrarán de forma permanente antes de empezar a escribir. Los demás volúmenes de la unidad no se modificarán. Esta acción no se puede deshacer."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "پیش از شروع نوشتن، همهٔ داده‌های این والیوم برای همیشه پاک می‌شود. والیوم‌های دیگر این درایو تغییر نمی‌کنند. این کار قابل واگرد نیست."
+            "value" : "پیش از شروع نوشتن، همهٔ داده‌های والیوم «⁨%1$@⁩» (⁨%2$@⁩) در درایو «⁨%3$@⁩» برای همیشه پاک می‌شود. والیوم‌های دیگر این درایو تغییر نمی‌کنند. این کار قابل واگرد نیست."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toutes les données de ce volume seront définitivement effacées avant le début de l’écriture. Les autres volumes du support ne seront pas modifiés. Cette action est irréversible."
+            "value" : "Toutes les données du volume « %1$@ » (%2$@) sur le support « %3$@ » seront définitivement effacées avant le début de l’écriture. Les autres volumes du support ne seront pas modifiés. Cette action est irréversible."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tutti i dati su questo volume verranno inizializzati in modo permanente prima dell’inizio della scrittura. Gli altri volumi dell’unità non verranno modificati. Non puoi annullare questa azione."
+            "value" : "Tutti i dati sul volume “%1$@” (%2$@) dell’unità “%3$@” verranno inizializzati in modo permanente prima dell’inizio della scrittura. Gli altri volumi dell’unità non verranno modificati. Non puoi annullare questa azione."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "書き込みを開始する前に、このボリューム上のすべてのデータが完全に消去されます。ドライブ上のほかのボリュームは変更されません。この操作は取り消せません。"
+            "value" : "書き込みを開始する前に、ドライブ“%3$@”のボリューム“%1$@”（%2$@）上のすべてのデータが完全に消去されます。ドライブ上のほかのボリュームは変更されません。この操作は取り消せません。"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alle gegevens op dit volume worden permanent gewist voordat het schrijven begint. Andere volumes op de schijf worden niet gewijzigd. Je kunt deze actie niet ongedaan maken."
+            "value" : "Alle gegevens op het volume '%1$@' (%2$@) op de schijf '%3$@' worden permanent gewist voordat het schrijven begint. Andere volumes op de schijf worden niet gewijzigd. Je kunt deze actie niet ongedaan maken."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wszystkie dane na tym woluminie zostaną trwale usunięte przed rozpoczęciem zapisu. Pozostałe woluminy na nośniku nie zostaną zmienione. Tej czynności nie można cofnąć."
+            "value" : "Wszystkie dane na woluminie „%1$@” (%2$@) na nośniku „%3$@” zostaną trwale usunięte przed rozpoczęciem zapisu. Pozostałe woluminy na nośniku nie zostaną zmienione. Tej czynności nie można cofnąć."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todos os dados deste volume serão apagados permanentemente antes do início da gravação. Os outros volumes da unidade não serão alterados. Não é possível desfazer esta ação."
+            "value" : "Todos os dados do volume “%1$@” (%2$@) na unidade “%3$@” serão apagados permanentemente antes do início da gravação. Os outros volumes da unidade não serão alterados. Não é possível desfazer esta ação."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Все данные на этом томе будут безвозвратно стерты до начала записи. Другие тома на накопителе не изменятся. Это действие нельзя отменить."
+            "value" : "Все данные на томе «%1$@» (%2$@) накопителя «%3$@» будут безвозвратно стерты до начала записи. Другие тома на накопителе не изменятся. Это действие нельзя отменить."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yazma başlamadan önce bu disk bölümündeki tüm veriler kalıcı olarak silinecek. Sürücüdeki diğer disk bölümleri değiştirilmeyecek. Bu işlemi geri alamazsınız."
+            "value" : "Yazma başlamadan önce “%3$@” sürücüsündeki “%1$@” disk bölümünde (%2$@) bulunan tüm veriler kalıcı olarak silinecek. Sürücüdeki diğer disk bölümleri değiştirilmeyecek. Bu işlemi geri alamazsınız."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перед початком запису всі дані на цьому томі буде остаточно стерто. Інші томи на накопичувачі не буде змінено. Цю дію не можна скасувати."
+            "value" : "Перед початком запису всі дані на томі «%1$@» (%2$@) накопичувача «%3$@» буде остаточно стерто. Інші томи на накопичувачі не буде змінено. Цю дію не можна скасувати."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toàn bộ dữ liệu trên ổ đĩa này sẽ bị xóa vĩnh viễn trước khi bắt đầu ghi. Các ổ đĩa khác trên ổ USB sẽ không bị thay đổi. Bạn không thể hoàn tác thao tác này."
+            "value" : "Toàn bộ dữ liệu trên ổ đĩa “%1$@” (%2$@) thuộc ổ USB “%3$@” sẽ bị xóa vĩnh viễn trước khi bắt đầu ghi. Các ổ đĩa khác trên ổ USB sẽ không bị thay đổi. Bạn không thể hoàn tác thao tác này."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "开始写入前，此宗卷上的所有数据都将被永久抹掉。驱动器上的其他宗卷不会被更改。此操作无法撤销。"
+            "value" : "开始写入前，驱动器“%3$@”上的宗卷“%1$@”（%2$@）中的所有数据都将被永久抹掉。驱动器上的其他宗卷不会被更改。此操作无法撤销。"
           }
         }
       }
@@ -3997,91 +3997,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ausgewähltes Volume löschen?"
+            "value" : "Volume „%@“ löschen?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erase the selected volume?"
+            "value" : "Erase the volume “%@”?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Borrar el volumen seleccionado?"
+            "value" : "¿Borrar el volumen “%@”?"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "والیوم انتخاب‌شده پاک شود؟"
+            "value" : "والیوم «⁨%@⁩» پاک شود؟"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Effacer le volume sélectionné ?"
+            "value" : "Effacer le volume « %@ » ?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inizializzare il volume selezionato?"
+            "value" : "Inizializzare il volume “%@”?"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選択したボリュームを消去しますか？"
+            "value" : "ボリューム“%@”を消去しますか？"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geselecteerd volume wissen?"
+            "value" : "Volume '%@' wissen?"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wymazać wybrany wolumin?"
+            "value" : "Wymazać wolumin „%@”?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apagar o volume selecionado?"
+            "value" : "Apagar o volume “%@”?"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Стереть выбранный том?"
+            "value" : "Стереть том «%@»?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seçilen disk bölümü silinsin mi?"
+            "value" : "“%@” disk bölümü silinsin mi?"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Стерти вибраний том?"
+            "value" : "Стерти том «%@»?"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Xóa ổ đĩa đã chọn?"
+            "value" : "Xóa ổ đĩa “%@”?"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要抹掉所选的宗卷吗？"
+            "value" : "要抹掉宗卷“%@”吗？"
           }
         }
       }
@@ -5897,91 +5897,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alle Daten auf diesem Laufwerk werden vor dem Schreiben dauerhaft gelöscht. Dieser Vorgang kann nicht widerrufen werden."
+            "value" : "Alle Daten auf dem Laufwerk „%1$@“ (%2$@) werden vor dem Schreiben dauerhaft gelöscht. Dieser Vorgang kann nicht widerrufen werden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "All data on this drive will be permanently erased before writing begins. You can’t undo this action."
+            "value" : "All data on the drive “%1$@” (%2$@) will be permanently erased before writing begins. You can’t undo this action."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todos los datos de esta unidad se borrarán de forma permanente antes de empezar a escribir. Esta acción no se puede deshacer."
+            "value" : "Todos los datos de la unidad “%1$@” (%2$@) se borrarán de forma permanente antes de empezar a escribir. Esta acción no se puede deshacer."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "پیش از شروع نوشتن، همهٔ داده‌های این درایو برای همیشه پاک می‌شود. این کار قابل واگرد نیست."
+            "value" : "پیش از شروع نوشتن، همهٔ داده‌های درایو «⁨%1$@⁩» (⁨%2$@⁩) برای همیشه پاک می‌شود. این کار قابل واگرد نیست."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toutes les données de ce support seront définitivement effacées avant le début de l’écriture. Cette action est irréversible."
+            "value" : "Toutes les données du support « %1$@ » (%2$@) seront définitivement effacées avant le début de l’écriture. Cette action est irréversible."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tutti i dati su questa unità verranno inizializzati in modo permanente prima dell’inizio della scrittura. Non puoi annullare questa azione."
+            "value" : "Tutti i dati sull’unità “%1$@” (%2$@) verranno inizializzati in modo permanente prima dell’inizio della scrittura. Non puoi annullare questa azione."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "書き込みを開始する前に、このドライブ上のすべてのデータが完全に消去されます。この操作は取り消せません。"
+            "value" : "書き込みを開始する前に、ドライブ“%1$@”（%2$@）上のすべてのデータが完全に消去されます。この操作は取り消せません。"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alle gegevens op deze schijf worden permanent gewist voordat het schrijven begint. Je kunt deze actie niet ongedaan maken."
+            "value" : "Alle gegevens op de schijf '%1$@' (%2$@) worden permanent gewist voordat het schrijven begint. Je kunt deze actie niet ongedaan maken."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wszystkie dane na tym nośniku zostaną trwale usunięte przed rozpoczęciem zapisu. Tej czynności nie można cofnąć."
+            "value" : "Wszystkie dane na nośniku „%1$@” (%2$@) zostaną trwale usunięte przed rozpoczęciem zapisu. Tej czynności nie można cofnąć."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todos os dados desta unidade serão apagados permanentemente antes do início da gravação. Não é possível desfazer esta ação."
+            "value" : "Todos os dados da unidade “%1$@” (%2$@) serão apagados permanentemente antes do início da gravação. Não é possível desfazer esta ação."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Все данные на этом накопителе будут безвозвратно стерты до начала записи. Это действие нельзя отменить."
+            "value" : "Все данные на накопителе «%1$@» (%2$@) будут безвозвратно стерты до начала записи. Это действие нельзя отменить."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yazma başlamadan önce bu sürücüdeki tüm veriler kalıcı olarak silinecek. Bu işlemi geri alamazsınız."
+            "value" : "Yazma başlamadan önce “%1$@” sürücüsündeki (%2$@) tüm veriler kalıcı olarak silinecek. Bu işlemi geri alamazsınız."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перед початком запису всі дані на цьому накопичувачі буде остаточно стерто. Цю дію не можна скасувати."
+            "value" : "Перед початком запису всі дані на накопичувачі «%1$@» (%2$@) буде остаточно стерто. Цю дію не можна скасувати."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toàn bộ dữ liệu trên ổ đĩa này sẽ bị xóa vĩnh viễn trước khi bắt đầu ghi. Bạn không thể hoàn tác thao tác này."
+            "value" : "Toàn bộ dữ liệu trên ổ USB “%1$@” (%2$@) sẽ bị xóa vĩnh viễn trước khi bắt đầu ghi. Bạn không thể hoàn tác thao tác này."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "开始写入前，此驱动器上的所有数据都将被永久抹掉。此操作无法撤销。"
+            "value" : "开始写入前，驱动器“%1$@”（%2$@）上的所有数据都将被永久抹掉。此操作无法撤销。"
           }
         }
       }
@@ -5992,91 +5992,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ausgewähltes USB-Laufwerk löschen?"
+            "value" : "Laufwerk „%@“ löschen?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erase the selected USB drive?"
+            "value" : "Erase the drive “%@”?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Borrar la unidad USB seleccionada?"
+            "value" : "¿Borrar la unidad “%@”?"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "درایو USB انتخاب‌شده پاک شود؟"
+            "value" : "درایو «⁨%@⁩» پاک شود؟"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Effacer le support USB sélectionné ?"
+            "value" : "Effacer le support « %@ » ?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inizializzare l’unità USB selezionata?"
+            "value" : "Inizializzare l’unità “%@”?"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選択したUSBドライブを消去しますか？"
+            "value" : "ドライブ“%@”を消去しますか？"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geselecteerde USB-schijf wissen?"
+            "value" : "Schijf '%@' wissen?"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wymazać wybrany nośnik USB?"
+            "value" : "Wymazać nośnik „%@”?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apagar a unidade USB selecionada?"
+            "value" : "Apagar a unidade “%@”?"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Стереть выбранный USB-накопитель?"
+            "value" : "Стереть накопитель «%@»?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seçilen USB sürücü silinsin mi?"
+            "value" : "“%@” sürücüsü silinsin mi?"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Стерти вибраний USB-накопичувач?"
+            "value" : "Стерти накопичувач «%@»?"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Xóa ổ USB đã chọn?"
+            "value" : "Xóa ổ USB “%@”?"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要抹掉所选的 USB 驱动器吗？"
+            "value" : "要抹掉驱动器“%@”吗？"
           }
         }
       }

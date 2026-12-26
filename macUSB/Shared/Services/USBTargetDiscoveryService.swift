@@ -157,9 +157,14 @@ enum USBTargetDiscoveryService {
             if !sameMedia { problem = .identityUnavailable }
             let capacity = matchingInfo.flatMap { positiveCapacity($0["TotalSize"]) }
             if capacity == nil, problem == nil { problem = .capacityUnavailable }
+            let hardwareName = USBDriveHardwareName.resolve(
+                vendor: sameMedia ? after?.vendorName : nil,
+                product: sameMedia ? after?.productName : nil,
+                mediaName: matchingInfo?["MediaName"] as? String
+            )
             let drive = USBDrive(
-                name: matchingInfo?["MediaName"] as? String ?? device, device: device,
-                size: capacity.map { ByteCountFormatter.string(fromByteCount: $0, countStyle: .file) } ?? "--",
+                name: hardwareName ?? device, hardwareName: hardwareName, device: device,
+                size: capacity.map(LocalizedValueFormatter.byteCount) ?? "--",
                 url: URL(fileURLWithPath: "/dev/\(device)"),
                 usbSpeed: USBDriveLogic.detectUSBSpeed(forBSDName: device),
                 mediaKind: mediaKind ?? .usb,

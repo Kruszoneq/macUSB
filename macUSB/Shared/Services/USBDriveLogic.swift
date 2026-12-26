@@ -403,7 +403,7 @@ struct USBDriveLogic {
             let displayName = physicalDiskDisplayName(info: info, fallbackDiskName: wholeDisk)
             let totalSizeBytes = totalSizeBytes(fromDiskInfo: info) ?? 0
             capacityByWholeDisk[wholeDisk] = totalSizeBytes
-            let size = ByteCountFormatter.string(fromByteCount: totalSizeBytes, countStyle: .file)
+            let size = LocalizedValueFormatter.byteCount(totalSizeBytes)
             let speed = detectUSBSpeed(forBSDName: wholeDisk)
             let partitionScheme = detectPartitionScheme(forBSDName: wholeDisk)
 
@@ -552,7 +552,7 @@ struct USBDriveLogic {
                 return nil
             }
             let totalCapacity = Int64(v.volumeTotalCapacity ?? 0)
-            let size = ByteCountFormatter.string(fromByteCount: totalCapacity, countStyle: .file)
+            let size = LocalizedValueFormatter.byteCount(totalCapacity)
             let deviceName = getBSDName(from: url)
             let whole = wholeDiskName(from: deviceName)
             let speed = detectUSBSpeed(forBSDName: whole)

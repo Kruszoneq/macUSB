@@ -194,8 +194,8 @@ struct FinishUSBView: View {
                                     .foregroundColor(primaryResultColor)
                                     .frame(width: MacUSBDesignTokens.iconColumnWidth)
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(primaryResultTitle).font(.headline).foregroundColor(primaryResultColor)
-                                    Text(primaryResultSubtitle).font(.caption).foregroundColor(primaryResultColor.opacity(0.9))
+                                    Text(primaryResultTitle).font(.headline).foregroundStyle(.macUSBStatusText(primaryResultTone))
+                                    Text(primaryResultSubtitle).font(.caption).foregroundStyle(.macUSBStatusText(primaryResultTone))
                                 }
                                 Spacer()
                             }
@@ -230,13 +230,13 @@ struct FinishUSBView: View {
                                         .frame(width: MacUSBDesignTokens.iconColumnWidth)
                                 }
                                 VStack(alignment: .leading, spacing: 3) {
-                                    Text(summaryTitleText).font(.caption).foregroundColor(primaryResultColor.opacity(0.9))
+                                    Text(summaryTitleText).font(.caption).foregroundStyle(.macUSBStatusText(primaryResultTone))
                                     HStack(spacing: 8) {
                                         Text(verbatim: systemName)
                                             .font(.headline)
-                                            .foregroundColor(primaryResultColor)
+                                            .foregroundStyle(.macUSBStatusText(primaryResultTone))
                                         if isBetaInstaller && !isRawImageSelection {
-                                            MacOSBetaBadge(tint: primaryResultColor)
+                                            MacOSBetaBadge(tint: primaryResultColor, textTone: primaryResultTone)
                                         }
                                     }
                                 }
@@ -255,10 +255,10 @@ struct FinishUSBView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(LocalizedStringKey(linuxErrorPresentation.titleKey), tableName: "FinishUSB")
                                         .font(.headline)
-                                        .foregroundColor(.orange)
+                                        .foregroundStyle(.macUSBStatusText(.warning))
                                     Text(LocalizedStringKey(effectiveLinuxErrorDescriptionKey(linuxErrorPresentation)), tableName: "FinishUSB")
                                         .font(.subheadline)
-                                        .foregroundColor(.orange.opacity(0.9))
+                                        .foregroundStyle(.macUSBStatusText(.warning))
                                 }
                                 Spacer()
                             }
@@ -273,7 +273,7 @@ struct FinishUSBView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(isCancelledResult ? String(localized: "finish.result.cancelled.details.title", table: "FinishUSB") : String(localized: "finish.result.failure.details.title", table: "FinishUSB"))
                                         .font(.headline)
-                                        .foregroundColor(isCancelledResult ? .orange : .red)
+                                        .foregroundStyle(.macUSBStatusText(isCancelledResult ? .warning : .error))
                                     Group {
                                         if let wimErrorKey = HelperWindowsWimErrorLocalizationKey(rawValue: resultDetailMessage) {
                                             Text(LocalizedStringKey(wimErrorKey.rawValue), tableName: "FinishUSB")
@@ -284,7 +284,7 @@ struct FinishUSBView: View {
                                         }
                                     }
                                     .font(.subheadline)
-                                    .foregroundColor(isCancelledResult ? .orange.opacity(0.9) : .red.opacity(0.85))
+                                    .foregroundStyle(.macUSBStatusText(isCancelledResult ? .warning : .error))
                                 }
                                 Spacer()
                             }
@@ -370,10 +370,10 @@ struct FinishUSBView: View {
                                 Text("finish.cleanup.progress.title", tableName: "FinishUSB")
                                     .font(.headline)
                                     .bold()
-                                    .foregroundColor(.accentColor)
+                                    .foregroundStyle(.macUSBStatusText(.active))
                                 Text("finish.wait.description", tableName: "FinishUSB")
                                     .font(.caption)
-                                    .foregroundColor(.accentColor)
+                                    .foregroundStyle(.macUSBStatusText(.active))
                             }
                             Spacer()
                             ProgressView().controlSize(.small)
@@ -387,11 +387,11 @@ struct FinishUSBView: View {
                                 HStack(alignment: .center) {
                                     Image(systemName: "checkmark.circle.fill").font(sectionIconFont).foregroundColor(.green).frame(width: MacUSBDesignTokens.iconColumnWidth)
                                     VStack(alignment: .leading, spacing: 2) {
-                                        Text("finish.completion.title", tableName: "FinishUSB").font(.headline).foregroundColor(.green)
+                                        Text("finish.completion.title", tableName: "FinishUSB").font(.headline).foregroundStyle(.macUSBStatusText(.success))
                                         if let completionDurationText {
                                             Text(completionDurationText)
                                                 .font(.subheadline)
-                                                .foregroundColor(.green)
+                                                .foregroundStyle(.macUSBStatusText(.success))
                                         }
                                     }
                                 }
@@ -401,9 +401,9 @@ struct FinishUSBView: View {
                                 HStack(alignment: .top) {
                                     Image(systemName: "xmark.octagon.fill").font(sectionIconFont).foregroundColor(.red).frame(width: MacUSBDesignTokens.iconColumnWidth)
                                     VStack(alignment: .leading, spacing: 2) {
-                                        Text("finish.cleanup.error.title", tableName: "FinishUSB").font(.headline).foregroundColor(.red)
+                                        Text("finish.cleanup.error.title", tableName: "FinishUSB").font(.headline).foregroundStyle(.macUSBStatusText(.error))
                                         if let msg = cleanupErrorMessage {
-                                            Text(msg).font(.caption).foregroundColor(.red)
+                                            Text(msg).font(.caption).foregroundStyle(.macUSBStatusText(.error))
                                         }
                                     }
                                 }
@@ -418,7 +418,7 @@ struct FinishUSBView: View {
                             .frame(maxWidth: .infinity)
                             .padding(8)
                         }
-                        .macUSBSecondaryButtonStyle()
+                        .macUSBButtonStyle(isPrimary: !isSuccessResult)
 
                         Button(action: { NSApplication.shared.terminate(nil) }) {
                             HStack {
@@ -428,7 +428,7 @@ struct FinishUSBView: View {
                             .frame(maxWidth: .infinity)
                             .padding(8)
                         }
-                        .macUSBPrimaryButtonStyle()
+                        .macUSBSecondaryButtonStyle()
                     }
                     .transition(.opacity.combined(with: .move(edge: .bottom)))
                 }
@@ -484,10 +484,10 @@ struct FinishUSBView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text("finish.eject.success.title", tableName: "FinishUSB")
                             .font(.headline)
-                            .foregroundColor(.green)
+                            .foregroundStyle(.macUSBStatusText(.success))
                         Text("finish.eject.success.description", tableName: "FinishUSB")
                             .font(.subheadline)
-                            .foregroundColor(.green.opacity(0.85))
+                            .foregroundStyle(.macUSBStatusText(.success))
                     }
                     Spacer()
                 }
@@ -506,10 +506,10 @@ struct FinishUSBView: View {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text("finish.eject.spotlight.warning.title", tableName: "FinishUSB")
                                     .font(.headline)
-                                    .foregroundColor(.orange)
+                                    .foregroundStyle(.macUSBStatusText(.warning))
                                 Text("finish.eject.spotlight.warning.description", tableName: "FinishUSB")
                                     .font(.subheadline)
-                                    .foregroundColor(.orange.opacity(0.85))
+                                    .foregroundStyle(.macUSBStatusText(.warning))
                             }
                             Spacer()
                         }
@@ -529,14 +529,14 @@ struct FinishUSBView: View {
                                     : "finish.eject.error.title"
                                 ), tableName: "FinishUSB")
                                     .font(.headline)
-                                    .foregroundColor(.red)
+                                    .foregroundStyle(.macUSBStatusText(.error))
                                 Text(LocalizedStringKey(
                                     ejectLogic.state == .forceFailed
                                     ? "finish.eject.force.error.description"
                                     : "finish.eject.error.description"
                                 ), tableName: "FinishUSB")
                                     .font(.subheadline)
-                                    .foregroundColor(.red.opacity(0.85))
+                                    .foregroundStyle(.macUSBStatusText(.error))
                             }
                             Spacer()
                         }
@@ -558,14 +558,14 @@ struct FinishUSBView: View {
                                     : "finish.eject.card.title"
                                 ), tableName: "FinishUSB")
                                 .font(.headline)
-                                .foregroundColor(.accentColor)
+                                .foregroundStyle(.macUSBStatusText(.active))
                                 Text(LocalizedStringKey(
                                     ejectLogic.state == .unavailable
                                     ? "finish.eject.unavailable.description"
                                     : "finish.eject.card.description"
                                 ), tableName: "FinishUSB")
                                 .font(.subheadline)
-                                .foregroundColor(.accentColor.opacity(0.9))
+                                .foregroundStyle(.macUSBStatusText(.active))
                             }
                             Spacer()
                         }
@@ -587,7 +587,7 @@ struct FinishUSBView: View {
                             .frame(maxWidth: .infinity)
                             .padding(8)
                         }
-                        .macUSBPrimaryButtonStyle(isEnabled: isEjectActionEnabled)
+                        .macUSBPrimaryButtonStyle()
                         .disabled(!isEjectActionEnabled)
                     }
                 }
@@ -713,12 +713,9 @@ struct FinishUSBView: View {
         guard !didFail && !didCancel else { return nil }
         guard let duration else { return nil }
 
-        let minutes = duration.totalSeconds / 60
-        let seconds = duration.totalSeconds % 60
         return String(
             format: String(localized: "finish.completion.duration", table: "FinishUSB"),
-            minutes,
-            seconds
+            LocalizedValueFormatter.duration(seconds: duration.totalSeconds)
         )
     }
     

@@ -263,6 +263,7 @@
 				Features/Analysis/AnalysisLogic.swift,
 				Features/Analysis/AnalysisNotifications.swift,
 				Features/Analysis/AnalysisSelectionHandoff.swift,
+				Features/Analysis/AnalysisSourceFileDropDelegate.swift,
 				Features/Analysis/AnalysisUSBDiscoveryPresentation.swift,
 				Features/Analysis/AnalysisUSBTargetPopUpButton.swift,
 				Features/Analysis/Checksums/AnalysisChecksumService.swift,
@@ -276,6 +277,7 @@
 				Features/Analysis/Logic/AnalysisLogicUSBAdmission.swift,
 				Features/Analysis/Logic/AnalysisLogicUsbDrives.swift,
 				Features/Analysis/Logic/AnalysisOperationActivity.swift,
+				Features/Analysis/Logic/AnalysisSourceFilePolicy.swift,
 				Features/Analysis/Logic/Linux/AnalysisLogicLinuxArchitecture.swift,
 				Features/Analysis/Logic/Linux/AnalysisLogicLinuxArchiveReader.swift,
 				Features/Analysis/Logic/Linux/AnalysisLogicLinuxClassification.swift,
@@ -422,6 +424,7 @@
 				Resources/Localizable.xcstrings,
 				Resources/Summary.xcstrings,
 				Shared/Localization/HelperWorkflowLocalizationKeys.swift,
+				Shared/Localization/LocalizedValueFormatter.swift,
 				Shared/Models/Models.swift,
 				Shared/Models/USBTargetMediaKind.swift,
 				Shared/Services/AppActiveOperationRegistry.swift,
@@ -431,6 +434,7 @@
 				Shared/Services/CreateInstallMediaFrameworkVerification.swift,
 				Shared/Services/CreateInstallMediaResourceCodeVerification.swift,
 				Shared/Services/CreateInstallMediaVerification.swift,
+				Shared/Services/ExternalDriveSupportPreferences.swift,
 				Shared/Services/FullDiskAccessPermissionManager.swift,
 				Shared/Services/FullDiskAccessProbe.swift,
 				Shared/Services/FullDiskAccessTypes.swift,
@@ -465,6 +469,7 @@
 				Shared/Services/USBDiscoveryProcessRunner.swift,
 				Shared/Services/USBDiscoveryRegistryProbe.swift,
 				Shared/Services/USBDiscoveryVolumeCollector.swift,
+				Shared/Services/USBDriveHardwareName.swift,
 				Shared/Services/USBDriveLogic.swift,
 				Shared/Services/USBDriveRefreshPolicy.swift,
 				Shared/Services/USBRegistryTraversal.swift,
@@ -478,6 +483,7 @@
 				Shared/UI/DesignTokens.swift,
 				Shared/UI/LiquidGlassCompatibility.swift,
 				Shared/UI/StatusCard.swift,
+				Shared/UI/StatusTextStyle.swift,
 				Shared/UI/TouchBar/TouchbarSupport.swift,
 			);
 			target = 0F94F4A42EDE3E510019F69A /* macUSB */;
@@ -576,6 +582,7 @@
 				Resources/Localizable.xcstrings,
 				Resources/Summary.xcstrings,
 				Shared/Localization/HelperWorkflowLocalizationKeys.swift,
+				Shared/Localization/LocalizedValueFormatter.swift,
 				Shared/Models/Models.swift,
 				Shared/Services/CreateInstallMediaFrameworkVerification.swift,
 				Shared/Services/CreateInstallMediaResourceCodeVerification.swift,
@@ -610,6 +617,7 @@
 				Shared/UI/DesignTokens.swift,
 				Shared/UI/LiquidGlassCompatibility.swift,
 				Shared/UI/StatusCard.swift,
+				Shared/UI/StatusTextStyle.swift,
 				Shared/UI/TouchBar/TouchbarSupport.swift,
 			);
 			target = 0F94F4BD2EDE3E520019F69A /* macUSBUITests */;

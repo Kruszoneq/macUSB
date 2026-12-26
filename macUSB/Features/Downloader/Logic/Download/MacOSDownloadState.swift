@@ -106,11 +106,9 @@ struct DownloadManifestItem: Identifiable, Hashable {
 
     static func formatBytes(_ bytes: Int64) -> String {
         if bytes < 1_000_000_000 {
-            let mb = Double(bytes) / 1_000_000
-            return String(format: "%.1fMB", locale: Locale(identifier: "en_US_POSIX"), mb)
+            return LocalizedValueFormatter.megabytes(bytes, fractionDigits: 1)
         }
-        let gb = Double(bytes) / 1_000_000_000
-        return String(format: "%.2fGB", locale: Locale(identifier: "en_US_POSIX"), gb)
+        return LocalizedValueFormatter.gigabytes(bytes, fractionDigits: 2)
     }
 }
 
@@ -147,9 +145,9 @@ final class MontereyDownloadFlowModel: ObservableObject {
     @Published var downloadTotal: Int = 0
     @Published var downloadFileName: String = String(localized: "downloader.transfer.status.waiting", table: "Downloader")
     @Published var downloadProgress: Double = 0
-    @Published var downloadSpeedText: String = "0.0 MB/s"
+    @Published var downloadSpeedText: String = MontereyDownloadFlowModel.formatTransferSpeed(0)
     @Published var downloadRemainingSeconds: TimeInterval? = nil
-    @Published var downloadTransferredText: String = "0.0MB/0.0MB"
+    @Published var downloadTransferredText: String = MontereyDownloadFlowModel.formatTransferStatus(downloadedBytes: 0, totalBytes: 0)
     @Published var verifyCurrentIndex: Int = 0
     @Published var verifyTotal: Int = 0
     @Published var verifyFileName: String = String(localized: "downloader.transfer.status.waiting", table: "Downloader")
@@ -160,13 +158,9 @@ final class MontereyDownloadFlowModel: ObservableObject {
     @Published var restoreImageSaveProgress: Double? = nil
     @Published var cleanupStatusText: String = String(localized: "downloader.cleanup.status.preparing", table: "Downloader")
     @Published var cleanupProgress: Double = 0
-    @Published var summaryTotalDownloadedText: String = "0.0 GB"
-    @Published var summaryAverageSpeedText: String = "0.0 MB/s"
-    @Published var summaryDurationText: String = String(
-        format: String(localized: "downloader.summary.duration.format", table: "Downloader"),
-        0,
-        0
-    )
+    @Published var summaryTotalDownloadedText: String = LocalizedValueFormatter.gigabytes(0, fractionDigits: 1)
+    @Published var summaryAverageSpeedText: String = MontereyDownloadFlowModel.formatTransferSpeed(0)
+    @Published var summaryDurationText: String = LocalizedValueFormatter.duration(seconds: 0)
     @Published var summaryLocationText: String = String(localized: "downloader.summary.value.unavailable", table: "Downloader")
     @Published var summaryTemporaryFilesText: String = String(localized: "downloader.summary.value.unavailable", table: "Downloader")
     @Published var summaryCreatedFileText: String = String(localized: "downloader.summary.value.unavailable", table: "Downloader")
@@ -274,9 +268,9 @@ final class MontereyDownloadFlowModel: ObservableObject {
         downloadTotal = 0
         downloadFileName = String(localized: "downloader.transfer.status.waiting", table: "Downloader")
         downloadProgress = 0
-        downloadSpeedText = "0.0 MB/s"
+        downloadSpeedText = Self.formatTransferSpeed(0)
         downloadRemainingSeconds = nil
-        downloadTransferredText = "0.0MB/0.0MB"
+        downloadTransferredText = Self.formatTransferStatus(downloadedBytes: 0, totalBytes: 0)
         verifyCurrentIndex = 0
         verifyTotal = 0
         verifyFileName = String(localized: "downloader.transfer.status.waiting", table: "Downloader")
@@ -287,13 +281,9 @@ final class MontereyDownloadFlowModel: ObservableObject {
         restoreImageSaveProgress = nil
         cleanupStatusText = String(localized: "downloader.cleanup.status.preparing", table: "Downloader")
         cleanupProgress = 0
-        summaryTotalDownloadedText = "0.0 GB"
-        summaryAverageSpeedText = "0.0 MB/s"
-        summaryDurationText = String(
-            format: String(localized: "downloader.summary.duration.format", table: "Downloader"),
-            0,
-            0
-        )
+        summaryTotalDownloadedText = LocalizedValueFormatter.gigabytes(0, fractionDigits: 1)
+        summaryAverageSpeedText = Self.formatTransferSpeed(0)
+        summaryDurationText = LocalizedValueFormatter.duration(seconds: 0)
         summaryLocationText = String(localized: "downloader.summary.value.unavailable", table: "Downloader")
         summaryTemporaryFilesText = String(localized: "downloader.summary.value.unavailable", table: "Downloader")
         summaryCreatedFileText = String(localized: "downloader.summary.value.unavailable", table: "Downloader")

@@ -3,7 +3,7 @@ import AppKit
 import UniformTypeIdentifiers
 
 extension AnalysisLogic {
-    private func detachPreviousMountedImageAfterSelectionChange(_ mountPath: String?) {
+    func detachPreviousMountedImageAfterSelectionChange(_ mountPath: String?) {
         guard let mountPath, !mountPath.isEmpty else { return }
 
         DispatchQueue.global(qos: .utility).async {
@@ -35,73 +35,59 @@ extension AnalysisLogic {
         }
     }
 
-    func handleDrop(providers: [NSItemProvider]) -> Bool {
-        self.logUnclassified("Received file drop (providers=\(providers.count)). Looking for URL...")
-        if let provider = providers.first(where: { $0.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) }) {
-            provider.loadItem(forTypeIdentifier: UTType.fileURL.identifier, options: nil) { (item, _) in
-                if let data = item as? Data, let url = URL(dataRepresentation: data, relativeTo: nil) {
-                    self.logUnclassified("Dropped file with extension .\(url.pathExtension.lowercased())")
-                    let ext = url.pathExtension.lowercased()
-                    if ext == "dmg" || ext == "app" || ext == "iso" || ext == "cdr" {
-                        self.processDroppedURL(url)
-                    }
-                }
-                else if let url = item as? URL {
-                    self.logUnclassified("Dropped file with extension .\(url.pathExtension.lowercased())")
-                    let ext = url.pathExtension.lowercased()
-                    if ext == "dmg" || ext == "app" || ext == "iso" || ext == "cdr" {
-                        self.processDroppedURL(url)
-                    }
-                }
-            }
-            return true
-        }
-        return false
-    }
-
     func processDroppedURL(_ url: URL) {
         DispatchQueue.main.async {
-            let ext = url.pathExtension.lowercased()
-            self.logUnclassified("Selected file with extension .\(ext). Resetting state and preparing analysis.")
-            if ext == "dmg" || ext == "app" || ext == "iso" || ext == "cdr" {
-                self.cancelActiveImageAnalysisRun(reason: "source file changed during analysis")
-                let previousMountedPath = self.mountedDMGPath
-                withAnimation {
-                    self.selectedFilePath = url.path
-                    self.selectedFileUrl = url
-                    self.recognizedVersion = ""
-                    self.isSystemDetected = false
-                    self.sourceAppURL = nil
-                    self.detectedSystemIcon = nil
-                    self.isBetaInstaller = false
-                    self.selectedDrive = nil
-                    self.usbTargetReadiness = .noSelection
-                    self.showUSBSection = false
-                    self.showUnsupportedMessage = false
-                    self.isSierra = false
-                    self.isMavericks = false
-                    self.isUnsupportedSierra = false
-                    self.isPPC = false
-                    self.legacyArchInfo = nil
-                    self.userSkippedAnalysis = false
-                    self.shouldShowMavericksDialog = false
-                    self.usbTargetCapacityRequirement = nil
-                    self.shouldShowSourceSizeUnavailableAlert = false
-                    self.mountedDMGPath = nil
-                    self.resetLinuxDetectionState()
-                    self.resetWindowsDetectionState()
-                }
-                self.logUnclassified("Selected file path: \(url.path)")
-                self.logUnclassified("Source for version detection: \(url.path)")
-                self.detachPreviousMountedImageAfterSelectionChange(previousMountedPath)
-            }
+            guard AnalysisSourceFilePolicy.isSupported(url) else { return }
+            self.applySelectedSourceFile(url)
         }
+    }
+
+    /// Selects a new source and ends any analysis of the previous one. Its late result is
+    /// ignored, so nothing else would clear `isAnalyzing`. Selecting the file that is already
+    /// being analyzed keeps that analysis running.
+    private func applySelectedSourceFile(_ url: URL) {
+        if isAnalyzing, selectedFilePath == url.path {
+            logUnclassified("Selected file is already being analyzed. Keeping the current analysis.")
+            return
+        }
+
+        logUnclassified("Selected file with extension .\(url.pathExtension.lowercased()). Resetting state and preparing analysis.")
+        cancelActiveImageAnalysisRun(reason: "source file changed")
+        let previousMountedPath = mountedDMGPath
+        withAnimation {
+            self.selectedFilePath = url.path
+            self.selectedFileUrl = url
+            self.isAnalyzing = false
+            self.recognizedVersion = ""
+            self.isSystemDetected = false
+            self.sourceAppURL = nil
+            self.detectedSystemIcon = nil
+            self.isBetaInstaller = false
+            self.selectedDrive = nil
+            self.usbTargetReadiness = .noSelection
+            self.showUSBSection = false
+            self.showUnsupportedMessage = false
+            self.isSierra = false
+            self.isMavericks = false
+            self.isUnsupportedSierra = false
+            self.isPPC = false
+            self.legacyArchInfo = nil
+            self.userSkippedAnalysis = false
+            self.shouldShowMavericksDialog = false
+            self.usbTargetCapacityRequirement = nil
+            self.shouldShowSourceSizeUnavailableAlert = false
+            self.mountedDMGPath = nil
+            self.resetLinuxDetectionState()
+            self.resetWindowsDetectionState()
+        }
+        logUnclassified("Selected file path: \(url.path)")
+        logUnclassified("Source for version detection: \(url.path)")
+        detachPreviousMountedImageAfterSelectionChange(previousMountedPath)
     }
 
     func applySelectedURLAndStartAnalysis(_ url: URL) {
-        let ext = url.pathExtension.lowercased()
-        guard ext == "dmg" || ext == "app" || ext == "iso" || ext == "cdr" else {
-            logUnclassifiedError("Automatic path handoff skipped. Unsupported format: .\(ext)")
+        guard AnalysisSourceFilePolicy.isSupported(url) else {
+            logUnclassifiedError("Automatic path handoff skipped. Unsupported format: .\(url.pathExtension.lowercased())")
             return
         }
 
@@ -116,43 +102,12 @@ extension AnalysisLogic {
         let p = NSOpenPanel()
         p.allowedContentTypes = [.diskImage, .applicationBundle]
         // Dodajemy obsługę .iso i .cdr, które nie mają jeszcze UTType w UniformTypeIdentifiers, więc rozszerzamy allowedFileTypes
-        p.allowedFileTypes = ["dmg", "iso", "cdr", "app"]
+        p.allowedFileTypes = AnalysisSourceFilePolicy.supportedFileExtensions.sorted()
         p.allowsMultipleSelection = false
         p.begin {
             if $0 == .OK, let url = p.url {
-                let ext = url.pathExtension.lowercased()
-                guard ext == "dmg" || ext == "iso" || ext == "cdr" || ext == "app" else { return }
-                self.cancelActiveImageAnalysisRun(reason: "selected a new source file")
-                let previousMountedPath = self.mountedDMGPath
-                withAnimation {
-                    self.selectedFilePath = url.path
-                    self.selectedFileUrl = url
-                    self.recognizedVersion = ""
-                    self.isSystemDetected = false
-                    self.sourceAppURL = nil
-                    self.detectedSystemIcon = nil
-                    self.isBetaInstaller = false
-                    self.selectedDrive = nil
-                    self.usbTargetReadiness = .noSelection
-                    self.showUSBSection = false
-                    self.showUnsupportedMessage = false
-                    self.isSierra = false
-                    self.isMavericks = false
-                    self.isUnsupportedSierra = false
-                    self.isPPC = false
-                    self.legacyArchInfo = nil
-                    self.userSkippedAnalysis = false
-                    self.shouldShowMavericksDialog = false
-                    self.usbTargetCapacityRequirement = nil
-                    self.shouldShowSourceSizeUnavailableAlert = false
-                    self.mountedDMGPath = nil
-                    self.resetLinuxDetectionState()
-                    self.resetWindowsDetectionState()
-                }
-                self.logUnclassified("Selected file with extension .\(ext)")
-                self.logUnclassified("Selected file path: \(url.path)")
-                self.logUnclassified("Source for version detection: \(url.path)")
-                self.detachPreviousMountedImageAfterSelectionChange(previousMountedPath)
+                guard AnalysisSourceFilePolicy.isSupported(url) else { return }
+                self.applySelectedSourceFile(url)
             } else {
                 self.logUnclassified("File selection cancelled")
             }

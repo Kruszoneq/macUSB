@@ -94,6 +94,10 @@ extension AnalysisLogic {
                 DispatchQueue.main.async {
                     guard self.isImageAnalysisRunCurrent(analysisRunID) else {
                         self.logIgnoredStaleImageAnalysisCallback(analysisRunID, stage: "mountAndReadInfo")
+                        // The image was mounted for a source that is no longer selected, so no other state owns the mount.
+                        if self.selectedFilePath != url.path {
+                            self.detachPreviousMountedImageAfterSelectionChange(result?.mountedImagePath)
+                        }
                         return
                     }
                     withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {

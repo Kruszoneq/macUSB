@@ -163,7 +163,7 @@ Both modes share the same staged UI and runtime skeleton:
   - validate the selected destination directory before creating session directories or downloading payloads.
 2. Sequential file download
   - one file at a time,
-  - progress %, speed sampling, transferred bytes text,
+  - progress %, speed sampling, transferred bytes text; the percentage and the transferred and total sizes all cover every file of the manifest, not the current file,
   - remaining time: every speed sample (at least 2 seconds apart) adds its interval and transferred bytes to running totals for the whole download stage; once the sampled time reaches 5 seconds, each new sample sets the remaining time to the remaining bytes of all files divided by the average speed of these totals; the estimate is cleared while waiting for a reconnect and returns with the next sample, and reconnect waits and resumed offsets stay outside the totals,
   - staged under `macUSB_temp/downloads/<session_id>/payload`,
   - a transfer that fails with a `URLError` carrying `downloadTaskResumeData` continues on the next attempt (after a reconnect wait or a backoff retry) through `downloadTask(withResumeData:)` from the transferred offset,
@@ -343,7 +343,7 @@ Process screen:
 - when the workflow reaches a terminal state, the stage list and download summary transition in one shared `easeInOut` animation lasting `0.24` seconds, using the same symmetric opacity and subtle `0.98` scale motion as the list-to-process transition.
 - active download stage shows:
   - percent above progress bar,
-  - speed label and transfer,
+  - speed label and transferred size of all files (`3.7 GB of 12.4 GB`), both with one fraction digit,
   - remaining time label below the speed label, always visible: the Finder estimating status (`Estimating time remaining…`) until an estimate exists (and again during a reconnect wait), then a Finder-style approximate phrase (`About 5 minutes remaining`) in the largest whole unit (days from 24 hours, hours from 60 minutes, minutes from 60 seconds, otherwise seconds; each rounded, at least 1) from plural-aware `downloader.transfer.remaining_time.*` keys, formatted with the plural rules of the resolved app localization rather than the system region and with Latin digits in every language; the switch between status and estimate uses an opacity content transition,
   - inline manifest file list with status icons,
   - verification stage text in progress form (`Verifying %@…`).
@@ -372,7 +372,7 @@ User-facing messaging:
 - missing App Background Activity approval or helper XPC readiness blocks the download before compatibility/redownload confirmations and before any session or temporary directory is created; missing Full Disk Access does not block it,
 - permission/move failures are rewritten to clearer, action-oriented text,
 - insufficient disk space during preflight is shown as a system `NSAlert` with required minimum and available space values,
-- DMG preflight alerts show required and available values in decimal GB without exposing internal percentage multipliers,
+- DMG and IPSW preflight alerts show required and available values in decimal GB, with the unit in the app language, without exposing internal percentage multipliers,
 - dismissing a DMG preflight failure returns to the installer list without creating a download session,
 - an unreadable local installer identity is reported in a non-blocking aggregate `NSAlert` after discovery,
 - all local-installer alerts include the macUSB icon, localized title, localized description, and task-specific buttons,

@@ -9,7 +9,9 @@
 ## Current Runtime Behavior
 
 - Notification state/toggle are managed centrally.
-- Denied/blocked states route users to system settings.
+- `Options → Show Notifications` is a checkmark toggle with a constant name. The checkmark shows the effective state: it appears only when both system authorization and the app setting allow notifications.
+- Turning it on without a system decision presents the in-app prompt and then the system request; declining either one leaves it unchecked. Turning it off is immediate and requires no alert.
+- Denied/blocked states route users to system settings and leave the toggle unchecked.
 - Completion notifications fire only when inactive and policy allows.
 
 ## Logging and Diagnostics

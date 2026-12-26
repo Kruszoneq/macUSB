@@ -107,7 +107,7 @@ struct CreatorWindowsBootModeCardView: View {
 
                     Text(String(localized: "summary.windows.boot_mode.body", table: "Summary"))
                         .font(.headline)
-                        .foregroundColor(.accentColor)
+                        .foregroundStyle(.macUSBStatusText(.active))
 
                     Spacer()
                 }
@@ -140,10 +140,10 @@ struct CreatorWindowsBootModeCardView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(titleKey)
                         .font(.headline)
-                        .foregroundColor(.accentColor)
+                        .foregroundStyle(.macUSBStatusText(.active))
                     Text(bodyKey)
                         .font(.subheadline)
-                        .foregroundColor(.accentColor)
+                        .foregroundStyle(.macUSBStatusText(.active))
                 }
                 Spacer()
             }

@@ -144,6 +144,7 @@ final class AnalysisLogic: ObservableObject {
         guard isPPC else { return installationDrive }
         return USBDrive(
             name: installationDrive.name,
+            hardwareName: installationDrive.hardwareName,
             device: installationDrive.device,
             size: installationDrive.size,
             url: installationDrive.url,
@@ -200,11 +201,7 @@ final class AnalysisLogic: ObservableObject {
     var requiredVolumeCapacityDisplayValue: String {
         guard let minimumBytes = usbTargetCapacityRequirement?.minimumBytes else { return "--" }
         let tenths = minimumBytes / 100_000_000 + (minimumBytes % 100_000_000 == 0 ? 0 : 1)
-        let formatter = NumberFormatter()
-        formatter.numberStyle = .decimal
-        formatter.minimumFractionDigits = 1
-        formatter.maximumFractionDigits = 1
-        return formatter.string(from: NSNumber(value: Double(tenths) / 10)) ?? "--"
+        return LocalizedValueFormatter.decimal(Double(tenths) / 10, fractionDigits: 1)
     }
 
     // Computed: true only when app has recognized a supported system and can proceed normally

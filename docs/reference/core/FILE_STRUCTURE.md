@@ -38,7 +38,9 @@
 - `macUSB/Features/Analysis/AnalysisSelectionHandoff.swift` — handoff bridge for pending installer URL from downloader flow.
 - `macUSB/Features/Analysis/AnalysisNotifications.swift` — shared `Notification.Name` constants used by analysis/flow wiring.
 - `macUSB/Features/Analysis/Checksums/*` — manual post-analysis SHA-256 checksum action for successful non-`.app` source-file flows, including POSIX streaming service, sheet state model, and SwiftUI views.
-- `macUSB/Features/Analysis/Logic/AnalysisLogicFileSelection.swift` — file selection/drop/open-panel logic.
+- `macUSB/Features/Analysis/AnalysisSourceFileDropDelegate.swift` — drag validation, drop-area highlight state, and handoff of a dropped source file.
+- `macUSB/Features/Analysis/Logic/AnalysisSourceFilePolicy.swift` — file extensions accepted by standard source selection.
+- `macUSB/Features/Analysis/Logic/AnalysisLogicFileSelection.swift` — source selection state reset, open panel, and downloader handoff logic.
 - `macUSB/Features/Analysis/Logic/AnalysisLogicAnalysisFlow.swift` — orchestration of analysis execution for `.app` and image sources.
 - `macUSB/Features/Analysis/Logic/AnalysisLogicSourceCapacityPolicy.swift` — image and `.app` source-size resolution, exact USB capacity requirement, display class, and fallback policy.
 - `macUSB/Features/Analysis/Logic/macOS/AnalysisLogicMacOSCompatibility.swift` — macOS-only compatibility/version-family detection rules and flag mapping.
@@ -100,10 +102,11 @@
 ### Shared UI layout
 
 - `macUSB/Shared/UI/TouchBar/TouchbarSupport.swift` — global, fixed Touch Bar configuration (app branding).
-- `macUSB/Shared/UI/LiquidGlassCompatibility.swift` — visual-mode detection and the `macUSBPanelSurface`, `macUSBDockedBarSurface`, `macUSBPrimaryButtonStyle`, and `macUSBSecondaryButtonStyle` wrappers.
+- `macUSB/Shared/UI/LiquidGlassCompatibility.swift` — visual-mode detection and the `macUSBPanelSurface`, `macUSBDockedBarSurface`, `macUSBPrimaryButtonStyle`, `macUSBSecondaryButtonStyle`, and `macUSBButtonStyle(isPrimary:)` wrappers.
 - `macUSB/Shared/UI/DesignTokens.swift` — `MacUSBDesignTokens` spacing, corner radii, and scale values.
 - `macUSB/Shared/UI/BottomActionBar.swift` — shared bottom action zone container.
 - `macUSB/Shared/UI/StatusCard.swift` — shared status card and macOS beta badge.
+- `macUSB/Shared/UI/StatusTextStyle.swift` — `macUSBStatusText` and `macUSBStatusSecondaryText` text colors for tinted status cards and badges.
 - `macUSB/Shared/UI/AppToastCenter.swift` — app-wide toast state and overlay for helper auto-update progress.
 
 ### Shared models
@@ -116,9 +119,10 @@
 - `macUSB/Shared/Services/Logging.swift` — `AppLogging` session files, stage and workflow labels, and log export.
 - `macUSB/Shared/Services/LanguageManager.swift` — supported languages, app language selection, and the early `AppleLanguages` override.
 - `macUSB/Shared/Services/MenuState.swift` — observable menu state for external drives, downloader access, language locking, and DEBUG counters.
+- `macUSB/Shared/Services/ExternalDriveSupportPreferences.swift` — NSAlert confirmation before turning on external hard drive support and immediate turn-off.
 - `macUSB/Shared/Services/NotificationPermissionManager.swift` — notification authorization state, menu-initiated permission prompt, and delivery gating.
 - `macUSB/Shared/Services/SystemSleepBlocker.swift` — token-counted idle-sleep prevention for long operations.
-- `macUSB/Shared/Services/UpdateChecker.swift` — menu-initiated update check against `version.json`.
+- `macUSB/Shared/Services/UpdateChecker.swift` — menu-initiated update check against `version.json`: uncached request, response validation, and separate alerts for an available update, no newer version, and a failed check with retry.
 
 - `macUSB/Shared/Services/AppActiveOperationRegistry.swift` — thread-safe token registry and diagnostic snapshots for protected runtime work.
 - `macUSB/Shared/Services/AppTerminationCoordinator.swift` — shared quit and main-window close decision, blocked-exit alert, and diagnostic reporting.
@@ -141,6 +145,7 @@
 - `macUSB/Shared/Services/USBDiscoveryDiagnostics.swift` — bounded, coalesced discovery diagnostics.
 - `macUSB/Shared/Services/USBDiscoveryProcessRunner.swift` — shared read-only subprocess exclusion, bounded I/O/cancellation/cleanup and query reports.
 - `macUSB/Shared/Services/USBDriveRefreshPolicy.swift` — visible/active 2.5-second scheduling with duplicate-request exclusion.
+- `macUSB/Shared/Services/USBDriveHardwareName.swift` — user-facing drive name composed from registry vendor/product strings and the diskutil media name.
 - `macUSB/Shared/Services/USBDriveLogic.swift` — existing USB utilities and legacy enumeration contracts for callers outside analysis.
 
 ### Permissions layout
@@ -219,6 +224,7 @@
 - `macUSB/Resources/Creator.xcstrings` — the `Creator` table for USB execution/progress, cancellation/unmount recovery, and macOS, Windows, Linux, and raw-image helper workflow presentation.
 - `macUSB/Resources/FinishUSB.xcstrings` — the `FinishUSB` table for results, final error cards, cleanup, guidance, ejection, and USB completion notifications.
 - `macUSB/Shared/Localization/HelperWorkflowLocalizationKeys.swift` — shared app/daemon workflow presentation identifiers, legacy identifier normalization, stage mapping, and `Creator` extraction anchors.
+- `macUSB/Shared/Localization/LocalizedValueFormatter.swift` — sizes, decimal numbers, and durations shown in the UI, with region separators, app-language units, and Latin digits.
 
 ## Bundled bootloader resources
 

@@ -131,10 +131,13 @@ extension AnalysisLogic {
                     switch result {
                     case .complete(let snapshot), .partial(let snapshot):
                         self.heldUSBDiscoveryPresentation = nil
-                        let presentation = self.retainingUnresolvedUSBSelection(in: self.retainingUSBConfirmationTimes(in: snapshot))
+                        let externalSupportTurnedOff = self.usbDiscoveryState.snapshot?.allowExternalDrives == true
+                            && !snapshot.allowExternalDrives
+                        let confirmed = self.retainingUSBConfirmationTimes(in: snapshot)
+                        let presentation = externalSupportTurnedOff ? confirmed : self.retainingUnresolvedUSBSelection(in: confirmed)
                         self.usbDiscoveryState.snapshot = presentation
                         self.usbDiscoveryState.outcome = .current
-                        self.applyUSBDiscoverySnapshot(presentation)
+                        self.applyUSBDiscoverySnapshot(presentation, externalSupportTurnedOff: externalSupportTurnedOff)
                         if snapshot.issues.contains(where: { $0.problem == .query(.busy) }) { self.usbDiscoveryState.activity = .waiting }
                         diagnostics.recordSnapshot(snapshot, message: "USB scan completed: generation=\(generation), duration=\(elapsed)s, physicalTargets=\(snapshot.physicalDrives.count), optionTargets=\(snapshot.optionDrives.count), issues=\(snapshot.issues).", workflow: workflow, force: reason == "user retry")
                     case .failed(let problem):
@@ -193,7 +196,7 @@ extension AnalysisLogic {
         return USBDiscoverySnapshot(physicalDrives: physical, optionDrives: option, verification: verification, issues: snapshot.issues, allowExternalDrives: snapshot.allowExternalDrives)
     }
 
-    private func applyUSBDiscoverySnapshot(_ snapshot: USBDiscoverySnapshot) {
+    private func applyUSBDiscoverySnapshot(_ snapshot: USBDiscoverySnapshot, externalSupportTurnedOff: Bool) {
         let previous = selectedDrive
         let id = selectedDriveSelectionID ?? previous?.selectionID
         var resolved = id.flatMap { id in selectableUSBTargets.first { $0.selectionID == id } }
@@ -206,7 +209,11 @@ extension AnalysisLogic {
             selectedDrive = resolved
             selectedDriveSelectionID = resolved?.selectionID
         }
-        if previous != nil, resolved == nil {
+        if let previous, resolved == nil, externalSupportTurnedOff {
+            // The user excluded this drive from the list; it was not disconnected.
+            log("Selected USB target cleared: device=\(previous.device), external hard drive support turned off.", category: "USBSelection")
+            setUSBReadiness(.noSelection)
+        } else if previous != nil, resolved == nil {
             let previousDevice = previous!.device
             let parentDevice = USBDriveLogic.wholeDiskName(from: previousDevice)
             let problem = snapshot.physicalDrives.first { $0.device == parentDevice }
