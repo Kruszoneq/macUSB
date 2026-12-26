@@ -173,7 +173,7 @@ struct HelperRepairPanelView: View {
                     .padding(8)
                 }
                 .disabled(!model.closeEnabled)
-                .macUSBPrimaryButtonStyle(isEnabled: model.closeEnabled)
+                .macUSBPrimaryButtonStyle()
             }
         }
         .animation(.easeInOut(duration: 0.20), value: model.isDetailsExpanded)

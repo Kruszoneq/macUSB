@@ -362,7 +362,6 @@ struct SystemAnalysisView: View {
                 Spacer()
             }
         }
-        .opacity(0.5)
         .transition(.opacity)
     }
 
@@ -676,7 +675,7 @@ struct SystemAnalysisView: View {
                     .frame(maxWidth: .infinity)
                     .padding(8)
             }
-            .macUSBPrimaryButtonStyle(isEnabled: canProceedToInstall)
+            .macUSBPrimaryButtonStyle()
             .disabled(!canProceedToInstall)
         }
     }

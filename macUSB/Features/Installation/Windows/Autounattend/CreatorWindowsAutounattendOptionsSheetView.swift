@@ -40,7 +40,6 @@ struct CreatorWindowsAutounattendOptionsSheetView: View {
                     isOn: binding(\.useMacLanguageAndRegion)
                 )
                 .disabled(!configuration.canUseMacLanguageAndRegion)
-                .opacity(configuration.canUseMacLanguageAndRegion ? 1 : 0.55)
 
                 if !configuration.canUseMacLanguageAndRegion {
                     Text(String(localized: "summary.windows.autounattend.option.use_mac_language_region.unavailable", table: "Summary"))
@@ -69,14 +68,12 @@ struct CreatorWindowsAutounattendOptionsSheetView: View {
                 isOn: binding(\.skipMicrosoftAccountRequirement)
             )
             .disabled(configuration.skipWirelessSetup)
-            .opacity(configuration.skipWirelessSetup ? 0.55 : 1)
 
             Toggle(
                 String(localized: "summary.windows.autounattend.option.local_account", table: "Summary"),
                 isOn: binding(\.createLocalAccount)
             )
             .disabled(!configuration.skipMicrosoftAccountRequirement)
-            .opacity(configuration.skipMicrosoftAccountRequirement ? 1 : 0.55)
 
             if configuration.createLocalAccount {
                 VStack(alignment: .leading, spacing: 6) {
@@ -111,7 +108,7 @@ struct CreatorWindowsAutounattendOptionsSheetView: View {
                         .padding(.horizontal, 16)
                         .padding(.vertical, 6)
                 }
-                .macUSBPrimaryButtonStyle(isEnabled: configuration.canDismissOptionsSheet)
+                .macUSBPrimaryButtonStyle()
                 .disabled(!configuration.canDismissOptionsSheet)
             }
         }

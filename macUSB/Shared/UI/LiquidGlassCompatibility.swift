@@ -171,38 +171,30 @@ private struct MacUSBDockedBarSurfaceModifier: ViewModifier {
 }
 
 private struct MacUSBPrimaryButtonStyleModifier: ViewModifier {
-    let isEnabled: Bool
-
     func body(content: Content) -> some View {
         if #available(macOS 26.0, *) {
             content
                 .buttonStyle(.glassProminent)
                 .controlSize(.large)
-                .opacity(isEnabled ? 1.0 : 0.55)
         } else {
             content
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .tint(.accentColor)
-                .opacity(isEnabled ? 1.0 : 0.55)
         }
     }
 }
 
 private struct MacUSBSecondaryButtonStyleModifier: ViewModifier {
-    let isEnabled: Bool
-
     func body(content: Content) -> some View {
         if #available(macOS 26.0, *) {
             content
                 .buttonStyle(.glass)
                 .controlSize(.large)
-                .opacity(isEnabled ? 1.0 : 0.55)
         } else {
             content
                 .buttonStyle(.bordered)
                 .controlSize(.large)
-                .opacity(isEnabled ? 1.0 : 0.55)
         }
     }
 }
@@ -216,12 +208,13 @@ extension View {
         modifier(MacUSBDockedBarSurfaceModifier())
     }
 
-    func macUSBPrimaryButtonStyle(isEnabled: Bool = true) -> some View {
-        modifier(MacUSBPrimaryButtonStyleModifier(isEnabled: isEnabled))
+    /// Button styles rely on the system appearance of a disabled button; pair them with `.disabled`.
+    func macUSBPrimaryButtonStyle() -> some View {
+        modifier(MacUSBPrimaryButtonStyleModifier())
     }
 
-    func macUSBSecondaryButtonStyle(isEnabled: Bool = true) -> some View {
-        modifier(MacUSBSecondaryButtonStyleModifier(isEnabled: isEnabled))
+    func macUSBSecondaryButtonStyle() -> some View {
+        modifier(MacUSBSecondaryButtonStyleModifier())
     }
 
     /// Use when the same button is the next step only in some states of its screen.

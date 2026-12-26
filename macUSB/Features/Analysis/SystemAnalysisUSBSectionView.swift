@@ -181,7 +181,6 @@ struct SystemAnalysisUSBSectionView: View {
                 }
             }
             .disabled(!isSelectionEnabled)
-            .opacity(isSelectionEnabled ? 1.0 : 0.5)
 
             if let notice = logic.usbDiscoveryNotice {
                 AnalysisUSBDiscoveryNoticeView(logic: logic, notice: notice, sectionIconFont: sectionIconFont)

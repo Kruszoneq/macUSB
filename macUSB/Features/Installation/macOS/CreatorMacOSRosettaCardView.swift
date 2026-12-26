@@ -98,7 +98,7 @@ struct CreatorMacOSRosettaCardView: View {
                         .padding(8)
                 }
                 .tint(tint)
-                .macUSBSecondaryButtonStyle(isEnabled: isActionEnabled)
+                .macUSBSecondaryButtonStyle()
                 .disabled(!isActionEnabled)
             }
         }

@@ -185,7 +185,7 @@ struct CreationProgressView: View {
                     .frame(maxWidth: .infinity)
                     .padding(8)
                 }
-                .macUSBSecondaryButtonStyle(isEnabled: !(isCancelling || !canCancelWorkflow))
+                .macUSBSecondaryButtonStyle()
                 .disabled(isCancelling || !canCancelWorkflow)
             }
         }

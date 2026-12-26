@@ -587,7 +587,7 @@ struct FinishUSBView: View {
                             .frame(maxWidth: .infinity)
                             .padding(8)
                         }
-                        .macUSBPrimaryButtonStyle(isEnabled: isEjectActionEnabled)
+                        .macUSBPrimaryButtonStyle()
                         .disabled(!isEjectActionEnabled)
                     }
                 }

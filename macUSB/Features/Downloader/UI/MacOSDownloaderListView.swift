@@ -14,19 +14,16 @@ extension MacOSDownloaderWindowShellView {
                     Button {
                         handlePrerequisiteWarningTap()
                     } label: {
+                        // The system does not dim an explicit color in a disabled button.
                         Image(systemName: "exclamationmark.triangle.fill")
                             .foregroundStyle(.orange)
+                            .opacity(isDiscoveryInProgress || prerequisiteController.isChecking ? 0.5 : 1)
                             .padding(.horizontal, 10)
                             .padding(.vertical, 6)
                     }
                     .macUSBSecondaryButtonStyle()
                     .tint(.orange)
                     .disabled(isDiscoveryInProgress || prerequisiteController.isChecking)
-                    .opacity(
-                        isDiscoveryInProgress || prerequisiteController.isChecking
-                            ? 0.65
-                            : 1.0
-                    )
                     .help(String(localized: "downloader.prerequisites.warning_help", table: "Downloader"))
                     .transition(.scale(scale: 0.85).combined(with: .opacity))
                 }
@@ -40,7 +37,6 @@ extension MacOSDownloaderWindowShellView {
                 }
                 .macUSBSecondaryButtonStyle()
                 .disabled(isDiscoveryInProgress)
-                .opacity(isDiscoveryInProgress ? 0.65 : 1.0)
                 .help(String(localized: "downloader.selection.refresh.help", table: "Downloader"))
 
                 Button {
@@ -55,7 +51,6 @@ extension MacOSDownloaderWindowShellView {
                 }
                 .macUSBSecondaryButtonStyle()
                 .disabled(isDiscoveryInProgress)
-                .opacity(isDiscoveryInProgress ? 0.65 : 1.0)
             }
             .animation(
                 .easeInOut(duration: 0.22),
@@ -311,11 +306,6 @@ extension MacOSDownloaderWindowShellView {
                     .macUSBPrimaryButtonStyle()
                     .disabled(
                         !supportsProductionDownload || prerequisiteController.isChecking
-                    )
-                    .opacity(
-                        supportsProductionDownload && !prerequisiteController.isChecking
-                            ? 1
-                            : 0.6
                     )
                 }
                 .transition(.opacity.combined(with: .move(edge: .top)))

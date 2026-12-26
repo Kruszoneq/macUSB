@@ -434,7 +434,7 @@ struct UniversalInstallationView: View {
                             .frame(maxWidth: .infinity)
                             .padding(8)
                         }
-                        .macUSBPrimaryButtonStyle(isEnabled: !shouldBlockStartAction)
+                        .macUSBPrimaryButtonStyle()
                         .disabled(shouldBlockStartAction)
 
                         Button(action: returnToAnalysisViewPreservingSelection) {
