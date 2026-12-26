@@ -157,6 +157,13 @@ Display format:
 - append ` (ARM)` only for ARM result.
 - keep unknown architecture display unchanged.
 
+System icon:
+
+- `XP`, `Vista`, `7`, `Server 2003`, and `Server 2008 R2` use `Win7.svg`,
+- `8`, `8.1`, `10`, and `Server 2012` through `Server 2022` use `Win10.svg`,
+- `11` and `Server 2025` use `Win11.svg`,
+- the icons are stored in `macUSB/Resources/Icons/Windows/` and loaded as template images, so each screen can apply its own color.
+
 Fallback icon behavior:
 
 - when no dedicated Windows file icon is available, use SF Symbol fallback chain:
