@@ -129,7 +129,7 @@ extension MontereyDownloadFlowModel {
                 format: String(localized: "downloader.network.warning.reconnect_countdown", table: "Downloader"),
                 String(remaining)
             )
-            downloadSpeedText = "0.0 MB/s"
+            downloadSpeedText = Self.formatTransferSpeed(0)
             downloadRemainingSeconds = nil
 
             if await probeReachability(url: probeURL) {

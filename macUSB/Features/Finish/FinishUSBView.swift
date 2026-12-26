@@ -713,12 +713,9 @@ struct FinishUSBView: View {
         guard !didFail && !didCancel else { return nil }
         guard let duration else { return nil }
 
-        let minutes = duration.totalSeconds / 60
-        let seconds = duration.totalSeconds % 60
         return String(
             format: String(localized: "finish.completion.duration", table: "FinishUSB"),
-            minutes,
-            seconds
+            LocalizedValueFormatter.duration(seconds: duration.totalSeconds)
         )
     }
     

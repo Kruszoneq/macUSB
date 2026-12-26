@@ -400,8 +400,7 @@ extension MacOSDownloaderWindowShellView {
     }
 
     private func remainingTimeText(_ format: String, _ count: Int) -> String {
-        let language = Bundle.main.preferredLocalizations.first ?? "en"
-        return String(format: format, locale: Locale(identifier: "\(language)@numbers=latn"), count)
+        String(format: format, locale: LocalizedValueFormatter.languageLocale, count)
     }
 
     func downloadRemainingTimeLabelText() -> String {

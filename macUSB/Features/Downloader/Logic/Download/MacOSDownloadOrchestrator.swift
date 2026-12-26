@@ -70,8 +70,8 @@ extension MontereyDownloadFlowModel {
             switch error {
             case let .insufficientSpace(location, requiredBytes, availableBytes):
                 pendingDiskSpaceAlert = DiskSpaceAlertContext(
-                    requiredMinimumText: formatDiskImageGigabytes(requiredBytes),
-                    availableText: formatDiskImageGigabytes(availableBytes),
+                    requiredMinimumText: LocalizedValueFormatter.gigabytes(requiredBytes, fractionDigits: 2),
+                    availableText: LocalizedValueFormatter.gigabytes(availableBytes, fractionDigits: 2),
                     diskImageLocation: location
                 )
             case .destinationUnavailable, .capacityUnavailable:
@@ -237,19 +237,6 @@ extension MontereyDownloadFlowModel {
         )
         completedStages.insert(.connection)
         return manifest
-    }
-
-    func formatDiskImageGigabytes(_ bytes: Int64) -> String {
-        let formatter = NumberFormatter()
-        let activeLanguageIdentifier = Bundle.main.preferredLocalizations.first
-            ?? Locale.current.identifier
-        formatter.locale = Locale(identifier: activeLanguageIdentifier)
-        formatter.numberStyle = .decimal
-        formatter.minimumFractionDigits = 2
-        formatter.maximumFractionDigits = 2
-        let gigabytes = Double(bytes) / 1_000_000_000
-        return formatter.string(from: NSNumber(value: gigabytes))
-            ?? String(format: "%.2f", gigabytes)
     }
 
     func diskImageTechnicalDescription(for error: Error) -> String {

@@ -327,6 +327,7 @@ struct macUSBApp: App {
         }
         savePanel.allowedFileTypes = ["log"]
         let df = DateFormatter()
+        df.locale = Locale(identifier: "en_US_POSIX")
         df.dateFormat = "yyMMdd-HHmmss"
         let prefix = previousSession ? "macUSB-prev" : "macUSB"
         savePanel.nameFieldStringValue = "\(prefix)-\(df.string(from: Date())).log"

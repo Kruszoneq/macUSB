@@ -58,7 +58,7 @@ enum USBDiscoveryVolumeCollector {
             if identity == nil { problem = .identityUnavailable }
             let drive = USBDrive(
                 name: values?.volumeName ?? url.lastPathComponent, hardwareName: parent.hardwareName, device: device,
-                size: capacity.map { ByteCountFormatter.string(fromByteCount: $0, countStyle: .file) } ?? "--",
+                size: capacity.map(LocalizedValueFormatter.byteCount) ?? "--",
                 url: url, usbSpeed: parent.usbSpeed, mediaKind: parent.mediaKind, partitionScheme: .gpt, fileSystemFormat: .hfsPlus
             )
             let proof = USBTargetVerification(identity: identity, capacity: problem.map { .failure($0) } ?? capacity.map { .success($0) } ?? .failure(.capacityUnavailable), confirmedAt: problem == nil ? ProcessInfo.processInfo.systemUptime : nil)

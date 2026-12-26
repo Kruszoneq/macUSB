@@ -164,7 +164,7 @@ enum USBTargetDiscoveryService {
             )
             let drive = USBDrive(
                 name: hardwareName ?? device, hardwareName: hardwareName, device: device,
-                size: capacity.map { ByteCountFormatter.string(fromByteCount: $0, countStyle: .file) } ?? "--",
+                size: capacity.map(LocalizedValueFormatter.byteCount) ?? "--",
                 url: URL(fileURLWithPath: "/dev/\(device)"),
                 usbSpeed: USBDriveLogic.detectUSBSpeed(forBSDName: device),
                 mediaKind: mediaKind ?? .usb,

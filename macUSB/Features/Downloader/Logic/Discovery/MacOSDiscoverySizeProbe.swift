@@ -335,7 +335,6 @@ extension MacOSCatalogService {
     }
 
     func formatSizeInGigabytes(bytes: Int64) -> String {
-        let sizeInGigabytes = Double(bytes) / 1_000_000_000
-        return String(format: "%.2fGB", locale: Locale(identifier: "en_US_POSIX"), sizeInGigabytes)
+        LocalizedValueFormatter.gigabytes(bytes, fractionDigits: 2)
     }
 }

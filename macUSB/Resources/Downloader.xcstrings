@@ -7528,91 +7528,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Volume mit dem ausgewählten Ordner hat nicht genügend freien Speicherplatz, um das Image zu erstellen.\n\nBenötigter Speicherplatz: %1$@ GB\nVerfügbarer Speicherplatz: %2$@ GB"
+            "value" : "Das Volume mit dem ausgewählten Ordner hat nicht genügend freien Speicherplatz, um das Image zu erstellen.\n\nBenötigter Speicherplatz: %1$@\nVerfügbarer Speicherplatz: %2$@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The volume containing the selected folder doesn’t have enough free space to create the disk image.\n\nRequired space: %1$@ GB\nAvailable space: %2$@ GB"
+            "value" : "The volume containing the selected folder doesn’t have enough free space to create the disk image.\n\nRequired space: %1$@\nAvailable space: %2$@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El volumen que contiene la carpeta seleccionada no tiene suficiente espacio libre para crear la imagen de disco.\n\nEspacio necesario: %1$@ GB\nEspacio disponible: %2$@ GB"
+            "value" : "El volumen que contiene la carpeta seleccionada no tiene suficiente espacio libre para crear la imagen de disco.\n\nEspacio necesario: %1$@\nEspacio disponible: %2$@"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "والیومی که پوشهٔ انتخاب‌شده در آن است فضای خالی کافی برای ایجاد ایمیج دیسک ندارد.\n\nفضای لازم: ⁨%1$@⁩ GB\nفضای در دسترس: ⁨%2$@⁩ GB"
+            "value" : "والیومی که پوشهٔ انتخاب‌شده در آن است فضای خالی کافی برای ایجاد ایمیج دیسک ندارد.\n\nفضای لازم: ⁨%1$@⁩\nفضای در دسترس: ⁨%2$@⁩"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le volume contenant le dossier sélectionné ne dispose pas de suffisamment d’espace libre pour créer l’image disque.\n\nEspace requis : %1$@ GB\nEspace disponible : %2$@ GB"
+            "value" : "Le volume contenant le dossier sélectionné ne dispose pas de suffisamment d’espace libre pour créer l’image disque.\n\nEspace requis : %1$@\nEspace disponible : %2$@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il volume che contiene la cartella selezionata non ha spazio libero sufficiente per creare l’immagine disco.\n\nSpazio richiesto: %1$@ GB\nSpazio disponibile: %2$@ GB"
+            "value" : "Il volume che contiene la cartella selezionata non ha spazio libero sufficiente per creare l’immagine disco.\n\nSpazio richiesto: %1$@\nSpazio disponibile: %2$@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選択したフォルダがあるボリュームに、ディスクイメージを作成するための十分な空き領域がありません。\n\n必要な領域: %1$@ GB\n空き領域: %2$@ GB"
+            "value" : "選択したフォルダがあるボリュームに、ディスクイメージを作成するための十分な空き領域がありません。\n\n必要な領域: %1$@\n空き領域: %2$@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het volume met de geselecteerde map heeft onvoldoende vrije ruimte om de schijfkopie aan te maken.\n\nBenodigde ruimte: %1$@ GB\nBeschikbare ruimte: %2$@ GB"
+            "value" : "Het volume met de geselecteerde map heeft onvoldoende vrije ruimte om de schijfkopie aan te maken.\n\nBenodigde ruimte: %1$@\nBeschikbare ruimte: %2$@"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wolumin zawierający wybrany folder nie ma wystarczającej ilości wolnego miejsca, aby utworzyć obraz dysku.\n\nWymagane miejsce: %1$@ GB\nDostępne miejsce: %2$@ GB"
+            "value" : "Wolumin zawierający wybrany folder nie ma wystarczającej ilości wolnego miejsca, aby utworzyć obraz dysku.\n\nWymagane miejsce: %1$@\nDostępne miejsce: %2$@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O volume que contém a pasta selecionada não tem espaço livre suficiente para criar a imagem de disco.\n\nEspaço necessário: %1$@ GB\nEspaço disponível: %2$@ GB"
+            "value" : "O volume que contém a pasta selecionada não tem espaço livre suficiente para criar a imagem de disco.\n\nEspaço necessário: %1$@\nEspaço disponível: %2$@"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На томе с выбранной папкой недостаточно свободного места для создания образа диска.\n\nТребуется места: %1$@ GB\nДоступно места: %2$@ GB"
+            "value" : "На томе с выбранной папкой недостаточно свободного места для создания образа диска.\n\nТребуется места: %1$@\nДоступно места: %2$@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seçilen klasörü içeren disk bölümünde disk görüntüsünü oluşturmak için yeterli boş alan yok.\n\nGereken alan: %1$@ GB\nKullanılabilir alan: %2$@ GB"
+            "value" : "Seçilen klasörü içeren disk bölümünde disk görüntüsünü oluşturmak için yeterli boş alan yok.\n\nGereken alan: %1$@\nKullanılabilir alan: %2$@"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На томі з вибраною папкою недостатньо вільного місця для створення образу диска.\n\nПотрібно місця: %1$@ GB\nДоступно місця: %2$@ GB"
+            "value" : "На томі з вибраною папкою недостатньо вільного місця для створення образу диска.\n\nПотрібно місця: %1$@\nДоступно місця: %2$@"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ổ đĩa chứa thư mục đã chọn không đủ dung lượng trống để tạo ảnh đĩa.\n\nDung lượng cần thiết: %1$@ GB\nDung lượng khả dụng: %2$@ GB"
+            "value" : "Ổ đĩa chứa thư mục đã chọn không đủ dung lượng trống để tạo ảnh đĩa.\n\nDung lượng cần thiết: %1$@\nDung lượng khả dụng: %2$@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "包含所选文件夹的宗卷没有足够的可用空间来创建磁盘映像。\n\n所需空间：%1$@ GB\n可用空间：%2$@ GB"
+            "value" : "包含所选文件夹的宗卷没有足够的可用空间来创建磁盘映像。\n\n所需空间：%1$@\n可用空间：%2$@"
           }
         }
       }
@@ -7810,91 +7810,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Systemvolume hat nicht genügend freien Speicherplatz, um das Installationsprogramm zu laden, vorzubereiten und das Image zu erstellen.\n\nBenötigter Speicherplatz: %1$@ GB\nVerfügbarer Speicherplatz: %2$@ GB"
+            "value" : "Das Systemvolume hat nicht genügend freien Speicherplatz, um das Installationsprogramm zu laden, vorzubereiten und das Image zu erstellen.\n\nBenötigter Speicherplatz: %1$@\nVerfügbarer Speicherplatz: %2$@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The system volume doesn’t have enough free space to download and prepare the installer and create the disk image.\n\nRequired space: %1$@ GB\nAvailable space: %2$@ GB"
+            "value" : "The system volume doesn’t have enough free space to download and prepare the installer and create the disk image.\n\nRequired space: %1$@\nAvailable space: %2$@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El volumen del sistema no tiene suficiente espacio libre para descargar y preparar el instalador y crear la imagen de disco.\n\nEspacio necesario: %1$@ GB\nEspacio disponible: %2$@ GB"
+            "value" : "El volumen del sistema no tiene suficiente espacio libre para descargar y preparar el instalador y crear la imagen de disco.\n\nEspacio necesario: %1$@\nEspacio disponible: %2$@"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "والیوم سیستم فضای خالی کافی برای دانلود و آماده‌سازی نصب‌کننده و ایجاد ایمیج دیسک ندارد.\n\nفضای لازم: ⁨%1$@⁩ GB\nفضای در دسترس: ⁨%2$@⁩ GB"
+            "value" : "والیوم سیستم فضای خالی کافی برای دانلود و آماده‌سازی نصب‌کننده و ایجاد ایمیج دیسک ندارد.\n\nفضای لازم: ⁨%1$@⁩\nفضای در دسترس: ⁨%2$@⁩"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le volume système ne dispose pas de suffisamment d’espace libre pour télécharger et préparer le programme d’installation et créer l’image disque.\n\nEspace requis : %1$@ GB\nEspace disponible : %2$@ GB"
+            "value" : "Le volume système ne dispose pas de suffisamment d’espace libre pour télécharger et préparer le programme d’installation et créer l’image disque.\n\nEspace requis : %1$@\nEspace disponible : %2$@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il volume di sistema non ha spazio libero sufficiente per scaricare e preparare il programma di installazione e creare l’immagine disco.\n\nSpazio richiesto: %1$@ GB\nSpazio disponibile: %2$@ GB"
+            "value" : "Il volume di sistema non ha spazio libero sufficiente per scaricare e preparare il programma di installazione e creare l’immagine disco.\n\nSpazio richiesto: %1$@\nSpazio disponibile: %2$@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "システムボリュームに、インストーラをダウンロードして準備し、ディスクイメージを作成するための十分な空き領域がありません。\n\n必要な領域: %1$@ GB\n空き領域: %2$@ GB"
+            "value" : "システムボリュームに、インストーラをダウンロードして準備し、ディスクイメージを作成するための十分な空き領域がありません。\n\n必要な領域: %1$@\n空き領域: %2$@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het systeemvolume heeft onvoldoende vrije ruimte om het installatieprogramma te downloaden en voor te bereiden en de schijfkopie aan te maken.\n\nBenodigde ruimte: %1$@ GB\nBeschikbare ruimte: %2$@ GB"
+            "value" : "Het systeemvolume heeft onvoldoende vrije ruimte om het installatieprogramma te downloaden en voor te bereiden en de schijfkopie aan te maken.\n\nBenodigde ruimte: %1$@\nBeschikbare ruimte: %2$@"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na woluminie systemowym jest za mało wolnego miejsca, aby pobrać i przygotować instalator oraz utworzyć obraz dysku.\n\nWymagane miejsce: %1$@ GB\nDostępne miejsce: %2$@ GB"
+            "value" : "Na woluminie systemowym jest za mało wolnego miejsca, aby pobrać i przygotować instalator oraz utworzyć obraz dysku.\n\nWymagane miejsce: %1$@\nDostępne miejsce: %2$@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O volume do sistema não tem espaço livre suficiente para baixar e preparar o instalador e criar a imagem de disco.\n\nEspaço necessário: %1$@ GB\nEspaço disponível: %2$@ GB"
+            "value" : "O volume do sistema não tem espaço livre suficiente para baixar e preparar o instalador e criar a imagem de disco.\n\nEspaço necessário: %1$@\nEspaço disponível: %2$@"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На системном томе недостаточно свободного места, чтобы загрузить и подготовить установщик и создать образ диска.\n\nТребуется места: %1$@ GB\nДоступно места: %2$@ GB"
+            "value" : "На системном томе недостаточно свободного места, чтобы загрузить и подготовить установщик и создать образ диска.\n\nТребуется места: %1$@\nДоступно места: %2$@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sistem disk bölümünde yükleyiciyi indirip hazırlamak ve disk görüntüsünü oluşturmak için yeterli boş alan yok.\n\nGereken alan: %1$@ GB\nKullanılabilir alan: %2$@ GB"
+            "value" : "Sistem disk bölümünde yükleyiciyi indirip hazırlamak ve disk görüntüsünü oluşturmak için yeterli boş alan yok.\n\nGereken alan: %1$@\nKullanılabilir alan: %2$@"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На системному томі недостатньо вільного місця, щоб викачати й підготувати інсталятор і створити образ диска.\n\nПотрібно місця: %1$@ GB\nДоступно місця: %2$@ GB"
+            "value" : "На системному томі недостатньо вільного місця, щоб викачати й підготувати інсталятор і створити образ диска.\n\nПотрібно місця: %1$@\nДоступно місця: %2$@"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ổ đĩa hệ thống không đủ dung lượng trống để tải về, chuẩn bị trình cài đặt và tạo ảnh đĩa.\n\nDung lượng cần thiết: %1$@ GB\nDung lượng khả dụng: %2$@ GB"
+            "value" : "Ổ đĩa hệ thống không đủ dung lượng trống để tải về, chuẩn bị trình cài đặt và tạo ảnh đĩa.\n\nDung lượng cần thiết: %1$@\nDung lượng khả dụng: %2$@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "系统宗卷没有足够的可用空间来下载和准备安装器并创建磁盘映像。\n\n所需空间：%1$@ GB\n可用空间：%2$@ GB"
+            "value" : "系统宗卷没有足够的可用空间来下载和准备安装器并创建磁盘映像。\n\n所需空间：%1$@\n可用空间：%2$@"
           }
         }
       }
@@ -10160,91 +10160,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Volume mit dem ausgewählten Ordner hat nicht genügend freien Speicherplatz, um die IPSW-Datei zu sichern.\n\nBenötigter Speicherplatz: %1$@ GB\nVerfügbarer Speicherplatz: %2$@ GB"
+            "value" : "Das Volume mit dem ausgewählten Ordner hat nicht genügend freien Speicherplatz, um die IPSW-Datei zu sichern.\n\nBenötigter Speicherplatz: %1$@\nVerfügbarer Speicherplatz: %2$@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The volume containing the selected folder doesn’t have enough free space to save the IPSW file.\n\nRequired space: %1$@ GB\nAvailable space: %2$@ GB"
+            "value" : "The volume containing the selected folder doesn’t have enough free space to save the IPSW file.\n\nRequired space: %1$@\nAvailable space: %2$@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El volumen que contiene la carpeta seleccionada no tiene suficiente espacio libre para guardar el archivo IPSW.\n\nEspacio necesario: %1$@ GB\nEspacio disponible: %2$@ GB"
+            "value" : "El volumen que contiene la carpeta seleccionada no tiene suficiente espacio libre para guardar el archivo IPSW.\n\nEspacio necesario: %1$@\nEspacio disponible: %2$@"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "والیومی که پوشهٔ انتخاب‌شده در آن است فضای خالی کافی برای ذخیرهٔ فایل IPSW ندارد.\n\nفضای لازم: ⁨%1$@⁩ GB\nفضای در دسترس: ⁨%2$@⁩ GB"
+            "value" : "والیومی که پوشهٔ انتخاب‌شده در آن است فضای خالی کافی برای ذخیرهٔ فایل IPSW ندارد.\n\nفضای لازم: ⁨%1$@⁩\nفضای در دسترس: ⁨%2$@⁩"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le volume contenant le dossier sélectionné ne dispose pas de suffisamment d’espace libre pour enregistrer le fichier IPSW.\n\nEspace requis : %1$@ GB\nEspace disponible : %2$@ GB"
+            "value" : "Le volume contenant le dossier sélectionné ne dispose pas de suffisamment d’espace libre pour enregistrer le fichier IPSW.\n\nEspace requis : %1$@\nEspace disponible : %2$@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il volume che contiene la cartella selezionata non ha spazio libero sufficiente per salvare il file IPSW.\n\nSpazio richiesto: %1$@ GB\nSpazio disponibile: %2$@ GB"
+            "value" : "Il volume che contiene la cartella selezionata non ha spazio libero sufficiente per salvare il file IPSW.\n\nSpazio richiesto: %1$@\nSpazio disponibile: %2$@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選択したフォルダがあるボリュームに、IPSWファイルを保存するための十分な空き領域がありません。\n\n必要な領域: %1$@ GB\n空き領域: %2$@ GB"
+            "value" : "選択したフォルダがあるボリュームに、IPSWファイルを保存するための十分な空き領域がありません。\n\n必要な領域: %1$@\n空き領域: %2$@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het volume met de geselecteerde map heeft onvoldoende vrije ruimte om het IPSW-bestand te bewaren.\n\nBenodigde ruimte: %1$@ GB\nBeschikbare ruimte: %2$@ GB"
+            "value" : "Het volume met de geselecteerde map heeft onvoldoende vrije ruimte om het IPSW-bestand te bewaren.\n\nBenodigde ruimte: %1$@\nBeschikbare ruimte: %2$@"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wolumin zawierający wybrany folder nie ma wystarczającej ilości wolnego miejsca, aby zapisać plik IPSW.\n\nWymagane miejsce: %1$@ GB\nDostępne miejsce: %2$@ GB"
+            "value" : "Wolumin zawierający wybrany folder nie ma wystarczającej ilości wolnego miejsca, aby zapisać plik IPSW.\n\nWymagane miejsce: %1$@\nDostępne miejsce: %2$@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O volume que contém a pasta selecionada não tem espaço livre suficiente para salvar o arquivo IPSW.\n\nEspaço necessário: %1$@ GB\nEspaço disponível: %2$@ GB"
+            "value" : "O volume que contém a pasta selecionada não tem espaço livre suficiente para salvar o arquivo IPSW.\n\nEspaço necessário: %1$@\nEspaço disponível: %2$@"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На томе с выбранной папкой недостаточно свободного места для сохранения файла IPSW.\n\nТребуется места: %1$@ GB\nДоступно места: %2$@ GB"
+            "value" : "На томе с выбранной папкой недостаточно свободного места для сохранения файла IPSW.\n\nТребуется места: %1$@\nДоступно места: %2$@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seçilen klasörü içeren disk bölümünde IPSW dosyasını kaydetmek için yeterli boş alan yok.\n\nGereken alan: %1$@ GB\nKullanılabilir alan: %2$@ GB"
+            "value" : "Seçilen klasörü içeren disk bölümünde IPSW dosyasını kaydetmek için yeterli boş alan yok.\n\nGereken alan: %1$@\nKullanılabilir alan: %2$@"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На томі з вибраною папкою недостатньо вільного місця для збереження файлу IPSW.\n\nПотрібно місця: %1$@ GB\nДоступно місця: %2$@ GB"
+            "value" : "На томі з вибраною папкою недостатньо вільного місця для збереження файлу IPSW.\n\nПотрібно місця: %1$@\nДоступно місця: %2$@"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ổ đĩa chứa thư mục đã chọn không đủ dung lượng trống để lưu tệp IPSW.\n\nDung lượng cần thiết: %1$@ GB\nDung lượng khả dụng: %2$@ GB"
+            "value" : "Ổ đĩa chứa thư mục đã chọn không đủ dung lượng trống để lưu tệp IPSW.\n\nDung lượng cần thiết: %1$@\nDung lượng khả dụng: %2$@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "包含所选文件夹的宗卷没有足够的可用空间来存储 IPSW 文件。\n\n所需空间：%1$@ GB\n可用空间：%2$@ GB"
+            "value" : "包含所选文件夹的宗卷没有足够的可用空间来存储 IPSW 文件。\n\n所需空间：%1$@\n可用空间：%2$@"
           }
         }
       }
@@ -10348,91 +10348,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Systemvolume hat nicht genügend freien Speicherplatz, um die IPSW-Datei zu laden.\n\nBenötigter Speicherplatz: %1$@ GB\nVerfügbarer Speicherplatz: %2$@ GB"
+            "value" : "Das Systemvolume hat nicht genügend freien Speicherplatz, um die IPSW-Datei zu laden.\n\nBenötigter Speicherplatz: %1$@\nVerfügbarer Speicherplatz: %2$@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The system volume doesn’t have enough free space to download the IPSW file.\n\nRequired space: %1$@ GB\nAvailable space: %2$@ GB"
+            "value" : "The system volume doesn’t have enough free space to download the IPSW file.\n\nRequired space: %1$@\nAvailable space: %2$@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El volumen del sistema no tiene suficiente espacio libre para descargar el archivo IPSW.\n\nEspacio necesario: %1$@ GB\nEspacio disponible: %2$@ GB"
+            "value" : "El volumen del sistema no tiene suficiente espacio libre para descargar el archivo IPSW.\n\nEspacio necesario: %1$@\nEspacio disponible: %2$@"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "والیوم سیستم فضای خالی کافی برای دانلود فایل IPSW ندارد.\n\nفضای لازم: ⁨%1$@⁩ GB\nفضای در دسترس: ⁨%2$@⁩ GB"
+            "value" : "والیوم سیستم فضای خالی کافی برای دانلود فایل IPSW ندارد.\n\nفضای لازم: ⁨%1$@⁩\nفضای در دسترس: ⁨%2$@⁩"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le volume système ne dispose pas de suffisamment d’espace libre pour télécharger le fichier IPSW.\n\nEspace requis : %1$@ GB\nEspace disponible : %2$@ GB"
+            "value" : "Le volume système ne dispose pas de suffisamment d’espace libre pour télécharger le fichier IPSW.\n\nEspace requis : %1$@\nEspace disponible : %2$@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il volume di sistema non ha spazio libero sufficiente per scaricare il file IPSW.\n\nSpazio richiesto: %1$@ GB\nSpazio disponibile: %2$@ GB"
+            "value" : "Il volume di sistema non ha spazio libero sufficiente per scaricare il file IPSW.\n\nSpazio richiesto: %1$@\nSpazio disponibile: %2$@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "システムボリュームに、IPSWファイルをダウンロードするための十分な空き領域がありません。\n\n必要な領域: %1$@ GB\n空き領域: %2$@ GB"
+            "value" : "システムボリュームに、IPSWファイルをダウンロードするための十分な空き領域がありません。\n\n必要な領域: %1$@\n空き領域: %2$@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het systeemvolume heeft onvoldoende vrije ruimte om het IPSW-bestand te downloaden.\n\nBenodigde ruimte: %1$@ GB\nBeschikbare ruimte: %2$@ GB"
+            "value" : "Het systeemvolume heeft onvoldoende vrije ruimte om het IPSW-bestand te downloaden.\n\nBenodigde ruimte: %1$@\nBeschikbare ruimte: %2$@"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na woluminie systemowym jest za mało wolnego miejsca, aby pobrać plik IPSW.\n\nWymagane miejsce: %1$@ GB\nDostępne miejsce: %2$@ GB"
+            "value" : "Na woluminie systemowym jest za mało wolnego miejsca, aby pobrać plik IPSW.\n\nWymagane miejsce: %1$@\nDostępne miejsce: %2$@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O volume do sistema não tem espaço livre suficiente para baixar o arquivo IPSW.\n\nEspaço necessário: %1$@ GB\nEspaço disponível: %2$@ GB"
+            "value" : "O volume do sistema não tem espaço livre suficiente para baixar o arquivo IPSW.\n\nEspaço necessário: %1$@\nEspaço disponível: %2$@"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На системном томе недостаточно свободного места, чтобы загрузить файл IPSW.\n\nТребуется места: %1$@ GB\nДоступно места: %2$@ GB"
+            "value" : "На системном томе недостаточно свободного места, чтобы загрузить файл IPSW.\n\nТребуется места: %1$@\nДоступно места: %2$@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sistem disk bölümünde IPSW dosyasını indirmek için yeterli boş alan yok.\n\nGereken alan: %1$@ GB\nKullanılabilir alan: %2$@ GB"
+            "value" : "Sistem disk bölümünde IPSW dosyasını indirmek için yeterli boş alan yok.\n\nGereken alan: %1$@\nKullanılabilir alan: %2$@"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На системному томі недостатньо вільного місця, щоб викачати файл IPSW.\n\nПотрібно місця: %1$@ GB\nДоступно місця: %2$@ GB"
+            "value" : "На системному томі недостатньо вільного місця, щоб викачати файл IPSW.\n\nПотрібно місця: %1$@\nДоступно місця: %2$@"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ổ đĩa hệ thống không đủ dung lượng trống để tải về tệp IPSW.\n\nDung lượng cần thiết: %1$@ GB\nDung lượng khả dụng: %2$@ GB"
+            "value" : "Ổ đĩa hệ thống không đủ dung lượng trống để tải về tệp IPSW.\n\nDung lượng cần thiết: %1$@\nDung lượng khả dụng: %2$@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "系统宗卷没有足够的可用空间来下载 IPSW 文件。\n\n所需空间：%1$@ GB\n可用空间：%2$@ GB"
+            "value" : "系统宗卷没有足够的可用空间来下载 IPSW 文件。\n\n所需空间：%1$@\n可用空间：%2$@"
           }
         }
       }
@@ -15799,100 +15799,6 @@
         }
       }
     },
-    "downloader.summary.duration.format" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$02d Min. %2$02d Sek."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$02d min %2$02d s"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$02d min %2$02d s"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "⁨%1$02d⁩ دقیقه و ⁨%2$02d⁩ ثانیه"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$02d min %2$02d s"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$02d min %2$02d s"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$02d分%2$02d秒"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$02d min %2$02d s"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$02d min %2$02d s"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$02d min %2$02d s"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$02d мин %2$02d с"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$02d dk %2$02d sn"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$02d хв %2$02d с"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$02d phút %2$02d giây"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$02d 分 %2$02d 秒"
-          }
-        }
-      }
-    },
     "downloader.summary.duration.label" : {
       "localizations" : {
         "de" : {
@@ -18847,6 +18753,100 @@
         }
       }
     },
+    "downloader.transfer.speed.value" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ MB/s"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ MB/s"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ MB/s"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⁨%@⁩ MB/s"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Mo/s"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ MB/s"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ MB/秒"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ MB/s"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ MB/s"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ MB/s"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ МБ/с"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ MB/sn"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ МБ/с"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ MB/giây"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ MB/秒"
+          }
+        }
+      }
+    },
     "downloader.transfer.stage.title" : {
       "localizations" : {
         "de" : {
@@ -19125,6 +19125,100 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在等待…"
+          }
+        }
+      }
+    },
+    "downloader.transfer.transferred.format" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ von %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ of %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ de %2$@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⁨%1$@⁩ از ⁨%2$@⁩"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ sur %2$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ di %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ / %2$@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ van %2$@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ z %2$@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ de %2$@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ из %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ / %2$@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ із %2$@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ / %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@/%2$@"
           }
         }
       }

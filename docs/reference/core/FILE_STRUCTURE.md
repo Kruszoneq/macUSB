@@ -224,6 +224,7 @@
 - `macUSB/Resources/Creator.xcstrings` — the `Creator` table for USB execution/progress, cancellation/unmount recovery, and macOS, Windows, Linux, and raw-image helper workflow presentation.
 - `macUSB/Resources/FinishUSB.xcstrings` — the `FinishUSB` table for results, final error cards, cleanup, guidance, ejection, and USB completion notifications.
 - `macUSB/Shared/Localization/HelperWorkflowLocalizationKeys.swift` — shared app/daemon workflow presentation identifiers, legacy identifier normalization, stage mapping, and `Creator` extraction anchors.
+- `macUSB/Shared/Localization/LocalizedValueFormatter.swift` — sizes, decimal numbers, and durations shown in the UI, with region separators, app-language units, and Latin digits.
 
 ## Bundled bootloader resources
 

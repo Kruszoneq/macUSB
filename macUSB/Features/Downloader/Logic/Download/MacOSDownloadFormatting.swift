@@ -17,23 +17,22 @@ enum MacOSDownloadDiskSpaceDiagnostics {
 }
 
 extension MontereyDownloadFlowModel {
-    func formatTransferStatus(downloadedBytes: Int64, totalBytes: Int64) -> String {
-        if totalBytes < 1_000_000_000 {
-            let downloadedMB = Double(downloadedBytes) / 1_000_000
-            let totalMB = Double(totalBytes) / 1_000_000
-            return "\(formatDecimal(downloadedMB, fractionDigits: 1))MB/\(formatDecimal(totalMB, fractionDigits: 1))MB"
-        }
-
-        let downloadedGB = Double(downloadedBytes) / 1_000_000_000
-        let totalGB = Double(totalBytes) / 1_000_000_000
-        return "\(formatDecimal(downloadedGB, fractionDigits: 1))GB/\(formatDecimal(totalGB, fractionDigits: 1))GB"
+    /// Both values use the unit of the total size, with one fraction digit so the text stays stable.
+    static func formatTransferStatus(downloadedBytes: Int64, totalBytes: Int64) -> String {
+        let format: (Int64) -> String = totalBytes < 1_000_000_000
+            ? { LocalizedValueFormatter.megabytes($0, fractionDigits: 1) }
+            : { LocalizedValueFormatter.gigabytes($0, fractionDigits: 1) }
+        return String(
+            format: String(localized: "downloader.transfer.transferred.format", table: "Downloader"),
+            format(downloadedBytes),
+            format(totalBytes)
+        )
     }
 
-    func formatDecimal(_ value: Double, fractionDigits: Int) -> String {
-        let formatter = NumberFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.minimumFractionDigits = fractionDigits
-        formatter.maximumFractionDigits = fractionDigits
-        return formatter.string(from: NSNumber(value: value)) ?? String(format: "%.\(fractionDigits)f", value)
+    static func formatTransferSpeed(_ megabytesPerSecond: Double) -> String {
+        String(
+            format: String(localized: "downloader.transfer.speed.value", table: "Downloader"),
+            LocalizedValueFormatter.decimal(megabytesPerSecond, fractionDigits: 1)
+        )
     }
 }

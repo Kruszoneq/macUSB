@@ -482,91 +482,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abgeschlossen in %1$02d Min. %2$02d Sek."
+            "value" : "Abgeschlossen in %@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Completed in %1$02d min %2$02d s"
+            "value" : "Completed in %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Completado en %1$02d min %2$02d s"
+            "value" : "Completado en %@"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "در ⁨%1$02d⁩ دقیقه و ⁨%2$02d⁩ ثانیه کامل شد"
+            "value" : "در ⁨%@⁩ کامل شد"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terminé en %1$02d min %2$02d s"
+            "value" : "Terminé en %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Completato in %1$02d min %2$02d s"
+            "value" : "Completato in %@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$02d分%2$02d秒で完了"
+            "value" : "%@で完了"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voltooid in %1$02d min %2$02d s"
+            "value" : "Voltooid in %@"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ukończono w %1$02d min %2$02d s"
+            "value" : "Ukończono w %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Concluído em %1$02d min %2$02d s"
+            "value" : "Concluído em %@"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выполнено за %1$02d мин %2$02d с"
+            "value" : "Выполнено за %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$02d dk %2$02d sn’de tamamlandı"
+            "value" : "Tamamlanma süresi: %@"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виконано за %1$02d хв %2$02d с"
+            "value" : "Виконано за %@"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hoàn tất trong %1$02d phút %2$02d giây"
+            "value" : "Hoàn tất trong %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "用时 %1$02d 分 %2$02d 秒完成"
+            "value" : "用时%@完成"
           }
         }
       }

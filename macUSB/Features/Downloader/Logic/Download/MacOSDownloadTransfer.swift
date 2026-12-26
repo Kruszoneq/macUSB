@@ -9,11 +9,11 @@ extension MontereyDownloadFlowModel {
         downloadTotal = manifest.items.count
         downloadProgress = 0
         totalDownloadedBytes = 0
-        downloadSpeedText = "0.0 MB/s"
+        downloadSpeedText = Self.formatTransferSpeed(0)
         downloadRemainingSeconds = nil
-        downloadTransferredText = "0.0MB/0.0MB"
 
         let totalExpectedBytes = max(manifest.totalExpectedBytes, 1)
+        downloadTransferredText = Self.formatTransferStatus(downloadedBytes: 0, totalBytes: totalExpectedBytes)
         var downloadedOverallBytes: Int64 = 0
         var sampledTransferSeconds: TimeInterval = 0
         var sampledTransferBytes: Int64 = 0
@@ -46,17 +46,15 @@ extension MontereyDownloadFlowModel {
                     lastSampleDate = Date()
                     lastSampleBytes = startBytes
                 }
-            ) { [weak self] receivedBytes, expectedBytes in
+            ) { [weak self] receivedBytes, _ in
                 guard let self else { return }
-                let fileExpected = max(expectedBytes, item.expectedSizeBytes, 1)
                 let now = Date()
 
-                self.downloadTransferredText = self.formatTransferStatus(
-                    downloadedBytes: receivedBytes,
-                    totalBytes: fileExpected
-                )
-
                 let combinedReceived = downloadedOverallBytes + receivedBytes
+                self.downloadTransferredText = Self.formatTransferStatus(
+                    downloadedBytes: min(combinedReceived, totalExpectedBytes),
+                    totalBytes: totalExpectedBytes
+                )
                 self.downloadProgress = min(
                     1.0,
                     Double(combinedReceived) / Double(totalExpectedBytes)
@@ -66,7 +64,7 @@ extension MontereyDownloadFlowModel {
                 if elapsed >= 2 {
                     let deltaBytes = max(0, receivedBytes - lastSampleBytes)
                     let speedMBps = (Double(deltaBytes) / 1_000_000) / elapsed
-                    self.downloadSpeedText = "\(self.formatDecimal(speedMBps, fractionDigits: 1)) MB/s"
+                    self.downloadSpeedText = Self.formatTransferSpeed(speedMBps)
                     self.speedSamplesMBps.append(speedMBps)
                     lastSampleDate = now
                     lastSampleBytes = receivedBytes
