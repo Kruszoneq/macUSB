@@ -122,30 +122,13 @@ struct macUSBApp: App {
                     Label(String(localized: "app.macos.menu.skip_analysis", table: "App"), systemImage: "doc.text.magnifyingglass")
                 }
                 Divider()
-                Button {
-                    let alert = NSAlert()
-                    alert.alertStyle = .informational
-                    alert.icon = NSApp.applicationIconImage
-                    alert.messageText = String(localized: "app.external_drives.enable.title", table: "App")
-                    alert.informativeText = String(localized: "app.external_drives.enable.message", table: "App")
-                    alert.addButton(withTitle: String(localized: "app.external_drives.enable.action", table: "App"))
-                    let cancelButton = alert.addButton(withTitle: String(localized: "app.action.cancel", table: "App"))
-                    cancelButton.keyEquivalent = "\u{1b}"
-
-                    if let window = NSApp.keyWindow ?? NSApp.mainWindow {
-                        alert.beginSheetModal(for: window) { response in
-                            if response == .alertFirstButtonReturn {
-                                menuState.enableExternalDrives()
-                            }
-                        }
-                    } else {
-                        if alert.runModal() == .alertFirstButtonReturn {
-                            menuState.enableExternalDrives()
-                        }
-                    }
-                } label: {
+                Toggle(isOn: Binding(
+                    get: { menuState.externalDrivesEnabled },
+                    set: { ExternalDriveSupportPreferences.shared.setEnabled($0) }
+                )) {
                     Label(String(localized: "app.external_drives.enable.menu", table: "App"), systemImage: "externaldrive.badge.plus")
                 }
+                .disabled(!menuState.isExternalDriveSupportChangeEnabled)
                 Divider()
                 Button {
                     resetExternalVolumeAccessPermissions()

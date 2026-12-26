@@ -119,6 +119,7 @@
 - `macUSB/Shared/Services/Logging.swift` — `AppLogging` session files, stage and workflow labels, and log export.
 - `macUSB/Shared/Services/LanguageManager.swift` — supported languages, app language selection, and the early `AppleLanguages` override.
 - `macUSB/Shared/Services/MenuState.swift` — observable menu state for external drives, downloader access, language locking, and DEBUG counters.
+- `macUSB/Shared/Services/ExternalDriveSupportPreferences.swift` — NSAlert confirmation before turning on external hard drive support and immediate turn-off.
 - `macUSB/Shared/Services/NotificationPermissionManager.swift` — notification authorization state, menu-initiated permission prompt, and delivery gating.
 - `macUSB/Shared/Services/SystemSleepBlocker.swift` — token-counted idle-sleep prevention for long operations.
 - `macUSB/Shared/Services/UpdateChecker.swift` — menu-initiated update check against `version.json`: uncached request, response validation, and separate alerts for an available update, no newer version, and a failed check with retry.

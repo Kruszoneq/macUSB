@@ -1432,91 +1432,91 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unterstützung für externe Festplatten aktivieren"
+            "value" : "Externe Festplatten unterstützen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turn On External Hard Drive Support"
+            "value" : "Support External Hard Drives"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activar compatibilidad con discos duros externos"
+            "value" : "Admitir discos duros externos"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "روشن کردن پشتیبانی از دیسک‌های سخت خارجی"
+            "value" : "پشتیبانی از دیسک‌های سخت خارجی"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activer la prise en charge des disques durs externes"
+            "value" : "Prendre en charge les disques durs externes"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Attiva supporto per dischi rigidi esterni"
+            "value" : "Supporta dischi rigidi esterni"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "外付けハードドライブのサポートをオンにする"
+            "value" : "外付けハードドライブをサポート"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schakel ondersteuning voor externe harde schijven in"
+            "value" : "Ondersteun externe harde schijven"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Włącz obsługę zewnętrznych dysków twardych"
+            "value" : "Obsługuj zewnętrzne dyski twarde"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ativar Suporte a Discos Rígidos Externos"
+            "value" : "Oferecer Suporte a Discos Rígidos Externos"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Включить поддержку внешних жестких дисков"
+            "value" : "Поддерживать внешние жесткие диски"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Harici Sabit Disk Desteğini Aç"
+            "value" : "Harici Sabit Diskleri Destekle"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Увімкнути підтримку зовнішніх жорстких дисків"
+            "value" : "Підтримувати зовнішні жорсткі диски"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bật hỗ trợ ổ cứng ngoài"
+            "value" : "Hỗ trợ ổ cứng ngoài"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开外置硬盘支持"
+            "value" : "支持外置硬盘"
           }
         }
       }

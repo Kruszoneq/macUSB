@@ -33,7 +33,7 @@ Startup and helper readiness flows must surface missing prerequisites.
 - Downloader prerequisite alerts use the current System Settings terminology `Aktywność aplikacji w tle` / `App Background Activity` and open the corresponding settings panel directly.
 - Missing prerequisites are visible and can block reliable helper operations.
 - External drive support defaults to disabled on launch/termination unless explicitly enabled.
-- `Options → Turn On External Hard Drive Support` presents a confirmation NSAlert; only `Turn On` enables the support for the current session, while `Cancel` leaves it disabled.
+- `Options → Support External Hard Drives` is a checkmark toggle showing whether the support is on. Turning it on presents a confirmation NSAlert; only `Turn On` enables the support for the current session, while `Cancel` leaves it disabled and unchecked. Turning it off is immediate and requires no alert. The item is disabled from the installation summary until the finish screen closes, because the target is already handed off there.
 
 ## Optional Automatic Welcome Transition
 

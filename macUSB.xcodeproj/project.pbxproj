@@ -433,6 +433,7 @@
 				Shared/Services/CreateInstallMediaFrameworkVerification.swift,
 				Shared/Services/CreateInstallMediaResourceCodeVerification.swift,
 				Shared/Services/CreateInstallMediaVerification.swift,
+				Shared/Services/ExternalDriveSupportPreferences.swift,
 				Shared/Services/FullDiskAccessPermissionManager.swift,
 				Shared/Services/FullDiskAccessProbe.swift,
 				Shared/Services/FullDiskAccessTypes.swift,
