@@ -17,10 +17,10 @@ The wording follows Apple's style, like the app itself, and every page uses the 
 
 English is the original. Its pages keep addresses without a language, and every other language has a copy of them in its own folder, such as `pl/pages/info/privacy.html`. The folder is the language code in lowercase, and the pages use the same code in `lang`.
 
-- **Automatic choice:** An address without a language opens the visitor's language. `core/language.js` checks the visitor's earlier choice, then the browser's languages, and falls back to English. An address with a language never redirects, so a shared link always opens the same page.
-- **Manual choice:** The language links in the footer lead to the same page in another language and save the choice in the browser. A small note below them says so.
+- **Suggestion:** On an English page, `core/language.js` compares the browser's languages with the available ones. If another one fits better, a full-width banner slides up from the bottom of the screen and offers the same page in that language. Closing it keeps English and is remembered. The browser's language never redirects on its own: Google advises against it, and people should get the page they clicked.
+- **Manual choice:** The language links in the footer lead to the same page in another language and save the choice in the browser. A small note below them says so. From then on, an address without a language opens the chosen one. An address with a language never redirects, so a shared link always opens the same page.
 - **Search engines:** The `hreflang` links in `<head>` list every version of a page, with the English one as `x-default`. `language.js` reads them too, so it must come after them. A page without them stays in English.
-- **Text in scripts:** Texts that scripts show on translated pages come from `data-` attributes in the HTML, so a translation needs no change in the scripts.
+- **Text in scripts:** Texts that scripts show on translated pages come from `data-` attributes in the HTML, so a translation needs no change in the scripts. The suggestion's text is in the `data-suggestion` attributes on the language links in the footer, which are the same in every language.
 - **Wording:** Use the terms and the form of address in [GLOSSARY.md](GLOSSARY.md), which follows the app's localization and macOS.
 
 When the English text changes, change the translations too. `python3 tools/check_translations.py` cannot judge the wording, but it reports:
@@ -113,7 +113,7 @@ How it works:
 
 | File | Role | Where |
 |---|---|---|
-| `core/language.js` | Opens the page in the visitor's language and remembers the choice | In `<head>`, after the `hreflang` links |
+| `core/language.js` | Suggests the visitor's language, remembers the choice, and opens it next time | In `<head>`, after the `hreflang` links |
 | `core/theme.js` | Sets the theme before the first paint | In `<head>`, before the stylesheet |
 | `core/partials-nav-footer.js` | Shared parts, navbar state, theme toggle | Every page with shared parts |
 | `common/homebrew-toggle.js` | Opens the Homebrew panel and copies the command | Every page with shared parts |

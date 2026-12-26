@@ -960,6 +960,77 @@ body.scrolled .theme-toggle::after {
   color: var(--color-ink);
 }
 
+/* --- Language suggestion: stays at the bottom of the screen, and below the footer at the end of the page --- */
+.language-suggestion {
+  position: sticky;
+  bottom: 0;
+  z-index: 900;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px max(var(--gutter), calc((100% - var(--content-width)) / 2 + var(--gutter)));
+  border-top: 1px solid var(--color-hairline);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-size: 17px;
+  line-height: 1.35;
+  animation: suggestion-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes suggestion-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.language-suggestion a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: var(--radius-md);
+  background: var(--color-blue);
+  color: var(--color-on-blue);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.language-suggestion a:hover {
+  background: var(--color-blue-deep);
+}
+
+/* The icon, not the button's edge, lines up with the page's right margin. */
+.language-suggestion button {
+  appearance: none;
+  width: 46px;
+  height: 46px;
+  margin-right: -14px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.language-suggestion button:hover {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.language-suggestion svg {
+  width: 18px;
+  height: 18px;
+}
+
 /* --- Guide and info pages --- */
 .page > * {
   max-width: var(--reading-width);
@@ -1566,6 +1637,20 @@ body.scrolled .theme-toggle::after {
 
   .info-toc ul {
     columns: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  /* The button takes its own row, below the text and the close button. */
+  .language-suggestion {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    padding-top: 8px;
+  }
+
+  .language-suggestion a {
+    grid-row: 2;
+    grid-column: 1 / -1;
   }
 }
 

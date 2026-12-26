@@ -51,6 +51,7 @@ Motion draws attention to a change or adds a light entrance. It should never del
 
 - Text stays still and is readable at once, on every page.
 - The windows in the opening section rise once when the page loads. The screenshots further down stay still.
+- The language suggestion slides up once from the bottom of the screen, because it appears after the page and concerns the whole of it.
 
 ## Quality baseline
 

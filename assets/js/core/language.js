@@ -65,6 +65,40 @@
       if (address) link.href = address;
       if (link.dataset.language === root.lang) link.setAttribute('aria-current', 'true');
     });
+    suggestLanguage(container);
+  }
+
+  // Offers the visitor's language on English pages until they choose one. The text comes from the language link.
+  function suggestLanguage(container) {
+    if (root.lang !== DEFAULT_LANGUAGE || getStoredLanguage()) return;
+    const language = choose(Array.from(getPageAddresses().keys()));
+    const source = container.querySelector(`a[data-language="${language}"][data-suggestion]`);
+    if (!source) return;
+
+    const text = document.createElement('p');
+    text.textContent = source.dataset.suggestion;
+
+    const link = document.createElement('a');
+    link.href = source.href;
+    link.hreflang = language;
+    link.dataset.language = language;
+    link.textContent = source.dataset.suggestionSwitch;
+
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', source.dataset.suggestionClose);
+    close.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+
+    const suggestion = document.createElement('aside');
+    suggestion.className = 'language-suggestion';
+    suggestion.lang = language;
+    suggestion.append(text, link, close);
+    // Closing it means staying with English.
+    close.addEventListener('click', () => {
+      setStoredLanguage(DEFAULT_LANGUAGE);
+      suggestion.remove();
+    });
+    document.body.append(suggestion);
   }
 
   function rememberChoice(event) {
@@ -77,11 +111,12 @@
 
   window.macUSBLanguage = { choose, getPrefix, initLanguageLinks };
 
-  // Only addresses without a language redirect, so a link to a translated page always opens that page.
+  // Only the visitor's own earlier choice redirects, never the browser's language, so search engines
+  // and first-time visitors get the page they asked for. A link to a translated page always opens that page.
   if (root.lang !== DEFAULT_LANGUAGE) return;
-  const addresses = getPageAddresses();
-  const language = choose(Array.from(addresses.keys()));
-  if (language !== DEFAULT_LANGUAGE && addresses.has(language)) {
-    window.location.replace(addresses.get(language) + window.location.search + window.location.hash);
+  const stored = getStoredLanguage();
+  const address = getPageAddresses().get(stored);
+  if (address && stored !== DEFAULT_LANGUAGE) {
+    window.location.replace(address + window.location.search + window.location.hash);
   }
 })();
