@@ -128,7 +128,7 @@ UI rules:
 - the hint uses the same bullet styling as the other hardware requirements and symmetric contextual motion; it follows the retained lifecycle presentation and remains independent of whether Option is currently held,
 - while the initial target snapshot is being prepared, analysis UI shows the neutral waiting state,
 - when at least one physical USB or SD target is present but source recognition is still pending, the neutral waiting card remains visible instead of target-selection controls,
-- when the current presentation is empty and the snapshot has no issues, the UI shows `Nie wykryto nośnika USB`; this existing localized wording also covers an empty USB/SD catalog,
+- when the current presentation is empty and the snapshot has no issues, the UI shows `Nie wykryto nośnika USB` as a neutral card styled like the waiting card, because a missing drive is an expected state; discovery failures use the warning card and insufficient capacity uses the error card. This existing localized wording also covers an empty USB/SD catalog and the loss of the only selected target,
 - physical USB and SD targets use `<drive name> - <size> - diskX`; without a reported name the label is `<size> - diskX`,
 - the drive name joins the vendor and product strings of the storage device in the current registry entry, without repeating a vendor the product already starts with; when the product is missing, it uses the diskutil `MediaName`, then the vendor,
 - Option-selected HFS+ volumes use `<volume name> (<drive name>) - <size> - diskXsY`,

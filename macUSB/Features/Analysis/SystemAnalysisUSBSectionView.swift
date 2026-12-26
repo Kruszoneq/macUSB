@@ -151,13 +151,22 @@ struct SystemAnalysisUSBSectionView: View {
                             .controlSize(.small)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     } else if logic.presentedUSBTargets.isEmpty && logic.usbDiscoveryPresentationState.hasCurrentSnapshot && logic.usbDiscoveryPresentationState.snapshot?.issues.isEmpty == true {
-                        StatusCard(tone: .error, density: .compact) {
-                            HStack {
-                                Image(systemName: "externaldrive.badge.xmark").font(sectionIconFont).foregroundColor(.red).frame(width: MacUSBDesignTokens.iconColumnWidth)
-                                VStack(alignment: .leading) {
-                                    Text("analysis.usb.missing.title", tableName: "Analysis").font(.headline).foregroundStyle(.macUSBStatusText(.error))
-                                    Text("analysis.usb.missing.description", tableName: "Analysis").font(.caption).foregroundStyle(.macUSBStatusText(.error))
+                        StatusCard(tone: .subtle, density: .compact) {
+                            HStack(alignment: .center, spacing: 10) {
+                                Image(systemName: "externaldrive.badge.questionmark")
+                                    .font(sectionIconFont)
+                                    .foregroundColor(.secondary)
+                                    .frame(width: MacUSBDesignTokens.iconColumnWidth)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("analysis.usb.missing.title", tableName: "Analysis")
+                                        .font(.headline)
+                                        .foregroundColor(.primary)
+                                    Text("analysis.usb.missing.description", tableName: "Analysis")
+                                        .font(.subheadline)
+                                        .foregroundColor(.secondary)
+                                        .fixedSize(horizontal: false, vertical: true)
                                 }
+                                Spacer()
                             }
                         }
                     } else if !logic.presentedUSBTargets.isEmpty {
