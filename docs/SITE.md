@@ -103,7 +103,7 @@ How it works:
 - A page provides `<div id="navbar"></div>` and `<div id="footer"></div>`.
 - Local links and images in the partials start with `{{BASE}}`. The script replaces it, so they work both at the domain root and under `/macUSB`.
 - The download count in the closing section is a rounded number written by hand. It adds up all GitHub releases, including updates, so describe it as downloads, not users.
-- The footer links lead only to pages that exist.
+- The footer links lead only to pages that exist. Links to a homepage end with its folder, such as `{{BASE}}/pl/`, not with `index.html`, to match the canonical address.
 - `404.html` reserves the footer's height in the stylesheet (`.not-found-page #footer`), so check it when the footer changes.
 - Content placed inside `<div id="footer">` moves to the footer's note area. The landing page uses this for its footnote.
 - The navbar is transparent with white text until the page is scrolled, so a page with a navbar needs a blue section at the top.
