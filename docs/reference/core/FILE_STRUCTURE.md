@@ -38,7 +38,9 @@
 - `macUSB/Features/Analysis/AnalysisSelectionHandoff.swift` — handoff bridge for pending installer URL from downloader flow.
 - `macUSB/Features/Analysis/AnalysisNotifications.swift` — shared `Notification.Name` constants used by analysis/flow wiring.
 - `macUSB/Features/Analysis/Checksums/*` — manual post-analysis SHA-256 checksum action for successful non-`.app` source-file flows, including POSIX streaming service, sheet state model, and SwiftUI views.
-- `macUSB/Features/Analysis/Logic/AnalysisLogicFileSelection.swift` — file selection/drop/open-panel logic.
+- `macUSB/Features/Analysis/AnalysisSourceFileDropDelegate.swift` — drag validation, drop-area highlight state, and handoff of a dropped source file.
+- `macUSB/Features/Analysis/Logic/AnalysisSourceFilePolicy.swift` — file extensions accepted by standard source selection.
+- `macUSB/Features/Analysis/Logic/AnalysisLogicFileSelection.swift` — source selection state reset, open panel, and downloader handoff logic.
 - `macUSB/Features/Analysis/Logic/AnalysisLogicAnalysisFlow.swift` — orchestration of analysis execution for `.app` and image sources.
 - `macUSB/Features/Analysis/Logic/AnalysisLogicSourceCapacityPolicy.swift` — image and `.app` source-size resolution, exact USB capacity requirement, display class, and fallback policy.
 - `macUSB/Features/Analysis/Logic/macOS/AnalysisLogicMacOSCompatibility.swift` — macOS-only compatibility/version-family detection rules and flag mapping.

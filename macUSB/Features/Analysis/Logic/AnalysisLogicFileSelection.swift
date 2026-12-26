@@ -35,35 +35,11 @@ extension AnalysisLogic {
         }
     }
 
-    func handleDrop(providers: [NSItemProvider]) -> Bool {
-        self.logUnclassified("Received file drop (providers=\(providers.count)). Looking for URL...")
-        if let provider = providers.first(where: { $0.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) }) {
-            provider.loadItem(forTypeIdentifier: UTType.fileURL.identifier, options: nil) { (item, _) in
-                if let data = item as? Data, let url = URL(dataRepresentation: data, relativeTo: nil) {
-                    self.logUnclassified("Dropped file with extension .\(url.pathExtension.lowercased())")
-                    let ext = url.pathExtension.lowercased()
-                    if ext == "dmg" || ext == "app" || ext == "iso" || ext == "cdr" {
-                        self.processDroppedURL(url)
-                    }
-                }
-                else if let url = item as? URL {
-                    self.logUnclassified("Dropped file with extension .\(url.pathExtension.lowercased())")
-                    let ext = url.pathExtension.lowercased()
-                    if ext == "dmg" || ext == "app" || ext == "iso" || ext == "cdr" {
-                        self.processDroppedURL(url)
-                    }
-                }
-            }
-            return true
-        }
-        return false
-    }
-
     func processDroppedURL(_ url: URL) {
         DispatchQueue.main.async {
             let ext = url.pathExtension.lowercased()
             self.logUnclassified("Selected file with extension .\(ext). Resetting state and preparing analysis.")
-            if ext == "dmg" || ext == "app" || ext == "iso" || ext == "cdr" {
+            if AnalysisSourceFilePolicy.isSupported(url) {
                 self.cancelActiveImageAnalysisRun(reason: "source file changed during analysis")
                 let previousMountedPath = self.mountedDMGPath
                 withAnimation {
@@ -99,9 +75,8 @@ extension AnalysisLogic {
     }
 
     func applySelectedURLAndStartAnalysis(_ url: URL) {
-        let ext = url.pathExtension.lowercased()
-        guard ext == "dmg" || ext == "app" || ext == "iso" || ext == "cdr" else {
-            logUnclassifiedError("Automatic path handoff skipped. Unsupported format: .\(ext)")
+        guard AnalysisSourceFilePolicy.isSupported(url) else {
+            logUnclassifiedError("Automatic path handoff skipped. Unsupported format: .\(url.pathExtension.lowercased())")
             return
         }
 
@@ -116,12 +91,12 @@ extension AnalysisLogic {
         let p = NSOpenPanel()
         p.allowedContentTypes = [.diskImage, .applicationBundle]
         // Dodajemy obsługę .iso i .cdr, które nie mają jeszcze UTType w UniformTypeIdentifiers, więc rozszerzamy allowedFileTypes
-        p.allowedFileTypes = ["dmg", "iso", "cdr", "app"]
+        p.allowedFileTypes = AnalysisSourceFilePolicy.supportedFileExtensions.sorted()
         p.allowsMultipleSelection = false
         p.begin {
             if $0 == .OK, let url = p.url {
                 let ext = url.pathExtension.lowercased()
-                guard ext == "dmg" || ext == "iso" || ext == "cdr" || ext == "app" else { return }
+                guard AnalysisSourceFilePolicy.isSupported(url) else { return }
                 self.cancelActiveImageAnalysisRun(reason: "selected a new source file")
                 let previousMountedPath = self.mountedDMGPath
                 withAnimation {

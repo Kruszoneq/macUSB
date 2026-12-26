@@ -324,21 +324,26 @@ struct SystemAnalysisView: View {
     }
 
     private var fileSelectionSection: some View {
-        VStack(alignment: .leading, spacing: MacUSBDesignTokens.sectionGroupSpacing) {
+        // The drop area is wider than its content, so the highlight surrounds the section
+        // while the content keeps the same width as the USB section.
+        let dropAreaOutset: CGFloat = 10
+        let dropAreaShape = RoundedRectangle(cornerRadius: MacUSBDesignTokens.panelCornerRadius(for: visualMode))
+
+        return VStack(alignment: .leading, spacing: MacUSBDesignTokens.sectionGroupSpacing) {
             sectionDivider(LocalizedStringResource("analysis.source.section.title", table: "Analysis"))
             fileRequirementsBox
             fileSelectionControls
         }
-        .padding(10)
+        .padding(dropAreaOutset)
         .background(
-            RoundedRectangle(cornerRadius: 12)
-                .stroke(isDragTargeted ? Color.accentColor : Color.clear, lineWidth: isDragTargeted ? 3 : 0)
-                .background(isDragTargeted ? Color.accentColor.opacity(0.1) : Color.clear)
+            dropAreaShape
+                .fill(isDragTargeted ? Color.accentColor.opacity(0.1) : Color.clear)
+                .overlay(dropAreaShape.strokeBorder(isDragTargeted ? Color.accentColor : Color.clear, lineWidth: 3))
         )
-        .cornerRadius(MacUSBDesignTokens.panelCornerRadius(for: visualMode))
-        .onDrop(of: [.fileURL], isTargeted: $isDragTargeted) { providers in
-            logic.handleDrop(providers: providers)
-        }
+        .onDrop(of: [.fileURL], delegate: AnalysisSourceFileDropDelegate(isTargeted: $isDragTargeted) { url in
+            logic.processDroppedURL(url)
+        })
+        .padding(.horizontal, -dropAreaOutset)
     }
 
     private var waitingForFileHint: some View {
