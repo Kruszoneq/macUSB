@@ -15,11 +15,11 @@ enum MacOSCreateInstallMediaArchitecture: Equatable {
         case .intel:
             return "Intel"
         case .universal:
-            return "Uniwersalne (Apple Silicon, Intel)"
+            return "Universal (Apple Silicon, Intel)"
         case .unknown:
-            return "Nieznana"
+            return "Unknown"
         case .notApplicable:
-            return "Nie dotyczy"
+            return "Not applicable"
         }
     }
 }
