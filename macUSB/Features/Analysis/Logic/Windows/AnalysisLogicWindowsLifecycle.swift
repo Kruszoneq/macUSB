@@ -112,7 +112,7 @@ extension AnalysisLogic {
         )
         self.logWindows("Windows workflow flag: isWindowsWorkflowSupported=\(self.isWindowsWorkflowSupported ? "yes" : "no")")
         self.logWindows("Windows workflow split-wim flag: \(self.windowsWillSplitWIM ? "yes" : "no")")
-        self.logWindows("Windows source file: \(sourceURL.path)")
+        self.logWindows("Windows source file: \(DiagnosticPath.name(sourceURL))")
         self.logWindows(
             "Windows boot capabilities: detected=\(windowsBootModesLogValue(result.bootCapabilities.detectedModes)), eligible=\(windowsBootModesLogValue(result.bootCapabilities.eligibleModes)), family=\(result.family.rawValue), arch=\(result.arch.rawValue), workflow_supported=\(result.isSupported ? "yes" : "no")"
         )
@@ -147,7 +147,7 @@ extension AnalysisLogic {
         let macLanguage = CreatorWindowsAutounattendMacLocale.normalizedWindowsTag(Locale.preferredLanguages.first) ?? "unknown"
         let macRegion = CreatorWindowsAutounattendMacLocale.normalizedWindowsTag(Locale.current.identifier) ?? "unknown"
         self.logWindows(
-            "Windows autounattend language check: reading sources/lang.ini from Windows image (mount=\(mountedImagePath ?? "nil"))."
+            "Windows autounattend language check: reading sources/lang.ini from Windows image (mount=\(DiagnosticPath.name(mountedImagePath)))."
         )
 
         let isoLanguageTags = CreatorWindowsAutounattendSourceInspection.availableLanguageTags(in: mountedImagePath)

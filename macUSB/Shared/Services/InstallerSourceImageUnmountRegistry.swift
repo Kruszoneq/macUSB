@@ -40,13 +40,13 @@ final class InstallerSourceImageUnmountRegistry {
 
         if let normalizedPath {
             AppLogging.info(
-                "Source image cleanup registry: tracked source \(family.rawValue): \(normalizedPath) [reason=\(reason)]",
+                "Source image cleanup registry: tracked source \(family.rawValue): \(DiagnosticPath.name(normalizedPath)) [reason=\(reason)]",
                 stage: stage, workflow: family == .windows ? .windows : .linux
             )
         }
         if let normalizedHint {
             AppLogging.info(
-                "Source image cleanup registry: tracked mount hint \(family.rawValue): \(normalizedHint) [reason=\(reason)]",
+                "Source image cleanup registry: tracked mount hint \(family.rawValue): \(DiagnosticPath.name(normalizedHint)) [reason=\(reason)]",
                 stage: stage, workflow: family == .windows ? .windows : .linux
             )
         }
@@ -133,7 +133,7 @@ final class InstallerSourceImageUnmountRegistry {
             } catch {
                 succeeded = false
                 AppLogging.error(
-                    "Source image cleanup registry: failed to start detach for \(target): \(error.localizedDescription)",
+                    "Source image cleanup registry: failed to start detach for \(DiagnosticPath.name(target)): \(error.localizedDescription)",
                     stage: .analysis
                 )
                 continue
@@ -141,7 +141,7 @@ final class InstallerSourceImageUnmountRegistry {
 
             if process.terminationStatus == 0 {
                 AppLogging.info(
-                    "Source image cleanup registry: detached \(target)",
+                    "Source image cleanup registry: detached \(DiagnosticPath.name(target))",
                     stage: .analysis
                 )
             } else {
@@ -153,12 +153,12 @@ final class InstallerSourceImageUnmountRegistry {
 
                 if stderrText.isEmpty {
                     AppLogging.error(
-                        "Source image cleanup registry: detach failed for \(target) (exit code \(process.terminationStatus))",
+                        "Source image cleanup registry: detach failed for \(DiagnosticPath.name(target)) (exit code \(process.terminationStatus))",
                         stage: .analysis
                     )
                 } else {
                     AppLogging.error(
-                        "Source image cleanup registry: detach failed for \(target): \(stderrText)",
+                        "Source image cleanup registry: detach failed for \(DiagnosticPath.name(target)): \(stderrText)",
                         stage: .analysis
                     )
                 }

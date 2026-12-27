@@ -55,7 +55,7 @@ extension MontereyDownloadFlowModel {
         completedStages.insert(.buildingInstaller)
 
         AppLogging.info(
-            "Assembly success destination=\(finalAppURL.path)",
+            "Assembly success destination=\(DiagnosticPath.name(finalAppURL))",
             stage: .downloader, workflow: loggingWorkflow
         )
     }

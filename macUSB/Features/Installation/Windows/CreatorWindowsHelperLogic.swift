@@ -3,7 +3,7 @@ import Foundation
 extension UniversalInstallationView {
     func startWindowsCreationProcessWithHelper() {
         log(
-            "Windows workflow starting: source=\(sourceAppURL.path), mountedSource=\(windowsMountedSourcePath ?? "none"), target=\(targetDrive?.device ?? "none"), bootMode=\(resolvedWindowsBootMode?.rawValue ?? "none").",
+            "Windows workflow starting: source=\(DiagnosticPath.name(sourceAppURL)), mountedSource=\(DiagnosticPath.name(windowsMountedSourcePath)), target=\(targetDrive?.device ?? "none"), bootMode=\(resolvedWindowsBootMode?.rawValue ?? "none").",
             category: "WindowsInstallFlow"
         )
         startCreationProcessWithHelper()
@@ -30,7 +30,7 @@ extension UniversalInstallationView {
             : nil
 
         log(
-            "Windows helper request prepared: source=\(sourceAppURL.path), mountedSource=\(windowsMountedSourcePath ?? "none"), targetBSD=\(helperTargetBSDName), label=\(targetLabel), bootMode=\(helperBootMode?.rawValue ?? "none"), splitWIM=\(windowsWillSplitWim), generatedAnswerFile=\(autounattendPayload != nil), sourceAnswerFileDecision=\(windowsAutounattendConfiguration.existingFileDecision?.rawValue ?? "none").",
+            "Windows helper request prepared: source=\(DiagnosticPath.name(sourceAppURL)), mountedSource=\(DiagnosticPath.name(windowsMountedSourcePath)), targetBSD=\(helperTargetBSDName), label=\(targetLabel), bootMode=\(helperBootMode?.rawValue ?? "none"), splitWIM=\(windowsWillSplitWim), generatedAnswerFile=\(autounattendPayload != nil), sourceAnswerFileDecision=\(windowsAutounattendConfiguration.existingFileDecision?.rawValue ?? "none").",
             category: "WindowsInstallFlow"
         )
         if autounattendPayload != nil {

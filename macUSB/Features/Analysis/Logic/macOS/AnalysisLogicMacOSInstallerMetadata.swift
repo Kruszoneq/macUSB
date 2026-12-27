@@ -88,7 +88,7 @@ extension AnalysisLogic {
 
     func readAppInfo(appUrl: URL) -> (String, String, URL)? {
         let plistUrl = appUrl.appendingPathComponent("Contents/Info.plist")
-        self.logMacOS("Reading Info.plist: \(plistUrl.path)")
+        self.logMacOS("Reading Info.plist: \(DiagnosticPath.name(plistUrl))")
         if let d = try? Data(contentsOf: plistUrl),
            let dict = try? PropertyListSerialization.propertyList(from: d, format: nil) as? [String: Any] {
             let name = (dict["CFBundleDisplayName"] as? String) ?? appUrl.lastPathComponent

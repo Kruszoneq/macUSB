@@ -56,7 +56,7 @@ struct AnalysisChecksumService: Sendable {
 
         let fileSize = try resolveFileSize(for: fileURL)
         await logStage("Source file SHA-256 calculation started")
-        await logInfo("Calculating source file SHA-256: \(fileURL.path)")
+        await logInfo("Calculating source file SHA-256: \(DiagnosticPath.name(fileURL))")
         await logInfo("Source file size: \(fileSize) bytes")
 
         let fd = open(fileURL.path, O_RDONLY)

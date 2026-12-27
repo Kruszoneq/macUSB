@@ -120,7 +120,7 @@ extension HelperWorkflowExecutor {
             titleKey: stage.titleKey,
             percent: latestPercent,
             statusKey: stage.statusKey,
-            logLine: "Windows target path refreshed: disk=\(wholeDisk), partition=\(target.partitionBSDName), mountPath=\(target.mountPath), volumeUUID=\(target.volumeUUID)",
+            logLine: "Windows target mount refreshed: disk=\(wholeDisk), partition=\(target.partitionBSDName), mount=\(DiagnosticPath.name(target.mountPath)), volumeUUID=\(target.volumeUUID)",
             shouldAdvancePercent: false
         )
         return target.mountPath

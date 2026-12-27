@@ -62,13 +62,13 @@ extension MontereyDownloadFlowModel {
                     arguments: normalArguments
                 )
                 AppLogging.info(
-                    "\(context): detach success attempt=\(attempt) mode=normal mount=\(mountURL.path)",
+                    "\(context): detach success attempt=\(attempt) mode=normal mount=\(DiagnosticPath.name(mountURL))",
                     stage: .downloader, workflow: loggingWorkflow
                 )
                 return true
             } catch {
                 AppLogging.error(
-                    "\(context): detach failed attempt=\(attempt) mode=normal mount=\(mountURL.path) error=\(error.localizedDescription)",
+                    "\(context): detach failed attempt=\(attempt) mode=normal mount=\(DiagnosticPath.name(mountURL)) error=\(error.localizedDescription)",
                     stage: .downloader, workflow: loggingWorkflow
                 )
                 if attempt == 1 {
@@ -83,13 +83,13 @@ extension MontereyDownloadFlowModel {
                 arguments: ["detach", mountURL.path, "-force"]
             )
             AppLogging.info(
-                "\(context): detach success mode=force mount=\(mountURL.path)",
+                "\(context): detach success mode=force mount=\(DiagnosticPath.name(mountURL))",
                 stage: .downloader, workflow: loggingWorkflow
             )
             return true
         } catch {
             AppLogging.error(
-                "\(context): detach failed mode=force mount=\(mountURL.path) error=\(error.localizedDescription)",
+                "\(context): detach failed mode=force mount=\(DiagnosticPath.name(mountURL)) error=\(error.localizedDescription)",
                 stage: .downloader, workflow: loggingWorkflow
             )
             return false

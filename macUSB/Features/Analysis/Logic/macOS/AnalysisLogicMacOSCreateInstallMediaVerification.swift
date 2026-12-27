@@ -95,7 +95,7 @@ extension AnalysisLogic {
         let fileURL = CreateInstallMediaVerifier.executableURL(inApplicationAt: appURL)
         macOSCreateInstallMediaVerification = .pending(id: id, sourceAppPath: appURL.path)
         macOSCreateInstallMediaAlertRequest = nil
-        logMacOS("createinstallmedia verification [analysis] started: \(fileURL.path)")
+        logMacOS("createinstallmedia verification [analysis] started: \(DiagnosticPath.name(fileURL))")
 
         DispatchQueue.global(qos: .userInitiated).async {
             let report = CreateInstallMediaVerifier.check(fileAt: fileURL)

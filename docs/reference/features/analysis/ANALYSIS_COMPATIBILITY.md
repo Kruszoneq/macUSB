@@ -201,7 +201,7 @@ Applies only when the analysis result routes to the standard `createinstallmedia
 
 ## Logging and Diagnostics
 
-Analysis-screen app diagnostics are written through `AppLogging` in English with `[HH:MM:SS] [ANALYSIS]` before the workflow is known, then `[ANALYSIS_MACOS]`, `[ANALYSIS_PPC]`, `[ANALYSIS_WINDOWS]`, `[ANALYSIS_LINUX]`, or `[ANALYSIS_RAW]` when a branch is known. The manual SHA-256 action uses the shared `ANALYSIS` stage because it applies across source workflows. Source-image registration diagnostics use `ANALYSIS_WINDOWS` or `ANALYSIS_LINUX` when the image family is known. Shared source-image discovery and detach diagnostics use the base `ANALYSIS` stage. Diagnostic fields, raw tool output, paths, and system error descriptions remain available in the exported log.
+Analysis-screen app diagnostics are written through `AppLogging` in English with `[HH:MM:SS] [ANALYSIS]` before the workflow is known, then `[ANALYSIS_MACOS]`, `[ANALYSIS_PPC]`, `[ANALYSIS_WINDOWS]`, `[ANALYSIS_LINUX]`, or `[ANALYSIS_RAW]` when a branch is known. The manual SHA-256 action uses the shared `ANALYSIS` stage because it applies across source workflows. Source-image registration diagnostics use `ANALYSIS_WINDOWS` or `ANALYSIS_LINUX` when the image family is known. Shared source-image discovery and detach diagnostics use the base `ANALYSIS` stage. Diagnostic fields, raw tool output, and system error descriptions remain available in the exported log; files and mounted volumes appear by name only, as defined in `../../platform/LOGGING_CONTRACT.md#file-locations`.
 
 Analysis should log:
 - selected source type,
@@ -209,9 +209,9 @@ Analysis should log:
 - macOS prerelease classification signals and decision,
 - explicit block reasons (for example mounted image conflict),
 - image-analysis timeout start/finish events for `.dmg`/`.iso`/`.cdr`,
-- timeout-triggered image detach result (success/failure + mount path),
+- timeout-triggered image detach result (success/failure + mounted volume name),
 - ignored stale callbacks when an expired image-analysis session returns results after timeout.
-- `createinstallmedia verification [analysis]` lines under `[ANALYSIS_MACOS]`: start with the file path, every technical retry/failure, the matched rule or `not recognized`, SHA-256 values and whether a reference was established, the alert kind, the user's decision, and whether consent was bound to a SHA-256 or covered a missing one.
+- `createinstallmedia verification [analysis]` lines under `[ANALYSIS_MACOS]`: start with the file name, every technical retry/failure, the matched rule or `not recognized`, SHA-256 values and whether a reference was established, the alert kind, the user's decision, and whether consent was bound to a SHA-256 or covered a missing one.
 
 Manual source checksum action should additionally log:
 

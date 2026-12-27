@@ -73,7 +73,7 @@ extension HelperWorkflowExecutor {
                 let sourceExt = imageURL.pathExtension.lowercased()
 
                 if (sourceExt == "iso" || sourceExt == "cdr"), mountedSourceAvailable {
-                    let message = "PPC helper strategy: asr restore from mounted source (ISO/CDR) -> /Volumes/PPC"
+                    let message = "PPC helper strategy: asr restore from mounted source (ISO/CDR) -> PPC"
                     emitProgress(
                         stageKey: stageKey,
                         titleKey: stageTitleKey,
@@ -87,7 +87,7 @@ extension HelperWorkflowExecutor {
                     let stagedImageURL = URL(fileURLWithPath: request.tempWorkPath)
                         .appendingPathComponent("PPC_\(imageURL.lastPathComponent)")
                     try copyReplacingItem(at: imageURL, to: stagedImageURL)
-                    let message = "PPC helper strategy: asr restore from staged image -> /Volumes/PPC"
+                    let message = "PPC helper strategy: asr restore from staged image -> PPC"
                     emitProgress(
                         stageKey: stageKey,
                         titleKey: stageTitleKey,
@@ -99,7 +99,7 @@ extension HelperWorkflowExecutor {
                     context = PreparedWorkflowContext(sourcePath: stagedImageURL.path, postInstallSourceAppPath: nil)
                 }
             } else if mountedSourceAvailable {
-                let message = "PPC helper strategy: asr restore from mounted source fallback -> /Volumes/PPC"
+                let message = "PPC helper strategy: asr restore from mounted source fallback -> PPC"
                 emitProgress(
                     stageKey: stageKey,
                     titleKey: stageTitleKey,
@@ -208,7 +208,7 @@ extension HelperWorkflowExecutor {
             titleKey: HelperWorkflowLocalizationKeys.prepareSourceTitle,
             percent: latestPercent,
             statusKey: HelperWorkflowLocalizationKeys.prepareSourceStatus,
-            logLine: "Format target resolution: requested=\(request.targetBSDName), fallbackWhole=\(wholeDisk), resolvedWhole=\(formatTargetWholeDisk), targetVolumePath=\(request.targetVolumePath)",
+            logLine: "Format target resolution: requested=\(request.targetBSDName), fallbackWhole=\(wholeDisk), resolvedWhole=\(formatTargetWholeDisk), targetVolume=\(DiagnosticPath.name(request.targetVolumePath))",
             shouldAdvancePercent: false
         )
         let rawTargetPath = request.targetVolumePath

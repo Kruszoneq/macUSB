@@ -47,7 +47,7 @@ extension DownloaderAssemblyExecutor {
     /// Checks that `packageURL`, a file the user cannot change, carries Apple's installer
     /// signature. Throws `DownloaderAssemblySecurityRejection` otherwise.
     func verifyApplePackageSignature(at packageURL: URL) throws {
-        emitSecurityLog("Package signature check started: \(packageURL.path).")
+        emitSecurityLog("Package signature check started: \(DiagnosticPath.name(packageURL)).")
 
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/sbin/pkgutil")

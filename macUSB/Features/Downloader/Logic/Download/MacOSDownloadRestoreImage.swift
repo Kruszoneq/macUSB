@@ -5,7 +5,7 @@ extension MacOSDiskImagePreflight {
         let directoryURL = destination.directoryURL
         guard fileManager.isWritableFile(atPath: directoryURL.path) else {
             AppLogging.error(
-                "IPSW destination directory unavailable or not writable: \(directoryURL.path).",
+                "IPSW destination directory unavailable or not writable: \(DiagnosticPath.name(directoryURL)).",
                 stage: .downloader, workflow: workflow
             )
             throw MacOSDiskImagePreflightError.destinationUnavailable
@@ -102,7 +102,7 @@ extension MontereyDownloadFlowModel {
         }
 
         AppLogging.info(
-            "Saving the verified IPSW file to \(destination.url.path).",
+            "Saving the verified IPSW file as \(DiagnosticPath.name(destination.url)).",
             stage: .downloader, workflow: loggingWorkflow
         )
         let updateProgress: @Sendable (Double) -> Void = { [weak self] fraction in
@@ -121,7 +121,7 @@ extension MontereyDownloadFlowModel {
         }
 
         AppLogging.info(
-            "IPSW file saved to \(finalRestoreImageURL?.path ?? "").",
+            "IPSW file saved as \(DiagnosticPath.name(finalRestoreImageURL)).",
             stage: .downloader, workflow: loggingWorkflow
         )
         completedStages.insert(.savingRestoreImage)

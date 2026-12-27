@@ -104,7 +104,7 @@ final class DownloaderAssemblyExecutor {
                 let privateWorkDirectory = try preparePrivateStaging()
                 let stagedPackageURL = try stagePrivateCopy(of: packageURL, into: privateWorkDirectory)
                 try verifyApplePackageSignature(at: stagedPackageURL)
-                emitSecurityLog("Installer input: \(stagedPackageURL.path).")
+                emitSecurityLog("Installer input: \(DiagnosticPath.name(stagedPackageURL)).")
                 emit(percent: 0.10, status: "Instalowanie składników systemu...")
                 assembledAppURL = try runInstallerAndLocateApp(
                     packageURL: stagedPackageURL,
@@ -118,7 +118,7 @@ final class DownloaderAssemblyExecutor {
             emit(
                 percent: 0.95,
                 status: "Instalator gotowy",
-                logLine: "assembly output-ready path=\(finalDestinationURL.path)"
+                logLine: "assembly output-ready name=\(DiagnosticPath.name(finalDestinationURL))"
             )
 
             if request.cleanupSessionFiles {

@@ -172,7 +172,7 @@ extension HelperWorkflowExecutor {
             titleKey: stage.titleKey,
             percent: latestPercent,
             statusKey: stage.statusKey,
-            logLine: "Windows copy command: \(rsyncPlan.executable) \(createArguments.joined(separator: " ")) [sourceDevice=\(sourceDevice), targetDevice=\(targetDevice), mode=\(rsyncPlan.mode)]",
+            logLine: "Windows copy command: \(DiagnosticPath.arguments([rsyncPlan.executable] + createArguments)) [sourceDevice=\(sourceDevice), targetDevice=\(targetDevice), mode=\(rsyncPlan.mode)]",
             shouldAdvancePercent: false
         )
 
@@ -223,7 +223,7 @@ extension HelperWorkflowExecutor {
             titleKey: stage.titleKey,
             percent: latestPercent,
             statusKey: stage.statusKey,
-            logLine: "Solid install.wim detected; converting to non-solid LZX before split: \(exportPath)",
+            logLine: "Solid install.wim detected; converting to non-solid LZX before split: \(DiagnosticPath.name(exportPath))",
             shouldAdvancePercent: false
         )
 
@@ -261,7 +261,7 @@ extension HelperWorkflowExecutor {
                 titleKey: stage.titleKey,
                 percent: latestPercent,
                 statusKey: stage.statusKey,
-                logLine: "WIM export directory ready in the private work directory: \(exportDirectory.path) (owner-only).",
+                logLine: "WIM export directory ready in the private work directory: \(DiagnosticPath.name(exportDirectory)) (owner-only).",
                 shouldAdvancePercent: false
             )
             return exportDirectory.path
@@ -311,7 +311,7 @@ extension HelperWorkflowExecutor {
             titleKey: stage.titleKey,
             percent: latestPercent,
             statusKey: stage.statusKey,
-            logLine: "Windows source remounted before copy: \(attachResult.mountPath)",
+            logLine: "Windows source remounted before copy: \(DiagnosticPath.name(attachResult.mountPath))",
             shouldAdvancePercent: false
         )
 

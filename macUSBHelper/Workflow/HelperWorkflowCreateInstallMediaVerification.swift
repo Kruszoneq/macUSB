@@ -97,7 +97,7 @@ extension HelperWorkflowExecutor {
         let physical = URL(fileURLWithPath: String(cString: resolved), isDirectory: true)
         if physical.path != appURL.standardizedFileURL.path {
             emitCreateInstallMediaVerificationLog(
-                "createinstallmedia verification [copy]: the selected application resolves to \(physical.path); the copy is made from that folder.",
+                "createinstallmedia verification [copy]: the selected application resolves to \(DiagnosticPath.name(physical)); the copy is made from that folder.",
                 stageKey: "prepare_source"
             )
         }
@@ -171,7 +171,7 @@ extension HelperWorkflowExecutor {
         }
 
         let tag = "createinstallmedia verification [\(stage.rawValue)]"
-        emitCreateInstallMediaVerificationLog("\(tag) started: \(fileURL.path)", stage: stage)
+        emitCreateInstallMediaVerificationLog("\(tag) started: \(DiagnosticPath.name(fileURL))", stage: stage)
 
         let report = CreateInstallMediaVerifier.check(fileAt: fileURL)
         for line in report.diagnostics {

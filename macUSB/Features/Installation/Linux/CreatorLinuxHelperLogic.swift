@@ -2,7 +2,7 @@ import Foundation
 
 extension UniversalInstallationView {
     func startLinuxCreationProcessWithHelper() {
-        log("Raw-copy workflow starting: source=\(linuxFlowContext?.sourcePath ?? "none"), target=\(targetDrive?.device ?? "none"), manualRawImage=\(linuxFlowContext?.isRawImageSelection == true).", category: "LinuxInstallFlow")
+        log("Raw-copy workflow starting: source=\(DiagnosticPath.name(linuxFlowContext?.sourcePath)), target=\(targetDrive?.device ?? "none"), manualRawImage=\(linuxFlowContext?.isRawImageSelection == true).", category: "LinuxInstallFlow")
         startCreationProcessWithHelper()
     }
 
@@ -20,7 +20,7 @@ extension UniversalInstallationView {
         let requesterUID = Int(getuid())
 
         log(
-            "Raw-copy helper request prepared: source=\(linuxFlowContext.sourcePath), targetBSD=\(helperTargetBSDName), targetVolume=\(helperTargetVolumePath).",
+            "Raw-copy helper request prepared: source=\(DiagnosticPath.name(linuxFlowContext.sourcePath)), targetBSD=\(helperTargetBSDName), targetVolume=\(DiagnosticPath.name(helperTargetVolumePath)).",
             category: "LinuxInstallFlow"
         )
 

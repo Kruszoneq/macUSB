@@ -18,10 +18,10 @@ enum HelperTargetSourceSeparation {
             let media = USBSourceMediaProbe.media(storing: URL(fileURLWithPath: path))
             unresolved += media.unresolvedPaths
             if media.identities.contains(target.id) || media.wholeDisks.contains(target.disk) {
-                throw Rejection(description: "source \(path) is stored on target \(target.disk)")
+                throw Rejection(description: "source \(DiagnosticPath.name(path)) is stored on target \(target.disk)")
             }
         }
-        let unresolvedSummary = unresolved.isEmpty ? "none" : unresolved.joined(separator: ", ")
+        let unresolvedSummary = unresolved.isEmpty ? "none" : unresolved.map { DiagnosticPath.name($0) }.joined(separator: ", ")
         return "\(paths.count) source path(s) are not stored on \(target.disk), unresolved=\(unresolvedSummary)"
     }
 

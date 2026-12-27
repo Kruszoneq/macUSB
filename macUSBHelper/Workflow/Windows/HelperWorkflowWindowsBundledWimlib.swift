@@ -82,7 +82,7 @@ extension HelperWorkflowExecutor {
             try HelperWorkflowWindowsBundledWimlib.restrictToOwnerExecution(staged.url)
             try HelperWorkflowWindowsBundledWimlib.verifySignature(of: staged.url)
             emitWindowsBundledWimlibLog(
-                "Bundled wimlib-imagex verified: source=\(bundledURL.path), copy=\(staged.url.path), mode=\(staged.mode.rawValue), identifier=\(HelperWorkflowWindowsBundledWimlib.codeIdentifier)",
+                "Bundled wimlib-imagex verified: source=\(DiagnosticPath.name(bundledURL)), copy=\(DiagnosticPath.name(staged.url)), mode=\(staged.mode.rawValue), identifier=\(HelperWorkflowWindowsBundledWimlib.codeIdentifier)",
                 stage: stage
             )
             return staged.url.path
@@ -111,7 +111,7 @@ extension HelperWorkflowExecutor {
             )
         }
         emitWindowsBundledWimlibLog(
-            "Private work directory ready: \(prepared.url.path) (owner-only, not accessible to other users).",
+            "Private work directory ready: \(DiagnosticPath.name(prepared.url)) (owner-only, not accessible to other users).",
             stage: stage
         )
         return prepared.url

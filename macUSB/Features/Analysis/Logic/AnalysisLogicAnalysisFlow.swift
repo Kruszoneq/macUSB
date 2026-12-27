@@ -39,7 +39,7 @@ extension AnalysisLogic {
         MenuState.shared.lockLanguageChanges(reason: "analysis_started")
         self.stage("File analysis started")
         AppLogging.info("Starting file analysis", stage: .analysis)
-        AppLogging.info("Source file for version lookup: \(url.path)", stage: .analysis)
+        AppLogging.info("Source file for version lookup: \(DiagnosticPath.name(url))", stage: .analysis)
         withAnimation { isAnalyzing = true }
         detectedSystemIcon = nil
         isBetaInstaller = false
@@ -107,7 +107,7 @@ extension AnalysisLogic {
                         let mountedImagePath = result?.mountedImagePath
                         let sourceAlreadyMounted = sourceAlreadyMountedPath != nil
                         if let mountPath = sourceAlreadyMountedPath {
-                            self.log("Selected source image is already mounted: \(mountPath)")
+                            self.log("Selected source image is already mounted: \(DiagnosticPath.name(mountPath))")
                         }
                         if let (_, _, _, mp) = mountedReadInfo {
                             self.mountedDMGPath = mp
@@ -249,7 +249,7 @@ extension AnalysisLogic {
         else if ext == "app" {
             self.stage("App analysis (.app) started", workflow: .macos)
             self.logMacOS("App analysis (.app): reading Info.plist, checking installer payload (createinstallmedia/InstallESD.dmg), and detecting the version and installation mode.")
-            self.logMacOS("Source file for version lookup: \(url.path)")
+            self.logMacOS("Source file for version lookup: \(DiagnosticPath.name(url))")
             DispatchQueue.global(qos: .userInitiated).async {
                 let inspection = self.inspectMacOSInstallerApp(at: url)
                 let resolvedRequirement = try? USBTargetCapacityRequirement.forSource(at: url)

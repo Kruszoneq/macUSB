@@ -24,7 +24,7 @@ extension MacOSCatalogService {
             throw CancellationError()
         } catch {
             AppLogging.error(
-                "Could not read /Applications during local installer discovery: \(error.localizedDescription)",
+                "Could not read the Applications folder during local installer discovery: \(error.localizedDescription)",
                 stage: .downloader, workflow: .discovery
             )
             return MacOSLocalInstallerDiscoverySnapshot(
@@ -34,7 +34,7 @@ extension MacOSCatalogService {
         }
 
         AppLogging.info(
-            "Local installer discovery: found \(applicationURLs.count) name candidates in /Applications.",
+            "Local installer discovery: found \(applicationURLs.count) name candidates in the Applications folder.",
             stage: .downloader, workflow: .discovery
         )
 
@@ -48,7 +48,7 @@ extension MacOSCatalogService {
                 validatedLocalInstallerCandidate(at: appURL)
             }) else {
                 AppLogging.info(
-                    "Ignored installer-like app without required structure or payload: \(appURL.path)",
+                    "Ignored installer-like app without required structure or payload: \(DiagnosticPath.name(appURL))",
                     stage: .downloader, workflow: .discovery
                 )
                 continue
@@ -64,7 +64,7 @@ extension MacOSCatalogService {
                 } else {
                     unrecognizedCount += 1
                     AppLogging.error(
-                        "Could not read local installer version or build: \(appURL.path)",
+                        "Could not read local installer version or build: \(DiagnosticPath.name(appURL))",
                         stage: .downloader, workflow: .discovery
                     )
                 }
@@ -73,7 +73,7 @@ extension MacOSCatalogService {
             } catch {
                 unrecognizedCount += 1
                 AppLogging.error(
-                    "Failed to read local installer identity \(appURL.path): \(error.localizedDescription)",
+                    "Failed to read local installer identity \(DiagnosticPath.name(appURL)): \(error.localizedDescription)",
                     stage: .downloader, workflow: .discovery
                 )
             }

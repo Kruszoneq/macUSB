@@ -319,7 +319,7 @@ private extension AppLogging {
 
     static func formattedLine(_ message: String, label: String, helperOrigin: Bool) -> String {
         let prefix = "[\(currentTimeString())] [\(label)]\(helperOrigin ? " [HELPER]" : "")"
-        return message.components(separatedBy: "\n")
+        return DiagnosticPath.redact(message).components(separatedBy: "\n")
             .map { "\(prefix) \($0)" }
             .joined(separator: "\n")
     }

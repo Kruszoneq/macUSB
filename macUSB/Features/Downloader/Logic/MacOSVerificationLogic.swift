@@ -312,7 +312,7 @@ extension MontereyDownloadFlowModel {
         }
 
         AppLogging.info(
-            "Verifying embedded package signature for \(entry.name) \(entry.version): \(packageURL.path)",
+            "Verifying embedded package signature for \(entry.name) \(entry.version): \(DiagnosticPath.name(packageURL))",
             stage: .downloader, workflow: loggingWorkflow
         )
         try verifyPackageSignature(

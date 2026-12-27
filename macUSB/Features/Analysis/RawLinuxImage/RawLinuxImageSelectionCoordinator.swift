@@ -65,7 +65,7 @@ final class RawLinuxImageSelectionCoordinator {
                 return
             }
 
-            AppLogging.info("Raw Linux .img selected: \(standardizedURL.path)", stage: .analysis, workflow: .raw)
+            AppLogging.info("Raw Linux .img selected: \(DiagnosticPath.name(standardizedURL))", stage: .analysis, workflow: .raw)
             AnalysisSelectionHandoff.shared.setPendingRawLinuxImageURL(standardizedURL)
             NotificationCenter.default.post(name: .macUSBNavigateToAnalysis, object: nil)
             NotificationCenter.default.post(name: .macUSBApplyPendingRawLinuxImage, object: nil)

@@ -117,6 +117,7 @@
 ### Shared platform services
 
 - `macUSB/Shared/Services/Logging.swift` — `AppLogging` session files, stage and workflow labels, and log export.
+- `macUSB/Shared/Services/DiagnosticPathRedaction.swift` — replacement of file system locations with item names in diagnostic logs, compiled into both the app and the helper.
 - `macUSB/Shared/Services/LanguageManager.swift` — supported languages, app language selection, and the early `AppleLanguages` override.
 - `macUSB/Shared/Services/MenuState.swift` — observable menu state for external drives, downloader access, language locking, and DEBUG counters.
 - `macUSB/Shared/Services/ExternalDriveSupportPreferences.swift` — NSAlert confirmation before turning on external hard drive support and immediate turn-off.
