@@ -51,6 +51,7 @@ If this file and the app or macOS disagree, they win: correct the pages and this
 | English | pl | de | es | fr | it | ru |
 |---|---|---|---|---|---|---|
 | Added, New | Dodano | Neu | Novedades | Nouveautés | Novità | Добавлено |
+| Safety and security | Bezpieczeństwo | Sicherheit | Seguridad | Sécurité | Sicurezza | Безопасность |
 | Changes | Zmiany | Änderungen | Cambios | Modifications | Modifiche | Изменения |
 | Fixed | Naprawiono | Behoben | Correcciones | Corrections | Correzioni | Исправлено |
 | Improvements, Improved | Ulepszenia | Verbesserungen | Mejoras | Améliorations | Miglioramenti | Улучшения |

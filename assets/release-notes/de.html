@@ -1,5 +1,60 @@
 <!-- Translated release notes, shown by release-notes.js. docs/SITE.md explains how to add a version. -->
 
+<article data-version="v2.7">
+  <p>macUSB v2.7 macht das Erstellen von Installationslaufwerken sicherer: Das ausgewählte Laufwerk wird durchgehend überwacht, die Apple-Signatur von macOS-Installationsprogrammen wird überprüft, und der Schutz vor dem Löschen des falschen Laufwerks wurde verstärkt. Außerdem kann macUSB jetzt IPSW-Dateien für macOS laden, setzt unterbrochene Downloads fort, erkennt weitere Linux-basierte Systeme und enthält das Programm, das zum Aufteilen großer Windows-Images nötig ist. Auch die Benutzeroberfläche und die Übersetzungen wurden in der gesamten App überarbeitet.</p>
+  <h3>Neu</h3>
+  <ul>
+    <li>Über die Optionen des Downloaders lassen sich IPSW-Dateien von macOS für Mac-Computer mit Apple Chip und für virtuelle Maschinen laden.</li>
+    <li>Images von TrueNAS, Proxmox VE, Proxmox Backup Server, Proxmox Datacenter Manager, XCP-ng und openmediavault werden erkannt. Auch andere Linux-Images, darunter Debian Live, werden zuverlässiger erkannt (<a href="https://github.com/Kruszoneq/macUSB/issues/150">#150</a>).</li>
+    <li>macOS-Versionen, die nur für bestimmte Mac-Modelle vorgesehen sind, werden erkannt. Der Downloader kennzeichnet sie, listet die unterstützten Modelle auf und bittet vor dem Laden um eine Bestätigung.</li>
+    <li>Beim Laden von macOS wird die ungefähre verbleibende Zeit angezeigt.</li>
+  </ul>
+  <h3>Sicherheit</h3>
+  <ul>
+    <li>Das ausgewählte Laufwerk wird jetzt von der Bestätigung der Auswahl bis zum Auswerfen durchgehend überwacht. Wird es getrennt oder ausgetauscht, wird der Vorgang gestoppt, und eine Meldung informiert über den möglichen Zustand der Daten auf dem Laufwerk.</li>
+    <li>Bei Installationsprogrammen ab OS X Yosemite wird die Apple-Signatur von <code>createinstallmedia</code> und den zugehörigen Frameworks und Bibliotheken überprüft, zuerst bei der Analyse und dann noch einmal beim Erstellen des Laufwerks.</li>
+    <li>Kopien von Installationsprogrammen mit symbolischen Links, die auf Orte außerhalb der App verweisen, werden jetzt abgelehnt, bevor das Laufwerk formatiert wird.</li>
+    <li>Geladene macOS-Installationsprogramme, deren Vorbereitung Administratorrechte erfordert, werden jetzt noch einmal in einer geschützten Kopie überprüft, auf die andere Apps nicht zugreifen können.</li>
+    <li>Das Laufwerk, von dem macOS ausgeführt wird, erscheint nicht mehr in der Liste der Ziele. Das USB-Laufwerk mit dem ausgewählten Installationsprogramm oder Image kann nicht als Ziel ausgewählt werden.</li>
+    <li>Die Schutzmaßnahmen des Hilfsprogramms beim Erstellen von Installationslaufwerken wurden verstärkt.</li>
+  </ul>
+  <h3>Änderungen</h3>
+  <ul>
+    <li>Das Programm <code>wimlib</code>, das für Windows-Images mit einer großen <code>install.wim</code>-Datei benötigt wird, ist jetzt in macUSB enthalten und muss nicht mehr separat installiert werden. Informationen zur Lizenz findest du in den <a href="https://github.com/Kruszoneq/macUSB#-third-party-notices">Hinweisen zu Software von Drittanbietern</a>.</li>
+    <li>Wenn du ein Installationsprogramm als <code>.dmg</code>-Image sicherst, wählst du den Speicherort jetzt erst nach dem Klicken auf die Taste zum Laden aus.</li>
+    <li>macOS-Installationsprogramme können jetzt auch ohne Festplattenvollzugriff geladen werden.</li>
+    <li>Der Hinweis zum Festplattenvollzugriff wurde vereinfacht und enthält jetzt die Taste <strong>Weitere Infos</strong>.</li>
+    <li>Die Unterstützung externer Festplatten lässt sich jetzt deaktivieren, ohne die App zu beenden. Ein Häkchen neben <strong>Optionen → Externe Festplatten unterstützen</strong> zeigt, ob sie aktiviert ist.</li>
+    <li>Mitteilungen werden jetzt mit einem einzigen Befehl aktiviert und deaktiviert: <strong>Optionen → Mitteilungen anzeigen</strong>.</li>
+    <li>Exportierte Diagnoseprotokolle enthalten jetzt nur noch Datei- und Ordnernamen statt vollständiger Pfade.</li>
+    <li>Die Windows-Symbole wurden aktualisiert, Windows 7 und ältere Versionen haben ein eigenes Symbol erhalten, und alle erkannten Linux-Distributionen haben jetzt ein gemeinsames Tux-Symbol.</li>
+  </ul>
+  <h3>Behoben</h3>
+  <ul>
+    <li>Es konnte das falsche Laufwerk gelöscht werden, wenn das ausgewählte Laufwerk ausgetauscht wurde, während die Bestätigung vor dem Start oder die Abfrage zum erzwungenen Deaktivieren geöffnet war (<a href="https://github.com/Kruszoneq/macUSB/issues/147">#147</a>, <a href="https://github.com/Kruszoneq/macUSB/issues/153">#153</a>).</li>
+    <li>Nach dem Erstellen eines Laufwerks konnte ein anderes Gerät ausgeworfen werden.</li>
+    <li>macOS-Downloads begannen nach einem Verbindungsabbruch oder Netzwerkwechsel von vorn. Jetzt werden sie an der Stelle fortgesetzt, an der sie unterbrochen wurden (<a href="https://github.com/Kruszoneq/macUSB/issues/151">#151</a>).</li>
+    <li>Nach einem abgebrochenen oder fehlgeschlagenen Download blieben unvollständige temporäre Dateien zurück.</li>
+    <li>macOS-Versionen für bestimmte Modelle ersetzten im Downloader die Version für alle Mac-Computer.</li>
+    <li><code>.dmg</code>-Images konnten nicht auf Laufwerken mit ExFAT oder HFS+ gesichert werden.</li>
+    <li>Die Analyse blieb hängen, wenn währenddessen eine andere Datei ausgewählt wurde.</li>
+    <li><strong>Nach Updates suchen&nbsp;…</strong> meldete nach einem fehlgeschlagenen Verbindungsaufbau, dass die App auf dem neuesten Stand sei.</li>
+    <li>Im Sprachmenü war mehr als die aktuelle Auswahl markiert, und die Aufforderung zum Neustart erschien auch dann, wenn sich die Sprache der App nicht geändert hatte.</li>
+  </ul>
+  <h3>Verbesserungen</h3>
+  <ul>
+    <li>Das Ziel ist leichter zu erkennen: Statt des USB-Standards wird der Name des Laufwerks angezeigt, und die Bestätigung vor dem Löschen nennt das Laufwerk oder Volume beim Namen.</li>
+    <li>Bei Volumes, die mit der <strong>Wahltaste&nbsp;(⌥)</strong> ausgewählt wurden, stellen die Warnungen jetzt klar, dass nur das ausgewählte Volume gelöscht wird.</li>
+    <li>Beim Vorbereiten von Laufwerken für Mac OS X Lion, OS X Mountain Lion und OS X Mavericks wird nicht mehr das gesamte Image des Installationsprogramms neu geschrieben.</li>
+    <li>Texte und Übersetzungen in der gesamten App sind jetzt einheitlich und folgen den Apple Human Interface Guidelines und der aktuellen macOS-Terminologie.</li>
+    <li>Größen, Downloadgeschwindigkeiten und Zeiten werden jetzt einheitlich in der Sprache der App und passend zur in macOS eingestellten Region dargestellt. Die Menge der geladenen Daten bezieht sich jetzt auf den gesamten Download.</li>
+    <li>Farbige Karten, Kennzeichnungen, Hinweise in der Analyse und inaktive Bedienelemente sind besser lesbar.</li>
+    <li>Der Bereich zur Dateiauswahl reagiert jetzt nur noch, wenn eine einzelne unterstützte Datei hineingezogen wird.</li>
+    <li>Ein fehlendes USB-Laufwerk wird nicht mehr als Fehler angezeigt.</li>
+    <li>In der gesamten App wurden kleine Details der Benutzeroberfläche verfeinert.</li>
+  </ul>
+</article>
+
 <article data-version="v2.6" data-date="2026-10-25">
   <p>macUSB v2.6 unterstützt SD-Karten, exportiert Protokolle der vorherigen Sitzung und kann den Startbildschirm automatisch überspringen. Außerdem lassen sich nun auch für ältere Installationsprogramme von Mac OS X und OS X einzelne Volumes auswählen, die erforderliche Kapazität richtet sich nach der Größe der Quelle, und die Laufwerkserkennung, die Diagnose und das Erstellen von Windows-Installationslaufwerken wurden verbessert.</p>
   <h3>Neu</h3>

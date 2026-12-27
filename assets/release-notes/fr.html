@@ -1,5 +1,60 @@
 <!-- Translated release notes, shown by release-notes.js. docs/SITE.md explains how to add a version. -->
 
+<article data-version="v2.7">
+  <p>macUSB v2.7 rend la création de supports d’installation plus sûre&nbsp;: le support sélectionné est surveillé en continu, la signature Apple des programmes d’installation de macOS est vérifiée et la protection contre l’effacement du mauvais support est renforcée. Cette version permet aussi de télécharger des fichiers IPSW de macOS, reprend les téléchargements interrompus, reconnaît davantage de systèmes basés sur Linux, inclut l’outil nécessaire pour diviser les grandes images Windows et peaufine l’interface et les traductions dans toute l’app.</p>
+  <h3>Nouveautés</h3>
+  <ul>
+    <li>Les options du module de téléchargement permettent de télécharger des fichiers IPSW de macOS pour les Mac avec puce Apple et les machines virtuelles.</li>
+    <li>Les images de TrueNAS, Proxmox VE, Proxmox Backup Server, Proxmox Datacenter Manager, XCP-ng et openmediavault sont reconnues, et la détection d’autres images Linux, dont Debian Live, a été améliorée (<a href="https://github.com/Kruszoneq/macUSB/issues/150">#150</a>).</li>
+    <li>Les versions de macOS destinées uniquement à certains modèles de Mac sont identifiées. Le module de téléchargement les signale, affiche la liste des modèles pris en charge et demande une confirmation avant le téléchargement.</li>
+    <li>Le temps restant approximatif s’affiche pendant le téléchargement de macOS.</li>
+  </ul>
+  <h3>Sécurité</h3>
+  <ul>
+    <li>Le support sélectionné est désormais surveillé en continu, de la confirmation de la sélection jusqu’à son éjection. S’il est déconnecté ou remplacé, l’opération s’arrête et un message indique l’état possible de ses données.</li>
+    <li>Pour les programmes d’installation d’OS X Yosemite et des versions ultérieures, la signature Apple de <code>createinstallmedia</code> ainsi que des frameworks et bibliothèques qui l’accompagnent est vérifiée pendant l’analyse, puis de nouveau pendant la création du support.</li>
+    <li>Les copies de programmes d’installation contenant des liens symboliques qui pointent hors de l’app sont désormais rejetées avant le formatage du support.</li>
+    <li>Les programmes d’installation de macOS téléchargés dont la préparation exige des privilèges d’administrateur sont désormais vérifiés une seconde fois sur une copie protégée, inaccessible aux autres apps.</li>
+    <li>Le disque depuis lequel macOS fonctionne n’apparaît plus dans la liste des cibles, et le support USB contenant le programme d’installation ou l’image sélectionnés ne peut pas être choisi comme cible.</li>
+    <li>Les protections de l’outil auxiliaire pendant la création de supports d’installation ont été renforcées.</li>
+  </ul>
+  <h3>Modifications</h3>
+  <ul>
+    <li>L’outil <code>wimlib</code>, nécessaire pour les images Windows contenant un fichier <code>install.wim</code> volumineux, est désormais inclus dans macUSB et n’a plus besoin d’être installé séparément. Les informations de licence figurent dans les <a href="https://github.com/Kruszoneq/macUSB#-third-party-notices">mentions relatives aux logiciels tiers</a>.</li>
+    <li>Lorsqu’un programme d’installation est enregistré sous forme d’image disque <code>.dmg</code>, l’emplacement se choisit désormais après avoir cliqué sur le bouton de téléchargement.</li>
+    <li>L’absence d’accès complet au disque n’empêche plus de télécharger des programmes d’installation de macOS.</li>
+    <li>L’alerte relative à l’accès complet au disque a été simplifiée et comporte désormais un bouton <strong>En savoir plus</strong>.</li>
+    <li>La prise en charge des disques durs externes peut désormais être désactivée sans quitter l’app, et une coche à côté de <strong>Options → Prendre en charge les disques durs externes</strong> indique si elle est activée.</li>
+    <li>Les notifications s’activent et se désactivent désormais avec une seule commande&nbsp;: <strong>Options → Afficher les notifications</strong>.</li>
+    <li>Les journaux de diagnostic exportés ne contiennent plus que les noms des fichiers et des dossiers, au lieu des chemins complets.</li>
+    <li>Les icônes de Windows ont été mises à jour, Windows 7 et les versions antérieures ont leur propre icône, et toutes les distributions Linux reconnues partagent désormais une icône Tux.</li>
+  </ul>
+  <h3>Corrections</h3>
+  <ul>
+    <li>Le mauvais support pouvait être effacé si le support sélectionné était remplacé alors que la confirmation de démarrage ou la demande de démontage forcé était ouverte (<a href="https://github.com/Kruszoneq/macUSB/issues/147">#147</a>, <a href="https://github.com/Kruszoneq/macUSB/issues/153">#153</a>).</li>
+    <li>Un autre appareil pouvait être éjecté après la création du support.</li>
+    <li>Les téléchargements de macOS repartaient de zéro après une perte de connexion ou un changement de réseau. Ils reprennent désormais là où ils s’étaient arrêtés (<a href="https://github.com/Kruszoneq/macUSB/issues/151">#151</a>).</li>
+    <li>Des fichiers temporaires incomplets subsistaient après l’annulation ou l’échec d’un téléchargement.</li>
+    <li>Dans le module de téléchargement, les versions de macOS propres à certains modèles remplaçaient la version destinée à tous les Mac.</li>
+    <li>Il était impossible d’enregistrer des images disque <code>.dmg</code> sur des supports ExFAT et HFS+.</li>
+    <li>L’écran d’analyse restait bloqué lorsqu’un autre fichier était choisi pendant l’analyse.</li>
+    <li><strong>Rechercher les mises à jour…</strong> indiquait que l’app était à jour après un échec de connexion.</li>
+    <li>Le menu des langues cochait plus que le choix actuel et invitait à relancer l’app même si sa langue n’avait pas changé.</li>
+  </ul>
+  <h3>Améliorations</h3>
+  <ul>
+    <li>La cible est plus facile à identifier&nbsp;: le nom du support remplace la norme USB, et la confirmation d’effacement précise le nom du support ou du volume.</li>
+    <li>Pour les volumes sélectionnés avec la touche <strong>Option&nbsp;(⌥)</strong>, les avertissements précisent désormais que seul le volume sélectionné sera effacé.</li>
+    <li>La préparation des supports de Mac OS X Lion, d’OS X Mountain Lion et d’OS X Mavericks ne réécrit plus toute l’image du programme d’installation.</li>
+    <li>Les textes et les traductions de toute l’app ont été harmonisés selon les Human Interface Guidelines d’Apple et la terminologie actuelle de macOS.</li>
+    <li>Le format des tailles, des vitesses de téléchargement et des durées a été harmonisé selon la langue de l’app et la région définie dans macOS. La quantité de données téléchargées porte désormais sur l’ensemble du téléchargement.</li>
+    <li>Les cartes colorées, les badges, les indications de l’analyse et les commandes inactives sont plus lisibles.</li>
+    <li>La zone de sélection de fichier ne réagit plus que lorsqu’un seul fichier pris en charge y est glissé.</li>
+    <li>L’absence de support USB n’est plus présentée comme une erreur.</li>
+    <li>De petits détails de l’interface ont été peaufinés dans toute l’app.</li>
+  </ul>
+</article>
+
 <article data-version="v2.6" data-date="2026-10-25">
   <p>macUSB v2.6 prend en charge les cartes SD, exporte les journaux de la session précédente et peut ignorer automatiquement l’écran d’accueil. Cette version étend aussi le choix des volumes aux anciens programmes d’installation de Mac OS X et d’OS X, calcule la capacité requise d’après la taille de la source et améliore la détection des supports, les diagnostics et la création de programmes d’installation de Windows.</p>
   <h3>Nouveautés</h3>
