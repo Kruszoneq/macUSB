@@ -98,6 +98,25 @@ html {
   text-size-adjust: 100%;
 }
 
+/* A change of theme fades the whole view as one picture (assets/js/core/theme.js). */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.32s;
+  animation-timing-function: ease;
+}
+
+/* The new view must have its final colors from the start of the fade. */
+html.theme-crossfade *,
+html.theme-crossfade *::before,
+html.theme-crossfade *::after {
+  transition: none !important;
+}
+
+/* For browsers without view transitions. */
 html.theme-transition *,
 html.theme-transition *::before,
 html.theme-transition *::after {

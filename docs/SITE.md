@@ -53,7 +53,7 @@ The page should answer three questions quickly: what macUSB does, why it is wort
 The screenshots follow the language of the page and the theme, including the visitor's own choice of theme:
 
 - Each language has its own files with the same names: `assets/screenshots/home/` for English, `pl/assets/screenshots/home/` for Polish, and so on.
-- Each screenshot is a pair of images, `light-only` and `dark-only`, and the stylesheet shows one of them. Keep `loading="lazy"` on both, even in the hero, because it stops the browser from downloading the hidden one.
+- Each screenshot is a pair of images, `light-only` and `dark-only`, and the stylesheet shows one of them. Keep `loading="lazy"` on both, even in the hero, because it stops the browser from downloading the hidden one. When the theme changes, `theme.js` first loads the new images that are on screen, so that they can fade in with the rest of the page.
 - When a screenshot changes, replace it in both themes and in every language.
 
 The order and the set of sections can change as the app develops. The section `id`s may be linked from outside, so keep them where practical.
@@ -120,7 +120,7 @@ How it works:
 | File | Role | Where |
 |---|---|---|
 | `core/language.js` | Suggests the visitor's language, remembers the choice, and opens it next time | In `<head>`, after the `hreflang` links |
-| `core/theme.js` | Sets the theme before the first paint | In `<head>`, before the stylesheet |
+| `core/theme.js` | Sets the theme before the first paint, and fades the whole view when the theme changes | In `<head>`, before the stylesheet |
 | `core/partials-nav-footer.js` | Shared parts, navbar state, theme toggle | Every page with shared parts |
 | `common/homebrew-toggle.js` | Opens the Homebrew panel and copies the command | Every page with shared parts |
 | `common/release-fetch.js` | Shows the latest version and, on desktop, links download buttons directly to the `.dmg` | Every page with shared parts |
