@@ -16,14 +16,14 @@
 
 ## ☕ Support the Project
 
-**macUSB is and will always remain completely free.** Every update and feature is available to everyone.  
+**macUSB is, and always will be, completely free.** Every update and feature is available to everyone.  
 If the project helps you, you can support ongoing development:
 
 <a href="https://www.buymeacoffee.com/kruszoneq" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
 
 ---
 
-## 📥 How to Download macUSB
+## 📥 Download macUSB
 
 Download or install macUSB from one of these sources:
 
@@ -42,7 +42,7 @@ Download or install macUSB from one of these sources:
 
 ## 🔍 Why macUSB Exists
 
-Creating bootable USB installers for **macOS Catalina and older** on modern Macs, especially Apple silicon models, can be challenging because legacy installer workflows often conflict with newer system requirements. macUSB was created to make this process guided and reliable through solutions developed and verified during practical troubleshooting.
+Creating bootable USB installers for **macOS Catalina and older** on modern Macs, especially Apple silicon models, can be challenging because legacy installer workflows often conflict with newer system requirements. macUSB was created to make this process guided and reliable using solutions tested in practice.
 
 Thanks to user feedback, macUSB has grown beyond legacy macOS installer creation to include an integrated macOS downloader and support for creating bootable Linux and Windows media, evolving into an all-in-one tool for bootable USB workflows on Mac.
 
@@ -53,7 +53,7 @@ Thanks to user feedback, macUSB has grown beyond legacy macOS installer creation
 - **Built-in downloader:** discover and download macOS installers, including available Public Beta releases, from Apple servers.
 - **Local source support:** create bootable USB media from local installers and disk images.
 - **Checksum calculation:** calculate SHA-256 checksums for supported `.dmg`, `.cdr`, and `.iso` sources, as well as manually selected raw `.img` images.
-- **Apple silicon legacy support:** automatic compatibility handling for older macOS installers during USB creation.
+- **Legacy installers on Apple silicon:** automatically handle compatibility with older macOS installers during USB creation.
 - **Automatic media preparation:** validate target capacity and prepare the selected drive for the chosen workflow.
 - **Linux and Windows support:** create bootable USB media from supported Linux and Windows `.iso` images, with optional Windows setup automation.
 
@@ -64,18 +64,19 @@ Thanks to user feedback, macUSB has grown beyond legacy macOS installer creation
 > [!WARNING]
 > Creating bootable media erases all data on the selected drive, SD card, or volume.
 
-1. Install macUSB using one of the methods listed in **How to Download macUSB**. The app must be in the `/Applications` folder, because its helper does not work from any other location.
-2. Open macUSB and either:
+1. Install macUSB using one of the methods listed in **Download macUSB**. The app must be in the `/Applications` folder, because its helper does not work from any other location.
+2. Open macUSB and enable the two permissions described below.
+3. Choose the source. You can either:
    - choose a local source, or
-   - use the built-in Downloader to fetch a macOS installer from Apple.
-3. Select the target USB drive or SD card and review the operation details.
-4. Start the process and monitor bootable media creation stage by stage.
-5. Review the final result and safely eject the media directly from the final screen.
+   - use the built-in downloader to fetch a macOS installer from Apple.
+4. Select the target USB drive or SD card and review the operation details.
+5. Start the process and follow the progress of each stage.
+6. Review the final result and safely eject the media directly from the final screen.
 
 > [!IMPORTANT]
 > Enable **Full Disk Access** and **App Background Activity** for macUSB in System Settings. Creating bootable media requires both, while the macOS downloader requires only **App Background Activity**.
 
-- **Full Disk Access:** macUSB requires this permission to read the selected source and write to the selected USB drive. Without it, some workflows may fail. For details, see [Why macUSB Requires Full Disk Access](docs/FULL_DISK_ACCESS.md).
+- **Full Disk Access:** macUSB requires this permission to read the selected source and write to the selected USB drive. Without it, macOS blocks some operations, such as writing Linux images. For details, see [Why macUSB Requires Full Disk Access](docs/FULL_DISK_ACCESS.md).
 - **App Background Activity:** macUSB uses a helper registered through Apple’s `SMAppService`. This setting is required for the helper to run and perform privileged operations, such as preparing installers, formatting media, and writing data.
 
 <table align="center">
@@ -99,7 +100,7 @@ Thanks to user feedback, macUSB has grown beyond legacy macOS installer creation
 
 ---
 
-## 🧭 Workflow Details
+## 🧭 Workflow Previews
 
 <p align="center">
   Click a screenshot to view it at full size.
@@ -126,7 +127,7 @@ Thanks to user feedback, macUSB has grown beyond legacy macOS installer creation
       <a href="docs/readme-assets/app-screens/ConfigurationWindowsEleven.png">
         <img src="docs/readme-assets/app-screens/ConfigurationWindowsEleven.png" alt="Windows setup configuration options" width="190">
       </a><br>
-      <sub>The Windows workflow offers optional configuration for selected Windows restrictions and first-run setup choices.</sub>
+      <sub>The Windows workflow offers options to bypass certain Windows restrictions and automate first-run setup.</sub>
     </td>
   </tr>
 </table>
@@ -137,7 +138,7 @@ Thanks to user feedback, macUSB has grown beyond legacy macOS installer creation
 
 The built-in downloader lets you browse and download macOS and older OS X installers directly from Apple servers. macUSB downloads the required files, verifies their integrity, and prepares a ready-to-use installer.
 
-- **Version selection:** by default, the list shows the latest available stable release in each system family. Downloader options can show all available versions and Public Beta releases, which are hidden by default.
+- **Version selection:** by default, the list shows only the latest stable release in each system family. You can also show all available versions and Public Beta releases in **Download Options**.
 - **Downloaded installer detection:** recognized installers in `/Applications` are marked as downloaded in the list.
 - **Disk space checks:** before downloading, macUSB checks the free space needed to prepare the installer, including optional DMG output.
 
@@ -202,6 +203,7 @@ Accepted local source formats:
 
 - **For macOS:** `.dmg`, `.cdr`, `.iso`, and `.app`
 - **For Windows/Linux:** `.iso`
+- **For raw image writing:** `.iso` and `.img`
 
 ---
 
@@ -219,13 +221,13 @@ On Macs with **Apple silicon**, **Rosetta** is required for installers from **OS
     - **macOS Golden Gate 27:** Creating its bootable USB installer is supported only on Macs with **Apple silicon**. The Mac used to create the installer does not need to be running macOS Golden Gate.
     - **macOS Sierra 10.12:** Only **10.12.6** is supported.
     - **OS X Mavericks 10.9:** Fully verified with the image from [Mavericks Forever](https://mavericksforever.com/). Other sources may fail.
-    - **Mac OS X Tiger 10.4:** **Single-DVD** images are auto-detected. For **Multi-DVD** images, only the first disc is recognized correctly. Other discs may appear as unrecognized or be identified incorrectly. To use them, force detection manually from **Options** → **Skip File Analysis** → **Mac OS X Tiger 10.4 (Multi DVD)**.
+    - **Mac OS X Tiger 10.4:** **Single-DVD** images are auto-detected. For **Multi-DVD** images, only the first disc is recognized correctly. Other discs may appear as unrecognized or be identified incorrectly. To use them, force detection manually from **Options → Skip File Analysis → Mac OS X Tiger 10.4 (Multi DVD)**.
 
 ---
 
 ## 🪟 Windows Support
 
-macUSB recognizes original Microsoft Windows `.iso` images from **Windows XP through Windows 11** and **Windows Server 2003 through Windows Server 2025**, and automatically detects their Windows family, optional Service Pack, and architecture.
+macUSB recognizes original Microsoft Windows `.iso` images from **Windows XP through Windows 11** and **Windows Server 2003 through Windows Server 2025**, and automatically detects the Windows version, Service Pack (if any), and architecture.
 
 Bootable USB creation is supported for **Windows Vista through Windows 11** and **Windows Server 2008 R2 through Windows Server 2025**. Windows XP and Windows Server 2003 are recognized but are not supported for media creation.
 
@@ -237,20 +239,17 @@ Available boot modes depend on the Windows version:
 
 For legacy BIOS support, macUSB installs the [macUSBoot](https://github.com/Kruszoneq/macUSBoot) bootloader on the prepared media.
 
-For 64-bit Windows 10 and Windows 11 images, macUSB can optionally prepare an `Autounattend.xml` file. It can automate selected first-run options, including local-account creation, language and region transfer, skipping selected network and privacy steps, bypassing the Microsoft account requirement, and preventing automatic BitLocker device encryption. For Windows 11, it can also bypass supported hardware checks.
+For 64-bit Windows 10 and Windows 11 images, macUSB can optionally add an answer file for Windows Setup. It can automate selected first-run options, including local-account creation, language and region transfer, skipping selected network and privacy steps, bypassing the Microsoft account requirement, and preventing automatic BitLocker device encryption. For Windows 11, it can also bypass supported hardware checks.
 
-Regardless of the selected boot mode, macUSB formats the target as **MBR** with **FAT32**. Because FAT32 has a **4 GB limit per file**, some modern Windows images may require extra preparation. If `install.wim` exceeds that limit, macUSB automatically splits it into smaller `.swm` parts using `wimlib`.
-
-> [!NOTE]
-> [`wimlib`](https://wimlib.net/) is included with macUSB under its own license; see [Third Party Notices](#-third-party-notices).
+Regardless of the selected boot mode, macUSB formats the target as **MBR** with **FAT32**. Because FAT32 has a **4 GB limit per file**, some modern Windows images may require extra preparation. If `install.wim` exceeds that limit, macUSB automatically splits it into smaller `.swm` parts using the bundled [`wimlib`](#-third-party-notices).
 
 ---
 
 ## 🐧 Linux Support
 
-macUSB also supports creating bootable USB media from Linux `.iso` images.
+macUSB supports creating bootable USB media from Linux `.iso` images.
 
-When a Linux image is recognized, macUSB attempts to detect its distribution, version, and architecture automatically. Images with Linux signals but without a recognized distribution can still use the Linux creation workflow. The detected name explicitly identifies ARM builds, for example `Linux - Ubuntu 26.04 (ARM)`.
+When a Linux image is recognized, macUSB attempts to detect its distribution, version, and architecture automatically. If an image appears to be Linux but its distribution is not recognized, you can still use it to create bootable media. The detected name explicitly identifies ARM builds, for example `Linux - Ubuntu 26.04 (ARM)`.
 
 > [!NOTE]
 > Linux support has been tested with 19 distributions.[^2]
@@ -317,6 +316,6 @@ Copyright © 2025-2027 Krystian Pierz
 
 ---
 
-## 📄 Third Party Notices
+## 📄 Third-Party Notices
 
 macUSB includes `wimlib-imagex` 1.14.5 from [wimlib](https://wimlib.net/), Copyright © 2012-2023 Eric Biggers, as a separate, unmodified program. It is licensed under the [GNU General Public License v3.0 or later](ThirdParty/wimlib/COPYING.GPLv3), not under the MIT License. Its license files, source code, and build scripts are in [`ThirdParty/wimlib`](ThirdParty/wimlib).
