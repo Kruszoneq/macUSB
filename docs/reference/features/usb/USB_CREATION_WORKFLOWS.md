@@ -214,7 +214,7 @@ From summary entry through helper completion, macOS creation diagnostics use Eng
 
 Standard macOS workflows additionally log `createinstallmedia verification [source|copy|pre_launch]` helper lines (file name, SHA-256 values, signature rule or `not recognized`, reference and consent handling, skip reasons, stop outcome) with `[HELPER]`, and app lines for the stop outcome, reasons, `afterFormatting`, and alert closing.
 
-Copy-based standard workflows also log `Private work directory` helper lines: the prepared folder as `[lokalizacja_tymczasowa]/<name>`, removed leftover entries, the removal during `cleanup_temp`, and a failed removal.
+Copy-based standard workflows also log `Private work directory` helper lines: the prepared folder as `[temporary_location]/<name>`, removed leftover entries, the removal during `cleanup_temp`, and a failed removal.
 
 Windows summary logs additionally include boot-mode initialization, user selection changes, helper capability preflight/reload outcomes, and the boot mode sent in the request.
 Windows creation diagnostics use English `[USB_WINDOWS]` lines from summary entry through the finish screen. They include the resolved BIOS/UEFI mode, WIM-split decision, generated answer-file option flags without account names, conflict resolution for a source answer file, force-unmount decision, stage transitions, and the terminal result. Forwarded helper progress diagnostics and raw tool output use `[USB_WINDOWS] [HELPER]`. The diagnostic labels and option summaries do not change the selected mode, answer-file payload, stage graph, or localized UI.

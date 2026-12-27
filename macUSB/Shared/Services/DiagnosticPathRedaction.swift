@@ -7,7 +7,7 @@ import Foundation
 /// such as `/dev/disk4` are identifiers, not locations, and stay unchanged. The app and the
 /// helper share this file, and the contract is in `docs/reference/platform/LOGGING_CONTRACT.md`.
 nonisolated enum DiagnosticPath {
-    static let temporaryLocationMarker = "[lokalizacja_tymczasowa]"
+    static let temporaryLocationMarker = "[temporary_location]"
 
     /// Name to log for a known path. Use it in every authored message that identifies a file.
     static func name(_ path: String?) -> String {
@@ -63,9 +63,10 @@ nonisolated private extension DiagnosticPath {
         }
         // Without quotation marks, a space belongs to the path only when a later word continues
         // it with a slash. The words after the last slash already are the end of the name.
-        let character = #"(?:[^\s/"“”„«»<>|;:,()\[\]{}='’‘`\\]|\\.|,(?=[^\s/])|['’](?=\p{L})|\([^()\s/]*\))"#
-        let rest = "(?:\(character)|/)*"
-        let continuation = "(?: (?!-)(?:\(character)+ (?!-)){0,6}\(character)+/\(rest))*"
+        // Possessive quantifiers keep long lines within the matching limits of the regex engine.
+        let character = #"(?:[^\s/"“”„«»<>|;:,()\[\]{}='’‘`\\]++|\\.|,(?=[^\s/])|['’](?=\p{L})|\([^()\s/]*+\))"#
+        let rest = "(?:\(character)|/)*+"
+        let continuation = "(?: (?!-)(?:\(character)++ (?!-)){0,6}\(character)++/\(rest))*"
         let unquoted = #"(?<![^\s=:,;(\[{<>|"'“„‘«`])\#(start)\#(rest)\#(continuation)"#
         return (quoted + [unquoted]).compactMap { try? NSRegularExpression(pattern: $0) }
     }()

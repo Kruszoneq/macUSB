@@ -374,7 +374,7 @@ Rules:
 - Helper live tool output is diagnostic and must not become the UI source of truth for stage semantics.
 - Forwarded USB workflow progress diagnostics, including raw tool output, are recorded by app-side `AppLogging` with the operation's `USB` workflow label and a separate `[HELPER]` source tag. The app wraps a failed workflow result's `errorMessage` in a `[USB_WORKFLOW]` error line without that extra tag. App-side XPC diagnostics retain the base `HELPER` stage without the source tag; app-side repair uses `HELPER_REPAIR` without that source tag.
 - Forwarded downloader assembly diagnostics, including helper tool output, are recorded by app-side `AppLogging` with the selected `DOWNLOADER_MODERN` or `DOWNLOADER_OLDEST` workflow label and a separate `[HELPER]` source tag. Helper-authored downloader messages are English; localized progress status remains presentation data.
-- Direct and forwarded helper lines name files without their location and mark items in a temporary folder with `[lokalizacja_tymczasowa]`, as defined in `../../platform/LOGGING_CONTRACT.md#file-locations`. Error payloads returned to the app are not changed.
+- Direct and forwarded helper lines name files without their location and mark items in a temporary folder with `[temporary_location]`, as defined in `../../platform/LOGGING_CONTRACT.md#file-locations`. Error payloads returned to the app are not changed.
 - macUSBoot phase status keys are stable localization identifiers carried in progress events; live log lines remain technical diagnostics and never include binary contents.
 
 Diagnostics should allow answering:
