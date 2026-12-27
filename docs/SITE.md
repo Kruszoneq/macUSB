@@ -28,11 +28,12 @@ When the English text changes, change the translations too. `python3 tools/check
 - structure or links that differ from the English page,
 - numbers that differ, such as the minimum macOS version, the download count, or the copyright years,
 - text left in English,
-- search descriptions longer than 160 characters.
+- search descriptions longer than 160 characters,
+- release notes that are not translated or do not match GitHub.
 
 Text that is right to keep in English goes into `NAMES` (names, the same in every language) or `SAME_AS_ENGLISH` (words of one language) in the script. Commands to type belong in `<code>` or `<span class="kbd">`, which the script leaves alone.
 
-To add a language, copy the pages from an existing one and translate them, and add its own landing page screenshots. Then add its `hreflang` link to every page, its link to every footer, its block to `404.html`, and its addresses to `sitemap.xml`. The check reports what is missing. Also add its column to [GLOSSARY.md](GLOSSARY.md) and its words to `SAME_AS_ENGLISH`. Instrument Sans has only Latin letters here, so a language in another script, such as Russian, uses the system font for the whole page. Add it to the `:root:lang()` rule at the top of the stylesheet, and leave out the font preload.
+To add a language, copy the pages from an existing one and translate them, and add its own landing page screenshots. Then add its `hreflang` link to every page, its link to every footer, its block to `404.html`, its addresses to `sitemap.xml`, and its [release notes](#release-notes). The check reports what is missing. Also add its column to [GLOSSARY.md](GLOSSARY.md) and its words to `SAME_AS_ENGLISH`. Instrument Sans has only Latin letters here, so a language in another script, such as Russian, uses the system font for the whole page. Add it to the `:root:lang()` rule at the top of the stylesheet, and leave out the font preload.
 
 ## Landing page (`index.html`)
 
@@ -83,9 +84,33 @@ The page title, description, canonical URL, preview image, and JSON-LD data desc
 
 **`pages/info/compatibility.html`** is a short overview of the systems macUSB can create drives for. It opens with the macOS version the app itself needs, because people confuse the two, and then lists what the user needs. The macOS table lists every version, and an exception goes under the version it concerns. Keep longer instructions for using the app out of it. The facts must agree with the app's README, and the text below the macOS table says which installers the app cannot download, so check it when Apple's offer or the downloader changes. The landing page and the footer link to it.
 
-**`pages/info/whats_new.html`** shows the release notes of every version, with the latest one open and the earlier ones collapsed. The text comes from GitHub releases when the page opens, so a new release appears without any change here, and corrections belong in the release on GitHub. Pre-releases are left out. In every language, only the notes themselves stay in English; the heading, labels, dates, and messages are translated, and the introduction says so. If GitHub does not answer within 10 seconds, or the visitor reaches its limit of 60 requests an hour, the page links to the releases on GitHub instead. The landing page and the footer link to it.
+**`pages/info/whats_new.html`** shows the release notes of every version, with the latest one open and the earlier ones collapsed. The list of versions comes from GitHub releases when the page opens, so a new release appears without any change here. Pre-releases are left out. If GitHub does not answer within 10 seconds, or the visitor reaches its limit of 60 requests an hour, the page links to the releases on GitHub instead, and shows the versions it has in translation below. The landing page and the footer link to it. In other languages, the notes are translated, as described in [Release notes](#release-notes).
 
 **`pages/info/privacy.html`** is a short privacy notice, kept to what the GDPR expects plus a warning about sharing logs. Keep the person responsible, the contact address, the purposes and legal basis, the recipients, transfers outside the EU, how long data is kept, and the rights. It promises that the author keeps no copy of Buy Me a Coffee data and deletes emails that are no longer needed, so ask the author before changing that. Every statement must match the code: check it when a page starts loading something from another domain or storing something in the browser, and when the app gains a connection or changes its logs. The exact server addresses are on the Full Disk Access page, and the two must agree. Change the date at the bottom with each change in meaning. The footer links to it.
+
+## Release notes
+
+The English notes come from the releases on GitHub. Their translations are in `assets/release-notes/`, in one file for each language, such as `pl.html`. A version without a translation appears in English, so a release never waits for its translations, and each language can be added at its own time.
+
+To translate a version, add its `<article>` at the top of the file for each language:
+
+```html
+<article data-version="v2.7" data-date="2027-01-31">
+  <p>…</p>
+  <h3>…</h3>
+  <ul>
+    <li>…</li>
+  </ul>
+</article>
+```
+
+- `data-version` is the tag of the release, and `data-date` is the day it was published. The page takes the date from GitHub, and needs this one only when GitHub does not answer.
+- The translation can be added before the release. Leave out `data-date` until then. It stays hidden until the version is on GitHub.
+- Keep the paragraphs, headings, lists, links, `<code>`, and `<strong>` of the original. GitHub turns `#131` into a link by itself, but here it has to be written as one.
+- Write the names of menus and buttons as the app shows them in that language. They are in the `.xcstrings` files on `main`.
+- After correcting a release on GitHub, correct its translations too. The page cannot tell that they are out of date.
+
+`python3 tools/check_translations.py` compares the files with GitHub. It reports versions that are not translated and any difference in structure, links, code, or numbers, but not a change in the wording alone.
 
 ## Page not found (`404.html`)
 
@@ -124,7 +149,7 @@ How it works:
 | `core/partials-nav-footer.js` | Shared parts, navbar state, theme toggle | Every page with shared parts |
 | `common/homebrew-toggle.js` | Opens the Homebrew panel and copies the command | Every page with shared parts |
 | `common/release-fetch.js` | Shows the latest version and, on desktop, links download buttons directly to the `.dmg` | Every page with shared parts |
-| `common/release-notes.js` | Loads the release notes from GitHub and fits them to the page's headings and lists | `whats_new.html` |
+| `common/release-notes.js` | Loads the release notes from GitHub, replaces them with their translations, and fits them to the page's headings and lists | `whats_new.html` |
 | `core/scroll-top-reload.js` | Returns to the top after a reload | Content pages |
 
 Paths are relative to `assets/js/`. The easiest start for a new page is an existing one of the same kind, because it already includes the fonts, styles, and scripts.

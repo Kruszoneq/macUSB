@@ -5,8 +5,11 @@ Run it from anywhere, without arguments: python3 tools/check_translations.py
 It compares elements, attributes, links, and numbers, and reports text left in English
 and search descriptions that are too long. It cannot judge the wording. It finds the
 languages by looking for folders with their own footer, such as pl/pages/footer.html.
+It also compares the translated release notes with the releases on GitHub, and skips
+this part when GitHub does not answer.
 """
 
+import json
 import posixpath
 import re
 import sys
@@ -14,9 +17,11 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.macusb.app/"
+RELEASES_URL = "https://api.github.com/repos/Kruszoneq/macUSB/releases?per_page=100"
 # Elements inside a sentence. Another language may need them in a different order.
 INLINE = {"a", "strong", "em", "i", "sup", "span", "code", "br"}
 # Attributes with text for people, which differ on purpose. So do all that start with "data-label-".
@@ -158,6 +163,96 @@ def describe(tag, attributes):
     return "<" + " ".join([tag] + [f'{name}="{value}"' for name, value in attributes]) + ">"
 
 
+class Notes(HTMLParser):
+    """The parts of one version's release notes that stay the same in every language."""
+
+    def __init__(self, code):
+        super().__init__(convert_charrefs=True)
+        self.elements, self.codes, self.links, self.texts = [], Counter(), Counter(), []
+        self.in_code = False
+        self.feed(code)
+
+    def handle_starttag(self, tag, attributes):
+        self.in_code = tag == "code"
+        if tag == "a":
+            self.links[dict(attributes).get("href")] += 1
+        elif tag not in INLINE:
+            self.elements.append(tag)
+        elif tag == "strong":
+            self.codes["<strong>"] += 1
+
+    def handle_endtag(self, tag):
+        if tag == "code":
+            self.in_code = False
+
+    def handle_data(self, data):
+        text = " ".join(data.split())
+        if self.in_code:
+            self.codes[text] += 1
+        elif text:
+            self.texts.append(text)
+
+    def numbers(self):
+        return Counter(re.findall(r"\d+(?:\.\d+)*", " ".join(self.texts)))
+
+
+def fetch_releases():
+    """Returns {version: (date, notes)} for the published versions, or None when GitHub does not answer."""
+    request = Request(RELEASES_URL, headers={"Accept": "application/vnd.github.html+json"})
+    try:
+        with urlopen(request, timeout=10) as response:
+            releases = json.load(response)
+    except (OSError, ValueError):
+        return None
+    return {release["tag_name"]: (release["published_at"][:10], Notes(release["body_html"] or ""))
+            for release in releases if not release["draft"] and not release["prerelease"]}
+
+
+def check_release_notes(languages, releases):
+    """Finds missing translations, and those that no longer match the original in structure, links, or numbers."""
+    for language in languages:
+        path = f"assets/release-notes/{language}.html"
+        if not (ROOT / path).exists():
+            yield f"{path}: missing"
+            continue
+        code = (ROOT / path).read_text(encoding="utf-8")
+        articles = re.findall(r"<article([^>]*)>(.*?)</article>", code, re.DOTALL)
+        translated = {}
+        for attributes, notes in articles:
+            attributes = dict(re.findall(r'data-(version|date)="([^"]*)"', attributes))
+            version = attributes.get("version")
+            if version in translated:
+                yield f"{path}: {version} appears twice"
+            translated[version] = attributes.get("date"), Notes(notes)
+        for version, (date, _) in translated.items():
+            # A version prepared before its release has no date yet.
+            if version not in releases and date:
+                yield f"{path}: {version} has a date, but it is not on GitHub"
+        for version, (date, original) in releases.items():
+            if version not in translated:
+                yield f"{path}: {version} is not translated"
+                continue
+            own_date, notes = translated[version]
+            if own_date != date:
+                yield f'{path}: {version} should have data-date="{date}"'
+            if notes.elements != original.elements:
+                yield f"{path}: {version} has different paragraphs, headings, or lists than on GitHub"
+            for name in ("codes", "links"):
+                expected, found = getattr(original, name), getattr(notes, name)
+                if expected != found:
+                    yield (f"{path}: {version} has different {name} than on GitHub "
+                           f"(missing: {list((expected - found).elements())}; extra: {list((found - expected).elements())})")
+            expected, found = original.numbers(), notes.numbers()
+            if expected != found:
+                yield (f"{path}: {version} has different numbers than on GitHub (missing: "
+                       f"{list((expected - found).elements())}; extra: {list((found - expected).elements())})")
+            for text in notes.texts:
+                # One or two words are usually a name. GitHub's headings are in capitals.
+                words = re.findall(r"[A-Za-z]{2,}", NAMES.sub("", text))
+                if text in original.texts and (len(words) > 2 or text.isupper()):
+                    yield f"{path}: {version} is still in English: {text[:80]!r}"
+
+
 def address(path, language=""):
     path = "" if path == "index.html" else path
     return SITE + (f"{language}/" if language else "") + path
@@ -236,6 +331,12 @@ def main():
         for footer in ["pages/footer.html"] + [f"{item}/pages/footer.html" for item in languages]:
             if f'data-language="{code}"' not in (ROOT / footer).read_text(encoding="utf-8"):
                 problems.append(f"{footer}: missing a link to {code}")
+
+    releases = fetch_releases()
+    if releases is None:
+        print("Release notes not checked: GitHub did not answer")
+    else:
+        problems.extend(check_release_notes(languages, releases))
 
     if problems:
         print("\n".join(problems))

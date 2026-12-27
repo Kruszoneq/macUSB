@@ -1,0 +1,345 @@
+<!-- Translated release notes, shown by release-notes.js. docs/SITE.md explains how to add a version. -->
+
+<article data-version="v2.6" data-date="2026-10-25">
+  <p>macUSB v2.6 incorpora la compatibilidad con tarjetas SD, la exportación de los registros de la sesión anterior y una opción para omitir automáticamente la pantalla de bienvenida. Además, permite elegir volúmenes con instaladores más antiguos de Mac OS X y OS X, calcula la capacidad necesaria según el tamaño del origen y mejora la detección de unidades, el diagnóstico y la creación de instaladores de Windows.</p>
+  <h3>Novedades</h3>
+  <ul>
+    <li>Se pueden crear unidades de instalación en tarjetas SD, tanto en lectores integrados como externos.</li>
+    <li>Tras reiniciar la app, se pueden exportar los registros conservados de la sesión anterior desde <strong>Ayuda → Exportar registros de la sesión anterior...</strong>.</li>
+    <li><strong>Opciones → Omitir automáticamente la pantalla de bienvenida</strong> abre directamente la pantalla de análisis cuando las comprobaciones iniciales terminan correctamente. La pantalla de bienvenida sigue visible si durante el inicio hay que actualizar o reparar automáticamente la herramienta auxiliar.</li>
+    <li>La app está disponible en neerlandés y persa (<a href="https://github.com/Kruszoneq/macUSB/pull/131">#131</a>, <a href="https://github.com/Kruszoneq/macUSB/pull/142">#142</a>).</li>
+  </ul>
+  <h3>Cambios</h3>
+  <ul>
+    <li>La capacidad mínima de la unidad de destino o del volumen seleccionado se calcula ahora según el tamaño del instalador o de la imagen de origen, con un margen del 5&nbsp;%. Los orígenes más pequeños ya no requieren por omisión una unidad de 16&nbsp;GB.</li>
+    <li>Los instaladores de Mac OS X Lion, OS X Mountain Lion y OS X Mavericks también se pueden crear ahora en volúmenes GPT/HFS+ concretos. Si mantienes pulsada la tecla <strong>Opción&nbsp;(⌥)</strong> al elegir el destino, aparecen los volúmenes compatibles, y así no hace falta volver a particionar toda la unidad.</li>
+    <li>Los registros de diagnóstico exportados se guardan ahora como archivos <code>.log</code> en lugar de <code>.txt</code>.</li>
+  </ul>
+  <h3>Correcciones</h3>
+  <ul>
+    <li>Los mensajes sobre instaladores de Windows y Windows Server no compatibles de la pantalla de análisis indican ahora correctamente las versiones compatibles más antiguas: Windows Vista y Windows Server 2008 R2.</li>
+    <li>Algunos mensajes de error de la herramienta auxiliar no aparecían en el idioma de la app.</li>
+    <li>La ventana de detalles desaparecía cuando fallaba la reparación de la herramienta auxiliar.</li>
+    <li>Un error al dividir archivos <code>install.wim</code> con compresión sólida podía impedir la creación de unidades de instalación de Windows (<a href="https://github.com/Kruszoneq/macUSB/pull/141">#141</a>).</li>
+  </ul>
+  <h3>Mejoras</h3>
+  <ul>
+    <li>Se han unificado el idioma y el formato de los mensajes de diagnóstico de la app y de la herramienta auxiliar. Los mensajes se registran en inglés, sea cual sea el idioma de la interfaz.</li>
+    <li>Se han mejorado la detección y la verificación de unidades USB y tarjetas SD, los mensajes sobre disponibilidad y capacidad son más claros y la lista de destinos ya no se actualiza sin necesidad.</li>
+    <li>Una nueva indicación recuerda que, al mantener pulsada la tecla <strong>Opción&nbsp;(⌥)</strong>, se muestran los volúmenes disponibles. Aparece cuando se reconoce un instalador compatible de macOS, OS X o Mac OS X y hay un volumen compatible disponible.</li>
+    <li>Se han adaptado el diseño de la interfaz y la dirección de las flechas de navegación al persa, que se escribe de derecha a izquierda.</li>
+  </ul>
+</article>
+
+<article data-version="v2.5" data-date="2026-09-20">
+  <p>macUSB v2.5 amplía la creación de unidades: ahora puede escribir imágenes de disco sin procesar y exportar como archivos DMG los instaladores de macOS descargados. Esta versión también mejora la selección de la unidad USB de destino, el gestor de descargas, la protección de las operaciones en curso, el funcionamiento de la herramienta auxiliar en segundo plano y la coherencia visual de la app.</p>
+  <h3>Novedades</h3>
+  <ul>
+    <li>Se pueden escribir imágenes sin procesar <code>.iso</code> y <code>.img</code> en unidades externas desde <strong>Herramientas → Escribir una imagen sin procesar en una unidad…</strong>.</li>
+    <li>Los instaladores de macOS descargados se pueden guardar como imágenes de disco <code>.dmg</code>.</li>
+    <li>La función rápida de teclado <strong>Opción&nbsp;(⌥) + L</strong> exporta los registros de diagnóstico.</li>
+  </ul>
+  <h3>Cambios</h3>
+  <ul>
+    <li>La función de escritura de imágenes sin procesar sustituye al reconocimiento manual como imágenes de Linux de los archivos <code>.iso</code> no reconocidos.</li>
+    <li>El idioma de la app solo se puede cambiar ahora antes de iniciar el análisis del archivo o de abrir el gestor de descargas.</li>
+    <li>El icono genérico de Linux se ha actualizado para que combine con los iconos de cada distribución.</li>
+    <li>Tras reconocer un instalador de macOS o Mac OS X, la lista de destinos muestra ahora unidades USB físicas completas.</li>
+    <li>Con los instaladores de OS X Yosemite y versiones posteriores, si mantienes pulsada la tecla <strong>Opción&nbsp;(⌥)</strong> al elegir el destino, aparecen los volúmenes GPT/HFS+ compatibles que se pueden usar sin formatear toda la unidad.</li>
+  </ul>
+  <h3>Correcciones</h3>
+  <ul>
+    <li>No se podía crear una unidad de instalación de Windows si otro volumen conectado tenía el mismo nombre que el destino seleccionado.</li>
+    <li>El gestor de descargas no detectaba bien las versiones beta públicas de macOS disponibles.</li>
+    <li>La herramienta auxiliar seguía activa en segundo plano después de cerrar macUSB.</li>
+  </ul>
+  <h3>Mejoras</h3>
+  <ul>
+    <li>La app ya no se puede cerrar por accidente mientras hay una operación en curso. Primero hay que esperar a que termine o cancelarla manualmente.</li>
+    <li>Se han mejorado las animaciones del gestor de descargas y de la creación de unidades USB, incluidas la presentación de la lista de versiones y las transiciones entre la selección del instalador, la descarga y el resumen.</li>
+    <li>Antes de descargar un instalador de macOS, se comprueban mejor los permisos necesarios y la disponibilidad de la herramienta auxiliar.</li>
+    <li>El botón para instalar Rosetta usa ahora el estilo Liquid Glass y muestra una confirmación cuando la instalación termina correctamente.</li>
+    <li>Se ha renovado el icono de la app.</li>
+  </ul>
+</article>
+
+<article data-version="v2.4" data-date="2026-08-02">
+  <p>macUSB v2.4 añade compatibilidad con macOS 27&nbsp;Golden Gate y permite crear unidades de instalación de Windows que arrancan en ordenadores con BIOS heredado.</p>
+  <h3>Novedades: Windows</h3>
+  <ul>
+    <li>Se pueden crear unidades USB de instalación de Windows Vista, Windows 7 y Windows Server 2008 R2.</li>
+    <li>Se puede elegir el modo de arranque BIOS o UEFI de Windows 8 a Windows 10 y de Windows Server 2012 R2 a Windows Server 2022.</li>
+    <li>macUSB comprueba que la imagen de Windows seleccionada sea compatible con el modo de arranque elegido.</li>
+    <li>Las unidades preparadas para el modo BIOS incluyen el cargador de arranque <a href="https://github.com/Kruszoneq/macUSBoot">macUSBoot</a>, que permite iniciar el instalador de Windows en ordenadores con BIOS heredado.</li>
+  </ul>
+  <h3>Novedades: gestor de descargas</h3>
+  <ul>
+    <li>Los instaladores de macOS de la carpeta Aplicaciones se detectan automáticamente y las versiones que ya están en el Mac se marcan como descargadas.</li>
+    <li>Se pueden buscar y descargar las versiones beta públicas que ofrece Apple, incluida la de macOS 27&nbsp;Golden Gate.</li>
+    <li>En los Mac con procesador Intel aparece un aviso antes de descargar macOS 27&nbsp;Golden Gate. Explica que, para crear una unidad USB con este instalador, se necesita un Mac con chip de Apple.</li>
+  </ul>
+  <h3>Novedades: macOS</h3>
+  <ul>
+    <li>Las versiones beta se reconocen y se identifican durante el análisis del instalador.</li>
+    <li>Se pueden crear unidades USB de instalación de macOS 27&nbsp;Golden Gate.</li>
+    <li>Antes de crear la unidad USB, se comprueba que la arquitectura del instalador sea compatible con la del Mac.</li>
+    <li>En los Mac con chip de Apple y macOS 27, se comprueba si Rosetta 2 está disponible al usar instaladores de macOS más antiguos que solo funcionan con Intel.</li>
+  </ul>
+  <h3>Cambios</h3>
+  <ul>
+    <li>La detección del acceso total al disco se ha adaptado a macOS 27&nbsp;Golden Gate.</li>
+    <li>La fase de descarga activa se muestra ahora con el efecto Liquid Glass.</li>
+  </ul>
+  <h3>Mejoras</h3>
+  <ul>
+    <li>Desde la pantalla de resumen se puede forzar la expulsión de la unidad USB si falla la expulsión normal, por ejemplo, cuando Spotlight está indexando la unidad.</li>
+    <li>Se han mejorado los mensajes y el diseño de la pantalla que aparece cuando no están disponibles las herramientas necesarias para crear unidades de Windows.</li>
+    <li>La capacidad mínima de la unidad USB se ajusta ahora al tamaño de las imágenes de Linux y Windows.</li>
+  </ul>
+  <h3>Correcciones</h3>
+  <ul>
+    <li>Al crear unidades de Windows, podía producirse un error al copiar archivos de una imagen ISO si había instalada una versión externa de <code>rsync</code>.</li>
+  </ul>
+</article>
+
+<article data-version="v2.3.1" data-date="2026-06-30">
+  <p>Esta versión refuerza la seguridad de la app con la verificación mutua de las firmas de código antes de las operaciones con privilegios. También mejora el análisis del origen y avisa de las actualizaciones de la herramienta auxiliar.</p>
+  <h3>Mejoras</h3>
+  <ul>
+    <li>Se ha reforzado la seguridad de la herramienta auxiliar: la app y la herramienta que funciona en segundo plano deben verificar ahora mutuamente sus firmas de código de confianza antes de ejecutar cualquier operación con privilegios.</li>
+    <li>El análisis de orígenes de macOS rechaza ahora los paquetes <code>.app</code> normales y las imágenes de disco que no contienen un instalador de macOS válido.</li>
+    <li>Un aviso en la app informa cuando la herramienta auxiliar se actualiza automáticamente después de una actualización de macUSB.</li>
+  </ul>
+</article>
+
+<article data-version="v2.3" data-date="2026-06-25">
+  <p>macUSB v2.3 amplía la creación de instaladores de Windows 10 y Windows 11 con nuevas opciones de configuración basadas en autounattend. La unidad USB preparada puede automatizar algunos pasos de la configuración y omitir determinados requisitos de instalación. Esta versión también calcula la suma de comprobación SHA-256 de las imágenes de disco reconocidas.</p>
+  <h3>Novedades: Windows</h3>
+  <p>Nuevas opciones de configuración automática de los instaladores de Windows 10 y Windows 11 (<a href="https://github.com/Kruszoneq/macUSB/issues/72">#72</a>), que permiten:</p>
+  <ul>
+    <li>Omitir la comprobación de los requisitos de hardware, incluidos TPM 2.0, Secure Boot y un mínimo de 4&nbsp;GB de RAM (solo en Windows 11).</li>
+    <li>Aplicar automáticamente los ajustes de idioma y región de macOS.</li>
+    <li>Omitir el requisito de iniciar sesión con una cuenta de Microsoft.</li>
+    <li>Omitir el requisito de conexión a una red Wi-Fi durante la configuración inicial.</li>
+    <li>Desactivar el cifrado automático de la partición con BitLocker en el volumen de destino.</li>
+    <li>Crear automáticamente una cuenta de usuario local predefinida.</li>
+    <li>Rechazar automáticamente las solicitudes de datos de diagnóstico y de seguimiento.</li>
+  </ul>
+  <h3>Novedades: otras</h3>
+  <ul>
+    <li>Se calcula la suma de comprobación SHA-256 de las imágenes de origen <code>.iso</code>, <code>.cdr</code> y <code>.dmg</code> reconocidas.</li>
+    <li>Se pueden escribir imágenes <code>.img</code> de Linux desde <strong>Herramientas → Escribir imagen Linux sin procesar (.img)...</strong> (<a href="https://github.com/Kruszoneq/macUSB/issues/69">#69</a>).</li>
+  </ul>
+  <h3>Correcciones</h3>
+  <ul>
+    <li>En algunos idiomas, aparecía por error el nombre «Linux» durante la creación de instaladores de Windows.</li>
+  </ul>
+</article>
+
+<article data-version="v2.2" data-date="2026-05-17">
+  <p>macUSB v2.2 reconoce archivos <code>.iso</code> de Windows y Linux y crea unidades USB de arranque para ambos sistemas.</p>
+  <h3>Novedades: Linux</h3>
+  <ul>
+    <li>Se reconocen los archivos <code>.iso</code> de Linux. La pantalla de análisis muestra el nombre, la versión, la arquitectura y el icono de la distribución.</li>
+    <li>Se indica la arquitectura ARM en los orígenes de Linux reconocidos.</li>
+    <li>Un proceso específico crea unidades USB de arranque de Linux: escribe la imagen con <code>dd</code> y después la verifica mediante SHA-256.</li>
+  </ul>
+  <h3>Novedades: Windows</h3>
+  <ul>
+    <li>Se reconocen los instaladores de Windows en formato <code>.iso</code> a partir de Windows XP y Windows Server 2003, con detección de la versión y la arquitectura.</li>
+    <li>Se indica la arquitectura ARM en los orígenes de Windows reconocidos.</li>
+    <li>Un proceso específico crea unidades USB de arranque de Windows (Windows 8 y posteriores, y Windows Server 2012 y posteriores). Incluye el formateo del destino como MBR + FAT32, la división automática de archivos <code>.wim</code> en partes <code>.swm</code> mediante <code>wimlib</code> y la verificación de la escritura.</li>
+    <li>Se comprueba si <code>wimlib</code> está disponible cuando el instalador de Windows seleccionado requiere dividir el archivo <code>.wim</code>.</li>
+  </ul>
+  <h3>Novedades: otras</h3>
+  <ul>
+    <li>La unidad USB se puede expulsar desde la pantalla de resumen.</li>
+    <li>Se ha añadido compatibilidad básica con la Touch Bar, que muestra elementos de la imagen de la app.</li>
+  </ul>
+  <h3>Mejoras</h3>
+  <ul>
+    <li>Se gestionan mejor los dispositivos USB que macOS no puede montar. Cuando se reconoce un origen de macOS, la pantalla de análisis lo indica ahora con claridad y remite a Utilidad de Discos.</li>
+    <li>El análisis termina ahora automáticamente a los 20 segundos e indica con claridad que el sistema no se reconoce si no se puede identificar el origen seleccionado.</li>
+    <li>La ventana de la app ya no se vuelve a centrar automáticamente al abrirse.</li>
+    <li>La pantalla de análisis muestra ahora el nombre del archivo de origen seleccionado en lugar de la ruta completa.</li>
+    <li>Se han hecho pequeños retoques en la interfaz de todo el proceso.</li>
+  </ul>
+</article>
+
+<article data-version="v2.1.1" data-date="2026-04-18">
+  <p>Esta actualización mejora la fiabilidad de los instaladores de versiones antiguas de macOS y renueva algunos textos de la interfaz.</p>
+  <h3>Correcciones: gestor de descargas</h3>
+  <ul>
+    <li>Se ha mejorado la creación de los instaladores <code>.app</code> de macOS Yosemite, El Capitan y Sierra para evitar problemas con la firma del paquete que podían aparecer durante la instalación.</li>
+  </ul>
+  <h3>Mejoras</h3>
+  <ul>
+    <li>Se ha mejorado la calidad de la traducción al italiano (<a href="https://github.com/Kruszoneq/macUSB/pull/48">#48</a>).</li>
+    <li>Se ha actualizado el eslogan de la app en la pantalla de inicio.</li>
+  </ul>
+</article>
+
+<article data-version="v2.1" data-date="2026-04-08">
+  <p>macUSB v2.1 incorpora un nuevo gestor de descargas de macOS, una herramienta auxiliar más fiable que se repara automáticamente tras las actualizaciones y un proceso de creación de unidades USB más cuidado.</p>
+  <h3>Novedad: gestor de descargas</h3>
+  <ul>
+    <li>El gestor de descargas está disponible en <strong>Herramientas → Descargue el instalador de macOS...</strong> y en la pantalla de análisis, con el botón <strong>Descargar</strong>.</li>
+    <li>Los instaladores se buscan en el catálogo de Apple y se agrupan por sistema. También se pueden mostrar todas las versiones disponibles.</li>
+    <li>El proceso completo se divide en fases: conexión, descarga de archivos, verificación, creación del instalador y limpieza final.</li>
+    <li>El instalador se verifica mediante la firma del paquete y la integridad de los datos, según la versión del sistema y los métodos de verificación disponibles.</li>
+    <li>Se pueden preparar instaladores de los canales de distribución de Apple actuales y antiguos, incluidos Sierra y las descargas oficiales más antiguas del soporte técnico de Apple.</li>
+    <li>Al terminar, un resumen muestra los datos de la transferencia, los detalles del destino y el botón <strong>Mostrar en el Finder</strong>.</li>
+    <li>Desde el resumen se puede pasar al análisis con un solo clic y usar de inmediato el instalador descargado para crear una unidad USB.</li>
+  </ul>
+  <h3>Mejoras</h3>
+  <ul>
+    <li>La reparación de la herramienta auxiliar es ahora más fiable y constante, sobre todo cuando macOS bloquea o retrasa temporalmente su activación en segundo plano. La recuperación tras los intentos de reconexión es más estable.</li>
+    <li>La reparación de la herramienta auxiliar se presenta ahora como una alerta del sistema, lo que da coherencia a la interfaz y permite seguir su estado con más facilidad.</li>
+    <li>Tras actualizar la app a una versión nueva, la herramienta auxiliar se repara ahora automáticamente para garantizar la compatibilidad con las nuevas funciones.</li>
+    <li>Se evita que el Mac entre en reposo mientras se descarga macOS y mientras se crea un instalador USB.</li>
+    <li>Se han hecho pequeños retoques en la interfaz de la fase de creación de la unidad USB.</li>
+  </ul>
+</article>
+
+<article data-version="v2.0.2" data-date="2026-03-19">
+  <p>Esta versión hace más fiable la creación de instaladores: comprueba con más rigor la unidad USB de destino y resuelve mejor los casos poco habituales de la herramienta auxiliar y del análisis del origen.</p>
+  <h3>Cambios</h3>
+  <ul>
+    <li>La capacidad mínima de la unidad USB depende ahora del instalador detectado: Sonoma y versiones anteriores requieren 16&nbsp;GB, y Sequoia y versiones posteriores, 32&nbsp;GB.</li>
+    <li>Al seleccionar una unidad USB con formato APFS, ya no se puede pasar al paso siguiente. La app explica cómo volver a formatear la unidad manualmente en Utilidad de Discos antes de continuar.</li>
+  </ul>
+  <h3>Mejoras</h3>
+  <ul>
+    <li>La reparación de la herramienta auxiliar ofrece un diagnóstico más claro y una recuperación más fiable cuando macOS bloquea su activación en segundo plano.</li>
+    <li>Si la imagen de origen <code>.cdr</code> o <code>.iso</code> seleccionada ya está montada en macOS, durante el análisis aparece ahora una alerta del sistema clara que pide desmontarla antes de volver a intentarlo.</li>
+  </ul>
+</article>
+
+<article data-version="v2.0.1" data-date="2026-03-06">
+  <p>Esta versión resuelve los fallos al crear instaladores. macUSB exige ahora el permiso <strong>Acceso total al disco</strong> antes de continuar con los procesos más importantes.</p>
+  <h3>Correcciones</h3>
+  <ul>
+    <li>Al abrirse, la app indica ahora con claridad que se necesita el permiso <strong>Acceso total al disco</strong> cuando falta. Así, la creación del instalador falla con menos frecuencia por falta de permisos del sistema.</li>
+    <li>Se ha añadido un acceso directo en <strong>Herramientas → Conceder acceso total al disco...</strong> para abrir rápidamente Ajustes del Sistema y conceder el permiso necesario.</li>
+    <li>La pantalla de resumen de la operación muestra un aviso cuando faltan permisos necesarios (acceso total al disco o permiso para que la herramienta auxiliar funcione en segundo plano), de modo que el riesgo se ve antes de iniciar el proceso.</li>
+  </ul>
+</article>
+
+<article data-version="v2.0" data-date="2026-02-19">
+  <p>macUSB v2.0 presenta una interfaz renovada, totalmente compatible con el efecto <strong>Liquid Glass</strong> y adaptada a la estética moderna de macOS Tahoe, y una nueva arquitectura basada en servicios nativos del sistema que mejora la fiabilidad y simplifica la preparación de las unidades de instalación.</p>
+  <h3>Novedades</h3>
+  <ul>
+    <li>Una herramienta auxiliar nativa con privilegios (<strong>SMAppService</strong>) se encarga de crear el instalador. Aporta más estabilidad y evita tener que usar sesiones externas de Terminal.</li>
+    <li>La unidad USB se verifica y se prepara automáticamente. La app comprueba el esquema de particiones y el formato del disco y, si es necesario, los convierte a GPT y Mac OS Plus (con registro).</li>
+    <li>Una nueva pantalla interactiva muestra el estado de todos los pasos (pendientes, en curso y terminados).</li>
+    <li>Se identifica el estándar USB y se avisa del bajo ancho de banda de los dispositivos USB 2.0.</li>
+    <li>La velocidad de escritura en la unidad USB se muestra en tiempo real durante la creación.</li>
+    <li>Los iconos del sistema se extraen directamente de los archivos de origen de la versión de macOS seleccionada.</li>
+    <li>Las notificaciones del sistema avisan cuando termina el proceso (opcionales, en <strong>Opciones → Notificaciones</strong>; aparecen si el sistema las permite y están activadas en la app).</li>
+    <li>Suena una señal cuando el instalador se crea correctamente.</li>
+    <li>La pantalla final muestra la duración total de la operación.</li>
+    <li>El sistema de registros mejorado abarca el análisis del archivo y la preparación de la unidad, y permite exportar los datos desde <strong>Ayuda → Exportar registros de diagnóstico...</strong>.</li>
+    <li>Se ha añadido un acceso directo a Utilidad de Discos en <strong>Herramientas → Abrir Utilidad de Discos</strong>.</li>
+    <li>Nuevos idiomas: italiano, ucraniano, vietnamita y turco.</li>
+  </ul>
+  <h3>Cambios</h3>
+  <ul>
+    <li>El menú de selección de idioma está ahora en la barra de menús, en <strong>Opciones → Idioma</strong>.</li>
+  </ul>
+  <h3>Mejoras</h3>
+  <ul>
+    <li>Se ha perfeccionado la interfaz con el efecto Liquid Glass, adaptada a la estética de macOS Tahoe.</li>
+    <li>Al cambiar de idioma, la interfaz de la app se actualiza al instante. Para que se actualicen por completo los menús y los elementos traducidos por el sistema, puede ser necesario reiniciar la app.</li>
+    <li>Después de elegir un idioma manualmente, se puede volver a la detección automática.</li>
+    <li>Se ha optimizado el reconocimiento de Mac OS X 10.4 Tiger para detectar mejor las imágenes de origen.</li>
+    <li>Se han mejorado los textos de la interfaz y se han corregido las traducciones.</li>
+  </ul>
+</article>
+
+<article data-version="v1.1.2" data-date="2026-01-15">
+  <p><strong>¡macUSB ya está certificada oficialmente por Apple!</strong> Esto confirma que la app es segura y permite instalarla en macOS sin complicaciones, sin tener que eludir los avisos de Gatekeeper.</p>
+  <h3>Distribución</h3>
+  <ul>
+    <li>La app está ahora certificada oficialmente por Apple, lo que garantiza una instalación segura y sin avisos del sistema.</li>
+    <li>La app se distribuye ahora como imagen de disco <code>.dmg</code>. Para actualizarla, basta con arrastrar macUSB a la carpeta Aplicaciones.</li>
+  </ul>
+  <h3>Novedades</h3>
+  <ul>
+    <li>El menú del sistema (Ayuda) incluye enlaces al sitio web oficial y a la página para informar de errores (GitHub Issues).</li>
+  </ul>
+  <h3>Mejoras</h3>
+  <ul>
+    <li>Al seleccionar el instalador de OS X Mavericks, aparece ahora un aviso sobre los posibles problemas con imágenes que no procedan de «Mavericks Forever».</li>
+    <li>Se ha actualizado el enlace a las instrucciones de arranque para PowerPC (que aparece tras crear una unidad USB de Tiger o Leopard). Ahora lleva directamente a la guía del sitio web de la app.</li>
+  </ul>
+</article>
+
+<article data-version="v1.1.1" data-date="2026-01-06">
+  <h3>Novedades</h3>
+  <ul>
+    <li>Compatibilidad con el instalador de OS X Mavericks</li>
+    <li>Compatibilidad con unidades externas (HDD/SSD) (<a href="https://github.com/Kruszoneq/macUSB/pull/6">2d0fc6c</a>)</li>
+  </ul>
+</article>
+
+<article data-version="v1.1" data-date="2026-01-03">
+  <p>En esta versión, macUSB es compatible con más instaladores antiguos de macOS y mejora todo el proceso de creación de unidades USB, así que ya no hay que reiniciar la app al terminar (ni después de un error).</p>
+  <h3>Novedades</h3>
+  <ul>
+    <li>Compatibilidad con imágenes de instaladores en formato <code>.iso</code> y <code>.cdr</code>.</li>
+    <li>Nuevos instaladores compatibles:
+      <ul>
+        <li>Mac OS X 10.4 Tiger (ediciones Single DVD y Multi DVD)</li>
+        <li>Mac OS X 10.5 Leopard</li>
+        <li>Mac OS X 10.6 Snow Leopard</li>
+      </ul>
+    </li>
+    <li>Enlace a las instrucciones de arranque para PowerPC en la pantalla de resumen (visible con los instaladores de Tiger y Leopard).</li>
+  </ul>
+  <h3>Mejoras</h3>
+  <ul>
+    <li>La app pasa ahora automáticamente a la pantalla de resumen cuando termina la creación de la unidad USB.</li>
+    <li>Después de un error o de una creación correcta, se puede volver a la pantalla de inicio desde la pantalla de resumen sin reiniciar la app.</li>
+  </ul>
+  <h3>Correcciones</h3>
+  <ul>
+    <li>La app detecta ahora correctamente los errores de Terminal, por lo que el mensaje «Éxito» ya no aparece cuando el proceso falla.</li>
+  </ul>
+</article>
+
+<article data-version="v1.0.3" data-date="2025-12-18">
+  <h3>Novedades</h3>
+  <ul>
+    <li>Compatibilidad con el instalador de macOS Sierra (solo la versión 10.12.6).</li>
+  </ul>
+  <h3>Mejoras</h3>
+  <ul>
+    <li>Pequeños ajustes visuales en la interfaz.</li>
+  </ul>
+</article>
+
+<article data-version="v1.0.2" data-date="2025-12-16">
+  <h3>Novedades</h3>
+  <ul>
+    <li>Compatibilidad con instaladores en formato <code>.app</code>.</li>
+  </ul>
+  <h3>Correcciones</h3>
+  <ul>
+    <li>Se ha corregido el idioma de los mensajes de Terminal con OS X Lion y Mountain Lion.</li>
+  </ul>
+</article>
+
+<article data-version="v1.0.1" data-date="2025-12-15">
+  <h3>Novedades</h3>
+  <ul>
+    <li>Compatibilidad con x86_64 (<a href="https://github.com/Kruszoneq/macUSB/pull/1/commits/f1cb96f0e182c78cc3f7f34fcd8e4003419a2027">f1cb96f</a>).</li>
+  </ul>
+  <h3>Correcciones</h3>
+  <ul>
+    <li>Se ha corregido la compatibilidad con el instalador de macOS 26 Tahoe.</li>
+  </ul>
+</article>
+
+<article data-version="v1.0" data-date="2025-12-14">
+  <h3>Primera versión</h3>
+</article>

@@ -36,6 +36,8 @@ If this file and the app or macOS disagree, they win: correct the pages and this
 | disk image | obraz dysku | Image | imagen de disco | image disque | immagine disco | образ диска |
 | installer | instalator | Installationsprogramm | instalador | programme d’installation | programma di installazione | установщик |
 | helper tool | narzędzie pomocnicze | Hilfsprogramm | herramienta auxiliar | outil auxiliaire | strumento di supporto | вспомогательный инструмент |
+| downloader | moduł pobierania | Downloader | gestor de descargas | module de téléchargement | modulo di download | загрузчик |
+| raw image | surowy obraz | Raw-Image | imagen sin procesar | image brute | immagine raw | необработанный образ |
 | external hard drive | zewnętrzny dysk twardy | externe Festplatte | disco duro externo | disque dur externe | disco rigido esterno | внешний жесткий диск |
 | erase | usunąć | löschen | borrar | effacer | cancellare | стереть |
 | backup | kopia zapasowa | Backup | copia de seguridad | sauvegarde | backup | резервная копия |
@@ -43,6 +45,15 @@ If this file and the app or macOS disagree, they win: correct the pages and this
 | choose | wybierz | auswählen | elegir | choisir | scegliere | выбрать |
 | open source | open source | Open Source | de código abierto | open source | open source | с открытым исходным кодом |
 | notarized by Apple | notaryzowana przez Apple | von Apple beglaubigt | certificada por Apple | authentifiée par Apple | autenticata da Apple | заверено Apple |
+
+## Release note headings
+
+| English | pl | de | es | fr | it | ru |
+|---|---|---|---|---|---|---|
+| Added, New | Dodano | Neu | Novedades | Nouveautés | Novità | Добавлено |
+| Changes | Zmiany | Änderungen | Cambios | Modifications | Modifiche | Изменения |
+| Fixed | Naprawiono | Behoben | Correcciones | Corrections | Correzioni | Исправлено |
+| Improvements, Improved | Ulepszenia | Verbesserungen | Mejoras | Améliorations | Miglioramenti | Улучшения |
 
 ## Page titles
 
