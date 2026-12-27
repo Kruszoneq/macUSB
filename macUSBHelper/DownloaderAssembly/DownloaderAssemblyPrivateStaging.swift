@@ -181,7 +181,7 @@ extension DownloaderAssemblyExecutor {
     func preparePrivateStaging() throws -> URL {
         let detachedMounts = DownloaderAssemblyPrivateStaging.detachLeftoverMounts()
         for mount in detachedMounts {
-            emitSecurityLog("Private work directory: detached image left by an earlier assembly at \(mount).")
+            emitSecurityLog("Private work directory: detached image left by an earlier assembly at \(DiagnosticPath.name(mount)).")
         }
 
         let attempt = UUID()
@@ -203,7 +203,7 @@ extension DownloaderAssemblyExecutor {
         if !prepared.removedEntries.isEmpty {
             emitSecurityLog("Private work directory: removed entries left by earlier assemblies: \(prepared.removedEntries.joined(separator: ", ")).")
         }
-        emitSecurityLog("Private work directory ready: \(prepared.url.path) (owner-only, not accessible to other users).")
+        emitSecurityLog("Private work directory ready: \(DiagnosticPath.name(prepared.url)) (owner-only, not accessible to other users).")
         return prepared.url
     }
 
@@ -225,10 +225,10 @@ extension DownloaderAssemblyExecutor {
         }
         switch staged.mode {
         case .clone:
-            emitSecurityLog("Package clone created: \(sourceURL.path) -> \(staged.url.path) (mode clone, inode \(staged.inode), \(staged.sizeBytes) bytes).")
+            emitSecurityLog("Package clone created: \(DiagnosticPath.name(sourceURL)) -> \(DiagnosticPath.name(staged.url)) (mode clone, inode \(staged.inode), \(staged.sizeBytes) bytes).")
         case .copy:
             emitSecurityLog("Package clone not supported (\(staged.cloneFailureReason ?? "unknown reason")); data copied instead.")
-            emitSecurityLog("Package copy created: \(sourceURL.path) -> \(staged.url.path) (mode copy, inode \(staged.inode), \(staged.sizeBytes) bytes).")
+            emitSecurityLog("Package copy created: \(DiagnosticPath.name(sourceURL)) -> \(DiagnosticPath.name(staged.url)) (mode copy, inode \(staged.inode), \(staged.sizeBytes) bytes).")
         }
         return staged.url
     }
@@ -241,9 +241,9 @@ extension DownloaderAssemblyExecutor {
         do {
             try HelperPrivateWorkDirectory.remove(attempt: attempt, folderName: DownloaderAssemblyPrivateStaging.folderName)
             stateQueue.sync { privateStagingAttempt = nil }
-            emitSecurityLog("Private work directory removed: \(url.path).")
+            emitSecurityLog("Private work directory removed: \(DiagnosticPath.name(url)).")
         } catch {
-            emitSecurityLog("Private work directory could not be removed: \(url.path): \(error.localizedDescription)", isError: true)
+            emitSecurityLog("Private work directory could not be removed: \(DiagnosticPath.name(url)): \(error.localizedDescription)", isError: true)
         }
     }
 

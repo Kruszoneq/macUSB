@@ -35,7 +35,7 @@ extension HelperWorkflowExecutor {
             titleKey: stage.titleKey,
             percent: latestPercent,
             statusKey: stage.statusKey,
-            logLine: "Raw-copy verification started: source=\(sourcePath), device=\(rawDevicePath), bytes=\(sourceBytes)",
+            logLine: "Raw-copy verification started: source=\(DiagnosticPath.name(sourcePath)), device=\(rawDevicePath), bytes=\(sourceBytes)",
             shouldAdvancePercent: false
         )
 

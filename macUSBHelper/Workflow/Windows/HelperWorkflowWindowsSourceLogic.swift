@@ -64,7 +64,7 @@ extension HelperWorkflowExecutor {
             titleKey: stage.titleKey,
             percent: latestPercent,
             statusKey: stage.statusKey,
-            logLine: "Windows source prepared: mount=\(mountedSourcePath), splitWIM=\(shouldSplitWim ? "yes" : "no"), solidWIM=\(windowsInstallWimIsSolid ? "yes" : "no"), hasESD=\(windowsHasInstallESD ? "yes" : "no"), copyBytes=\(windowsCopyStageTotalBytes ?? -1)",
+            logLine: "Windows source prepared: mount=\(DiagnosticPath.name(mountedSourcePath)), splitWIM=\(shouldSplitWim ? "yes" : "no"), solidWIM=\(windowsInstallWimIsSolid ? "yes" : "no"), hasESD=\(windowsHasInstallESD ? "yes" : "no"), copyBytes=\(windowsCopyStageTotalBytes ?? -1)",
             shouldAdvancePercent: false
         )
     }
@@ -80,9 +80,9 @@ extension HelperWorkflowExecutor {
             let reusedFromRequest = requestedMountPath.map { normalizedPath($0) == normalizedPath(resolvedMountPath) } ?? false
             let reuseLog: String
             if reusedFromRequest {
-                reuseLog = "Windows source mount reused from analysis: \(resolvedMountPath)"
+                reuseLog = "Windows source mount reused from analysis: \(DiagnosticPath.name(resolvedMountPath))"
             } else {
-                reuseLog = "Windows source mount reused after source-image verification (requestMount=\(requestedMountPath ?? "brak"), verifiedMount=\(resolvedMountPath))."
+                reuseLog = "Windows source mount reused after source-image verification (requestMount=\(DiagnosticPath.name(requestedMountPath)), verifiedMount=\(DiagnosticPath.name(resolvedMountPath)))."
             }
             emitProgress(
                 stageKey: stage.key,
@@ -101,7 +101,7 @@ extension HelperWorkflowExecutor {
                 titleKey: stage.titleKey,
                 percent: latestPercent,
                 statusKey: stage.statusKey,
-                logLine: "Windows source mount from analysis ignored: does not match selected ISO source (\(requestedMountPath)).",
+                logLine: "Windows source mount from analysis ignored: does not match selected ISO source (\(DiagnosticPath.name(requestedMountPath))).",
                 shouldAdvancePercent: false
             )
         }
@@ -116,7 +116,7 @@ extension HelperWorkflowExecutor {
             titleKey: stage.titleKey,
             percent: latestPercent,
             statusKey: stage.statusKey,
-            logLine: "Windows source mounted as hidden volume: \(attachResult.mountPath)",
+            logLine: "Windows source mounted as hidden volume: \(DiagnosticPath.name(attachResult.mountPath))",
             shouldAdvancePercent: false
         )
         return attachResult.mountPath
@@ -376,7 +376,7 @@ extension HelperWorkflowExecutor {
             titleKey: stage.titleKey,
             percent: latestPercent,
             statusKey: stage.statusKey,
-            logLine: "Solid install.wim temp space check: path=\(tempVolumeURL.path), required=\(requiredBytes), available=\(availableBytes ?? -1)",
+            logLine: "Solid install.wim temp space check: volume=\(DiagnosticPath.name(tempVolumeURL)), required=\(requiredBytes), available=\(availableBytes ?? -1)",
             shouldAdvancePercent: false
         )
 

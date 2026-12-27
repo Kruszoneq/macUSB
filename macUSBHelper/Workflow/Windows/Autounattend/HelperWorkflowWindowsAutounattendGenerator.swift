@@ -48,7 +48,7 @@ extension HelperWorkflowExecutor {
             titleKey: stage.titleKey,
             percent: latestPercent,
             statusKey: stage.statusKey,
-            logLine: "Windows answer file generated at \(outputURL.path)",
+            logLine: "Windows answer file generated: \(DiagnosticPath.name(outputURL))",
             shouldAdvancePercent: false
         )
     }

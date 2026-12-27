@@ -105,6 +105,6 @@ extension DownloaderAssemblyExecutor {
             emitSecurityLog("Request rejected: \(error).", isError: true)
             throw DownloaderAssemblySecurityRejection(reason: "the request names files outside the download session")
         }
-        emitSecurityLog("Request check passed: requester uid \(connectionUID) matches the XPC connection; session \(canonicalSession).")
+        emitSecurityLog("Request check passed: requester uid \(connectionUID) matches the XPC connection; session \(DiagnosticPath.name(canonicalSession)).")
     }
 }

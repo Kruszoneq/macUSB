@@ -139,7 +139,7 @@ extension HelperWorkflowExecutor {
             )
         }
         emitPrivateWorkDirectoryLog(
-            "Private work directory ready: \(prepared.url.path) (owner-only, not accessible to other users).",
+            "Private work directory ready: \(DiagnosticPath.name(prepared.url)) (owner-only, not accessible to other users).",
             stageKey: "prepare_source",
             titleKey: HelperWorkflowLocalizationKeys.prepareSourceTitle,
             statusKey: HelperWorkflowLocalizationKeys.prepareSourceStatus,
@@ -156,7 +156,7 @@ extension HelperWorkflowExecutor {
             try HelperPrivateWorkDirectory.remove(attempt: monitor.target.attempt)
             privateWorkDirectoryURL = nil
             emitPrivateWorkDirectoryLog(
-                "Private work directory removed: \(url.path).",
+                "Private work directory removed: \(DiagnosticPath.name(url)).",
                 stageKey: stageKey,
                 titleKey: titleKey,
                 statusKey: statusKey,

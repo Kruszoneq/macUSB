@@ -336,7 +336,7 @@ final class PrivilegedHelperService: NSObject, PrivilegedHelperToolXPCProtocol {
                 userInfo: [NSLocalizedDescriptionKey: "Downloader cleanup stopped: \(error)."]
             )
         }
-        HelperDiagnosticLogging.info("Downloader session removed without following links: \(canonicalSession).", stage: .downloader)
+        HelperDiagnosticLogging.info("Downloader session removed without following links: \(DiagnosticPath.name(canonicalSession)).", stage: .downloader)
     }
 
     func installRosetta(_ reply: @escaping (NSData?, NSError?) -> Void) {

@@ -104,7 +104,7 @@ extension HelperWorkflowExecutor {
                     titleKey: HelperWorkflowLocalizationKeys.windowsCleanupTempTitle,
                     percent: latestPercent,
                     statusKey: HelperWorkflowLocalizationKeys.windowsCleanupTempStatus,
-                    logLine: "Windows cleanup: detached source image target=\(target), exit=\(process.terminationStatus)",
+                    logLine: "Windows cleanup: detached source image target=\(DiagnosticPath.name(target)), exit=\(process.terminationStatus)",
                     shouldAdvancePercent: false
                 )
             } catch {
@@ -114,7 +114,7 @@ extension HelperWorkflowExecutor {
                     titleKey: HelperWorkflowLocalizationKeys.windowsCleanupTempTitle,
                     percent: latestPercent,
                     statusKey: HelperWorkflowLocalizationKeys.windowsCleanupTempStatus,
-                    logLine: "Windows cleanup warning: detach \(target) failed: \(error.localizedDescription)",
+                    logLine: "Windows cleanup warning: detach \(DiagnosticPath.name(target)) failed: \(error.localizedDescription)",
                     shouldAdvancePercent: false
                 )
             }
