@@ -1,6 +1,63 @@
 # macUSB Release Changelog
 ---
 
+## v2.7
+
+macUSB v2.7 focuses on safer installation media creation, with continuous monitoring of the selected drive, Apple signature verification of macOS installers, and stronger protection against erasing the wrong drive. This update also adds macOS IPSW downloads, resumes interrupted downloads, recognizes more Linux-based systems, includes the tool required to split large Windows images, and refines the interface and translations throughout the app.
+
+### ADDED
+
+- Added downloading of macOS IPSW files for Mac computers with Apple silicon and virtual machines, available in the downloader options.
+- Added recognition of TrueNAS, Proxmox VE, Proxmox Backup Server, Proxmox Datacenter Manager, XCP-ng, and openmediavault images, and improved detection of other Linux images, including Debian Live (#150).
+- Added identification of macOS builds intended only for specific Mac models. The downloader labels them, lists the supported models, and asks for confirmation before downloading.
+- Added an approximate remaining time to macOS downloads.
+
+### SAFETY AND SECURITY
+
+- Added continuous monitoring of the selected drive from the moment its selection is confirmed until it is ejected. Disconnecting or replacing the drive stops the operation and displays a message about the possible state of its data.
+- Added Apple signature verification of `createinstallmedia` and its bundled frameworks and libraries for OS X Yosemite and newer installers, performed during analysis and again during media creation.
+- Installer copies containing symbolic links that point outside the app are now rejected before the drive is formatted.
+- Downloaded macOS installers that require administrator privileges to prepare are now verified again on a protected copy that other apps cannot access.
+- The disk macOS is running from no longer appears in the target list, and the USB drive containing the selected installer or image cannot be chosen as the target.
+- Strengthened helper safeguards during installation media creation.
+
+### CHANGES
+
+- The `wimlib` tool required for Windows images with a large `install.wim` file is now included in macUSB and no longer needs to be installed separately. License information is available in [Third-Party Notices](https://github.com/Kruszoneq/macUSB#-third-party-notices).
+- The save location for an installer saved as a `.dmg` disk image is now chosen after clicking the download button.
+- Missing Full Disk Access no longer prevents macOS installers from being downloaded.
+- Simplified the Full Disk Access alert and added a **Learn More** button.
+- External hard drive support can now be turned off without quitting the app, and a checkmark next to **Options → Support External Hard Drives** shows whether it is on.
+- Notifications are now turned on and off with a single command, **Options → Show Notifications**.
+- Exported diagnostic logs now contain only file and folder names instead of full paths.
+- Updated the Windows icons, added a separate icon for Windows 7 and earlier, and introduced a shared Tux icon for all recognized Linux distributions.
+
+### FIXED
+
+- Fixed an issue that could erase the wrong drive if the selected one was replaced while the start confirmation or force unmount prompt was open (#147, #153).
+- Fixed an issue that could eject a different device after media creation.
+- Fixed macOS downloads starting over after a lost connection or network change. They now continue from where they stopped (#151).
+- Fixed unfinished temporary files remaining after a download was canceled or failed.
+- Fixed model-specific macOS builds replacing the version for all Mac computers in the downloader.
+- Fixed saving `.dmg` disk images to ExFAT and HFS+ drives.
+- Fixed the analysis screen becoming stuck after choosing a different file during analysis.
+- Fixed **Check for Updates…** reporting that the app was up to date after a failed connection.
+- Fixed the language menu marking more than the current choice and showing the relaunch prompt when the app’s language did not change.
+
+### IMPROVEMENTS
+
+- Improved target identification by showing the drive name instead of the USB standard and naming the drive or volume in the erase confirmation.
+- Clarified erase warnings for volumes selected with **Option (⌥)** to state that only the selected volume will be erased.
+- Creating media for Mac OS X Lion, OS X Mountain Lion, and OS X Mavericks no longer rewrites the entire installer image during preparation.
+- Standardized the wording and translations across the app to follow the Apple Human Interface Guidelines and current macOS terminology.
+- Standardized the format of sizes, download speeds, and times to match the app’s language and the region set in macOS. The amount of downloaded data now covers the entire download.
+- Improved the readability of colored cards, badges, analysis hints, and inactive controls.
+- Improved the file selection area, which now responds only when a single supported file is dragged onto it.
+- A missing USB drive is no longer shown as an error.
+- Minor UI polish across the app.
+
+---
+
 ## v2.6
 
 macUSB v2.6 adds SD card support, previous-session log export, and an option to automatically skip the welcome screen. This update extends volume selection to older Mac OS X and OS X installers, bases media capacity requirements on source size, and improves media detection, diagnostics, and Windows installer creation.
