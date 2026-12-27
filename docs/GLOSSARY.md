@@ -39,7 +39,8 @@ If this file and the app or macOS disagree, they win: correct the pages and this
 | downloader | moduł pobierania | Downloader | gestor de descargas | module de téléchargement | modulo di download | загрузчик |
 | raw image | surowy obraz | Raw-Image | imagen sin procesar | image brute | immagine raw | необработанный образ |
 | external hard drive | zewnętrzny dysk twardy | externe Festplatte | disco duro externo | disque dur externe | disco rigido esterno | внешний жесткий диск |
-| erase | usunąć | löschen | borrar | effacer | cancellare | стереть |
+| erase (a drive or volume) | wymazać | löschen | borrar | effacer | inizializzare | стереть |
+| erase (data) | usunąć | löschen | borrar | effacer | cancellare | стереть |
 | backup | kopia zapasowa | Backup | copia de seguridad | sauvegarde | backup | резервная копия |
 | turn on | włącz | aktivieren | activar | activer | attivare | включить |
 | choose | wybierz | auswählen | elegir | choisir | scegliere | выбрать |
