@@ -631,6 +631,13 @@ body.scrolled .theme-toggle::after {
   line-height: 1.7;
 }
 
+/* A screenshot comes as a light and a dark image. Both need loading="lazy", so the hidden one is not downloaded. */
+:root:not([data-theme='dark']) img.dark-only,
+:root[data-theme='dark'] img.light-only {
+  display: none;
+}
+
+/* The frame rises, not the image, so that a change of theme does not repeat the entrance. */
 .window-fan {
   position: relative;
   width: 100%;
@@ -639,12 +646,11 @@ body.scrolled .theme-toggle::after {
   overflow: hidden;
 }
 
-.window-fan img {
+.window-fan .window {
   position: absolute;
   top: 0;
   left: 50%;
   width: 420px;
-  height: auto;
   margin-left: -210px;
   animation: window-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
@@ -662,6 +668,12 @@ body.scrolled .theme-toggle::after {
 
 .window-fan .window-right {
   margin-left: 234px;
+}
+
+.window-fan img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 @keyframes window-rise {
@@ -1563,7 +1575,7 @@ body.scrolled .theme-toggle::after {
     margin-top: 20px;
   }
 
-  .window-fan img {
+  .window-fan .window {
     width: 290px;
     margin-left: -145px;
   }

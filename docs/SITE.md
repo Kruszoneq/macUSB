@@ -32,7 +32,7 @@ When the English text changes, change the translations too. `python3 tools/check
 
 Text that is right to keep in English goes into `NAMES` (names, the same in every language) or `SAME_AS_ENGLISH` (words of one language) in the script. Commands to type belong in `<code>` or `<span class="kbd">`, which the script leaves alone.
 
-To add a language, copy the pages from an existing one and translate them. Then add its `hreflang` link to every page, its link to every footer, its block to `404.html`, and its addresses to `sitemap.xml`. The check reports what is missing. Also add its column to [GLOSSARY.md](GLOSSARY.md) and its words to `SAME_AS_ENGLISH`. Instrument Sans has only Latin letters here, so a language in another script, such as Russian, uses the system font for the whole page. Add it to the `:root:lang()` rule at the top of the stylesheet, and leave out the font preload.
+To add a language, copy the pages from an existing one and translate them, and add its own landing page screenshots. Then add its `hreflang` link to every page, its link to every footer, its block to `404.html`, and its addresses to `sitemap.xml`. The check reports what is missing. Also add its column to [GLOSSARY.md](GLOSSARY.md) and its words to `SAME_AS_ENGLISH`. Instrument Sans has only Latin letters here, so a language in another script, such as Russian, uses the system font for the whole page. Add it to the `:root:lang()` rule at the top of the stylesheet, and leave out the font preload.
 
 ## Landing page (`index.html`)
 
@@ -49,6 +49,12 @@ The page should answer three questions quickly: what macUSB does, why it is wort
 | `#native-performance` | A native, lightweight Mac app |
 | `#getting-started` | The whole process in four steps, including the permissions, the external hard drive safeguard, and the warning about erasing the drive |
 | Closing section | Open source and free, with a second chance to download, notarization, and the number of downloads |
+
+The screenshots follow the language of the page and the theme, including the visitor's own choice of theme:
+
+- Each language has its own files with the same names: `assets/screenshots/home/` for English, `pl/assets/screenshots/home/` for Polish, and so on.
+- Each screenshot is a pair of images, `light-only` and `dark-only`, and the stylesheet shows one of them. Keep `loading="lazy"` on both, even in the hero, because it stops the browser from downloading the hidden one.
+- When a screenshot changes, replace it in both themes and in every language.
 
 The order and the set of sections can change as the app develops. The section `id`s may be linked from outside, so keep them where practical.
 
@@ -69,7 +75,7 @@ The page title, description, canonical URL, preview image, and JSON-LD data desc
 
 - `pages/guides/`: step-by-step instructions.
 - `pages/info/`: explanations of how the app behaves and what it needs.
-- `assets/screenshots/<topic>/`: screenshots, grouped by topic and saved as lossless WebP.
+- `assets/screenshots/<topic>/`: screenshots, grouped by topic and saved as lossless WebP. Those of the landing page also have a copy in each language's folder.
 
 **`pages/guides/ppc_boot_instructions.html`** explains how to start a PowerPC Mac from USB through Open Firmware. The short address `ppcboot/` redirects to it.
 
