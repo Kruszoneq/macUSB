@@ -22,7 +22,7 @@ enum HelperDiagnosticLogging {
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm:ss"
         let prefix = "[\(formatter.string(from: Date()))] [\(stage.rawValue)] [HELPER]"
-        for line in message.components(separatedBy: "\n") {
+        for line in DiagnosticPath.redact(message).components(separatedBy: "\n") {
             os_log("%{public}@", log: log, type: type, "\(prefix) \(line)")
         }
     }

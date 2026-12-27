@@ -5,7 +5,7 @@ This reference describes the diagnostic logging currently emitted by the app and
 ## Language
 
 - App- and helper-authored diagnostic messages and stage labels use English, regardless of the selected UI language. Diagnostic messages are not localized.
-- Raw output from external tools, system error descriptions, file paths, and other source data can retain their original language. Exported lines identify their stage; application-authored explanations around source data are in English. The legacy downloader assembly output normalization is described under Current Exceptions.
+- Raw output from external tools, system error descriptions, file names, and other source data can retain their original language. Exported lines identify their stage; application-authored explanations around source data are in English. The legacy downloader assembly output normalization is described under Current Exceptions.
 - Keep messages readable and useful in exported diagnostics. Important app-side runtime events go through `AppLogging`.
 
 ## Export Buffer and Session Files
@@ -27,7 +27,7 @@ The Help menu offers previous-session export directly below current-session expo
 
 - When a call supplies a workflow, `AppLogging` appends its uppercase name to the stage with an underscore: `[STAGE_WORKFLOW]`. Calls without a workflow use the base `[STAGE]`. Most workflow-specific event and error calls supply the selected workflow; protected-operation token exceptions are described below.
 - Direct helper diagnostics and helper progress or tool-output lines forwarded into the app carry a separate `[HELPER]` tag after the stage. This tag identifies the source, not the operation. App-side registration, XPC, and repair logs use the `HELPER` stage without the extra source tag. If a direct helper diagnostic also has the `HELPER` stage, it carries both tags: `[HELPER] [HELPER]`. App-side error wrappers containing a helper result description are described under Current Exceptions.
-- For a message containing multiple physical lines, repeat the time, stage, and optional helper-origin prefix on every line while keeping each line's source content intact.
+- For a message containing multiple physical lines, repeat the time, stage, and optional helper-origin prefix on every line while keeping each line's source content intact apart from the path replacement described in File Locations.
 - Stage and workflow names use uppercase English letters (`A`–`Z`), with one underscore between the stage and workflow. Do not use lowercase or title case.
 - Use a stage label that identifies the operation producing the event, rather than the Swift file or logger implementation.
 - Examples:
@@ -49,6 +49,16 @@ The app currently emits `APP` for startup, application lifecycle, update checks,
 Choose the workflow suffix from the actual branch of work. Examples include `ANALYSIS_LINUX`, `USB_MACOS`, and `USB_PPC`; use the same pattern for other workflows.
 
 The stage describes the work, even when a different component emits the line. For example, a helper diagnostic from a Windows USB creation workflow uses `USB_WINDOWS` plus the `HELPER` source tag; an app-side helper connection diagnostic uses the `HELPER` stage alone.
+
+## File Locations
+
+Logs never contain the location of a file, folder, or volume, only its name:
+
+- A file, folder, application, or mounted volume is identified by its last path component, for example `Selected file: ubuntu.iso`.
+- An item in a temporary location is written as `[lokalizacja_tymczasowa]/<name>`, and the temporary folder itself as `[lokalizacja_tymczasowa]`. This covers `/var/folders`, `/tmp`, `/var/tmp`, and the current process's temporary directory, so it includes `macUSB_temp` and the helper's private work directories. The marker is a fixed literal, not localized UI text, and is the one intentional exception to the English rule above.
+- Device nodes such as `/dev/disk4`, web addresses, and paths relative to an installer application or image (for example `sources/install.wim`) are not file system locations and stay unchanged.
+
+`DiagnosticPath` in `macUSB/Shared/Services/DiagnosticPathRedaction.swift` implements the rule for the app and the helper. Authored messages pass known paths through `DiagnosticPath.name(_:)` and command arguments through `DiagnosticPath.arguments(_:)`. `AppLogging`, `HelperDiagnosticLogging`, and the repair-details text also apply `DiagnosticPath.redact(_:)` to every message, which replaces paths embedded in tool output and error descriptions. That step recognizes paths by the top-level macOS folders and has to infer where an unquoted path with spaces ends, so it does not replace the explicit call in authored messages. Only log text is changed: error payloads, alerts, and IPC fields keep their content.
 
 ## Startup Block
 
@@ -82,7 +92,8 @@ Downloader event diagnostics use `DOWNLOADER` for window and prerequisite events
 When adding a feature or a logging path:
 
 - Send app-side diagnostics through `AppLogging`; let it add the timestamp, stage, workflow suffix, and per-line prefix. Use `HelperDiagnosticLogging` for direct daemon system logs.
-- Write app- and helper-authored diagnostic text in English, independently of the UI language. Keep localized UI text out of diagnostic messages. Retain raw tool output, system error descriptions, paths, and other source data in their original form and identify their source.
+- Write app- and helper-authored diagnostic text in English, independently of the UI language. Keep localized UI text out of diagnostic messages. Retain raw tool output, system error descriptions, and other source data in their original form, except for paths, and identify their source.
+- Pass every file, folder, or volume path in a message through `DiagnosticPath.name(_:)`, as described in File Locations.
 - Choose the stage for the operation being performed. Pass its workflow suffix to every log once the workflow is known, including errors, cleanup, and protected-operation token start and finish. Use the base stage only before workflow identification or for work that genuinely spans workflows.
 - Mark every new helper-origin diagnostic forwarded into the app with `helperOrigin: true`, including progress, tool output, and result details. Direct daemon diagnostics carry the same source tag. App-authored helper registration, XPC, and repair diagnostics use the `HELPER` stage without a helper-origin tag.
 - Record enough context to explain the operation and its result without using diagnostic output as the source of UI stage or status text. Update the relevant feature reference when the new path changes which events or details are logged.
@@ -98,4 +109,4 @@ The exceptions below document existing paths; they are not templates for new log
 
 ## Update Trigger
 
-Update when the log language, exported line format, session-file lifecycle, retention, or stage-label policy changes. Keep feature-specific logging expectations in their existing references.
+Update when the log language, exported line format, session-file lifecycle, retention, file-location rule, or stage-label policy changes. Keep feature-specific logging expectations in their existing references.
