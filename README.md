@@ -6,6 +6,8 @@
 
 **macUSB** helps you create bootable macOS, Linux, and Windows USB drives on your Mac. You can use a file you already have or download a macOS installer directly in the app.
 
+[Download](#-download-macusb) · [Quick Start](#-quick-start) · [macOS Downloader](#-macos-downloader) · [macOS](#-macos-support) · [Windows](#-windows-support) · [Linux](#-linux-support) · [Raw Images](#-raw-image-writing)
+
 ---
 
 <p align="center">
