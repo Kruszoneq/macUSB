@@ -2,9 +2,9 @@
 
 *The all-in-one bootable USB creator for Mac*
 
-![Platform](https://img.shields.io/badge/Platform-macOS-black) ![Architecture](https://img.shields.io/badge/Architecture-Apple_Silicon/Intel-black) ![License](https://img.shields.io/badge/License-MIT-blue) ![Security](https://img.shields.io/badge/Security-Notarized-success) [![Website](https://img.shields.io/badge/Website-macusb.app-blueviolet)](https://macusb.app/)
+![Platform](https://img.shields.io/badge/Platform-macOS-black) ![Architecture](https://img.shields.io/badge/Architecture-Apple_silicon/Intel-black) ![License](https://img.shields.io/badge/License-MIT-blue) ![Security](https://img.shields.io/badge/Security-Notarized-success) [![Website](https://img.shields.io/badge/Website-macusb.app-blueviolet)](https://macusb.app/)
 
-**macUSB** is a guided macOS app for creating bootable USB media on Apple Silicon and Intel Macs using local files or the built-in macOS downloader.
+**macUSB** is a guided macOS app for creating bootable USB media on Apple silicon and Intel Macs using local files or the built-in macOS downloader.
 
 ---
 
@@ -42,7 +42,7 @@ Download or install macUSB from one of these sources:
 
 ## 🔍 Why macUSB Exists
 
-Creating bootable USB installers for **macOS Catalina and older** on modern Macs, especially Apple Silicon models, can be challenging because legacy installer workflows often conflict with newer system requirements. macUSB was created to make this process guided and reliable through solutions developed and verified during practical troubleshooting.
+Creating bootable USB installers for **macOS Catalina and older** on modern Macs, especially Apple silicon models, can be challenging because legacy installer workflows often conflict with newer system requirements. macUSB was created to make this process guided and reliable through solutions developed and verified during practical troubleshooting.
 
 Thanks to user feedback, macUSB has grown beyond legacy macOS installer creation to include an integrated macOS downloader and support for creating bootable Linux and Windows media, evolving into an all-in-one tool for bootable USB workflows on Mac.
 
@@ -64,7 +64,7 @@ Thanks to user feedback, macUSB has grown beyond legacy macOS installer creation
 > [!WARNING]
 > Creating bootable media erases all data on the selected drive, SD card, or volume.
 
-1. Install macUSB using one of the methods listed in **How to Download macUSB**.
+1. Install macUSB using one of the methods listed in **How to Download macUSB**. The app must be in the `/Applications` folder, because its helper does not work from any other location.
 2. Open macUSB and either:
    - choose a local source, or
    - use the built-in Downloader to fetch a macOS installer from Apple.
@@ -73,7 +73,7 @@ Thanks to user feedback, macUSB has grown beyond legacy macOS installer creation
 5. Review the final result and safely eject the media directly from the final screen.
 
 > [!IMPORTANT]
-> Enable **Full Disk Access** and **App Background Activity** for macUSB in System Settings. These are required by the app’s current installer download and media creation workflows.
+> Enable **Full Disk Access** and **App Background Activity** for macUSB in System Settings. Creating bootable media requires both, while the macOS downloader requires only **App Background Activity**.
 
 - **Full Disk Access:** macUSB requires this permission to read the selected source and write to the selected USB drive. Without it, some workflows may fail. For details, see [Why macUSB Requires Full Disk Access](docs/FULL_DISK_ACCESS.md).
 - **App Background Activity:** macUSB uses a helper registered through Apple’s `SMAppService`. This setting is required for the helper to run and perform privileged operations, such as preparing installers, formatting media, and writing data.
@@ -171,7 +171,9 @@ The built-in downloader lets you browse and download macOS and older OS X instal
   </tr>
 </table>
 
-By default, the completed installer is saved as an `.app` in `/Applications`. To save it as a disk image, enable **Save the installer as a disk image (.dmg)** in **Download Options** and choose a destination folder. macUSB creates a read-only DMG containing the installer and removes the source `.app` after the image is successfully created. You can keep the image for later use or use it immediately to create bootable USB media.
+By default, the completed installer is saved as an `.app` in `/Applications`. To save it as a disk image, enable **Save the installer as a disk image (.dmg)** in **Download Options**. After you click **Download**, choose the file name and location. macUSB creates a read-only DMG containing the installer and removes the source `.app` after the image is successfully created. You can keep the image for later use or use it immediately to create bootable USB media.
+
+The downloader can also save macOS IPSW files, which are used to restore Mac computers with Apple silicon and to create virtual machines. To switch to them, enable **Download IPSW files instead of installers** in **Download Options**. Each file is verified against the SHA-256 checksum provided by Apple. IPSW files cannot be used to create bootable USB media.
 
 ---
 
@@ -192,7 +194,7 @@ By default, the completed installer is saved as an `.app` in `/Applications`. To
 - **Performance:** USB 3.0+ is recommended for USB drives and external readers.
 
 > [!NOTE]
-> External HDD/SSD support is disabled by default each time the app launches to improve safety and reduce the risk of accidental target selection. It can be enabled from **Options → Turn On External Hard Drive Support**.
+> External HDD/SSD support is disabled by default each time the app launches to improve safety and reduce the risk of accidental target selection. It can be enabled from **Options → Support External Hard Drives**.
 
 ### Source Inputs
 
@@ -207,7 +209,7 @@ Accepted local source formats:
 
 macUSB supports creating bootable USB installers across the **macOS**, **OS X**, and **Mac OS X** system families, from **macOS Golden Gate 27** through **Mac OS X Tiger 10.4**. Some systems have additional requirements or limitations.[^1]
 
-On Macs running **macOS Golden Gate**, **Rosetta** is not installed by default. It is required for installers from **OS X Yosemite through macOS Catalina** that include an Intel-only `createinstallmedia` tool. macUSB checks for Rosetta automatically and, when needed, offers to install it with one click.
+On Macs with **Apple silicon**, **Rosetta** is required for installers from **OS X Yosemite through macOS Catalina** that include an Intel-only `createinstallmedia` tool. macUSB checks for Rosetta automatically and, when needed, offers to install it.
 
 > [!NOTE]
 > For **Mac OS X Lion 10.7 and later**, hold **Option (⌥)** while selecting the target to reveal existing **HFS+** volumes on **GPT**-partitioned USB drives or SD cards. Choosing a volume erases only that volume, without repartitioning the entire drive or affecting its other volumes.
@@ -240,7 +242,7 @@ For 64-bit Windows 10 and Windows 11 images, macUSB can optionally prepare an `A
 Regardless of the selected boot mode, macUSB formats the target as **MBR** with **FAT32**. Because FAT32 has a **4 GB limit per file**, some modern Windows images may require extra preparation. If `install.wim` exceeds that limit, macUSB automatically splits it into smaller `.swm` parts using `wimlib`.
 
 > [!NOTE]
-> [`wimlib`](https://wimlib.net/) is included with macUSB, so no separate installation is required. It is distributed under its own license; see [Third Party Notices](#-third-party-notices).
+> [`wimlib`](https://wimlib.net/) is included with macUSB under its own license; see [Third Party Notices](#-third-party-notices).
 
 ---
 
@@ -259,7 +261,7 @@ When a Linux image is recognized, macUSB attempts to detect its distribution, ve
 
 ## 💾 Raw Image Writing
 
-macUSB can write `.iso` and `.img` files directly to external USB drives using **Tools → Write Raw Image to USB Drive…**.
+macUSB can write `.iso` and `.img` files directly to USB drives and SD cards using **Tools → Write Raw Image to USB Drive…**.
 
 This method can also be used when a Linux image is not recognized during analysis.
 
