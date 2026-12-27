@@ -45,7 +45,7 @@ SAME_AS_ENGLISH = {
     "de": {"App", "OK", "Version", "Website"},
     "es": {"App", "OK"},
     "fr": {"OK", "Version", "possible"},
-    "it": {"App", "OK", "Privacy", "Privacy - macUSB"},
+    "it": {"App", "OK", "Privacy"},
     "pl": {"OK"},
     "ru": set(),
 }

@@ -1497,7 +1497,7 @@ body.scrolled .theme-toggle::after {
   }
 }
 
-@media (max-width: 910px) {
+@media (max-width: 954px) {
   /* The footer links take a second row. */
   .not-found-page #footer {
     min-height: 274px;
@@ -1692,17 +1692,24 @@ body.scrolled .theme-toggle::after {
   }
 }
 
-@media (max-width: 476px) {
+@media (max-width: 520px) {
   /* The footer links take a third row. */
   .not-found-page #footer {
     min-height: 336px;
   }
 }
 
+@media (max-width: 354px) {
+  /* The footer links take a fourth row. */
+  .not-found-page #footer {
+    min-height: 368px;
+  }
+}
+
 @media (max-width: 320px) {
   /* The language links take a third row. */
   .not-found-page #footer {
-    min-height: 368px;
+    min-height: 400px;
   }
 }
 
