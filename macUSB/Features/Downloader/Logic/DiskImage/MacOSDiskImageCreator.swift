@@ -29,7 +29,7 @@ extension MontereyDownloadFlowModel {
         var installerWasStaged = false
 
         AppLogging.info(
-            "DMG creation started; installer=\(installerURL.path), destination=\(destination.url.path).",
+            "DMG creation started; installer=\(DiagnosticPath.name(installerURL)), destination=\(DiagnosticPath.name(destination.url)).",
             stage: .downloader, workflow: loggingWorkflow
         )
 
@@ -92,7 +92,7 @@ extension MontereyDownloadFlowModel {
                 diskImageStageStatus = .completed
                 completedStages.insert(.creatingDiskImage)
                 AppLogging.info(
-                    "DMG creation succeeded; image=\(destinationURL.path).",
+                    "DMG creation succeeded; image=\(DiagnosticPath.name(destinationURL)).",
                     stage: .downloader, workflow: loggingWorkflow
                 )
                 return .success(diskImageURL: destinationURL)
@@ -107,7 +107,7 @@ extension MontereyDownloadFlowModel {
                 diskImageStageStatus = .completed
                 completedStages.insert(.creatingDiskImage)
                 AppLogging.error(
-                    "DMG creation completed with source installer removal failure; image=\(destinationURL.path), retained installer=\(retainedURL.path), details=\(error.localizedDescription)",
+                    "DMG creation completed with source installer removal failure; image=\(DiagnosticPath.name(destinationURL)), retained installer=\(DiagnosticPath.name(retainedURL)), details=\(error.localizedDescription)",
                     stage: .downloader, workflow: loggingWorkflow
                 )
                 return .partialSuccess(

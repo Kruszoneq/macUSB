@@ -17,19 +17,19 @@ extension AnalysisLogic {
                 try task.run()
                 task.waitUntilExit()
             } catch {
-                self.logUnclassifiedError("Failed to start detaching the previous image: \(mountPath) (\(error.localizedDescription))")
+                self.logUnclassifiedError("Failed to start detaching the previous image: \(DiagnosticPath.name(mountPath)) (\(error.localizedDescription))")
                 return
             }
 
             if task.terminationStatus == 0 {
-                self.logUnclassified("Detached previously selected image: \(mountPath)")
+                self.logUnclassified("Detached previously selected image: \(DiagnosticPath.name(mountPath))")
             } else {
                 let stderrText = String(decoding: errorPipe.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
                     .trimmingCharacters(in: .whitespacesAndNewlines)
                 if stderrText.isEmpty {
-                    self.logUnclassifiedError("Detaching the previous image failed: \(mountPath) (exit code \(task.terminationStatus))")
+                    self.logUnclassifiedError("Detaching the previous image failed: \(DiagnosticPath.name(mountPath)) (exit code \(task.terminationStatus))")
                 } else {
-                    self.logUnclassifiedError("Detaching the previous image failed: \(mountPath): \(stderrText)")
+                    self.logUnclassifiedError("Detaching the previous image failed: \(DiagnosticPath.name(mountPath)): \(stderrText)")
                 }
             }
         }
@@ -80,8 +80,8 @@ extension AnalysisLogic {
             self.resetLinuxDetectionState()
             self.resetWindowsDetectionState()
         }
-        logUnclassified("Selected file path: \(url.path)")
-        logUnclassified("Source for version detection: \(url.path)")
+        logUnclassified("Selected file: \(DiagnosticPath.name(url))")
+        logUnclassified("Source for version detection: \(DiagnosticPath.name(url))")
         detachPreviousMountedImageAfterSelectionChange(previousMountedPath)
     }
 

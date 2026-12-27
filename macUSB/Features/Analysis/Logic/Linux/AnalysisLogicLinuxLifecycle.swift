@@ -75,7 +75,7 @@ extension AnalysisLogic {
         )
 
         self.logLinux("Recognized Linux image: \(result.displayName)")
-        self.logLinux("Linux source file: \(sourceURL.path)")
+        self.logLinux("Linux source file: \(DiagnosticPath.name(sourceURL))")
         self.logLinux("Linux details: distro=\(result.distro ?? "?") version=\(result.version ?? "?") edition=\(result.edition ?? "?") arch=\(result.archRaw ?? "?") arm=\(result.isARM ? "yes" : "no")")
         self.logLinux("Linux classification: rule=\(result.classificationRule) matched_signal=\(result.matchedSignal ?? "none") version_source=\(result.versionSource ?? "none")")
         self.logLinux("Linux gate_signals: \(result.gateSignals.joined(separator: ", "))")
@@ -138,9 +138,9 @@ extension AnalysisLogic {
         for mountPoint in session.mountPoints {
             let result = detachLinuxImageEntity(identifier: mountPoint)
             if result.success {
-                self.logLinux("Linux cleanup detach_ok identifier=\(mountPoint) stage=mount-point")
+                self.logLinux("Linux cleanup detach_ok identifier=\(DiagnosticPath.name(mountPoint)) stage=mount-point")
             } else {
-                self.logLinuxError("Linux cleanup detach_fail identifier=\(mountPoint) stage=mount-point details=\(result.details ?? "unknown")")
+                self.logLinuxError("Linux cleanup detach_fail identifier=\(DiagnosticPath.name(mountPoint)) stage=mount-point details=\(result.details ?? "unknown")")
             }
         }
 
@@ -154,7 +154,7 @@ extension AnalysisLogic {
 
     private func logLinuxAttachSessionSnapshot(_ session: LinuxImageAttachSession, reason: String) {
         self.logLinux(
-            "Linux mount session snapshot reason=\(reason) entities_count=\(session.entityCount) dev_entries=[\(session.devEntries.joined(separator: ", "))] mount_points=[\(session.mountPoints.joined(separator: ", "))]"
+            "Linux mount session snapshot reason=\(reason) entities_count=\(session.entityCount) dev_entries=[\(session.devEntries.joined(separator: ", "))] mount_points=[\(session.mountPoints.map { DiagnosticPath.name($0) }.joined(separator: ", "))]"
         )
     }
 

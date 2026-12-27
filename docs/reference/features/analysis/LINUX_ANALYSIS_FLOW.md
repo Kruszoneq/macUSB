@@ -152,7 +152,7 @@ When Linux fallback runs, logs must include:
 - transition entry from macOS detection to Linux fallback,
 - transition entry from mounted Linux detection to archive (`bsdtar`) fallback when needed,
 - image-analysis timeout session diagnostics (`runID`, timeout start, timeout finish when triggered),
-- timeout-triggered source-image detach diagnostics (mount path + success/failure),
+- timeout-triggered source-image detach diagnostics (mounted volume name + success/failure),
 - final Linux result string,
 - Linux gate signal list (`gate_signals`),
 - classification summary (`rule`, `matched_signal`, `version_source`),
@@ -169,7 +169,7 @@ When Linux fallback runs, logs must include:
 When manual raw-image selection runs, logs must include:
 
 - raw `.iso`/`.img` selection transition entry,
-- selected source path,
+- selected source file name,
 - resolved source file size in bytes (when available),
 - selected USB threshold in GB only,
 - explicit fallback log when source size is unavailable.

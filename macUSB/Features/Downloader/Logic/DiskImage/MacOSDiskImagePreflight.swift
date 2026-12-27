@@ -20,7 +20,7 @@ struct MacOSDiskImagePreflight {
               fileManager.isWritableFile(atPath: destinationURL.path)
         else {
             AppLogging.error(
-                "DMG download space preflight: destination directory unavailable or not writable: \(destinationURL.path).",
+                "DMG download space preflight: destination directory unavailable or not writable: \(DiagnosticPath.name(destinationURL)).",
                 stage: .downloader, workflow: workflow
             )
             throw MacOSDiskImagePreflightError.destinationUnavailable
@@ -84,7 +84,7 @@ struct MacOSDiskImagePreflight {
         }
 
         AppLogging.info(
-            "DMG download space preflight passed; planned file=\(destination.url.path).",
+            "DMG download space preflight passed; planned file=\(DiagnosticPath.name(destination.url)).",
             stage: .downloader, workflow: workflow
         )
     }

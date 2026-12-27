@@ -71,7 +71,7 @@ final class AnalysisChecksumViewModel: ObservableObject {
             } catch is CancellationError {
                 await MainActor.run {
                     AppLogging.info(
-                        "Source file SHA-256 calculation cancelled: \(sourceURL.path)",
+                        "Source file SHA-256 calculation cancelled: \(DiagnosticPath.name(sourceURL))",
                         stage: .analysis
                     )
                 }
@@ -81,7 +81,7 @@ final class AnalysisChecksumViewModel: ObservableObject {
             } catch {
                 await MainActor.run {
                     AppLogging.error(
-                        "Source file SHA-256 calculation failed for \(sourceURL.path): \(error.localizedDescription)",
+                        "Source file SHA-256 calculation failed for \(DiagnosticPath.name(sourceURL)): \(error.localizedDescription)",
                         stage: .analysis
                     )
                 }

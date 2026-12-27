@@ -43,10 +43,10 @@ extension AnalysisLogic {
             sourceMedia = media
             let disks = media.wholeDisks.sorted { $0.localizedStandardCompare($1) == .orderedAscending }
             let blocked = selectableUSBTargets.filter { isSourceMediaTarget($0) }.map(\.device)
-            log("Source media resolved: reason=\(reason), source=\(sourceURL?.path ?? "none"), wholeDisks=\(disks), identities=\(media.identities.sorted()), unresolved=\(media.unresolvedPaths), blockedTargets=\(blocked).", category: "USBSelection")
+            log("Source media resolved: reason=\(reason), source=\(DiagnosticPath.name(sourceURL)), wholeDisks=\(disks), identities=\(media.identities.sorted()), unresolved=\(media.unresolvedPaths.map { DiagnosticPath.name($0) }), blockedTargets=\(blocked).", category: "USBSelection")
         }
         guard let selected = selectedDrive, isSourceMediaTarget(selected) else { return }
-        log("Selected USB target cleared: device=\(selected.device) stores the source file \(sourceURL?.path ?? "none").", category: "USBSelection")
+        log("Selected USB target cleared: device=\(selected.device) stores the source file \(DiagnosticPath.name(sourceURL)).", category: "USBSelection")
         withAnimation(.easeInOut(duration: 0.24)) {
             heldUSBDiscoveryPresentation = nil
             usbTargetReadiness = .noSelection
@@ -59,7 +59,7 @@ extension AnalysisLogic {
     func presentSourceMediaTargetAlert(for drive: USBDrive) {
         guard !isUSBSelectionAlertPresented else { return }
         isUSBSelectionAlertPresented = true
-        log("User attempted to select the USB target that stores the source file: device=\(drive.device), source=\(selectedFileUrl?.path ?? "none").", category: "USBSelection")
+        log("User attempted to select the USB target that stores the source file: device=\(drive.device), source=\(DiagnosticPath.name(selectedFileUrl)).", category: "USBSelection")
         let alert = NSAlert()
         alert.icon = NSApp.applicationIconImage
         alert.alertStyle = .warning

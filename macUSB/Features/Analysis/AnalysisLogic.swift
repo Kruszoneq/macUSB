@@ -415,19 +415,19 @@ extension AnalysisLogic {
                 try task.run()
                 task.waitUntilExit()
             } catch {
-                logError("Image analysis timeout: failed to start detaching \(mountPath): \(error.localizedDescription)")
+                logError("Image analysis timeout: failed to start detaching \(DiagnosticPath.name(mountPath)): \(error.localizedDescription)")
                 continue
             }
 
             if task.terminationStatus == 0 {
-                log("Image analysis timeout: detached image \(mountPath).")
+                log("Image analysis timeout: detached image \(DiagnosticPath.name(mountPath)).")
             } else {
                 let stderrText = String(decoding: errorPipe.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
                     .trimmingCharacters(in: .whitespacesAndNewlines)
                 if stderrText.isEmpty {
-                    logError("Image analysis timeout: detaching failed for \(mountPath) (exit code \(task.terminationStatus)).")
+                    logError("Image analysis timeout: detaching failed for \(DiagnosticPath.name(mountPath)) (exit code \(task.terminationStatus)).")
                 } else {
-                    logError("Image analysis timeout: detaching failed for \(mountPath): \(stderrText)")
+                    logError("Image analysis timeout: detaching failed for \(DiagnosticPath.name(mountPath)): \(stderrText)")
                 }
             }
         }

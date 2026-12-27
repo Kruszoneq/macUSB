@@ -599,7 +599,7 @@ struct FinishUSBView: View {
     func performCleanupWithDelay() {
         isCleaning = true
         AppLogging.info(
-            "Finish cleanup requested: executor=app, detachMountPoint=\(shouldDetachMountPoint), mountPoint=\(mountPoint.path), temporaryPath=\(tempWorkURL.path).",
+            "Finish cleanup requested: executor=app, detachMountPoint=\(shouldDetachMountPoint), mountPoint=\(DiagnosticPath.name(mountPoint)), temporary=\(DiagnosticPath.name(tempWorkURL)).",
             stage: .usb,
             workflow: loggingWorkflow
         )
@@ -624,7 +624,7 @@ struct FinishUSBView: View {
                 unmountTask.arguments = ["detach", self.mountPoint.path, "-force"]
                 try? unmountTask.run()
                 unmountTask.waitUntilExit()
-                let detachMessage = "Finish cleanup image detach completed: path=\(self.mountPoint.path), exitCode=\(unmountTask.terminationStatus)."
+                let detachMessage = "Finish cleanup image detach completed: name=\(DiagnosticPath.name(self.mountPoint)), exitCode=\(unmountTask.terminationStatus)."
                 if unmountTask.terminationStatus == 0 {
                     AppLogging.info(detachMessage, stage: .usb, workflow: self.loggingWorkflow)
                 } else {
@@ -636,7 +636,7 @@ struct FinishUSBView: View {
                 do {
                     try FileManager.default.removeItem(at: self.tempWorkURL)
                     AppLogging.info(
-                        "Fallback cleanup removed temporary files: path=\(self.tempWorkURL.path).",
+                        "Fallback cleanup removed temporary files: name=\(DiagnosticPath.name(self.tempWorkURL)).",
                         stage: .usb,
                         workflow: self.loggingWorkflow
                     )
@@ -655,7 +655,7 @@ struct FinishUSBView: View {
                     } else {
                         success = false
                         AppLogging.error(
-                            "Fallback cleanup failed: path=\(self.tempWorkURL.path), error=\(error.localizedDescription)",
+                            "Fallback cleanup failed: name=\(DiagnosticPath.name(self.tempWorkURL)), error=\(error.localizedDescription)",
                             stage: .usb,
                             workflow: self.loggingWorkflow
                         )
@@ -664,7 +664,7 @@ struct FinishUSBView: View {
                 }
             } else {
                 AppLogging.info(
-                    "Fallback cleanup skipped: temporary files were already absent at path=\(self.tempWorkURL.path).",
+                    "Fallback cleanup skipped: temporary files were already absent: name=\(DiagnosticPath.name(self.tempWorkURL)).",
                     stage: .usb,
                     workflow: self.loggingWorkflow
                 )

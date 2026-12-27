@@ -47,7 +47,7 @@ extension UniversalInstallationView {
             return
         }
 
-        log("Windows source answer file detected: path=\(existingPath).", category: "WindowsInstallFlow")
+        log("Windows source answer file detected: name=\(DiagnosticPath.name(existingPath)).", category: "WindowsInstallFlow")
 
         let alert = NSAlert()
         alert.icon = NSApp.applicationIconImage

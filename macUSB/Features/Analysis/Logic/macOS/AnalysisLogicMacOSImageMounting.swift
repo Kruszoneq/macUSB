@@ -23,7 +23,7 @@ extension AnalysisLogic {
             }
 
             foundLegacyPath = true
-            self.log("Found legacy installer path: \(installerURL.path)")
+            self.log("Found legacy installer: \(DiagnosticPath.name(installerURL))")
 
             if let installerInfo = validatedMountedInstallerInfo(
                 from: installerURL,
@@ -36,7 +36,7 @@ extension AnalysisLogic {
         }
 
         if !foundLegacyPath {
-            self.log("Legacy 'Install Mac OS X' installer path not found in: \(mountURL.path)")
+            self.log("Legacy 'Install Mac OS X' installer not found in: \(DiagnosticPath.name(mountURL))")
         }
 
         return nil
@@ -61,7 +61,7 @@ extension AnalysisLogic {
                 return (legacyInfo.name, legacyInfo.rawVersion, legacyInfo.appURL, mountPoint)
             }
 
-            self.logError("Rejected image .app as a macOS installer: \(inspection.decisionReason) [path=\(installerURL.path)]")
+            self.logError("Rejected image .app as a macOS installer: \(inspection.decisionReason) [name=\(DiagnosticPath.name(installerURL))]")
             return nil
         }
 
@@ -90,7 +90,7 @@ extension AnalysisLogic {
                 candidateText.contains("tiger") ||
                 candidateText.contains("leopard") ||
                 candidateText.contains("panther") else {
-            self.log("Found legacy SystemVersion.plist, but the .app name does not look like a macOS installer (\(context)): \(inspection.appURL.path)")
+            self.log("Found legacy SystemVersion.plist, but the .app name does not look like a macOS installer (\(context)): \(DiagnosticPath.name(inspection.appURL))")
             return nil
         }
 
@@ -191,7 +191,7 @@ extension AnalysisLogic {
         self.log("Attaching image (DMG/ISO/CDR)")
         if detectPreMountedSource,
            let mountPoint = mountedPathForAlreadyAttachedImage(sourceURL: dmgUrl) {
-            self.log("Selected image .\(dmgUrl.pathExtension.lowercased()) is already mounted in macOS: \(mountPoint)")
+            self.log("Selected image .\(dmgUrl.pathExtension.lowercased()) is already mounted in macOS: \(DiagnosticPath.name(mountPoint))")
             return (mountedReadInfo: nil, sourceAlreadyMountedPath: mountPoint, mountedImagePath: nil)
         }
 
@@ -208,7 +208,7 @@ extension AnalysisLogic {
             self.logError("Failed to start hdiutil attach: \(error.localizedDescription)")
             if detectPreMountedSource,
                let mountPoint = mountedPathForAlreadyAttachedImage(sourceURL: dmgUrl) {
-                self.log("Source image was already mounted after attach launch failed: \(mountPoint)")
+                self.log("Source image was already mounted after attach launch failed: \(DiagnosticPath.name(mountPoint))")
                 return (mountedReadInfo: nil, sourceAlreadyMountedPath: mountPoint, mountedImagePath: nil)
             }
             return nil
@@ -227,7 +227,7 @@ extension AnalysisLogic {
             }
             if detectPreMountedSource,
                let mountPoint = mountedPathForAlreadyAttachedImage(sourceURL: dmgUrl) {
-                self.log("Source image was already mounted after attach failed: \(mountPoint)")
+                self.log("Source image was already mounted after attach failed: \(DiagnosticPath.name(mountPoint))")
                 return (mountedReadInfo: nil, sourceAlreadyMountedPath: mountPoint, mountedImagePath: nil)
             }
             return nil
@@ -237,7 +237,7 @@ extension AnalysisLogic {
             self.logError("Failed to read image information")
             if detectPreMountedSource,
                let mountPoint = mountedPathForAlreadyAttachedImage(sourceURL: dmgUrl) {
-                self.log("Source image was already mounted after plist read failed: \(mountPoint)")
+                self.log("Source image was already mounted after plist read failed: \(DiagnosticPath.name(mountPoint))")
                 return (mountedReadInfo: nil, sourceAlreadyMountedPath: mountPoint, mountedImagePath: nil)
             }
             return nil
@@ -260,7 +260,7 @@ extension AnalysisLogic {
                     }
                 }
 
-                self.log("Mounted image: \(mp) [id: \(mountId)]")
+                self.log("Mounted image: \(DiagnosticPath.name(mp)) [id: \(mountId)]")
                 let mUrl = URL(fileURLWithPath: mp)
                 let mountedSystemVersion = mountedSystemUserVisibleVersion(from: mUrl)
                 if let mountedSystemVersion {
@@ -277,7 +277,7 @@ extension AnalysisLogic {
 
                 if let appCandidates = rootAppCandidates(in: mUrl) {
                     if appCandidates.isEmpty {
-                        self.log("No .app bundle found in mounted image: \(mp)")
+                        self.log("No .app bundle found in mounted image: \(DiagnosticPath.name(mp))")
                     } else {
                         self.log("Found .app bundles in mounted image (\(appCandidates.count)). Checking deterministically by name.")
                         for appCandidate in appCandidates {
@@ -290,16 +290,16 @@ extension AnalysisLogic {
                                 return (mountedReadInfo: installerInfo, sourceAlreadyMountedPath: nil, mountedImagePath: mp)
                             }
                         }
-                        self.log("No .app bundle in mounted image passed macOS installer validation: \(mp)")
+                        self.log("No .app bundle in mounted image passed macOS installer validation: \(DiagnosticPath.name(mp))")
                     }
                 } else {
-                    self.log("Failed to read mounted image directory: \(mp)")
+                    self.log("Failed to read mounted image directory: \(DiagnosticPath.name(mp))")
                 }
             }
         }
         self.log("Attempted to attach the image and find a valid macOS installer .app, but none was found.")
         if let firstMountedImagePath {
-            self.log("No macOS installer .app in mounted image. Keeping mount point for further analysis: \(firstMountedImagePath)")
+            self.log("No macOS installer .app in mounted image. Keeping mount point for further analysis: \(DiagnosticPath.name(firstMountedImagePath))")
             return (mountedReadInfo: nil, sourceAlreadyMountedPath: nil, mountedImagePath: firstMountedImagePath)
         }
         self.logError("Failed to read image information")
@@ -328,7 +328,7 @@ extension AnalysisLogic {
                         mountId = bsd
                     }
                 }
-                self.log("Mounted image (PPC): \(mp) [id: \(mountId)]", workflow: .ppc)
+                self.log("Mounted image (PPC): \(DiagnosticPath.name(mp)) [id: \(mountId)]", workflow: .ppc)
                 return mp
             }
         }

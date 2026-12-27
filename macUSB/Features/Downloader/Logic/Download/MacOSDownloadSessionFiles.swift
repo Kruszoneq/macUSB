@@ -6,7 +6,7 @@ extension MontereyDownloadFlowModel {
         let minimumRequired = Int64((Double(requiredBytes) * 2.5).rounded(.up))
 
         AppLogging.info(
-            "Download space preflight: checking temporary directory volume \(probeURL.path).",
+            "Download space preflight: checking temporary directory volume \(DiagnosticPath.name(probeURL)).",
             stage: .downloader, workflow: loggingWorkflow
         )
 
@@ -18,7 +18,7 @@ extension MontereyDownloadFlowModel {
             availableBytes = Int64(values.volumeAvailableCapacityForImportantUsage ?? 0)
         } catch {
             AppLogging.error(
-                "Download space preflight: could not read available space for \(probeURL.path): \(error.localizedDescription)",
+                "Download space preflight: could not read available space for \(DiagnosticPath.name(probeURL)): \(error.localizedDescription)",
                 stage: .downloader, workflow: loggingWorkflow
             )
             throw error

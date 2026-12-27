@@ -84,7 +84,7 @@ extension UniversalInstallationView {
             try preflightTargetVolumeWriteAccess(drive.url)
         } catch {
             guard usbMonitor?.loss == nil else { return }
-            logError("Target volume write preflight failed: path=\(drive.url.path), error=\(error.localizedDescription)")
+            logError("Target volume write preflight failed: name=\(DiagnosticPath.name(drive.url)), error=\(error.localizedDescription)")
             if cancellationRequestedBeforeWorkflowStart {
                 completeCancellationFlow()
                 return
@@ -133,7 +133,7 @@ extension UniversalInstallationView {
                     try FileManager.default.createDirectory(at: tempWorkURL, withIntermediateDirectories: true)
                     var workflowRequest = try prepareHelperWorkflowRequest(for: drive)
                     if !isWindowsWorkflow && !isLinuxWorkflow {
-                        log("Workflow selected: kind=\(workflowRequest.workflowKind.rawValue), source=\(workflowRequest.sourceAppPath), target=\(workflowRequest.targetBSDName), preformat=\(workflowRequest.needsPreformat), catalina=\(workflowRequest.isCatalina), sierra=\(workflowRequest.isSierra).")
+                        log("Workflow selected: kind=\(workflowRequest.workflowKind.rawValue), source=\(DiagnosticPath.name(workflowRequest.sourceAppPath)), target=\(workflowRequest.targetBSDName), preformat=\(workflowRequest.needsPreformat), catalina=\(workflowRequest.isCatalina), sierra=\(workflowRequest.isSierra).")
                     }
                     let transferTotals = calculateTransferStageTotals(for: workflowRequest)
                     DispatchQueue.main.async {
@@ -1027,7 +1027,7 @@ extension UniversalInstallationView {
         let copiedBytesSnapshot = String(helperCopiedBytes)
 
         AppLogging.info(
-            "Transfer monitor fallback (\(reason)); stage=\(stageKey), requestedBSD=\(helperTransferMonitoringRequestedBSDName), targetPath=\(helperTransferMonitoringTargetVolumePath), failures=\(failureCount), speedSnapshotMBps=\(speedSnapshot), stagePercentSnapshot=\(stagePercentSnapshot), copiedBytes=\(copiedBytesSnapshot), totalBytes=\(totalBytesSnapshot)",
+            "Transfer monitor fallback (\(reason)); stage=\(stageKey), requestedBSD=\(helperTransferMonitoringRequestedBSDName), targetVolume=\(DiagnosticPath.name(helperTransferMonitoringTargetVolumePath)), failures=\(failureCount), speedSnapshotMBps=\(speedSnapshot), stagePercentSnapshot=\(stagePercentSnapshot), copiedBytes=\(copiedBytesSnapshot), totalBytes=\(totalBytesSnapshot)",
             stage: .usb,
             workflow: creationLogWorkflow
         )
@@ -1048,7 +1048,7 @@ extension UniversalInstallationView {
         }
 
         AppLogging.info(
-            "Transfer monitor recovery; stage=\(stageKey), requestedBSD=\(helperTransferMonitoringRequestedBSDName), targetPath=\(helperTransferMonitoringTargetVolumePath), previousFailures=\(previousFailures)",
+            "Transfer monitor recovery; stage=\(stageKey), requestedBSD=\(helperTransferMonitoringRequestedBSDName), targetVolume=\(DiagnosticPath.name(helperTransferMonitoringTargetVolumePath)), previousFailures=\(previousFailures)",
             stage: .usb,
             workflow: creationLogWorkflow
         )

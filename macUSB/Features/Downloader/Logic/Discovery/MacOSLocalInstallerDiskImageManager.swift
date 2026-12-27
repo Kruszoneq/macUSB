@@ -89,7 +89,7 @@ final class MacOSLocalInstallerDiskImageManager: @unchecked Sendable {
 
         guard failures.isEmpty else {
             AppLogging.error(
-                "Local installer image cleanup failed; temporary directory remains at \(temporaryRoot.path). \(failures.joined(separator: " | "))",
+                "Local installer image cleanup failed; temporary directory remains at \(DiagnosticPath.name(temporaryRoot)). \(failures.joined(separator: " | "))",
                 stage: .downloader, workflow: .discovery
             )
             throw MacOSLocalInstallerCleanupFailure(failures: failures)
@@ -100,7 +100,7 @@ final class MacOSLocalInstallerDiskImageManager: @unchecked Sendable {
                 try fileManager.removeItem(at: temporaryRoot)
             } catch {
                 AppLogging.error(
-                    "Could not remove temporary local installer discovery directory \(temporaryRoot.path): \(error.localizedDescription)",
+                    "Could not remove temporary local installer discovery directory \(DiagnosticPath.name(temporaryRoot)): \(error.localizedDescription)",
                     stage: .downloader, workflow: .discovery
                 )
                 throw MacOSLocalInstallerCleanupFailure(

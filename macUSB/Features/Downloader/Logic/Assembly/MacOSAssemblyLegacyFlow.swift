@@ -21,7 +21,7 @@ extension MontereyDownloadFlowModel {
         let mountURL = workspaceURL.appendingPathComponent("RecoveryHDMount_\(UUID().uuidString)", isDirectory: true)
 
         AppLogging.info(
-            "Legacy assembly: start entry=\(entry.name) \(entry.version), workspace=\(workspaceURL.path)",
+            "Legacy assembly: start entry=\(entry.name) \(entry.version), workspace=\(DiagnosticPath.name(workspaceURL))",
             stage: .downloader, workflow: loggingWorkflow
         )
         AppLogging.info(
@@ -43,7 +43,7 @@ extension MontereyDownloadFlowModel {
         defer {
             if recoveryMounted {
                 AppLogging.info(
-                    "Legacy assembly: cleanup detach recovery mount=\(mountURL.path)",
+                    "Legacy assembly: cleanup detach recovery mount=\(DiagnosticPath.name(mountURL))",
                     stage: .downloader, workflow: loggingWorkflow
                 )
                 _ = detachDiskImageWithRetry(
@@ -66,7 +66,7 @@ extension MontereyDownloadFlowModel {
         let payloadURL = expandedURL.appendingPathComponent("Payload", isDirectory: true)
         let appURL = try locateInstallerApp(in: payloadURL)
         AppLogging.info(
-            "Legacy assembly: detected app bundle path=\(appURL.path)",
+            "Legacy assembly: detected app bundle name=\(DiagnosticPath.name(appURL))",
             stage: .downloader, workflow: loggingWorkflow
         )
         let sharedSupportURL = appURL.appendingPathComponent("Contents/SharedSupport", isDirectory: true)
@@ -112,7 +112,7 @@ extension MontereyDownloadFlowModel {
         buildStatusText = String(localized: "downloader.assembly.status.finishing_resources", table: "Downloader")
         buildProgress = 0.74
         AppLogging.info(
-            "Legacy assembly: detach recovery mount=\(mountURL.path)",
+            "Legacy assembly: detach recovery mount=\(DiagnosticPath.name(mountURL))",
             stage: .downloader, workflow: loggingWorkflow
         )
         _ = detachDiskImageWithRetry(
@@ -129,7 +129,7 @@ extension MontereyDownloadFlowModel {
         )
         if destinationURL.lastPathComponent != preferredName {
             AppLogging.info(
-                "Legacy assembly: name collision in /Applications, using \(destinationURL.lastPathComponent)",
+                "Legacy assembly: name collision in the Applications folder, using \(destinationURL.lastPathComponent)",
                 stage: .downloader, workflow: loggingWorkflow
             )
         }
@@ -143,7 +143,7 @@ extension MontereyDownloadFlowModel {
         }
 
         AppLogging.info(
-            "Legacy assembly: installer ready path=\(destinationURL.path)",
+            "Legacy assembly: installer ready name=\(DiagnosticPath.name(destinationURL))",
             stage: .downloader, workflow: loggingWorkflow
         )
         return destinationURL
@@ -226,12 +226,12 @@ extension MontereyDownloadFlowModel {
 
         if destinationURL.lastPathComponent != preferredName {
             AppLogging.info(
-                "Oldest assembly: name collision in /Applications, using \(destinationURL.lastPathComponent)",
+                "Oldest assembly: name collision in the Applications folder, using \(destinationURL.lastPathComponent)",
                 stage: .downloader, workflow: loggingWorkflow
             )
         }
         AppLogging.info(
-            "Oldest assembly: installer ready path=\(destinationURL.path)",
+            "Oldest assembly: installer ready name=\(DiagnosticPath.name(destinationURL))",
             stage: .downloader, workflow: loggingWorkflow
         )
 
@@ -394,7 +394,7 @@ extension MontereyDownloadFlowModel {
     ) async throws {
         guard let installESDSourceURL = locateInstallESD(in: expandedPackageRootURL) else {
             AppLogging.error(
-                "Oldest assembly: InstallESD.dmg missing from expanded package \(expandedPackageRootURL.path) for \(entry.version)",
+                "Oldest assembly: InstallESD.dmg missing from expanded package \(DiagnosticPath.name(expandedPackageRootURL)) for \(entry.version)",
                 stage: .downloader, workflow: loggingWorkflow
             )
             throw DownloadFailureReason.assemblyFailed(
@@ -402,7 +402,7 @@ extension MontereyDownloadFlowModel {
             )
         }
         AppLogging.info(
-            "Oldest assembly: found InstallESD.dmg source=\(installESDSourceURL.path)",
+            "Oldest assembly: found InstallESD.dmg source=\(DiagnosticPath.name(installESDSourceURL))",
             stage: .downloader, workflow: loggingWorkflow
         )
 
