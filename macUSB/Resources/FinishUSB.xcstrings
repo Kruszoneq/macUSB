@@ -6936,6 +6936,196 @@
         }
       }
     },
+    "finish.windows.error.copy.failed.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Installationsdateien konnten nicht auf das USB-Laufwerk kopiert werden. Überprüfe das Laufwerk und versuche es erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The installer files couldn’t be copied to the USB drive. Check the drive and try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se han podido copiar los archivos de instalación en la unidad USB. Comprueba la unidad y vuelve a intentarlo."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کپی فایل‌های نصب روی درایو USB ممکن نبود. درایو را بررسی کنید و دوباره تلاش کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de copier les fichiers d’installation sur le support USB. Vérifiez le support et réessayez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile copiare i file di installazione sull’unità USB. Controlla l’unità e riprova."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インストールファイルをUSBドライブにコピーできませんでした。ドライブを確認して、もう一度試してください。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De installatiebestanden kunnen niet naar de USB-schijf worden gekopieerd. Controleer de schijf en probeer het opnieuw."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można skopiować plików instalatora na nośnik USB. Sprawdź nośnik i spróbuj ponownie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível copiar os arquivos de instalação para a unidade USB. Verifique a unidade e tente novamente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось скопировать установочные файлы на USB-накопитель. Проверьте накопитель и повторите попытку."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurulum dosyaları USB sürücüye kopyalanamadı. Sürücüyü denetleyip yeniden deneyin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося скопіювати інсталяційні файли на USB-накопичувач. Перевірте накопичувач і спробуйте ще раз."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể sao chép các tệp cài đặt vào ổ USB. Hãy kiểm tra ổ đĩa rồi thử lại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法将安装文件拷贝到 USB 驱动器。请检查驱动器，然后重试。"
+          }
+        }
+      }
+    },
+    "finish.windows.error.copy.target_access_denied.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS hat den Zugriff auf das USB-Laufwerk blockiert. Aktiviere den Festplattenvollzugriff für macUSB in den Systemeinstellungen, öffne die App erneut und versuche es noch einmal."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS blocked access to the USB drive. Turn on Full Disk Access for macUSB in System Settings, reopen the app, and try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS ha bloqueado el acceso a la unidad USB. Activa el acceso total al disco para macUSB en Ajustes del Sistema, vuelve a abrir la app e inténtalo de nuevo."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS دسترسی به درایو USB را مسدود کرد. دسترسی کامل به دیسک را برای macUSB در تنظیمات سیستم روشن کنید، برنامه را دوباره اجرا کنید و بار دیگر تلاش کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS a bloqué l’accès au support USB. Activez l’accès complet au disque pour macUSB dans Réglages Système, rouvrez l’app et réessayez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS ha bloccato l’accesso all’unità USB. Attiva l’accesso completo al disco per macUSB in Impostazioni di Sistema, riapri l’app e riprova."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOSがUSBドライブへのアクセスをブロックしました。システム設定でmacUSBのフルディスクアクセスをオンにし、アプリを再度開いてから、もう一度試してください。"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS heeft de toegang tot de USB-schijf geblokkeerd. Schakel volledige schijftoegang voor macUSB in via Systeeminstellingen, open de app opnieuw en probeer het nog eens."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS zablokował dostęp do nośnika USB. Włącz Pełny dostęp do dysku dla macUSB w Ustawieniach systemowych, otwórz aplikację ponownie i spróbuj jeszcze raz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS bloqueou o acesso à unidade USB. Ative o Acesso Total ao Disco para o macUSB nos Ajustes do Sistema, reabra o app e tente novamente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Система macOS заблокировала доступ к USB-накопителю. Включите полный доступ к диску для macUSB в Системных настройках, перезапустите приложение и повторите попытку."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS, USB sürücüye erişimi engelledi. Sistem Ayarları’nda macUSB için Tam Disk Erişimi’ni açın, uygulamayı yeniden açın ve tekrar deneyin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Система macOS заблокувала доступ до USB-накопичувача. Увімкніть повний доступ до диска для macUSB у Системних параметрах, перезапустіть програму й спробуйте ще раз."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS đã chặn quyền truy cập vào ổ USB. Hãy bật quyền truy cập đầy đủ vào ổ đĩa cho macUSB trong Cài đặt hệ thống, mở lại ứng dụng rồi thử lại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 已阻止访问 USB 驱动器。请在“系统设置”中为 macUSB 打开“完全磁盘访问权限”，重新打开 App，然后重试。"
+          }
+        }
+      }
+    },
     "finish.windows.error.wim_export.directory_creation.description" : {
       "extractionState" : "manual",
       "localizations" : {

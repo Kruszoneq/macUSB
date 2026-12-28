@@ -347,6 +347,9 @@ extension UniversalInstallationView {
                                     } else if let macUSBootMessage = windowsMacUSBootErrorMessage(for: result) {
                                         workflowResultDetailMessage = macUSBootMessage
                                         workflowResultErrorPresentation = nil
+                                    } else if let copyErrorKey = windowsCopyErrorKey(for: result) {
+                                        workflowResultDetailMessage = copyErrorKey
+                                        workflowResultErrorPresentation = nil
                                     } else {
                                         workflowResultDetailMessage = result.errorMessage
                                         workflowResultErrorPresentation = nil

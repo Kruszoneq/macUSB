@@ -8,6 +8,7 @@ Finish screen must report:
 - cleanup result state.
 - for a macOS installer classified as prerelease during analysis, keep the separate `BETA` badge visible beside the normalized system name; its tint follows the finish result card tone.
 - for Linux workflow failures, show a localized warning card (orange tone) with localized title + localized error description mapped from helper failure context (not raw helper error text).
+- Windows file copy failures use the localized presentation defined in [Windows Copy Failure](#windows-copy-failure).
 - Windows WIM conversion preflight/export-directory failures use the localized presentation defined in [Windows WIM Failure and Cleanup](#windows-wim-failure-and-cleanup).
 - a standard macOS workflow stopped by `createinstallmedia` verification opens the finish screen only after its alert is closed. A verification error is a failure; automatic cancellation (unrecognized signature without analysis consent) is a cancelled result. The details card resolves `finish.macos.createinstallmedia.verification.{changed,signature_lost,sha256_unavailable,auto_cancelled}.description` from `FinishUSB.xcstrings`; helper reasons stay in logs.
 - after successful creation, show a localized eject-action card for safe ejection of the selected target whole-disk (`diskX`).
@@ -40,6 +41,21 @@ App-termination path must execute centralized source-image cleanup for Windows/L
 - Finish-screen cleanup, emergency installation cleanup, downloader cleanup, tracked-image detach, and termination cleanup own cleanup-operation tokens for their full execution.
 
 Downloader-specific cleanup behavior is detailed in `docs/reference/features/downloader/DOWNLOADER.md`.
+
+### Windows Copy Failure
+
+When the `rsync` command of `windows_create_media` fails, the helper returns a shared `HelperWindowsCopyErrorLocalizationKey` identifier in the existing workflow-result `errorMessage` field instead of raw tool output:
+
+| Error key under `finish.windows.error.copy` | Meaning |
+| --- | --- |
+| `target_access_denied.description` | `rsync` reported `Operation not permitted` with the full path of the prepared target volume, as it does when macOS denies opening the volume |
+| `failed.description` | Any other copy failure, including a command that did not start |
+
+The helper inspects every output line, because `rsync` reports the denied target first and then a second process adds a generic line such as `unexpected end of file`. Once detected, a denied target is not replaced by later lines.
+
+The app shows the Full Disk Access guidance only when Full Disk Access is not confirmed. If it is confirmed, a denied target uses `failed.description`. The finish screen resolves both keys from `FinishUSB.xcstrings`. The raw `rsync` lines, the exit code, and the recognized reason stay in the diagnostic log.
+
+The target is already formatted at this point, so a failed copy leaves incomplete media.
 
 ### Windows WIM Failure and Cleanup
 

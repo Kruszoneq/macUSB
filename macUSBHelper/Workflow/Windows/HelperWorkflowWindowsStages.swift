@@ -176,10 +176,11 @@ extension HelperWorkflowExecutor {
             shouldAdvancePercent: false
         )
 
-        try runWindowsStreamingStageCommand(
+        try runWindowsCopyCommand(
             stage: stage,
             executable: rsyncPlan.executable,
-            arguments: createArguments
+            arguments: createArguments,
+            targetPath: targetCanonicalPath
         )
     }
 
@@ -370,10 +371,11 @@ extension HelperWorkflowExecutor {
         ("/usr/bin/rsync", ["-rlt", "-h", "--progress"], "legacy-progress")
     }
 
-    private func runWindowsStreamingStageCommand(
+    func runWindowsStreamingStageCommand(
         stage: WorkflowStage,
         executable: String,
-        arguments: [String]
+        arguments: [String],
+        onOutputLine: (String) -> Void = { _ in }
     ) throws {
         let process = Process()
         if let requesterUID = request.requesterUID, requesterUID > 0 {
@@ -405,6 +407,14 @@ extension HelperWorkflowExecutor {
             stateQueue.sync {
                 activeProcess = nil
             }
+            emitProgress(
+                stageKey: stage.key,
+                titleKey: stage.titleKey,
+                percent: latestPercent,
+                statusKey: stage.statusKey,
+                logLine: "Windows command launch failed: executable=\(DiagnosticPath.name(executable)), error=\(error)",
+                shouldAdvancePercent: false
+            )
             throw HelperExecutionError.failed(
                 stage: stage.key,
                 exitCode: -1,
@@ -420,6 +430,7 @@ extension HelperWorkflowExecutor {
             }
             buffer.append(chunk)
             drainBufferedOutputLines(from: &buffer) { line in
+                onOutputLine(line)
                 handleOutputLine(line, stage: stage)
             }
         }
@@ -428,6 +439,7 @@ extension HelperWorkflowExecutor {
            let line = String(data: buffer, encoding: .utf8)?
             .trimmingCharacters(in: .whitespacesAndNewlines),
            !line.isEmpty {
+            onOutputLine(line)
             handleOutputLine(line, stage: stage)
         }
 

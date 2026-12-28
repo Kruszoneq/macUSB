@@ -11,6 +11,11 @@ enum HelperWindowsWimErrorLocalizationKey: String {
     case bundledToolUnavailable = "finish.windows.error.wimlib_bundle.description"
 }
 
+enum HelperWindowsCopyErrorLocalizationKey: String {
+    case targetAccessDenied = "finish.windows.error.copy.target_access_denied.description"
+    case copyFailed = "finish.windows.error.copy.failed.description"
+}
+
 /// Keys the helper returns in `DownloaderAssemblyResultPayload.errorKey`; the app shows the
 /// matching `Downloader` catalog text.
 enum HelperDownloaderErrorLocalizationKey: String {

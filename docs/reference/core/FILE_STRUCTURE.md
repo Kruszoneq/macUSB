@@ -95,6 +95,7 @@
 - `macUSB/Features/Installation/Windows/CreatorWindowsHelperLogic.swift` — Windows helper request construction and workflow start routing.
 - `macUSB/Features/Installation/Windows/Autounattend/*` — unattended-setup configuration and persistence, existing-file decision, source language inspection, summary card, and options sheet.
 - `macUSB/Features/Installation/Windows/CreatorWindowsMacUSBootPreflightLogic.swift` — BIOS-only helper capability preflight and one-shot helper reload recovery before destructive confirmation.
+- `macUSB/Features/Installation/Windows/CreatorWindowsCopyErrorLogic.swift` — localized Windows file copy failure key, including the Full Disk Access condition.
 - `macUSB/Features/Installation/Windows/CreatorWindowsMacUSBootErrorLogic.swift` — localized macUSBoot stage-failure presentation.
 - `macUSB/Features/Installation/Windows/CreatorWindowsUnmountRecoveryLogic.swift` — Windows unmount-busy prompt/retry recovery flow.
 - `macUSB/Features/Installation/Windows/CreationProgressWindowsMapping.swift` — Windows stage mapping for shared progress UI.
@@ -205,6 +206,7 @@
 - `macUSBHelper/Workflow/HelperPrivateWorkDirectory.swift` — private work directory for standard-workflow installer copies and the Windows bundled `wimlib-imagex` copy and, under its own folder name, downloader assembly copies.
 - `macUSBHelper/Workflow/Linux/*` — Linux raw-copy stage builder, parser, and disk ops.
 - `macUSBHelper/Workflow/Windows/*` — Windows ISO-copy stage builder, exact formatted-target partition and mount-point resolution, boot-mode-aware source/target validation, progress parsing, and verification.
+- `macUSBHelper/Workflow/Windows/HelperWorkflowWindowsCopyErrorLogic.swift` — denied-target detection in `rsync` output and the copy failure key.
 - `macUSBHelper/Workflow/Windows/HelperWorkflowWindowsBundledWimlib.swift` — private copy and code-signature verification of the bundled `wimlib-imagex` before a WIM split.
 - `macUSBHelper/Workflow/Windows/MacUSBoot/*` — BIOS-only macUSBoot artifact validation, Disk Arbitration guard, raw-disk layout validation, transaction, disk operations, and orchestration.
 - `macUSBHelper/DownloaderAssembly/*`
