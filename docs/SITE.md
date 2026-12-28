@@ -33,7 +33,7 @@ When the English text changes, change the translations too. `python3 tools/check
 
 Text that is right to keep in English goes into `NAMES` (names, the same in every language) or `SAME_AS_ENGLISH` (words of one language) in the script. Commands to type belong in `<code>` or `<span class="kbd">`, which the script leaves alone.
 
-To add a language, copy the pages from an existing one and translate them, and add its own landing page screenshots. Then add its `hreflang` link to every page, its link to every footer, its block to `404.html`, its addresses to `sitemap.xml`, and its [release notes](#release-notes). The check reports what is missing. Also add its column to [GLOSSARY.md](GLOSSARY.md) and its words to `SAME_AS_ENGLISH`. Instrument Sans has only Latin letters here, so a language in another script, such as Russian, uses the system font for the whole page. Add it to the `:root:lang()` rule at the top of the stylesheet, and leave out the font preload.
+To add a language, copy the pages from an existing one and translate them, and add its own landing page screenshots and [link preview](#search-and-sharing). Then add its `hreflang` link to every page, its link to every footer, its block to `404.html`, its addresses to `sitemap.xml`, and its [release notes](#release-notes). The check reports what is missing. Also add its column to [GLOSSARY.md](GLOSSARY.md) and its words to `SAME_AS_ENGLISH`. Instrument Sans has only Latin letters here, so a language in another script, such as Russian, uses the system font for the whole page. Add it to the `:root:lang()` rule at the top of the stylesheet, and leave out the font preload.
 
 ## Landing page (`index.html`)
 
@@ -67,7 +67,8 @@ The wimlib footnote tells visitors about a separate program under its own licens
 
 The page title, description, canonical URL, preview image, and JSON-LD data describe the same product in several places. When one changes, check the others, including the minimum macOS version. Preview images need an absolute production URL:
 
-- `macusb-preview.png` (wide) appears when a link is shared. Every page points to it in its `og:` tags.
+- `macusb-home-preview.png` (wide) appears when a link to the landing page is shared. It shows the main heading, so each language has its own file, such as `pl/assets/social/macusb-home-preview.png`. When the heading changes, replace the image and its `og:image:alt` text.
+- `macusb-preview.png` (wide) appears when a link to any other page is shared. It has only the app icon and name, so all languages use the same file.
 - `macusb-search-preview.png` (square) is the image for search engines, set in the landing page's JSON-LD.
 
 `sitemap.xml` lists the pages meant for search engines, and `robots.txt` points to it. Add each new page to the sitemap, but leave out redirects, partials, and the 404 page.
