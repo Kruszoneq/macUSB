@@ -41,7 +41,7 @@ The page should answer three questions quickly: what macUSB does, why it is wort
 
 | Section | Purpose |
 |---|---|
-| Hero | Says what the app is, offers the download with the latest version and its changes, and shows the app at work |
+| Hero | Says what the app is, offers the download with the latest version, its changes, and a short demo, and shows the app at work |
 | `#downloader` | Official macOS installers, directly from Apple |
 | `#platform-support` | Windows and Linux images are recognized before writing, and other images can be written as they are |
 | `#compatibility` | The range of supported systems, with a link to the page that lists them all |
@@ -58,6 +58,8 @@ The screenshots follow the language of the page and the theme, including the vis
 - When a screenshot changes, replace it in both themes and in every language.
 
 The order and the set of sections can change as the app develops. The section `id`s may be linked from outside, so keep them where practical.
+
+The demo is a link to YouTube, not an embedded player, so the page loads nothing from YouTube and the privacy notice stays true. When a new demo replaces it, change the address in every language.
 
 The supported systems must agree with the app's README. SHA-256 verification after writing applies only to Linux and raw images, so do not promise it for macOS or Windows.
 

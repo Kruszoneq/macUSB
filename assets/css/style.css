@@ -650,6 +650,13 @@ body.scrolled .theme-toggle::after {
   line-height: 1.7;
 }
 
+.release-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 12px;
+}
+
 /* A screenshot comes as a light and a dark image. Both need loading="lazy", so the hidden one is not downloaded. */
 :root:not([data-theme='dark']) img.dark-only,
 :root[data-theme='dark'] img.light-only {
@@ -1693,6 +1700,15 @@ body.scrolled .theme-toggle::after {
 }
 
 @media (max-width: 520px) {
+  /* The version takes its own row, with both links below it, so no dot is left at the end of a row. */
+  .release-line [data-latest-version] {
+    flex-basis: 100%;
+  }
+
+  .release-line [data-latest-version] + .release-line-dot {
+    display: none;
+  }
+
   /* The footer links take a third row. */
   .not-found-page #footer {
     min-height: 336px;
