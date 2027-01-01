@@ -1,8 +1,7 @@
 /* --- Latest release fetch --- */
 (function () {
-  let latestVersionLabel = null;
+  let latestVersion = null;
   let latestDmgUrl = null;
-  let fetchFailed = false;
 
   function getReleaseTargets() {
     return Array.from(document.querySelectorAll('[data-latest-version]'));
@@ -15,13 +14,8 @@
   function renderVersionTargets() {
     const releaseTargets = getReleaseTargets();
     releaseTargets.forEach((node) => {
-      if (latestVersionLabel) {
-        node.textContent = latestVersionLabel;
-        node.style.opacity = '1';
-      } else if (fetchFailed) {
-        node.textContent = 'Latest release';
-        node.style.opacity = '0.9';
-      }
+      // Until the version is known, the node keeps the text written in the page.
+      if (latestVersion) node.textContent = node.dataset.latestVersion.replace('{version}', latestVersion);
     });
   }
 
@@ -33,7 +27,10 @@
     });
   }
 
-  if (!getReleaseTargets().length && !getDownloadButtons().length) return;
+  // The footer loads later and brings its own version label and download button.
+  const awaitsFooter = Boolean(document.getElementById('footer'));
+  if (!awaitsFooter && !getReleaseTargets().length && !getDownloadButtons().length) return;
+
   const userAgent = navigator.userAgent || '';
   const isIPadDesktopMode = /Macintosh/.test(userAgent) && navigator.maxTouchPoints > 1;
   const isMobileOrTablet =
@@ -46,7 +43,7 @@
       return response.json();
     })
     .then((data) => {
-      latestVersionLabel = `Latest version: ${data.tag_name}`;
+      latestVersion = data.tag_name;
       renderVersionTargets();
 
       const latestDmgAsset = Array.isArray(data.assets)
@@ -58,8 +55,6 @@
     })
     .catch((error) => {
       console.log('Version fetch error:', error);
-      fetchFailed = true;
-      renderVersionTargets();
     });
 
   document.addEventListener('partial:loaded', () => {

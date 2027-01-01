@@ -1,0 +1,403 @@
+<!-- Translated release notes, shown by release-notes.js. docs/SITE.md explains how to add a version. -->
+
+<article data-version="v2.7" data-date="2027-01-01">
+  <p>macUSB v2.7 stawia na bezpieczniejsze tworzenie nośników instalacyjnych: stale monitoruje wybrany nośnik, weryfikuje podpisy Apple instalatorów macOS i&nbsp;lepiej chroni przed wymazaniem niewłaściwego nośnika. Ta wersja umożliwia też pobieranie plików IPSW systemu macOS, wznawia przerwane pobieranie, rozpoznaje więcej systemów opartych na Linuksie, zawiera narzędzie potrzebne do dzielenia dużych obrazów Windows oraz dopracowuje interfejs i&nbsp;tłumaczenia w&nbsp;całej aplikacji.</p>
+  <h3>Dodano</h3>
+  <ul>
+    <li>Pobieranie plików IPSW systemu macOS dla Maców z&nbsp;układem scalonym Apple i&nbsp;maszyn wirtualnych, dostępne w&nbsp;opcjach modułu pobierania.</li>
+    <li>Rozpoznawanie obrazów TrueNAS, Proxmox VE, Proxmox Backup Server, Proxmox Datacenter Manager, XCP-ng i&nbsp;openmediavault oraz lepsze wykrywanie innych obrazów Linux, w&nbsp;tym Debian Live (<a href="https://github.com/Kruszoneq/macUSB/issues/150">#150</a>).</li>
+    <li>Rozpoznawanie wersji macOS przeznaczonych tylko dla wybranych modeli Maca. Moduł pobierania oznacza je, wyświetla listę obsługiwanych modeli i&nbsp;prosi o&nbsp;potwierdzenie przed pobraniem.</li>
+    <li>Przybliżony czas pozostały do końca pobierania macOS.</li>
+  </ul>
+  <h3>Bezpieczeństwo</h3>
+  <ul>
+    <li>Wybrany nośnik jest teraz stale monitorowany od potwierdzenia wyboru aż do wysunięcia. Jeśli zostanie odłączony lub podmieniony, operacja zostanie przerwana i&nbsp;pojawi się komunikat o&nbsp;możliwym stanie zapisanych na nim danych.</li>
+    <li>W&nbsp;przypadku instalatorów OS X Yosemite i&nbsp;nowszych weryfikowany jest podpis Apple narzędzia <code>createinstallmedia</code> oraz dołączonych do niego frameworków i&nbsp;bibliotek. Weryfikacja odbywa się podczas analizy i&nbsp;ponownie podczas tworzenia nośnika.</li>
+    <li>Kopie instalatorów z&nbsp;dowiązaniami symbolicznymi, które wskazują lokalizacje poza aplikacją, są teraz odrzucane przed sformatowaniem nośnika.</li>
+    <li>Pobrane instalatory macOS, których przygotowanie wymaga uprawnień administratora, są teraz ponownie weryfikowane na chronionej kopii, do której inne aplikacje nie mają dostępu.</li>
+    <li>Dysk, z&nbsp;którego działa macOS, nie pojawia się już na liście wyboru celu, a&nbsp;nośnika USB zawierającego wybrany instalator lub obraz nie można wybrać jako celu.</li>
+    <li>Wzmocniono zabezpieczenia narzędzia pomocniczego podczas tworzenia nośników instalacyjnych.</li>
+  </ul>
+  <h3>Zmiany</h3>
+  <ul>
+    <li>Narzędzie <code>wimlib</code>, potrzebne w&nbsp;przypadku obrazów Windows z&nbsp;dużym plikiem <code>install.wim</code>, jest teraz dołączone do macUSB i&nbsp;nie trzeba go już instalować osobno. Licencję opisano w <a href="https://github.com/Kruszoneq/macUSB#-third-party-notices">informacjach o&nbsp;oprogramowaniu innych firm</a>.</li>
+    <li>Miejsce zapisu instalatora jako obrazu dysku <code>.dmg</code> wybiera się teraz po kliknięciu przycisku pobierania.</li>
+    <li>Brak pełnego dostępu do dysku nie uniemożliwia już pobierania instalatorów macOS.</li>
+    <li>Uproszczono komunikat o&nbsp;pełnym dostępie do dysku i&nbsp;dodano przycisk <strong>Więcej informacji</strong>.</li>
+    <li>Obsługę zewnętrznych dysków twardych można teraz wyłączyć bez kończenia działania aplikacji, a&nbsp;znacznik obok polecenia <strong>Opcje → Obsługuj zewnętrzne dyski twarde</strong> pokazuje, czy jest ona włączona.</li>
+    <li>Powiadomienia włącza się i&nbsp;wyłącza teraz jednym poleceniem: <strong>Opcje → Pokazuj powiadomienia</strong>.</li>
+    <li>Wyeksportowane logi diagnostyczne zawierają teraz tylko nazwy plików i&nbsp;folderów zamiast pełnych ścieżek.</li>
+    <li>Zaktualizowano ikony Windows, dodano osobną ikonę dla systemu Windows 7 i&nbsp;starszych oraz wprowadzono wspólną ikonę z&nbsp;pingwinem Tux dla wszystkich rozpoznanych dystrybucji Linuksa.</li>
+  </ul>
+  <h3>Naprawiono</h3>
+  <ul>
+    <li>Aplikacja mogła wymazać niewłaściwy nośnik, jeśli wybrany nośnik podmieniono przy otwartym oknie potwierdzenia rozpoczęcia lub wymuszenia odmontowania (<a href="https://github.com/Kruszoneq/macUSB/issues/147">#147</a>, <a href="https://github.com/Kruszoneq/macUSB/issues/153">#153</a>).</li>
+    <li>Po utworzeniu nośnika aplikacja mogła wysunąć inne urządzenie.</li>
+    <li>Pobieranie macOS zaczynało się od nowa po utracie połączenia lub zmianie sieci. Teraz jest wznawiane od miejsca, w&nbsp;którym się zatrzymało (<a href="https://github.com/Kruszoneq/macUSB/issues/151">#151</a>).</li>
+    <li>Po anulowanym lub nieudanym pobieraniu pozostawały niedokończone pliki tymczasowe.</li>
+    <li>Wersje macOS dla wybranych modeli Maca zastępowały w&nbsp;module pobierania wersję dla wszystkich Maców.</li>
+    <li>Nie udawało się zapisać obrazów dysku <code>.dmg</code> na nośnikach w&nbsp;formacie ExFAT i&nbsp;HFS+.</li>
+    <li>Ekran analizy zawieszał się po wybraniu innego pliku w&nbsp;trakcie analizy.</li>
+    <li>Polecenie <strong>Sprawdź uaktualnienia…</strong> informowało, że aplikacja jest aktualna, mimo nieudanego połączenia.</li>
+    <li>Menu języka zaznaczało więcej niż bieżący wybór i&nbsp;wyświetlało prośbę o&nbsp;ponowne uruchomienie, nawet gdy język aplikacji się nie zmienił.</li>
+  </ul>
+  <h3>Ulepszenia</h3>
+  <ul>
+    <li>Łatwiej rozpoznać cel: zamiast standardu USB widać teraz nazwę nośnika, a&nbsp;potwierdzenie wymazania podaje nazwę nośnika lub woluminu.</li>
+    <li>Ostrzeżenia dotyczące woluminów wybranych z&nbsp;klawiszem <strong>Option&nbsp;(⌥)</strong> jasno informują, że wymazany zostanie tylko wybrany wolumin.</li>
+    <li>Podczas przygotowywania nośników Mac OS X Lion, OS X Mountain Lion i&nbsp;OS X Mavericks nie jest już przepisywany cały obraz instalatora.</li>
+    <li>Błędy kopiowania plików Windows są teraz opisane zrozumiałym komunikatem, który podpowiada też, co zrobić, gdy macOS zablokuje dostęp do nośnika USB.</li>
+    <li>Ujednolicono teksty i&nbsp;tłumaczenia w&nbsp;całej aplikacji zgodnie z&nbsp;wytycznymi Apple Human Interface Guidelines i&nbsp;aktualną terminologią macOS.</li>
+    <li>Ujednolicono format rozmiarów, prędkości pobierania i&nbsp;czasu, dopasowując go do języka aplikacji i&nbsp;regionu ustawionego w&nbsp;macOS. Ilość pobranych danych dotyczy teraz całego pobierania.</li>
+    <li>Poprawiono czytelność kolorowych kart, plakietek, wskazówek na ekranie analizy i&nbsp;nieaktywnych elementów sterujących.</li>
+    <li>Usprawniono obszar wyboru pliku, który reaguje teraz tylko na przeciągnięcie jednego obsługiwanego pliku.</li>
+    <li>Brak nośnika USB nie jest już przedstawiany jako błąd.</li>
+    <li>Dopracowano drobne szczegóły interfejsu w&nbsp;całej aplikacji.</li>
+  </ul>
+  <hr>
+  <p>macUSB zawiera <code>wimlib-imagex</code> 1.14.5 na licencji GPLv3 lub nowszej. <a href="https://github.com/Kruszoneq/macUSB/tree/v2.7/ThirdParty/wimlib">Licencja i&nbsp;kod źródłowy</a></p>
+</article>
+
+<article data-version="v2.6" data-date="2026-10-25">
+  <p>macUSB v2.6 wprowadza obsługę kart SD, eksport logów z&nbsp;poprzedniej sesji i&nbsp;opcję automatycznego pomijania ekranu powitalnego. Ta wersja rozszerza też wybór woluminów o&nbsp;starsze instalatory Mac OS X i&nbsp;OS X, dostosowuje wymaganą pojemność nośnika do rozmiaru źródła oraz usprawnia wykrywanie nośników, diagnostykę i&nbsp;tworzenie instalatorów Windows.</p>
+  <h3>Dodano</h3>
+  <ul>
+    <li>Możliwość tworzenia nośników instalacyjnych na kartach SD we wbudowanych i&nbsp;zewnętrznych czytnikach.</li>
+    <li>Możliwość wyeksportowania zachowanych logów z&nbsp;poprzedniej sesji po ponownym uruchomieniu aplikacji: <strong>Pomoc → Eksportuj logi z&nbsp;poprzedniej sesji...</strong>.</li>
+    <li>Opcję <strong>Opcje → Automatycznie pomijaj ekran startowy</strong>, która od razu otwiera ekran analizy, jeśli wszystkie testy przy uruchamianiu zakończą się pomyślnie. Ekran powitalny pozostaje widoczny, jeśli podczas uruchamiania trzeba zaktualizować lub automatycznie naprawić narzędzie pomocnicze.</li>
+    <li>Język niderlandzki i&nbsp;perski (<a href="https://github.com/Kruszoneq/macUSB/pull/131">#131</a>, <a href="https://github.com/Kruszoneq/macUSB/pull/142">#142</a>).</li>
+  </ul>
+  <h3>Zmiany</h3>
+  <ul>
+    <li>Minimalna wymagana pojemność nośnika docelowego lub wybranego woluminu jest teraz obliczana na podstawie rozmiaru instalatora lub obrazu źródłowego, z&nbsp;zapasem 5%. Mniejsze źródła nie wymagają już domyślnie nośnika 16&nbsp;GB.</li>
+    <li>Instalatory Mac OS X Lion, OS X Mountain Lion i&nbsp;OS X Mavericks można teraz tworzyć także na wybranych woluminach GPT/HFS+. Przytrzymanie klawisza <strong>Option&nbsp;(⌥)</strong> podczas wybierania celu pokazuje odpowiednie woluminy, dzięki czemu nie trzeba od nowa partycjonować całego nośnika.</li>
+    <li>Eksportowane logi diagnostyczne są teraz zapisywane w&nbsp;plikach <code>.log</code> zamiast <code>.txt</code>.</li>
+  </ul>
+  <h3>Naprawiono</h3>
+  <ul>
+    <li>Komunikaty o&nbsp;nieobsługiwanych instalatorach Windows i&nbsp;Windows Server na ekranie analizy podają teraz poprawnie najstarsze obsługiwane wersje: Windows Vista i&nbsp;Windows Server 2008 R2.</li>
+    <li>Niektóre komunikaty o&nbsp;błędach narzędzia pomocniczego nie pojawiały się w&nbsp;języku aplikacji.</li>
+    <li>Okno szczegółów znikało po nieudanej naprawie narzędzia pomocniczego.</li>
+    <li>Błąd podczas dzielenia plików <code>install.wim</code> z&nbsp;kompresją typu solid mógł uniemożliwić utworzenie nośnika instalacyjnego Windows (<a href="https://github.com/Kruszoneq/macUSB/pull/141">#141</a>).</li>
+  </ul>
+  <h3>Ulepszenia</h3>
+  <ul>
+    <li>Ujednolicono język i&nbsp;format komunikatów diagnostycznych aplikacji i&nbsp;narzędzia pomocniczego. Są one zapisywane po angielsku niezależnie od języka interfejsu.</li>
+    <li>Usprawniono wykrywanie i&nbsp;weryfikację nośników USB i&nbsp;kart SD, doprecyzowano komunikaty o&nbsp;dostępności i&nbsp;pojemności oraz ograniczono zbędne odświeżanie listy nośników.</li>
+    <li>Dodano wskazówkę o&nbsp;przytrzymaniu klawisza <strong>Option&nbsp;(⌥)</strong>, aby zobaczyć dostępne woluminy. Pojawia się ona po rozpoznaniu obsługiwanego instalatora macOS, OS X lub Mac OS X, gdy dostępny jest zgodny wolumin.</li>
+    <li>Dostosowano układ interfejsu i&nbsp;kierunek strzałek nawigacji do języka perskiego, który zapisuje się od prawej do lewej.</li>
+  </ul>
+</article>
+
+<article data-version="v2.5" data-date="2026-09-20">
+  <p>macUSB v2.5 rozszerza możliwości tworzenia nośników o&nbsp;zapis surowych obrazów dysków i&nbsp;eksport pobranych instalatorów macOS do plików DMG. Ta wersja usprawnia też wybór docelowego nośnika USB, działanie modułu pobierania, ochronę trwających operacji, działanie narzędzia pomocniczego w&nbsp;tle i&nbsp;ogólną spójność wizualną aplikacji.</p>
+  <h3>Dodano</h3>
+  <ul>
+    <li>Możliwość zapisywania surowych obrazów <code>.iso</code> i <code>.img</code> na dyskach zewnętrznych: <strong>Narzędzia → Zapisz surowy obraz na nośniku…</strong>.</li>
+    <li>Możliwość zapisywania pobranych instalatorów macOS jako obrazów dysku <code>.dmg</code>.</li>
+    <li>Skrót klawiszowy <strong>Option&nbsp;(⌥) + L</strong> do eksportowania logów diagnostycznych.</li>
+  </ul>
+  <h3>Zmiany</h3>
+  <ul>
+    <li>Ręczne oznaczanie nierozpoznanych plików <code>.iso</code> jako obrazów Linux zastąpiono funkcją zapisu surowego obrazu.</li>
+    <li>Język aplikacji można teraz zmienić tylko przed rozpoczęciem analizy pliku lub przed otwarciem modułu pobierania.</li>
+    <li>Zaktualizowano ogólną ikonę systemu Linux, aby pasowała do ikon poszczególnych dystrybucji.</li>
+    <li>Po rozpoznaniu instalatora macOS lub Mac OS X na liście wyboru celu widać teraz całe fizyczne nośniki USB.</li>
+    <li>W&nbsp;przypadku instalatorów OS X Yosemite i&nbsp;nowszych przytrzymanie klawisza <strong>Option&nbsp;(⌥)</strong> podczas wybierania celu pokazuje zgodne woluminy GPT/HFS+, których można użyć bez formatowania całego nośnika.</li>
+  </ul>
+  <h3>Naprawiono</h3>
+  <ul>
+    <li>Nie udawało się utworzyć nośnika instalacyjnego Windows, gdy inny podłączony wolumin miał taką samą nazwę jak wybrany cel.</li>
+    <li>Moduł pobierania nieprawidłowo wykrywał dostępne publiczne wersje beta macOS.</li>
+    <li>Narzędzie pomocnicze pozostawało aktywne w&nbsp;tle po zamknięciu macUSB.</li>
+  </ul>
+  <h3>Ulepszenia</h3>
+  <ul>
+    <li>Aplikacji nie można już przypadkowo zamknąć podczas trwającej operacji. Najpierw operacja musi się zakończyć lub trzeba ją ręcznie anulować.</li>
+    <li>Ulepszono animacje w&nbsp;module pobierania i&nbsp;podczas tworzenia nośnika USB, w&nbsp;tym wyświetlanie listy wersji oraz przejścia między wyborem instalatora, pobieraniem i&nbsp;podsumowaniem.</li>
+    <li>Usprawniono sprawdzanie wymaganych uprawnień i&nbsp;dostępności narzędzia pomocniczego przed rozpoczęciem pobierania instalatora macOS.</li>
+    <li>Przycisk instalacji Rosetty korzysta teraz ze stylu Liquid Glass i&nbsp;wyświetla potwierdzenie po udanej instalacji.</li>
+    <li>Odświeżono ikonę aplikacji.</li>
+  </ul>
+</article>
+
+<article data-version="v2.4" data-date="2026-08-02">
+  <p>macUSB v2.4 wprowadza obsługę macOS 27&nbsp;Golden Gate i&nbsp;umożliwia tworzenie nośników instalacyjnych Windows, które uruchamiają się na komputerach ze starszym BIOS-em.</p>
+  <h3>Dodano: Windows</h3>
+  <ul>
+    <li>Tworzenie instalacyjnych nośników USB z&nbsp;systemami Windows Vista, Windows 7 i&nbsp;Windows Server 2008 R2.</li>
+    <li>Wybór trybu uruchamiania BIOS lub UEFI dla systemów od Windows 8 do Windows 10 oraz od Windows Server 2012 R2 do Windows Server 2022.</li>
+    <li>Sprawdzanie, czy wybrany obraz Windows obsługuje dany tryb uruchamiania.</li>
+    <li>Program rozruchowy <a href="https://github.com/Kruszoneq/macUSBoot">macUSBoot</a> na nośnikach przygotowanych w&nbsp;trybie BIOS, który pozwala uruchomić instalator Windows na komputerach ze starszym BIOS-em.</li>
+  </ul>
+  <h3>Dodano: pobieranie instalatorów</h3>
+  <ul>
+    <li>Automatyczne wykrywanie instalatorów macOS w&nbsp;folderze Aplikacje. Wersje dostępne na Macu są oznaczane jako pobrane.</li>
+    <li>Wyszukiwanie i&nbsp;pobieranie publicznych wersji beta udostępnianych przez Apple, w&nbsp;tym macOS 27&nbsp;Golden Gate.</li>
+    <li>Ostrzeżenie wyświetlane na Macach z&nbsp;procesorem Intel przed pobraniem macOS 27&nbsp;Golden Gate. Wyjaśnia ono, że utworzenie nośnika USB z&nbsp;tym instalatorem wymaga Maca z&nbsp;układem scalonym Apple.</li>
+  </ul>
+  <h3>Dodano: macOS</h3>
+  <ul>
+    <li>Rozpoznawanie i&nbsp;oznaczanie wersji beta podczas analizy instalatora.</li>
+    <li>Tworzenie instalacyjnych nośników USB z&nbsp;systemem macOS 27&nbsp;Golden Gate.</li>
+    <li>Sprawdzanie przed rozpoczęciem tworzenia nośnika USB, czy architektura instalatora jest zgodna z&nbsp;architekturą Maca.</li>
+    <li>Sprawdzanie dostępności Rosetty 2 na Macach z&nbsp;układem scalonym Apple i&nbsp;systemem macOS 27, gdy używany jest starszy instalator macOS przeznaczony tylko dla procesorów Intel.</li>
+  </ul>
+  <h3>Zmiany</h3>
+  <ul>
+    <li>Dostosowano wykrywanie pełnego dostępu do dysku do macOS 27&nbsp;Golden Gate.</li>
+    <li>Aktywny etap pobierania wyróżnia teraz efekt Liquid Glass.</li>
+  </ul>
+  <h3>Ulepszenia</h3>
+  <ul>
+    <li>Na ekranie podsumowania można wymusić wysunięcie nośnika USB, gdy zwykłe wysunięcie się nie powiedzie, na przykład gdy Spotlight indeksuje nośnik.</li>
+    <li>Ulepszono komunikaty i&nbsp;układ ekranu wyświetlanego, gdy brakuje narzędzi potrzebnych do utworzenia nośnika Windows.</li>
+    <li>Dostosowano minimalną pojemność nośnika USB do rozmiarów obrazów Linux i&nbsp;Windows.</li>
+  </ul>
+  <h3>Naprawiono</h3>
+  <ul>
+    <li>Podczas kopiowania plików z&nbsp;obrazu ISO przy tworzeniu nośnika Windows mógł wystąpić błąd, jeśli na Macu zainstalowano inną wersję programu <code>rsync</code>.</li>
+  </ul>
+</article>
+
+<article data-version="v2.3.1" data-date="2026-06-30">
+  <p>Ta wersja wzmacnia zabezpieczenia aplikacji dzięki wzajemnej weryfikacji podpisów kodu przed operacjami uprzywilejowanymi. Usprawnia też analizę pliku źródłowego i&nbsp;informuje o&nbsp;aktualizacji narzędzia pomocniczego.</p>
+  <h3>Ulepszenia</h3>
+  <ul>
+    <li>Wzmocniono zabezpieczenia narzędzia pomocniczego: aplikacja i&nbsp;narzędzie działające w&nbsp;tle muszą teraz wzajemnie zweryfikować swoje zaufane podpisy kodu, zanim wykonają jakąkolwiek operację uprzywilejowaną.</li>
+    <li>Usprawniono analizę źródeł macOS. Zwykłe pakiety <code>.app</code> i&nbsp;obrazy dysków bez prawidłowego instalatora macOS są teraz odrzucane.</li>
+    <li>Dodano powiadomienie w&nbsp;aplikacji, które informuje o&nbsp;automatycznej aktualizacji narzędzia pomocniczego po aktualizacji macUSB.</li>
+  </ul>
+</article>
+
+<article data-version="v2.3" data-date="2026-06-25">
+  <p>macUSB v2.3 dodaje nowe opcje konfiguracji instalatorów Windows 10 i&nbsp;Windows 11 oparte na mechanizmie autounattend. Przygotowany nośnik USB może automatycznie wykonać wybrane kroki konfiguracji i&nbsp;ominąć niektóre wymagania instalacji. Ta wersja oblicza też sumy kontrolne SHA-256 rozpoznanych obrazów dysków.</p>
+  <h3>Dodano: Windows</h3>
+  <p>Opcje automatycznej konfiguracji instalatorów Windows 10 i&nbsp;Windows 11 (<a href="https://github.com/Kruszoneq/macUSB/issues/72">#72</a>), które pozwalają:</p>
+  <ul>
+    <li>Ominąć sprawdzanie wymagań sprzętowych, w&nbsp;tym TPM 2.0, Secure Boot i&nbsp;co najmniej 4&nbsp;GB pamięci RAM (tylko Windows 11).</li>
+    <li>Automatycznie przenieść ustawienia języka i&nbsp;regionu z&nbsp;macOS.</li>
+    <li>Ominąć wymóg logowania na konto Microsoft.</li>
+    <li>Ominąć wymóg połączenia z&nbsp;siecią Wi-Fi podczas wstępnej konfiguracji.</li>
+    <li>Wyłączyć automatyczne szyfrowanie partycji funkcją BitLocker na woluminie docelowym.</li>
+    <li>Automatycznie utworzyć wstępnie zdefiniowane lokalne konto użytkownika.</li>
+    <li>Automatycznie odrzucić prośby o&nbsp;zgodę na wysyłanie danych diagnostycznych i&nbsp;śledzenie.</li>
+  </ul>
+  <h3>Dodano: inne</h3>
+  <ul>
+    <li>Obliczanie sumy kontrolnej SHA-256 rozpoznanych obrazów źródłowych <code>.iso</code>, <code>.cdr</code> i <code>.dmg</code>.</li>
+    <li>Możliwość zapisywania obrazów <code>.img</code> z&nbsp;systemem Linux: <strong>Narzędzia → Zapisz surowy obraz Linux (.img)...</strong> (<a href="https://github.com/Kruszoneq/macUSB/issues/69">#69</a>).</li>
+  </ul>
+  <h3>Naprawiono</h3>
+  <ul>
+    <li>W&nbsp;niektórych wersjach językowych podczas tworzenia instalatora Windows błędnie pojawiała się nazwa „Linux”.</li>
+  </ul>
+</article>
+
+<article data-version="v2.2" data-date="2026-05-17">
+  <p>macUSB v2.2 rozpoznaje pliki <code>.iso</code> z&nbsp;systemami Windows i&nbsp;Linux oraz tworzy rozruchowe nośniki USB z&nbsp;oboma systemami.</p>
+  <h3>Dodano: Linux</h3>
+  <ul>
+    <li>Rozpoznawanie plików <code>.iso</code> z&nbsp;systemem Linux. Ekran analizy pokazuje nazwę, wersję, architekturę i&nbsp;ikonę dystrybucji.</li>
+    <li>Oznaczanie architektury ARM w&nbsp;rozpoznanych źródłach Linux.</li>
+    <li>Osobny proces tworzenia rozruchowych nośników USB z&nbsp;systemem Linux, który zapisuje obraz poleceniem <code>dd</code>, a&nbsp;następnie weryfikuje go za pomocą SHA-256.</li>
+  </ul>
+  <h3>Dodano: Windows</h3>
+  <ul>
+    <li>Rozpoznawanie instalatorów Windows w&nbsp;plikach <code>.iso</code>, od Windows XP i&nbsp;Windows Server 2003, wraz z&nbsp;wykrywaniem wersji i&nbsp;architektury.</li>
+    <li>Oznaczanie architektury ARM w&nbsp;rozpoznanych źródłach Windows.</li>
+    <li>Osobny proces tworzenia rozruchowych nośników USB z&nbsp;systemem Windows (Windows 8 i&nbsp;nowsze oraz Windows Server 2012 i&nbsp;nowsze). Obejmuje on formatowanie nośnika jako MBR + FAT32, automatyczne dzielenie plików <code>.wim</code> na części <code>.swm</code> za pomocą <code>wimlib</code> i&nbsp;weryfikację zapisu.</li>
+    <li>Sprawdzanie dostępności <code>wimlib</code>, gdy wybrany instalator Windows wymaga podzielenia pliku <code>.wim</code>.</li>
+  </ul>
+  <h3>Dodano: inne</h3>
+  <ul>
+    <li>Wysuwanie nośnika USB na ekranie podsumowania.</li>
+    <li>Podstawową obsługę paska Touch Bar, na którym pojawiają się elementy identyfikacji aplikacji.</li>
+  </ul>
+  <h3>Ulepszenia</h3>
+  <ul>
+    <li>Usprawniono obsługę urządzeń USB, których macOS nie może zamontować. Po rozpoznaniu źródła macOS ekran analizy wyraźnie o&nbsp;tym informuje i&nbsp;kieruje do Narzędzia dyskowego.</li>
+    <li>Analiza kończy się teraz automatycznie po 20 sekundach z&nbsp;czytelną informacją o&nbsp;nierozpoznanym systemie, jeśli nie uda się zidentyfikować wybranego źródła.</li>
+    <li>Okno aplikacji nie jest już automatycznie wyśrodkowywane przy uruchomieniu.</li>
+    <li>Ekran analizy pokazuje teraz nazwę wybranego pliku źródłowego zamiast pełnej ścieżki.</li>
+    <li>Wprowadzono drobne poprawki wyglądu na kolejnych ekranach.</li>
+  </ul>
+</article>
+
+<article data-version="v2.1.1" data-date="2026-04-18">
+  <p>Ta aktualizacja zwiększa niezawodność instalatorów starszych wersji macOS i&nbsp;odświeża wybrane teksty interfejsu.</p>
+  <h3>Naprawiono: pobieranie instalatorów</h3>
+  <ul>
+    <li>Usprawniono budowanie instalatorów <code>.app</code> dla systemów macOS Yosemite, El Capitan i&nbsp;Sierra, aby zapobiec problemom z&nbsp;podpisem pakietu, które mogły pojawiać się podczas instalacji.</li>
+  </ul>
+  <h3>Ulepszenia</h3>
+  <ul>
+    <li>Poprawiono jakość włoskiego tłumaczenia (<a href="https://github.com/Kruszoneq/macUSB/pull/48">#48</a>).</li>
+    <li>Zaktualizowano hasło aplikacji na ekranie startowym.</li>
+  </ul>
+</article>
+
+<article data-version="v2.1" data-date="2026-04-08">
+  <p>macUSB v2.1 wprowadza wbudowany moduł pobierania macOS, bardziej niezawodne narzędzie pomocnicze, które naprawia się automatycznie po aktualizacji, i&nbsp;dopracowany proces tworzenia nośników USB.</p>
+  <h3>Nowość: moduł pobierania</h3>
+  <ul>
+    <li>Moduł pobierania jest dostępny w&nbsp;menu <strong>Narzędzia → Pobierz instalator macOS...</strong> oraz na ekranie analizy po kliknięciu przycisku <strong>Pobierz</strong>.</li>
+    <li>Instalatory są wyszukiwane w&nbsp;katalogu Apple i&nbsp;grupowane według systemów. Można też wyświetlić wszystkie dostępne wersje.</li>
+    <li>Cały proces jest podzielony na etapy: połączenie, pobieranie plików, weryfikacja, budowanie instalatora i&nbsp;końcowe czyszczenie.</li>
+    <li>Instalator jest weryfikowany przez sprawdzenie podpisu pakietu i&nbsp;integralności danych, zależnie od wersji systemu i&nbsp;dostępnych metod weryfikacji.</li>
+    <li>Instalatory można przygotować zarówno z&nbsp;nowszych, jak i&nbsp;starszych źródeł Apple, w&nbsp;tym dla systemu Sierra i&nbsp;ze starszych oficjalnych plików z&nbsp;witryny wsparcia Apple.</li>
+    <li>Podsumowanie pokazuje statystyki pobierania, szczegóły lokalizacji docelowej i&nbsp;przycisk <strong>Pokaż w&nbsp;Finderze</strong>.</li>
+    <li>Z&nbsp;podsumowania można jednym kliknięciem przejść do analizy i&nbsp;od razu użyć pobranego instalatora do utworzenia nośnika USB.</li>
+  </ul>
+  <h3>Ulepszenia</h3>
+  <ul>
+    <li>Naprawa narzędzia pomocniczego jest teraz bardziej niezawodna i&nbsp;powtarzalna, zwłaszcza gdy macOS tymczasowo blokuje lub opóźnia jego aktywację w&nbsp;tle. Przywracanie działania po ponownych próbach połączenia jest stabilniejsze.</li>
+    <li>Naprawa narzędzia pomocniczego jest teraz wyświetlana jako alert systemowy, co zwiększa spójność interfejsu i&nbsp;ułatwia śledzenie jej przebiegu.</li>
+    <li>Po aktualizacji aplikacji narzędzie pomocnicze naprawia się teraz automatycznie, aby zapewnić zgodność z&nbsp;nowymi funkcjami.</li>
+    <li>Mac nie przechodzi w&nbsp;stan uśpienia podczas pobierania macOS i&nbsp;tworzenia instalatora USB.</li>
+    <li>Wprowadzono drobne poprawki wyglądu na etapie tworzenia nośnika USB.</li>
+  </ul>
+</article>
+
+<article data-version="v2.0.2" data-date="2026-03-19">
+  <p>Ta wersja zwiększa niezawodność tworzenia instalatorów dzięki dokładniejszemu sprawdzaniu docelowego nośnika USB oraz skuteczniejszej obsłudze nietypowych sytuacji podczas działania narzędzia pomocniczego i&nbsp;analizy źródła.</p>
+  <h3>Zmiany</h3>
+  <ul>
+    <li>Minimalna pojemność nośnika USB zależy teraz od wykrytej wersji instalatora: Sonoma i&nbsp;starsze wymagają 16&nbsp;GB, a&nbsp;Sequoia i&nbsp;nowsze 32&nbsp;GB.</li>
+    <li>Wybranie nośnika USB z&nbsp;systemem plików APFS blokuje teraz przejście do następnego kroku. Aplikacja wyjaśnia, jak ręcznie sformatować nośnik w&nbsp;Narzędziu dyskowym, aby kontynuować.</li>
+  </ul>
+  <h3>Ulepszenia</h3>
+  <ul>
+    <li>Usprawniono naprawę narzędzia pomocniczego: diagnostyka jest czytelniejsza, a&nbsp;przywracanie działania bardziej niezawodne, gdy macOS blokuje aktywację narzędzia w&nbsp;tle.</li>
+    <li>Gdy wybrany obraz źródłowy <code>.cdr</code> lub <code>.iso</code> jest już zamontowany w&nbsp;macOS, podczas analizy pojawia się czytelny alert systemowy z&nbsp;prośbą o&nbsp;odmontowanie obrazu przed ponowną próbą.</li>
+  </ul>
+</article>
+
+<article data-version="v2.0.1" data-date="2026-03-06">
+  <p>Ta wersja rozwiązuje problemy z&nbsp;tworzeniem instalatorów. macUSB wymaga teraz uprawnienia <strong>Pełny dostęp do dysku</strong> przed wykonaniem najważniejszych operacji.</p>
+  <h3>Naprawiono</h3>
+  <ul>
+    <li>Przy uruchamianiu aplikacja wyraźnie informuje o&nbsp;braku wymaganego uprawnienia <strong>Pełny dostęp do dysku</strong>. Dzięki temu tworzenie instalatora rzadziej kończy się niepowodzeniem z&nbsp;powodu niewystarczających uprawnień systemowych.</li>
+    <li>Dodano skrót <strong>Narzędzia → Przyznaj pełny dostęp do dysku...</strong>, który od razu otwiera Ustawienia systemowe, gdzie można przyznać wymagane uprawnienie.</li>
+    <li>Na ekranie podsumowania operacji dodano ostrzeżenie o&nbsp;braku wymaganych uprawnień (pełnego dostępu do dysku lub zgody na działanie narzędzia pomocniczego w&nbsp;tle), aby ryzyko było widoczne przed rozpoczęciem procesu.</li>
+  </ul>
+</article>
+
+<article data-version="v2.0" data-date="2026-02-19">
+  <p>macUSB v2.0 wprowadza odświeżony interfejs z&nbsp;pełną obsługą efektu <strong>Liquid Glass</strong>, dopasowany do wyglądu macOS Tahoe, oraz nową architekturę opartą na natywnych usługach systemowych, która zwiększa niezawodność i&nbsp;upraszcza przygotowanie nośnika instalacyjnego.</p>
+  <h3>Dodano</h3>
+  <ul>
+    <li>Natywne uprzywilejowane narzędzie pomocnicze (<strong>SMAppService</strong>), które odpowiada za tworzenie instalatora. Zapewnia większą stabilność i&nbsp;eliminuje potrzebę korzystania z&nbsp;zewnętrznych sesji Terminala.</li>
+    <li>Automatyczną weryfikację i&nbsp;przygotowanie nośnika USB. Aplikacja sprawdza schemat partycji i&nbsp;format dysku, a&nbsp;w&nbsp;razie potrzeby konwertuje je do GPT i&nbsp;Mac OS Extended (kronikowany).</li>
+    <li>Interaktywny ekran postępu, który pokazuje stan wszystkich etapów (oczekujących, trwających i&nbsp;ukończonych).</li>
+    <li>Rozpoznawanie standardu USB z&nbsp;ostrzeżeniem o&nbsp;niskiej przepustowości urządzeń USB 2.0.</li>
+    <li>Wskaźnik prędkości zapisu na nośniku USB, aktualizowany na bieżąco podczas tworzenia.</li>
+    <li>Dynamiczne ikony systemów pobierane bezpośrednio z&nbsp;plików źródłowych wybranej wersji macOS.</li>
+    <li>Powiadomienia systemowe o&nbsp;zakończeniu procesu (opcjonalne: <strong>Opcje → Powiadomienia</strong>; pojawiają się, gdy zezwala na nie system i&nbsp;są włączone w&nbsp;aplikacji).</li>
+    <li>Sygnał dźwiękowy po pomyślnym utworzeniu instalatora.</li>
+    <li>Łączny czas operacji na końcowym ekranie sukcesu.</li>
+    <li>Rozbudowany system logów obejmujący analizę pliku i&nbsp;przygotowanie nośnika, wraz z&nbsp;eksportem danych: <strong>Pomoc → Eksportuj logi diagnostyczne...</strong>.</li>
+    <li>Skrót do Narzędzia dyskowego w&nbsp;menu <strong>Narzędzia → Otwórz Narzędzie dyskowe</strong>.</li>
+    <li>Nowe języki: włoski, ukraiński, wietnamski i&nbsp;turecki.</li>
+  </ul>
+  <h3>Zmiany</h3>
+  <ul>
+    <li>Menu wyboru języka przeniesiono na pasek menu: <strong>Opcje → Język</strong>.</li>
+  </ul>
+  <h3>Ulepszenia</h3>
+  <ul>
+    <li>Dopracowano wygląd interfejsu z&nbsp;efektem Liquid Glass, dopasowany do macOS Tahoe.</li>
+    <li>Zmiana języka natychmiast aktualizuje interfejs aplikacji. Pełne odświeżenie menu i&nbsp;elementów tłumaczonych przez system może wymagać ponownego uruchomienia aplikacji.</li>
+    <li>Po ręcznej zmianie języka można teraz wrócić do jego automatycznego wykrywania.</li>
+    <li>Zoptymalizowano rozpoznawanie Mac OS X 10.4 Tiger, aby skuteczniej wykrywać obrazy źródłowe.</li>
+    <li>Dopracowano teksty interfejsu i&nbsp;poprawiono tłumaczenia.</li>
+  </ul>
+</article>
+
+<article data-version="v1.1.2" data-date="2026-01-15">
+  <p><strong>macUSB jest teraz oficjalnie notaryzowany przez Apple!</strong> To potwierdza, że aplikacja jest bezpieczna, i&nbsp;pozwala zainstalować ją w&nbsp;macOS bez omijania ostrzeżeń Gatekeepera.</p>
+  <h3>Dystrybucja</h3>
+  <ul>
+    <li>Aplikacja jest teraz oficjalnie notaryzowana przez Apple, co zapewnia bezpieczną instalację bez ostrzeżeń systemowych.</li>
+    <li>Aplikacja jest teraz udostępniana jako obraz dysku <code>.dmg</code>. Aby ją zaktualizować, wystarczy przeciągnąć macUSB do folderu Aplikacje.</li>
+  </ul>
+  <h3>Dodano</h3>
+  <ul>
+    <li>W&nbsp;menu systemowym (Pomoc) dodano łącza do oficjalnej strony internetowej i&nbsp;strony zgłaszania błędów (GitHub Issues).</li>
+  </ul>
+  <h3>Ulepszenia</h3>
+  <ul>
+    <li>Dodano ostrzeżenie wyświetlane po wybraniu instalatora OS X Mavericks. Informuje ono o&nbsp;możliwych problemach z&nbsp;obrazami z&nbsp;innych źródeł niż „Mavericks Forever”.</li>
+    <li>Zaktualizowano łącze do instrukcji uruchamiania komputerów PowerPC (widoczne po utworzeniu nośnika USB z&nbsp;systemem Tiger lub Leopard). Prowadzi ono teraz bezpośrednio do poradnika na stronie internetowej aplikacji.</li>
+  </ul>
+</article>
+
+<article data-version="v1.1.1" data-date="2026-01-06">
+  <h3>Dodano</h3>
+  <ul>
+    <li>Obsługę instalatora OS X Mavericks</li>
+    <li>Obsługę dysków zewnętrznych (HDD/SSD) (<a href="https://github.com/Kruszoneq/macUSB/pull/6">2d0fc6c</a>)</li>
+  </ul>
+</article>
+
+<article data-version="v1.1" data-date="2026-01-03">
+  <p>W&nbsp;tej wersji macUSB obsługuje kolejne starsze instalatory macOS i&nbsp;usprawnia cały proces tworzenia nośnika USB. Po jego zakończeniu (lub po błędzie) nie trzeba już ponownie uruchamiać aplikacji.</p>
+  <h3>Dodano</h3>
+  <ul>
+    <li>Obsługę obrazów instalatorów w&nbsp;formatach <code>.iso</code> i <code>.cdr</code>.</li>
+    <li>Nowe obsługiwane instalatory:
+      <ul>
+        <li>Mac OS X 10.4 Tiger (wydania Single DVD i&nbsp;Multi DVD)</li>
+        <li>Mac OS X 10.5 Leopard</li>
+        <li>Mac OS X 10.6 Snow Leopard</li>
+      </ul>
+    </li>
+    <li>Łącze do instrukcji uruchamiania komputerów PowerPC na ekranie podsumowania (widoczne dla instalatorów Tiger i&nbsp;Leopard).</li>
+  </ul>
+  <h3>Ulepszenia</h3>
+  <ul>
+    <li>Po zakończeniu tworzenia nośnika USB aplikacja automatycznie przechodzi do ekranu podsumowania.</li>
+    <li>Po błędzie lub pomyślnym zakończeniu można wrócić z&nbsp;ekranu podsumowania do ekranu startowego bez ponownego uruchamiania aplikacji.</li>
+  </ul>
+  <h3>Naprawiono</h3>
+  <ul>
+    <li>Aplikacja poprawnie wykrywa teraz błędy zgłaszane w&nbsp;Terminalu, dzięki czemu komunikat „Sukces” nie pojawia się, gdy proces się nie powiedzie.</li>
+  </ul>
+</article>
+
+<article data-version="v1.0.3" data-date="2025-12-18">
+  <h3>Dodano</h3>
+  <ul>
+    <li>Obsługę instalatora macOS Sierra (tylko wersja 10.12.6).</li>
+  </ul>
+  <h3>Ulepszenia</h3>
+  <ul>
+    <li>Drobne zmiany w&nbsp;wyglądzie interfejsu.</li>
+  </ul>
+</article>
+
+<article data-version="v1.0.2" data-date="2025-12-16">
+  <h3>Dodano</h3>
+  <ul>
+    <li>Obsługę instalatorów w&nbsp;formacie <code>.app</code>.</li>
+  </ul>
+  <h3>Naprawiono</h3>
+  <ul>
+    <li>Poprawiono język komunikatów Terminala dla systemów OS X Lion i&nbsp;Mountain Lion.</li>
+  </ul>
+</article>
+
+<article data-version="v1.0.1" data-date="2025-12-15">
+  <h3>Dodano</h3>
+  <ul>
+    <li>Obsługę architektury x86_64 (<a href="https://github.com/Kruszoneq/macUSB/pull/1/commits/f1cb96f0e182c78cc3f7f34fcd8e4003419a2027">f1cb96f</a>).</li>
+  </ul>
+  <h3>Naprawiono</h3>
+  <ul>
+    <li>Poprawiono obsługę instalatora macOS 26 Tahoe.</li>
+  </ul>
+</article>
+
+<article data-version="v1.0" data-date="2025-12-14">
+  <h3>Pierwsze wydanie</h3>
+</article>

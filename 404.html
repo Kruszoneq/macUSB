@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found - macUSB</title>
+  <meta name="description" content="This page doesn’t exist on the macUSB website." />
+  <meta name="robots" content="noindex" />
+  <!-- GitHub Pages serves this file at any missing address, so every path starts at the domain root. -->
+  <script src="/assets/js/core/language.js"></script>
+  <link rel="icon" type="image/png" href="/assets/icon/macUSBicon-96.png" />
+  <script src="/assets/js/core/theme.js"></script>
+  <link rel="preload" href="/assets/fonts/instrument-sans/latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body class="not-found-page">
+  <div id="navbar"></div>
+
+  <main class="hero" id="top">
+    <!-- One block per language. The script below shows the right one. -->
+    <div class="wrap" lang="en" data-title="Page not found - macUSB">
+      <p class="hero-label">Error 404</p>
+      <h1>No bootable page found</h1>
+      <p class="hero-text">There’s nothing at this address. The link may be out of date or mistyped.</p>
+      <a class="cta-button" href="/">Go to the homepage</a>
+    </div>
+    <div class="wrap" lang="de" data-title="Seite nicht gefunden - macUSB" hidden>
+      <p class="hero-label">Fehler 404</p>
+      <h1>Keine startfähige Seite gefunden</h1>
+      <p class="hero-text">Unter dieser Adresse ist nichts zu finden. Der Link ist möglicherweise veraltet oder enthält einen Tippfehler.</p>
+      <a class="cta-button" href="/de/">Zur Startseite</a>
+    </div>
+    <div class="wrap" lang="es" data-title="Página no encontrada - macUSB" hidden>
+      <p class="hero-label">Error 404</p>
+      <h1>No se ha encontrado ninguna página de arranque</h1>
+      <p class="hero-text">No hay nada en esta dirección. Puede que el enlace esté desactualizado o mal escrito.</p>
+      <a class="cta-button" href="/es/">Ir a la página de inicio</a>
+    </div>
+    <div class="wrap" lang="fr" data-title="Page introuvable - macUSB" hidden>
+      <p class="hero-label">Erreur 404</p>
+      <h1>Aucune page démarrable trouvée</h1>
+      <p class="hero-text">Il n’y a rien à cette adresse. Le lien est peut-être obsolète ou contient une faute de frappe.</p>
+      <a class="cta-button" href="/fr/">Aller à la page d’accueil</a>
+    </div>
+    <div class="wrap" lang="it" data-title="Pagina non trovata - macUSB" hidden>
+      <p class="hero-label">Errore 404</p>
+      <h1>Nessuna pagina avviabile trovata</h1>
+      <p class="hero-text">A questo indirizzo non c’è nulla. Il link potrebbe essere obsoleto o contenere un errore di battitura.</p>
+      <a class="cta-button" href="/it/">Vai alla pagina iniziale</a>
+    </div>
+    <div class="wrap" lang="pl" data-title="Nie znaleziono strony - macUSB" hidden>
+      <p class="hero-label">Błąd 404</p>
+      <h1>Nie znaleziono strony</h1>
+      <p class="hero-text">Pod tym adresem nic nie ma. Link może być nieaktualny lub zawierać literówkę.</p>
+      <a class="cta-button" href="/pl/">Przejdź do strony głównej</a>
+    </div>
+    <div class="wrap" lang="ru" data-title="Страница не найдена - macUSB" hidden>
+      <p class="hero-label">Ошибка 404</p>
+      <h1>Загрузочная страница не найдена</h1>
+      <p class="hero-text">По этому адресу ничего нет. Возможно, ссылка устарела или содержит опечатку.</p>
+      <a class="cta-button" href="/ru/">Перейти на главную страницу</a>
+    </div>
+    <script>
+      // The language in the address comes first, then the visitor's preference.
+      (function () {
+        const blocks = Array.from(document.querySelectorAll('main > [lang]'));
+        const languages = blocks.map((block) => block.lang);
+        const folder = window.location.pathname.split('/')[1].toLowerCase();
+        const language = languages.find((item) => item.toLowerCase() === folder) || window.macUSBLanguage.choose(languages);
+        blocks.forEach((block) => {
+          block.hidden = block.lang !== language;
+          if (!block.hidden) document.title = block.dataset.title;
+        });
+        document.documentElement.lang = language;
+      })();
+    </script>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="/assets/js/core/partials-nav-footer.js" defer></script>
+  <script src="/assets/js/common/release-fetch.js" defer></script>
+</body>
+</html>

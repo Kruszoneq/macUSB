@@ -1,29 +1,79 @@
-<footer>
-  <div class="footer-actions">
-    <a class="cta-button" href="https://github.com/Kruszoneq/macUSB/releases">
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M12 3v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <path d="M8.5 10.5 12 13.9l3.5-3.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M5 17.5v2.5h14V17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>Download for macOS</span>
-    </a>
-    <a class="support-button" href="https://www.buymeacoffee.com/kruszoneq" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <g class="support-icon-coffee">
-          <path d="M4 7h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M7 4.8c0 .9-.7 1.6-1.6 1.6M10.7 4.2c0 1-.8 1.8-1.8 1.8M14.3 4.7c0 .8-.6 1.4-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-        </g>
-        <g class="support-icon-smile">
-          <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/>
-          <path d="M8.5 10h.01M15.5 10h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M8.5 14c1 1.3 2.1 1.9 3.5 1.9s2.5-.6 3.5-1.9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </g>
-      </svg>
-      <span>Support macUSB</span>
-    </a>
+<!-- CLOSING SECTION + FOOTER -->
+<section class="closing" id="open-source" aria-labelledby="closing-title">
+  <div class="wrap">
+    <h2 id="closing-title">Fully open, always free</h2>
+    <div class="cta-container">
+      <div class="cta-row">
+        <a class="cta-button" href="https://github.com/Kruszoneq/macUSB/releases">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g class="download-icon-arrow">
+              <path d="M12 4v10"/>
+              <path d="m8 10.5 4 4 4-4"/>
+            </g>
+            <path class="download-icon-tray" d="M5 19.5h14"/>
+          </svg>
+          <span>Download for macOS</span>
+        </a>
+        <button class="brew-toggle" type="button" aria-expanded="false" aria-controls="brew-command-footer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="m5 7 5 5-5 5"/>
+            <path class="brew-icon-cursor" d="M12.5 17H19"/>
+          </svg>
+          <span>Download via Homebrew</span>
+        </button>
+        <a class="support-button" href="https://www.buymeacoffee.com/kruszoneq" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g class="support-icon-coffee">
+              <path d="M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/>
+              <path d="M17 9.5h1.5a2.5 2.5 0 0 1 0 5H17"/>
+              <path d="M8 5V3.5M12.5 5V3.5"/>
+            </g>
+            <g class="support-icon-heart">
+              <path fill="currentColor" d="M12 19.5 5.1 12.6a4.6 4.6 0 0 1 6.5-6.5l.4.4.4-.4a4.6 4.6 0 0 1 6.5 6.5L12 19.5Z"/>
+            </g>
+          </svg>
+          <span>Support macUSB</span>
+        </a>
+      </div>
+      <div class="brew-command-panel" id="brew-command-footer" hidden>
+        <code class="brew-command-text">brew install --cask macusb</code>
+        <button class="brew-copy-button" type="button" aria-label="Copy Homebrew command" data-label-copy="Copy Homebrew command" data-label-copied="Command copied">
+          <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M9 9.5A1.5 1.5 0 0 1 10.5 8h7A1.5 1.5 0 0 1 19 9.5v9a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 9 18.5v-9Z"/>
+            <path d="M15 8V6.5A1.5 1.5 0 0 0 13.5 5h-7A1.5 1.5 0 0 0 5 6.5v9A1.5 1.5 0 0 0 6.5 17H9"/>
+          </svg>
+          <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M5.5 12.5 10 17l8.5-8.5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <p class="closing-trust">Notarized by Apple. More than 170,000 downloads.</p>
   </div>
-  <span class="footer-version-info" data-latest-version>Latest release</span>
-  <p class="footer-copyright">Copyright © 2025-2026 <a href="https://github.com/Kruszoneq" target="_blank" rel="noopener">Krystian Pierz</a></p>
+</section>
+<footer class="wrap footer-meta">
+  <div class="footer-links" role="navigation" aria-label="Footer">
+    <a href="{{BASE}}/pages/info/compatibility.html">Supported systems</a>
+    <a href="{{BASE}}/pages/info/full_disk_access.html">Full Disk Access</a>
+    <a href="{{BASE}}/pages/info/whats_new.html">What’s new</a>
+    <a href="{{BASE}}/pages/guides/ppc_boot_instructions.html">PowerPC boot guide</a>
+    <a href="{{BASE}}/pages/info/privacy.html">Privacy Policy</a>
+    <a href="https://github.com/Kruszoneq/macUSB/issues" target="_blank" rel="noopener">Report a problem</a>
+    <a href="https://github.com/Kruszoneq/macUSB/blob/main/LICENSE.txt" target="_blank" rel="noopener">License</a>
+  </div>
+  <div class="footer-links footer-languages" role="navigation" aria-label="Language">
+    <a href="{{BASE}}/" data-language="en" hreflang="en" lang="en">English</a>
+    <a href="{{BASE}}/de/" data-language="de" hreflang="de" lang="de" data-suggestion="Diese Seite gibt es auch auf Deutsch." data-suggestion-switch="Zu Deutsch wechseln" data-suggestion-close="Schließen">Deutsch</a>
+    <a href="{{BASE}}/es/" data-language="es" hreflang="es" lang="es" data-suggestion="Esta página también está disponible en español." data-suggestion-switch="Cambiar a español" data-suggestion-close="Cerrar">Español</a>
+    <a href="{{BASE}}/fr/" data-language="fr" hreflang="fr" lang="fr" data-suggestion="Cette page est aussi disponible en français." data-suggestion-switch="Passer en français" data-suggestion-close="Fermer">Français</a>
+    <a href="{{BASE}}/it/" data-language="it" hreflang="it" lang="it" data-suggestion="Questa pagina è disponibile anche in italiano." data-suggestion-switch="Passa all’italiano" data-suggestion-close="Chiudi">Italiano</a>
+    <a href="{{BASE}}/pl/" data-language="pl" hreflang="pl" lang="pl" data-suggestion="Ta strona jest dostępna także po polsku." data-suggestion-switch="Przełącz na polski" data-suggestion-close="Zamknij">Polski</a>
+    <a href="{{BASE}}/ru/" data-language="ru" hreflang="ru" lang="ru" data-suggestion="Эта страница также доступна на русском языке." data-suggestion-switch="Переключиться на русский" data-suggestion-close="Закрыть">Русский</a>
+    <p class="footer-languages-note">Your choice will be remembered in this browser.</p>
+  </div>
+  <div>
+    <div class="footer-note" data-footer-note></div>
+    <span class="footer-version-info" data-latest-version="Latest version: {version}">Latest release</span>
+  </div>
+  <p class="footer-copyright">Copyright © 2025-2027 <a href="https://github.com/Kruszoneq" target="_blank" rel="noopener">Krystian Pierz</a></p>
 </footer>
