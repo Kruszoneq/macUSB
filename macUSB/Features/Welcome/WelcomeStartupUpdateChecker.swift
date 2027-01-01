@@ -53,7 +53,7 @@ final class WelcomeStartupUpdateChecker {
                             let currentVersionLine = String(format: String(localized: "app.update.current_version", table: "App"), currentVersion)
                             alert.informativeText = "\(remoteVersionLine)\n\(currentVersionLine)"
                             alert.addButton(withTitle: String(localized: "app.update.action.download", table: "App"))
-                            alert.addButton(withTitle: String(localized: "app.update.action.ignore", table: "App"))
+                            alert.addButton(withTitle: String(localized: "app.action.not_now", table: "App"))
                             let response = alert.runModal()
                             if response == .alertFirstButtonReturn {
                                 NSWorkspace.shared.open(downloadURL)

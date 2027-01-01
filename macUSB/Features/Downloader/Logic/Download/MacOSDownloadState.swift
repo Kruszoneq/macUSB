@@ -13,6 +13,7 @@ enum MontereyDownloadFlowStage: Int, CaseIterable {
     case verifying
     case buildingInstaller
     case creatingDiskImage
+    case savingRestoreImage
     case cleanup
 }
 
@@ -32,6 +33,7 @@ enum DownloadFailureReason: LocalizedError {
     case verificationFailed(String)
     case assemblyFailed(String)
     case diskImageCreationFailed(String)
+    case restoreImageSaveFailed(String)
     case cleanupFailed(String)
 
     var errorDescription: String? {
@@ -70,6 +72,11 @@ enum DownloadFailureReason: LocalizedError {
                 format: String(localized: "downloader.disk_image.error.creation", table: "Downloader"),
                 details
             )
+        case let .restoreImageSaveFailed(details):
+            return String(
+                format: String(localized: "downloader.ipsw.save.error.failed", table: "Downloader"),
+                details
+            )
         case let .cleanupFailed(details):
             return String(
                 format: String(localized: "downloader.cleanup.error.failed", table: "Downloader"),
@@ -99,11 +106,9 @@ struct DownloadManifestItem: Identifiable, Hashable {
 
     static func formatBytes(_ bytes: Int64) -> String {
         if bytes < 1_000_000_000 {
-            let mb = Double(bytes) / 1_000_000
-            return String(format: "%.1fMB", locale: Locale(identifier: "en_US_POSIX"), mb)
+            return LocalizedValueFormatter.megabytes(bytes, fractionDigits: 1)
         }
-        let gb = Double(bytes) / 1_000_000_000
-        return String(format: "%.2fGB", locale: Locale(identifier: "en_US_POSIX"), gb)
+        return LocalizedValueFormatter.gigabytes(bytes, fractionDigits: 2)
     }
 }
 
@@ -140,8 +145,9 @@ final class MontereyDownloadFlowModel: ObservableObject {
     @Published var downloadTotal: Int = 0
     @Published var downloadFileName: String = String(localized: "downloader.transfer.status.waiting", table: "Downloader")
     @Published var downloadProgress: Double = 0
-    @Published var downloadSpeedText: String = "0.0 MB/s"
-    @Published var downloadTransferredText: String = "0.0MB/0.0MB"
+    @Published var downloadSpeedText: String = MontereyDownloadFlowModel.formatTransferSpeed(0)
+    @Published var downloadRemainingSeconds: TimeInterval? = nil
+    @Published var downloadTransferredText: String = MontereyDownloadFlowModel.formatTransferStatus(downloadedBytes: 0, totalBytes: 0)
     @Published var verifyCurrentIndex: Int = 0
     @Published var verifyTotal: Int = 0
     @Published var verifyFileName: String = String(localized: "downloader.transfer.status.waiting", table: "Downloader")
@@ -149,22 +155,18 @@ final class MontereyDownloadFlowModel: ObservableObject {
     @Published var buildStatusText: String = String(localized: "downloader.assembly.status.preparing_installer", table: "Downloader")
     @Published var buildProgress: Double? = nil
     @Published var diskImageStageStatus: MacOSDiskImageStageStatus = .preparing
+    @Published var restoreImageSaveProgress: Double? = nil
     @Published var cleanupStatusText: String = String(localized: "downloader.cleanup.status.preparing", table: "Downloader")
     @Published var cleanupProgress: Double = 0
-    @Published var summaryTotalDownloadedText: String = "0.0 GB"
-    @Published var summaryAverageSpeedText: String = "0.0 MB/s"
-    @Published var summaryDurationText: String = String(
-        format: String(localized: "downloader.summary.duration.format", table: "Downloader"),
-        0,
-        0
-    )
+    @Published var summaryTotalDownloadedText: String = LocalizedValueFormatter.gigabytes(0, fractionDigits: 1)
+    @Published var summaryAverageSpeedText: String = MontereyDownloadFlowModel.formatTransferSpeed(0)
+    @Published var summaryDurationText: String = LocalizedValueFormatter.duration(seconds: 0)
     @Published var summaryLocationText: String = String(localized: "downloader.summary.value.unavailable", table: "Downloader")
     @Published var summaryTemporaryFilesText: String = String(localized: "downloader.summary.value.unavailable", table: "Downloader")
     @Published var summaryCreatedFileText: String = String(localized: "downloader.summary.value.unavailable", table: "Downloader")
     @Published var discoveredDownloadItems: [DownloadManifestItem] = []
     @Published var pendingDiskSpaceAlert: DiskSpaceAlertContext?
     @Published var suppressInlineFailureMessage: Bool = false
-    @Published var didCancelDiskImagePreflight: Bool = false
     @Published var pendingDiskImageFolderUnavailableAlert: Bool = false
 
     @Published var preserveDownloadedFilesInDebug: Bool = false
@@ -187,9 +189,10 @@ final class MontereyDownloadFlowModel: ObservableObject {
     var downloadedFileURLsByItemID: [String: URL] = [:]
     var finalInstallerAppURL: URL?
     var finalDiskImageURL: URL?
+    var finalRestoreImageURL: URL?
+    var restoreImageDestination: MacOSDownloadDestination?
+    var diskImageDestination: MacOSDownloadDestination?
     var retainedSourceInstallerURL: URL?
-    var activeDiskImageConfiguration: MacOSDiskImageConfiguration = .disabled
-    var activeDiskImagePreflightPlan: MacOSDiskImagePreflightPlan?
     var diskImageSourceRemovalWarning: Bool = false
     let diskImageProcessRunner = MacOSDiskImageProcessRunner()
 
@@ -199,24 +202,26 @@ final class MontereyDownloadFlowModel: ObservableObject {
 
     var activeAssemblyWorkflowID: String?
 
+    var finalOutputURL: URL? {
+        finalRestoreImageURL ?? finalDiskImageURL ?? finalInstallerAppURL
+    }
+
     func start(
         for entry: MacOSInstallerEntry,
         using logic: MacOSDownloaderLogic,
-        diskImageConfiguration: MacOSDiskImageConfiguration = .disabled,
-        collisionDecision: @escaping @MainActor (MacOSDiskImageCollisionContext) -> Bool = { _ in false }
+        destination: MacOSDownloadDestination?
     ) {
         stop()
         resetState()
-        activeDiskImageConfiguration = diskImageConfiguration
+        if entry.isRestoreImage {
+            restoreImageDestination = destination
+        } else {
+            diskImageDestination = destination
+        }
 
         workflowTask = Task { [weak self] in
             guard let self else { return }
-            await runWorkflow(
-                for: entry,
-                using: logic,
-                diskImageConfiguration: diskImageConfiguration,
-                collisionDecision: collisionDecision
-            )
+            await runWorkflow(for: entry, using: logic)
         }
     }
 
@@ -224,7 +229,7 @@ final class MontereyDownloadFlowModel: ObservableObject {
         workflowTask?.cancel()
         workflowTask = nil
 
-        activeDownloadTask?.cancel()
+        activeDownloadTask?.cancel(byProducingResumeData: { _ in })
         activeDownloadTask = nil
         activeDownloadSession?.invalidateAndCancel()
         activeDownloadSession = nil
@@ -263,8 +268,9 @@ final class MontereyDownloadFlowModel: ObservableObject {
         downloadTotal = 0
         downloadFileName = String(localized: "downloader.transfer.status.waiting", table: "Downloader")
         downloadProgress = 0
-        downloadSpeedText = "0.0 MB/s"
-        downloadTransferredText = "0.0MB/0.0MB"
+        downloadSpeedText = Self.formatTransferSpeed(0)
+        downloadRemainingSeconds = nil
+        downloadTransferredText = Self.formatTransferStatus(downloadedBytes: 0, totalBytes: 0)
         verifyCurrentIndex = 0
         verifyTotal = 0
         verifyFileName = String(localized: "downloader.transfer.status.waiting", table: "Downloader")
@@ -272,22 +278,18 @@ final class MontereyDownloadFlowModel: ObservableObject {
         buildStatusText = String(localized: "downloader.assembly.status.preparing_installer", table: "Downloader")
         buildProgress = nil
         diskImageStageStatus = .preparing
+        restoreImageSaveProgress = nil
         cleanupStatusText = String(localized: "downloader.cleanup.status.preparing", table: "Downloader")
         cleanupProgress = 0
-        summaryTotalDownloadedText = "0.0 GB"
-        summaryAverageSpeedText = "0.0 MB/s"
-        summaryDurationText = String(
-            format: String(localized: "downloader.summary.duration.format", table: "Downloader"),
-            0,
-            0
-        )
+        summaryTotalDownloadedText = LocalizedValueFormatter.gigabytes(0, fractionDigits: 1)
+        summaryAverageSpeedText = Self.formatTransferSpeed(0)
+        summaryDurationText = LocalizedValueFormatter.duration(seconds: 0)
         summaryLocationText = String(localized: "downloader.summary.value.unavailable", table: "Downloader")
         summaryTemporaryFilesText = String(localized: "downloader.summary.value.unavailable", table: "Downloader")
         summaryCreatedFileText = String(localized: "downloader.summary.value.unavailable", table: "Downloader")
         discoveredDownloadItems = []
         pendingDiskSpaceAlert = nil
         suppressInlineFailureMessage = false
-        didCancelDiskImagePreflight = false
         pendingDiskImageFolderUnavailableAlert = false
 
         processStartedAt = Date()
@@ -305,9 +307,10 @@ final class MontereyDownloadFlowModel: ObservableObject {
         downloadedFileURLsByItemID = [:]
         finalInstallerAppURL = nil
         finalDiskImageURL = nil
+        finalRestoreImageURL = nil
+        restoreImageDestination = nil
+        diskImageDestination = nil
         retainedSourceInstallerURL = nil
-        activeDiskImageConfiguration = .disabled
-        activeDiskImagePreflightPlan = nil
         diskImageSourceRemovalWarning = false
     }
 }

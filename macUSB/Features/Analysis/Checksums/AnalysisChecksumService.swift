@@ -42,6 +42,8 @@ enum AnalysisChecksumError: LocalizedError {
 }
 
 struct AnalysisChecksumService: Sendable {
+    var loggingStage: AppLogging.Stage = .analysis
+    var loggingWorkflow: AppLogging.Workflow? = nil
     private let bufferSize = 4 * 1_024 * 1_024
     private let bufferAlignment = 4_096
     private let progressLogIntervalPercent = 25
@@ -54,7 +56,7 @@ struct AnalysisChecksumService: Sendable {
 
         let fileSize = try resolveFileSize(for: fileURL)
         await logStage("Source file SHA-256 calculation started")
-        await logInfo("Calculating source file SHA-256: \(fileURL.path)")
+        await logInfo("Calculating source file SHA-256: \(DiagnosticPath.name(fileURL))")
         await logInfo("Source file size: \(fileSize) bytes")
 
         let fd = open(fileURL.path, O_RDONLY)
@@ -170,19 +172,19 @@ struct AnalysisChecksumService: Sendable {
 
     nonisolated private func logStage(_ title: String) async {
         await MainActor.run {
-            AppLogging.info(title, stage: .analysis)
+            AppLogging.info(title, stage: loggingStage, workflow: loggingWorkflow)
         }
     }
 
     nonisolated private func logInfo(_ message: String) async {
         await MainActor.run {
-            AppLogging.info(message, stage: .analysis)
+            AppLogging.info(message, stage: loggingStage, workflow: loggingWorkflow)
         }
     }
 
     nonisolated private func logSeparator() async {
         await MainActor.run {
-            AppLogging.separator(stage: .analysis)
+            AppLogging.separator(stage: loggingStage, workflow: loggingWorkflow)
         }
     }
 }

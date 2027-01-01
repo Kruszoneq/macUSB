@@ -122,6 +122,6 @@ extension AnalysisLogic {
 
     // Call this from the UI when the user presses the "Przejdź dalej" button
     func recordProceedPressed() {
-        self.log("User selected Continue. Selected target: \(self.selectedDrive?.url.path ?? "none"), source: \(self.sourceAppURL?.path ?? "none"), recognized: \(self.recognizedVersion)", workflow: selectedWorkflowForLogging)
+        self.log("User selected Continue. Selected target: \(DiagnosticPath.name(self.selectedDrive?.url)), source: \(DiagnosticPath.name(self.sourceAppURL)), recognized: \(self.recognizedVersion)", workflow: selectedWorkflowForLogging)
     }
 }

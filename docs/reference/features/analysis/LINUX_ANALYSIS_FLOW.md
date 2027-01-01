@@ -8,7 +8,7 @@ Linux detection is a fallback path in analysis, with install handoff enabled.
 
 - Primary path remains macOS installer detection.
 - Linux path runs when macOS installer metadata is not detected from `.iso` source.
-- Manual raw-image path is available only from `Narzędzia -> Zapisz surowy obraz na nośniku...` and accepts `.iso` or `.img`; standard file selection, drag-and-drop, and Linux fallback detection retain their existing behavior.
+- Manual raw-image path is available only from `Tools → Write Raw Image to USB Drive…` and accepts `.iso` or `.img`; standard file selection, drag-and-drop, and Linux fallback detection retain their existing behavior.
 - Positive Linux detection unlocks USB selection and installer creation flow.
 
 ## Trigger and Entry
@@ -57,7 +57,12 @@ No recursive unpacking of live rootfs/squashfs is allowed.
   - `boot/grub/kernels.cfg`
   - `boot/syslinux/syslinux.cfg`
   - `boot/x86_64/loader/isolinux.cfg`
+  - comment lines (first non-whitespace character `#`) are ignored and never count as evidence,
+  - a kernel load line starts with `linux`, `linuxefi`, `linux16`, or a GRUB variable containing `linux` (for example `$linux_cmd`), followed by any whitespace and an absolute path,
+  - the boot-config kernel signal requires a `menuentry` and at least one kernel load line,
 - top-level directory names from mounted root
+- Debian live-boot layout: `live/filesystem.squashfs` together with a `vmlinuz*` kernel in `live/` or at the image root; this layout and the `boot=live` boot parameter count as Linux gate signals
+- a non-empty `.treeinfo` `[general] family` or `[release] name` counts as the `treeinfo:family` Linux gate signal (install-tree metadata used by Fedora/RHEL-style and XCP-ng installers)
 - Linux mount-session snapshot from `hdiutil info -plist` (image-path scoped, all entities)
 
 For `bsdtar` fallback:
@@ -80,13 +85,22 @@ Detection result must produce:
 Classification uses two layers:
 
 - dedicated high-confidence rules for popular distros (for example Ubuntu/Xubuntu, Debian, Kali, Arch, Manjaro, openSUSE, Fedora),
-- catalog-based signal matching for additional distros available in icon resources (based on bounded metadata fields, without recursive filesystem scans).
+- catalog-based signal matching for additional distros (based on bounded metadata fields, without recursive filesystem scans).
 
 Dedicated Linux rules include:
 
 - `NixOS` with short version from `version.txt` (for example `25.11`),
 - `Garuda` via `garuda` / `misobasedir=garuda` / `.miso` signals,
 - `Gentoo` with additional confidence from `grub.cfg` / `README.txt` hints.
+- Proxmox installer images, evaluated after Gentoo and before volume-name based rules:
+  - product name from `PRODUCTLONG` in shell-style `.disk/info` (`Proxmox VE`, `Proxmox Backup Server`, `Proxmox Datacenter Manager`), with root markers `.pve-cd-id.txt`, `.pbs-cd-id.txt`, `.pdm-cd-id.txt` as fallback,
+  - version from the `.disk/info` `RELEASE` field only (`ISORELEASE` is ignored); the marker-only fallback has no version.
+- `TrueNAS`, evaluated right after Proxmox, via root `TrueNAS.update` or `truenas` in boot-config hints; the image carries no readable version metadata (the version lives only inside the `TrueNAS.update` squashfs, which is not unpacked), so the version comes from the volume name or file name when present.
+- `XCP-ng`, evaluated right after TrueNAS, via `.treeinfo` (`[general] family` or `[branding] name`) or the root `RPM-GPG-KEY-xcpng` marker; version from `[branding] version`, then `[general] version`, then the volume or file name.
+- `openmediavault`, evaluated right after XCP-ng and before the Debian rule, via any package in the Debian pool directory `pool-udeb/main/o/openmediavault/` (or `pool/main/o/openmediavault/`); `bsdtar` reuses the existing archive listing and a mounted image lists only these directories:
+  - version is the highest `openmediavault-installer` upstream version (Debian revision dropped), compared numerically,
+  - the version stays unresolved when no installer package is present or any installer version is not purely numeric,
+  - the installer package version stands in for the release version, because the release package itself is only inside `live/filesystem.squashfs`, which is not unpacked; a release whose ISO keeps an older installer package shows the installer version.
 
 If Linux signals are present but distro cannot be matched, result is still Linux and displayed as unknown distro.
 
@@ -103,7 +117,7 @@ Linux recognition is shown as successful detection in analysis UI and enables in
 - `linuxSourceURL` is assigned,
 - target selection uses physical external USB or positively identified removable SD whole disks (`diskX`) from the shared discovery snapshot,
 - Linux picker includes physical USB/SD media regardless of mountable volume presence,
-- Linux picker labels use `diskX - <size> - <USB standard>` for USB and `diskX - <size> - SD CARD` for identified SD cards (no volume-name suffix),
+- Linux picker labels use `<drive name> - <size> - diskX` for USB and identified SD cards (no volume name),
 - non-removable external USB disks stay gated by existing `AllowExternalDrives` preference,
 - identified SD cards always require confirmed removable status and may qualify in built-in readers reporting `Internal=true`, independently of `AllowExternalDrives`,
 - proceed is available after Linux capacity validation (APFS does not block Linux flow),
@@ -124,12 +138,12 @@ Manual raw-image selection sets Linux workflow state without distro recognition:
 
 Required USB/SD capacity is the selected source file's logical size plus 5%, rounded up to a byte. The UI presents the smallest fitting 2/4/8/16/32/64 GB (or larger doubling) class, while physical USB/SD validation uses the exact byte requirement. If the source size cannot be resolved, analysis alerts the user and applies the `16 GB` class with a `15_000_000_000`-byte threshold. This rule also applies to manual raw `.iso` and `.img` selection.
 
-Linux detected state uses icon fallback chain:
+System icon:
 
-- first: distro-specific icon from `macUSB/Resources/Icons/Linux/Distros/*.png` when distro is recognized and mapped,
-  runtime lookup supports `Icons/Linux/Distros`, bundled `Distros`, and bundle-root variants,
-- second: generic Linux icon `macUSB/Resources/Icons/Linux/Distros/linux.png`, resolved through the same lookup variants,
-- third: SF Symbol fallback in UI when no file icon could be loaded.
+- every recognized Linux image, including an unknown distribution, uses the same `Tux.svg` icon,
+- the icon is stored in `macUSB/Resources/Icons/Linux/` and loaded as a template image, so each screen can apply its own color,
+- the author acknowledgment required by the Tux license is kept in `TUX_SOURCE_AND_LICENSE.md` and in the `Tux.svg` comment; both files ship in the app bundle,
+- when the icon file cannot be loaded, the UI uses an SF Symbol.
 
 ## Logging Contract
 
@@ -138,7 +152,7 @@ When Linux fallback runs, logs must include:
 - transition entry from macOS detection to Linux fallback,
 - transition entry from mounted Linux detection to archive (`bsdtar`) fallback when needed,
 - image-analysis timeout session diagnostics (`runID`, timeout start, timeout finish when triggered),
-- timeout-triggered source-image detach diagnostics (mount path + success/failure),
+- timeout-triggered source-image detach diagnostics (mounted volume name + success/failure),
 - final Linux result string,
 - Linux gate signal list (`gate_signals`),
 - classification summary (`rule`, `matched_signal`, `version_source`),
@@ -155,7 +169,7 @@ When Linux fallback runs, logs must include:
 When manual raw-image selection runs, logs must include:
 
 - raw `.iso`/`.img` selection transition entry,
-- selected source path,
+- selected source file name,
 - resolved source file size in bytes (when available),
 - selected USB threshold in GB only,
 - explicit fallback log when source size is unavailable.

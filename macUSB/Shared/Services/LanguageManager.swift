@@ -2,7 +2,9 @@ import SwiftUI
 import Combine
 
 class LanguageManager: ObservableObject {
-    
+
+    static let automaticSelection = "auto"
+
     // Lista kodów wspieranych przez aplikację (używana globalnie)
     static let supportedLanguages: [String] = [
         "pl",       // Polski
@@ -56,44 +58,38 @@ class LanguageManager: ObservableObject {
 
     // ZMIANA: Nowy klucz, aby zresetować stare ustawienia.
     // Domyślna wartość to "auto" - oznacza "podążaj za systemem".
-    @AppStorage("selected_language_v2") private var storedLanguage: String = "auto"
+    @AppStorage("selected_language_v2") private var storedLanguage: String = LanguageManager.automaticSelection
     
-    // Informacja, czy aktywny jest tryb automatyczny (podążaj za systemem)
-    var isAuto: Bool { storedLanguage == "auto" }
-    
-    // To jest właściwość, z której korzysta całe UI.
-    var currentLanguage: String {
-        get {
-            if storedLanguage == "auto" {
-                // Jeśli jest "auto", zawsze sprawdzamy aktualny język systemu
-                return LanguageManager.detectSystemLanguage()
-            } else {
-                // Jeśli użytkownik coś wybrał ręcznie, używamy tego
-                return storedLanguage
-            }
-        }
+    // Język, w którym działa bieżący proces. System ustala go przy starcie,
+    // więc późniejsza zmiana AppleLanguages działa dopiero po ponownym uruchomieniu.
+    private static let runningLanguage = Bundle.main.preferredLocalizations.first
+
+    // Wybór użytkownika: "auto" albo kod języka. Menu zaznacza dokładnie tę wartość.
+    var selectedLanguage: String {
+        get { storedLanguage }
         set {
-            // Zapisujemy ręczny wybór użytkownika
-            // Od tego momentu aplikacja będzie pamiętać ten język
+            guard newValue != storedLanguage else { return }
             objectWillChange.send()
-            let oldValue = storedLanguage
             storedLanguage = newValue
-            
+
             // --- Update global AppleLanguages for system UI ---
-            if newValue == "auto" {
+            if newValue == Self.automaticSelection {
                 UserDefaults.standard.removeObject(forKey: "AppleLanguages")
-                UserDefaults.standard.synchronize()
-                if oldValue != newValue {
-                    needsRestart = true
-                }
             } else {
                 UserDefaults.standard.set([newValue], forKey: "AppleLanguages")
-                UserDefaults.standard.synchronize()
-                if oldValue != newValue {
-                    needsRestart = true
-                }
+            }
+            UserDefaults.standard.synchronize()
+
+            // Ponowne uruchomienie jest potrzebne tylko wtedy, gdy zmienia się język aplikacji
+            if currentLanguage != Self.runningLanguage {
+                needsRestart = true
             }
         }
+    }
+
+    // Efektywny język, z którego korzysta całe UI. W trybie "auto" to język systemu.
+    var currentLanguage: String {
+        storedLanguage == Self.automaticSelection ? Self.detectSystemLanguage() : storedLanguage
     }
     
     // Zwraca obiekt Locale dla wybranego języka

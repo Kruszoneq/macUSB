@@ -24,7 +24,11 @@ final class HelperWorkflowWindowsMacUSBootRawDevice {
     let blockCount: UInt64
     private var descriptor: Int32
 
-    init(path: String) throws {
+    private let monitor: USBTargetMonitor
+
+    init(path: String, monitor: USBTargetMonitor) throws {
+        self.monitor = monitor
+        guard monitor.check() else { throw USBTargetLoss.identity }
         self.path = path
 
         var fileStatus = stat()
@@ -33,12 +37,14 @@ final class HelperWorkflowWindowsMacUSBootRawDevice {
             throw HelperWorkflowWindowsMacUSBootFailure.targetAccess("raw target is not a character device: \(path)")
         }
 
-        let openedDescriptor = Darwin.open(path, O_RDWR | O_EXLOCK | O_CLOEXEC)
+        let openedDescriptor = Darwin.open(path, O_RDWR | O_EXLOCK | O_CLOEXEC | O_NOFOLLOW)
         guard openedDescriptor >= 0 else {
             throw HelperWorkflowWindowsMacUSBootFailure.targetAccess(
                 "open failed path=\(path), errno=\(errno), message=\(String(cString: strerror(errno)))"
             )
         }
+        do { try monitor.validateRaw(openedDescriptor, path: path) }
+        catch { Darwin.close(openedDescriptor); throw error }
         descriptor = openedDescriptor
 
         var resolvedBlockSize: UInt32 = 0
@@ -50,7 +56,7 @@ final class HelperWorkflowWindowsMacUSBootRawDevice {
         }
 
         var resolvedBlockCount: UInt64 = 0
-        guard ioctl(openedDescriptor, Self.getBlockCountRequest, &resolvedBlockCount) == 0 else {
+        guard monitor.check(), ioctl(openedDescriptor, Self.getBlockCountRequest, &resolvedBlockCount) == 0 else {
             let detail = "DKIOCGETBLOCKCOUNT failed errno=\(errno)"
             Darwin.close(openedDescriptor)
             descriptor = -1
@@ -84,6 +90,7 @@ final class HelperWorkflowWindowsMacUSBootRawDevice {
             guard let baseAddress = buffer.baseAddress else { return 0 }
             var total = 0
             while total < count {
+                guard monitor.check() else { failureCode = ENXIO; return total }
                 let result = pread(
                     descriptor,
                     baseAddress.advanced(by: total),
@@ -120,6 +127,7 @@ final class HelperWorkflowWindowsMacUSBootRawDevice {
             guard let baseAddress = buffer.baseAddress else { return 0 }
             var total = 0
             while total < data.count {
+                guard monitor.check() else { failureCode = ENXIO; return total }
                 let result = pwrite(
                     descriptor,
                     baseAddress.advanced(by: total),
@@ -149,10 +157,12 @@ final class HelperWorkflowWindowsMacUSBootRawDevice {
         guard descriptor >= 0 else {
             throw posixError(operation: "synchronize", code: EBADF)
         }
+        guard monitor.check() else { throw USBTargetLoss.identity }
         guard fsync(descriptor) == 0 else {
             throw posixError(operation: "fsync", code: errno)
         }
 
+        guard monitor.check() else { throw USBTargetLoss.identity }
         if fcntl(descriptor, F_FULLFSYNC) == 0 {
             return .full
         }

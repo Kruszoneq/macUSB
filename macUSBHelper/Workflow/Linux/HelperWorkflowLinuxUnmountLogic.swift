@@ -97,7 +97,7 @@ extension HelperWorkflowExecutor {
         var lastLine: String?
 
         do {
-            try process.run()
+            try launchChecked(process)
         } catch {
             stateQueue.sync {
                 activeProcess = nil

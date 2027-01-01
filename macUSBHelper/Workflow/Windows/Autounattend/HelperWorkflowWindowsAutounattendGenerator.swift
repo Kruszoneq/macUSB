@@ -27,9 +27,11 @@ extension HelperWorkflowExecutor {
             in: targetURL,
             configuration: configuration
         )
+        try validateWindowsMount()
         try prepareWindowsAutounattendOutputDirectory(for: outputURL, stage: stage.key)
 
         do {
+            try validateWindowsMount()
             try xmlData.write(to: outputURL, options: .atomic)
         } catch {
             throw HelperExecutionError.failed(
@@ -46,7 +48,7 @@ extension HelperWorkflowExecutor {
             titleKey: stage.titleKey,
             percent: latestPercent,
             statusKey: stage.statusKey,
-            logLine: "Windows answer file generated at \(outputURL.path)",
+            logLine: "Windows answer file generated: \(DiagnosticPath.name(outputURL))",
             shouldAdvancePercent: false
         )
     }

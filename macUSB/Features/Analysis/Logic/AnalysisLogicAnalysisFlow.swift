@@ -39,7 +39,7 @@ extension AnalysisLogic {
         MenuState.shared.lockLanguageChanges(reason: "analysis_started")
         self.stage("File analysis started")
         AppLogging.info("Starting file analysis", stage: .analysis)
-        AppLogging.info("Source file for version lookup: \(url.path)", stage: .analysis)
+        AppLogging.info("Source file for version lookup: \(DiagnosticPath.name(url))", stage: .analysis)
         withAnimation { isAnalyzing = true }
         detectedSystemIcon = nil
         isBetaInstaller = false
@@ -51,6 +51,7 @@ extension AnalysisLogic {
         createInstallMediaInspection = .notApplicable
         macOSArchitectureBlockReason = nil
         macOSRosettaRequirement = .notRequired
+        resetMacOSCreateInstallMediaVerification()
         shouldShowAlreadyMountedSourceAlert = false
         usbTargetCapacityRequirement = nil
         shouldShowSourceSizeUnavailableAlert = false
@@ -93,6 +94,10 @@ extension AnalysisLogic {
                 DispatchQueue.main.async {
                     guard self.isImageAnalysisRunCurrent(analysisRunID) else {
                         self.logIgnoredStaleImageAnalysisCallback(analysisRunID, stage: "mountAndReadInfo")
+                        // The image was mounted for a source that is no longer selected, so no other state owns the mount.
+                        if self.selectedFilePath != url.path {
+                            self.detachPreviousMountedImageAfterSelectionChange(result?.mountedImagePath)
+                        }
                         return
                     }
                     withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
@@ -102,7 +107,7 @@ extension AnalysisLogic {
                         let mountedImagePath = result?.mountedImagePath
                         let sourceAlreadyMounted = sourceAlreadyMountedPath != nil
                         if let mountPath = sourceAlreadyMountedPath {
-                            self.log("Selected source image is already mounted: \(mountPath)")
+                            self.log("Selected source image is already mounted: \(DiagnosticPath.name(mountPath))")
                         }
                         if let (_, _, _, mp) = mountedReadInfo {
                             self.mountedDMGPath = mp
@@ -153,6 +158,7 @@ extension AnalysisLogic {
                                 sourceURL: url,
                                 macOSMajorVersion: self.marketingMajorVersion(raw: rawVer, name: name)
                             )
+                            self.beginMacOSCreateInstallMediaVerificationIfNeeded()
                         } else if sourceAlreadyMounted {
                             self.recognizedVersion = ""
                             self.sourceAppURL = nil
@@ -243,7 +249,7 @@ extension AnalysisLogic {
         else if ext == "app" {
             self.stage("App analysis (.app) started", workflow: .macos)
             self.logMacOS("App analysis (.app): reading Info.plist, checking installer payload (createinstallmedia/InstallESD.dmg), and detecting the version and installation mode.")
-            self.logMacOS("Source file for version lookup: \(url.path)")
+            self.logMacOS("Source file for version lookup: \(DiagnosticPath.name(url))")
             DispatchQueue.global(qos: .userInitiated).async {
                 let inspection = self.inspectMacOSInstallerApp(at: url)
                 let resolvedRequirement = try? USBTargetCapacityRequirement.forSource(at: url)
@@ -275,6 +281,7 @@ extension AnalysisLogic {
                                 sourceURL: url,
                                 macOSMajorVersion: self.marketingMajorVersion(raw: rawVer, name: name)
                             )
+                            self.beginMacOSCreateInstallMediaVerificationIfNeeded()
                         } else {
                             self.applyInvalidMacOSInstallerAppState(reason: inspection.decisionReason)
                         }

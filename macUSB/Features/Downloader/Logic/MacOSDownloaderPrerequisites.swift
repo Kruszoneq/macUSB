@@ -24,11 +24,11 @@ struct MacOSDownloaderPrerequisiteSnapshot {
     }
 
     var allowsDownload: Bool {
-        hasFullDiskAccess && isHelperReady
+        isHelperReady
     }
 
     var requiresWarning: Bool {
-        !allowsDownload
+        !hasFullDiskAccess || !isHelperReady
     }
 }
 

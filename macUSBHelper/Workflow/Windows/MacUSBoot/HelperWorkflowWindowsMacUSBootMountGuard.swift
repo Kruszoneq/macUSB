@@ -2,6 +2,7 @@ import Foundation
 import DiskArbitration
 
 final class HelperWorkflowWindowsMacUSBootMountGuard {
+    private let monitor: USBTargetMonitor
     private let targetWholeDisk: String
     private let log: (String) -> Void
     private let callbackQueue = DispatchQueue(label: "macUSB.helper.windows.macusboot.mountguard")
@@ -11,7 +12,8 @@ final class HelperWorkflowWindowsMacUSBootMountGuard {
     private var blockedMountAttempts = 0
     private var isStarted = false
 
-    init(targetWholeDisk: String, log: @escaping (String) -> Void) {
+    init(monitor: USBTargetMonitor, targetWholeDisk: String, log: @escaping (String) -> Void) {
+        self.monitor = monitor
         self.targetWholeDisk = targetWholeDisk
         self.log = log
     }
@@ -58,6 +60,7 @@ final class HelperWorkflowWindowsMacUSBootMountGuard {
     }
 
     fileprivate func approveOrDenyMount(for disk: DADisk) -> Unmanaged<DADissenter>? {
+        guard monitor.loss == nil, monitor.target.connected else { return nil }
         guard let cString = DADiskGetBSDName(disk) else { return nil }
         let bsdName = String(cString: cString)
         guard bsdName == targetWholeDisk || bsdName.hasPrefix(targetWholeDisk + "s") else {

@@ -172,14 +172,15 @@ extension HelperWorkflowExecutor {
             titleKey: stage.titleKey,
             percent: latestPercent,
             statusKey: stage.statusKey,
-            logLine: "Windows copy command: \(rsyncPlan.executable) \(createArguments.joined(separator: " ")) [sourceDevice=\(sourceDevice), targetDevice=\(targetDevice), mode=\(rsyncPlan.mode)]",
+            logLine: "Windows copy command: \(DiagnosticPath.arguments([rsyncPlan.executable] + createArguments)) [sourceDevice=\(sourceDevice), targetDevice=\(targetDevice), mode=\(rsyncPlan.mode)]",
             shouldAdvancePercent: false
         )
 
-        try runWindowsStreamingStageCommand(
+        try runWindowsCopyCommand(
             stage: stage,
             executable: rsyncPlan.executable,
-            arguments: createArguments
+            arguments: createArguments,
+            targetPath: targetCanonicalPath
         )
     }
 
@@ -223,7 +224,7 @@ extension HelperWorkflowExecutor {
             titleKey: stage.titleKey,
             percent: latestPercent,
             statusKey: stage.statusKey,
-            logLine: "Solid install.wim detected; converting to non-solid LZX before split: \(exportPath)",
+            logLine: "Solid install.wim detected; converting to non-solid LZX before split: \(DiagnosticPath.name(exportPath))",
             shouldAdvancePercent: false
         )
 
@@ -240,24 +241,38 @@ extension HelperWorkflowExecutor {
         )
     }
 
+    /// Creates the export folder inside the helper's private `root:wheel` 0700 work directory of
+    /// this attempt. Processes of the logged-in user cannot reach it, so the converted WIM cannot
+    /// be redirected or replaced, and no ownership change is needed.
     private func prepareWindowsWimExportDirectory(stage: WorkflowStage) throws -> String {
-        let exportDirectoryPath = URL(fileURLWithPath: request.tempWorkPath)
-            .appendingPathComponent("windows_wim_export")
-            .path
-
+        let exportDirectoryName = "windows_wim_export"
         do {
-            try ensureTempWorkDirectoryExists()
-            if fileManager.fileExists(atPath: exportDirectoryPath) {
-                try fileManager.removeItem(atPath: exportDirectoryPath)
+            guard let workDirectory = privateWorkDirectoryURL else {
+                throw HelperPrivateWorkDirectory.InvalidLocation(
+                    path: exportDirectoryName,
+                    reason: "private work directory was not prepared"
+                )
             }
-            try fileManager.createDirectory(atPath: exportDirectoryPath, withIntermediateDirectories: false)
+            let exportDirectory = try HelperPrivateWorkDirectory.prepareSubdirectory(
+                named: exportDirectoryName,
+                in: workDirectory
+            )
+            emitProgress(
+                stageKey: stage.key,
+                titleKey: stage.titleKey,
+                percent: latestPercent,
+                statusKey: stage.statusKey,
+                logLine: "WIM export directory ready in the private work directory: \(DiagnosticPath.name(exportDirectory)) (owner-only).",
+                shouldAdvancePercent: false
+            )
+            return exportDirectory.path
         } catch {
             emitProgress(
                 stageKey: stage.key,
                 titleKey: stage.titleKey,
                 percent: latestPercent,
                 statusKey: stage.statusKey,
-                logLine: "WIM export temporary directory preparation failed: path=\(exportDirectoryPath), error=\(error.localizedDescription)",
+                logLine: "WIM export temporary directory preparation failed: name=\(exportDirectoryName), error=\(error)",
                 shouldAdvancePercent: false
             )
             throw HelperExecutionError.failed(
@@ -266,28 +281,6 @@ extension HelperWorkflowExecutor {
                 description: HelperWindowsWimErrorLocalizationKey.directoryCreation.rawValue
             )
         }
-
-        if let requesterUID = request.requesterUID, requesterUID > 0 {
-            let uid = uid_t(requesterUID)
-            guard let userRecord = getpwuid(uid),
-                  chown(exportDirectoryPath, uid, userRecord.pointee.pw_gid) == 0 else {
-                emitProgress(
-                    stageKey: stage.key,
-                    titleKey: stage.titleKey,
-                    percent: latestPercent,
-                    statusKey: stage.statusKey,
-                    logLine: "WIM export temporary directory ownership assignment failed: path=\(exportDirectoryPath), requesterUID=\(requesterUID)",
-                    shouldAdvancePercent: false
-                )
-                throw HelperExecutionError.failed(
-                    stage: stage.key,
-                    exitCode: -1,
-                    description: HelperWindowsWimErrorLocalizationKey.directoryOwnership.rawValue
-                )
-            }
-        }
-
-        return exportDirectoryPath
     }
 
     private func windowsSplitWimSubstage(of stage: WorkflowStage, startPercent: Double, endPercent: Double) -> WorkflowStage {
@@ -319,7 +312,7 @@ extension HelperWorkflowExecutor {
             titleKey: stage.titleKey,
             percent: latestPercent,
             statusKey: stage.statusKey,
-            logLine: "Windows source remounted before copy: \(attachResult.mountPath)",
+            logLine: "Windows source remounted before copy: \(DiagnosticPath.name(attachResult.mountPath))",
             shouldAdvancePercent: false
         )
 
@@ -351,7 +344,8 @@ extension HelperWorkflowExecutor {
         process.standardError = Pipe()
 
         do {
-            try process.run()
+            try validateWindowsMount()
+            try launchChecked(process)
         } catch {
             return nil
         }
@@ -377,10 +371,11 @@ extension HelperWorkflowExecutor {
         ("/usr/bin/rsync", ["-rlt", "-h", "--progress"], "legacy-progress")
     }
 
-    private func runWindowsStreamingStageCommand(
+    func runWindowsStreamingStageCommand(
         stage: WorkflowStage,
         executable: String,
-        arguments: [String]
+        arguments: [String],
+        onOutputLine: (String) -> Void = { _ in }
     ) throws {
         let process = Process()
         if let requesterUID = request.requesterUID, requesterUID > 0 {
@@ -406,11 +401,20 @@ extension HelperWorkflowExecutor {
         var buffer = Data()
 
         do {
-            try process.run()
+            try validateWindowsMount()
+            try launchChecked(process)
         } catch {
             stateQueue.sync {
                 activeProcess = nil
             }
+            emitProgress(
+                stageKey: stage.key,
+                titleKey: stage.titleKey,
+                percent: latestPercent,
+                statusKey: stage.statusKey,
+                logLine: "Windows command launch failed: executable=\(DiagnosticPath.name(executable)), error=\(error)",
+                shouldAdvancePercent: false
+            )
             throw HelperExecutionError.failed(
                 stage: stage.key,
                 exitCode: -1,
@@ -426,6 +430,7 @@ extension HelperWorkflowExecutor {
             }
             buffer.append(chunk)
             drainBufferedOutputLines(from: &buffer) { line in
+                onOutputLine(line)
                 handleOutputLine(line, stage: stage)
             }
         }
@@ -434,6 +439,7 @@ extension HelperWorkflowExecutor {
            let line = String(data: buffer, encoding: .utf8)?
             .trimmingCharacters(in: .whitespacesAndNewlines),
            !line.isEmpty {
+            onOutputLine(line)
             handleOutputLine(line, stage: stage)
         }
 

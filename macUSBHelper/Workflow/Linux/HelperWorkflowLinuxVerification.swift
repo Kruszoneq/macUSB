@@ -35,7 +35,7 @@ extension HelperWorkflowExecutor {
             titleKey: stage.titleKey,
             percent: latestPercent,
             statusKey: stage.statusKey,
-            logLine: "Raw-copy verification started: source=\(sourcePath), device=\(rawDevicePath), bytes=\(sourceBytes)",
+            logLine: "Raw-copy verification started: source=\(DiagnosticPath.name(sourcePath)), device=\(rawDevicePath), bytes=\(sourceBytes)",
             shouldAdvancePercent: false
         )
 
@@ -80,7 +80,9 @@ extension HelperWorkflowExecutor {
         let fileURL = URL(fileURLWithPath: path)
         let handle: FileHandle
         do {
+            try throwIfCancelled()
             handle = try FileHandle(forReadingFrom: fileURL)
+            if label == "device" { try monitor.validateRaw(handle.fileDescriptor, path: path) }
         } catch {
             throw HelperExecutionError.failed(
                 stage: stage.key,

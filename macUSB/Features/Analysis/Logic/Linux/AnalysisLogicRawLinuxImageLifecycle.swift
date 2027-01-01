@@ -58,6 +58,6 @@ extension AnalysisLogic {
             try? USBTargetCapacityRequirement.forSource(at: standardizedURL),
             sourceURL: standardizedURL
         )
-        logRaw("Manual raw image writing configured: recognizedVersion=\(recognizedVersion), source=\(standardizedURL.path)")
+        logRaw("Manual raw image writing configured: recognizedVersion=\(recognizedVersion), source=\(DiagnosticPath.name(standardizedURL))")
     }
 }

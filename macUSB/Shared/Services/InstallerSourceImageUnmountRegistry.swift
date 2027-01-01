@@ -40,13 +40,13 @@ final class InstallerSourceImageUnmountRegistry {
 
         if let normalizedPath {
             AppLogging.info(
-                "Source image cleanup registry: tracked source \(family.rawValue): \(normalizedPath) [reason=\(reason)]",
+                "Source image cleanup registry: tracked source \(family.rawValue): \(DiagnosticPath.name(normalizedPath)) [reason=\(reason)]",
                 stage: stage, workflow: family == .windows ? .windows : .linux
             )
         }
         if let normalizedHint {
             AppLogging.info(
-                "Source image cleanup registry: tracked mount hint \(family.rawValue): \(normalizedHint) [reason=\(reason)]",
+                "Source image cleanup registry: tracked mount hint \(family.rawValue): \(DiagnosticPath.name(normalizedHint)) [reason=\(reason)]",
                 stage: stage, workflow: family == .windows ? .windows : .linux
             )
         }
@@ -133,7 +133,7 @@ final class InstallerSourceImageUnmountRegistry {
             } catch {
                 succeeded = false
                 AppLogging.error(
-                    "Source image cleanup registry: failed to start detach for \(target): \(error.localizedDescription)",
+                    "Source image cleanup registry: failed to start detach for \(DiagnosticPath.name(target)): \(error.localizedDescription)",
                     stage: .analysis
                 )
                 continue
@@ -141,7 +141,7 @@ final class InstallerSourceImageUnmountRegistry {
 
             if process.terminationStatus == 0 {
                 AppLogging.info(
-                    "Source image cleanup registry: detached \(target)",
+                    "Source image cleanup registry: detached \(DiagnosticPath.name(target))",
                     stage: .analysis
                 )
             } else {
@@ -153,12 +153,12 @@ final class InstallerSourceImageUnmountRegistry {
 
                 if stderrText.isEmpty {
                     AppLogging.error(
-                        "Source image cleanup registry: detach failed for \(target) (exit code \(process.terminationStatus))",
+                        "Source image cleanup registry: detach failed for \(DiagnosticPath.name(target)) (exit code \(process.terminationStatus))",
                         stage: .analysis
                     )
                 } else {
                     AppLogging.error(
-                        "Source image cleanup registry: detach failed for \(target): \(stderrText)",
+                        "Source image cleanup registry: detach failed for \(DiagnosticPath.name(target)): \(stderrText)",
                         stage: .analysis
                     )
                 }
@@ -201,6 +201,33 @@ final class InstallerSourceImageUnmountRegistry {
         return trimmed
     }
 
+    /// Never fall back to an old mount hint during interruption cleanup.
+    func detachConfirmedSource(_ path: String, family: InstallerSourceImageFamily?) -> Bool {
+        guard let normalized = normalizedFileSystemPath(path) else { return false }
+        let current = collectDetachTargetsForTrackedPaths([normalized])
+        guard current.succeeded else { return false }
+        defer {
+            if let family {
+                queue.sync {
+                    trackedSourcePaths[family]?.remove(normalized)
+                    trackedMountHints[family]?.subtract(current.targets)
+                    if trackedSourcePaths[family]?.isEmpty == true { trackedMountHints[family] = nil }
+                }
+            }
+        }
+        let devices = current.targets.filter { $0.hasPrefix("/dev/") }
+        let roots = devices.filter { $0.range(of: #"^/dev/disk[0-9]+$"#, options: .regularExpression) != nil }
+        guard roots.count <= 1, let device = roots.first ?? (devices.count == 1 ? devices.first : nil) else {
+            return current.targets.isEmpty
+        }
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/hdiutil")
+        process.arguments = ["detach", device, "-force"]
+        do { try process.run() } catch { return false }
+        process.waitUntilExit()
+        return process.terminationStatus == 0
+    }
+
     private func collectDetachTargetsForTrackedPaths(_ trackedPaths: Set<String>) -> (targets: [String], succeeded: Bool) {
         guard !trackedPaths.isEmpty else { return ([], true) }
         let process = Process()
@@ -220,9 +247,8 @@ final class InstallerSourceImageUnmountRegistry {
             )
             return ([], false)
         }
-        process.waitUntilExit()
-
         let outputData = outputPipe.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
         let errorData = errorPipe.fileHandleForReading.readDataToEndOfFile()
         guard process.terminationStatus == 0 else {
             let stderrText = String(decoding: errorData, as: UTF8.self)

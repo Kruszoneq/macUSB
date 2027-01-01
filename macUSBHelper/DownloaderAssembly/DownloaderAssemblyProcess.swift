@@ -54,7 +54,7 @@ extension DownloaderAssemblyExecutor {
         emit(
             percent: 0.12,
             status: "Otwieranie obrazu instalatora...",
-            logLine: "sierra-assembly source-mount start image=\(diskImageURL.path) mount=\(sourceMountURL.path)"
+            logLine: "sierra-assembly source-mount start image=\(DiagnosticPath.name(diskImageURL)) mount=\(DiagnosticPath.name(sourceMountURL))"
         )
         try runCommand(
             executable: "/usr/bin/hdiutil",
@@ -70,21 +70,22 @@ extension DownloaderAssemblyExecutor {
         emit(
             percent: nil,
             status: "Otwieranie obrazu instalatora...",
-            logLine: "sierra-assembly source-mount success mount=\(sourceMountURL.path)"
+            logLine: "sierra-assembly source-mount success mount=\(DiagnosticPath.name(sourceMountURL))"
         )
 
         let installerPackageURL = try locateInstallerPackage(in: sourceMountURL)
         emit(
             percent: 0.18,
             status: "Kopiowanie pakietu instalatora...",
-            logLine: "sierra-assembly package-resolved path=\(installerPackageURL.path)"
+            logLine: "sierra-assembly package-resolved name=\(DiagnosticPath.name(installerPackageURL))"
         )
+        try verifyApplePackageSignature(at: installerPackageURL)
 
         let imageSizeGB = calculateLegacyImageSizeGB(from: sourceMountURL)
         emit(
             percent: 0.22,
             status: "Przygotowywanie zawartości instalatora...",
-            logLine: "sierra-assembly staging-image create size=\(imageSizeGB)g path=\(stagingImageURL.path)"
+            logLine: "sierra-assembly staging-image create size=\(imageSizeGB)g name=\(DiagnosticPath.name(stagingImageURL))"
         )
         try runCommand(
             executable: "/usr/bin/hdiutil",
@@ -102,7 +103,7 @@ extension DownloaderAssemblyExecutor {
         emit(
             percent: 0.28,
             status: "Rozpakowywanie pakietu instalatora...",
-            logLine: "sierra-assembly staging-mount start image=\(stagingImageURL.path) mount=\(stagingMountURL.path)"
+            logLine: "sierra-assembly staging-mount start image=\(DiagnosticPath.name(stagingImageURL)) mount=\(DiagnosticPath.name(stagingMountURL))"
         )
         try runCommand(
             executable: "/usr/bin/hdiutil",
@@ -118,14 +119,14 @@ extension DownloaderAssemblyExecutor {
         emit(
             percent: nil,
             status: "Rozpakowywanie pakietu instalatora...",
-            logLine: "sierra-assembly staging-mount success mount=\(stagingMountURL.path)"
+            logLine: "sierra-assembly staging-mount success mount=\(DiagnosticPath.name(stagingMountURL))"
         )
 
         let installerEnvironment = ProcessInfo.processInfo.environment.merging(["CM_BUILD": "CM_BUILD"]) { current, _ in current }
         emit(
             percent: 0.34,
             status: "Dodawanie obrazu systemu do instalatora...",
-            logLine: "sierra-assembly installer start pkg=\(installerPackageURL.path) target=\(stagingMountURL.path) env=CM_BUILD"
+            logLine: "sierra-assembly installer start pkg=\(DiagnosticPath.name(installerPackageURL)) target=\(DiagnosticPath.name(stagingMountURL)) env=CM_BUILD"
         )
         try runInstallerProcess(
             installerInputURL: installerPackageURL,
@@ -136,7 +137,7 @@ extension DownloaderAssemblyExecutor {
         emit(
             percent: nil,
             status: "Dodawanie obrazu systemu do instalatora...",
-            logLine: "sierra-assembly installer finished target=\(stagingMountURL.path)"
+            logLine: "sierra-assembly installer finished target=\(DiagnosticPath.name(stagingMountURL))"
         )
 
         guard let builtInstallerURL = locateInstallerApp(onMountedVolume: stagingMountURL) else {
@@ -149,7 +150,7 @@ extension DownloaderAssemblyExecutor {
         emit(
             percent: 0.86,
             status: "Kończenie przygotowania instalatora...",
-            logLine: "sierra-assembly app-resolved path=\(builtInstallerURL.path)"
+            logLine: "sierra-assembly app-resolved name=\(DiagnosticPath.name(builtInstallerURL))"
         )
 
         let applicationsURL = URL(fileURLWithPath: "/Applications", isDirectory: true)
@@ -160,7 +161,7 @@ extension DownloaderAssemblyExecutor {
         emit(
             percent: 0.90,
             status: "Kończenie przygotowania instalatora...",
-            logLine: "sierra-assembly app-copy start source=\(builtInstallerURL.path) destination=\(destinationURL.path)"
+            logLine: "sierra-assembly app-copy start source=\(DiagnosticPath.name(builtInstallerURL)) destination=\(DiagnosticPath.name(destinationURL))"
         )
         try runCommand(
             executable: "/usr/bin/ditto",
@@ -169,7 +170,7 @@ extension DownloaderAssemblyExecutor {
         emit(
             percent: 0.94,
             status: "Instalator gotowy",
-            logLine: "sierra-assembly app-copy success destination=\(destinationURL.path)"
+            logLine: "sierra-assembly app-copy success destination=\(DiagnosticPath.name(destinationURL))"
         )
         return destinationURL
     }
@@ -189,14 +190,14 @@ extension DownloaderAssemblyExecutor {
                 emit(
                     percent: nil,
                     status: statusText,
-                    logLine: "legacy-assembly detach success attempt=\(attempt) mode=normal mount=\(mountURL.path)"
+                    logLine: "legacy-assembly detach success attempt=\(attempt) mode=normal mount=\(DiagnosticPath.name(mountURL))"
                 )
                 return true
             } catch {
                 emit(
                     percent: nil,
                     status: statusText,
-                    logLine: "legacy-assembly detach failed attempt=\(attempt) mode=normal mount=\(mountURL.path) error=\(error.localizedDescription)"
+                    logLine: "legacy-assembly detach failed attempt=\(attempt) mode=normal mount=\(DiagnosticPath.name(mountURL)) error=\(error.localizedDescription)"
                 )
                 if attempt == 1 {
                     Thread.sleep(forTimeInterval: 0.25)
@@ -212,14 +213,14 @@ extension DownloaderAssemblyExecutor {
             emit(
                 percent: nil,
                 status: statusText,
-                logLine: "legacy-assembly detach success mode=force mount=\(mountURL.path)"
+                logLine: "legacy-assembly detach success mode=force mount=\(DiagnosticPath.name(mountURL))"
             )
             return true
         } catch {
             emit(
                 percent: nil,
                 status: statusText,
-                logLine: "legacy-assembly detach failed mode=force mount=\(mountURL.path) error=\(error.localizedDescription)"
+                logLine: "legacy-assembly detach failed mode=force mount=\(DiagnosticPath.name(mountURL)) error=\(error.localizedDescription)"
             )
             return false
         }
@@ -227,7 +228,19 @@ extension DownloaderAssemblyExecutor {
 
     func cleanupSessionDirectory(_ sessionRootDirectory: URL) throws {
         guard FileManager.default.fileExists(atPath: sessionRootDirectory.path) else { return }
-        try FileManager.default.removeItem(at: sessionRootDirectory)
+        guard let connectionUID else {
+            emitSecurityLog("Session cleanup rejected: the XPC connection did not report its user.", isError: true)
+            throw DownloaderAssemblySecurityRejection(reason: "the requesting user could not be confirmed")
+        }
+        let canonicalSession: String
+        do {
+            canonicalSession = try DownloaderSessionPathPolicy.validateSessionRoot(sessionRootDirectory, ownerUID: connectionUID)
+        } catch {
+            emitSecurityLog("Session cleanup rejected: \(error).", isError: true)
+            throw DownloaderAssemblySecurityRejection(reason: "the session folder is not the requesting user's download session")
+        }
+        try DownloaderSessionRemoval.removeSession(canonicalPath: canonicalSession, ownerUID: connectionUID)
+        emitSecurityLog("Session folder removed without following links: \(DiagnosticPath.name(canonicalSession)).")
 
         if FileManager.default.fileExists(atPath: sessionRootDirectory.path) {
             throw NSError(
@@ -272,7 +285,7 @@ extension DownloaderAssemblyExecutor {
         emit(
             percent: 0.12,
             status: "Tworzenie tymczasowego obrazu legacy",
-            logLine: "legacy-assembly create-image size=\(imageSizeGB)g path=\(imageURL.path)"
+            logLine: "legacy-assembly create-image size=\(imageSizeGB)g name=\(DiagnosticPath.name(imageURL))"
         )
 
         try runCommand(
@@ -312,7 +325,7 @@ extension DownloaderAssemblyExecutor {
         emit(
             percent: 0.15,
             status: "Instalowanie składników systemu...",
-            logLine: "legacy-assembly installer start dist=\(effectiveDistributionURL.path) target=\(mountURL.path)"
+            logLine: "legacy-assembly installer start dist=\(DiagnosticPath.name(effectiveDistributionURL)) target=\(DiagnosticPath.name(mountURL))"
         )
 
         try runInstallerProcess(
@@ -339,7 +352,7 @@ extension DownloaderAssemblyExecutor {
         emit(
             percent: 0.90,
             status: "Kończenie przygotowania instalatora...",
-            logLine: "legacy-assembly copy app source=\(mountedInstallerURL.path) destination=\(destinationURL.path)"
+            logLine: "legacy-assembly copy app source=\(DiagnosticPath.name(mountedInstallerURL)) destination=\(DiagnosticPath.name(destinationURL))"
         )
         try runCommand(
             executable: "/usr/bin/ditto",
@@ -349,7 +362,7 @@ extension DownloaderAssemblyExecutor {
         emit(
             percent: 0.94,
             status: "Instalator gotowy",
-            logLine: "legacy-assembly copy success destination=\(destinationURL.path)"
+            logLine: "legacy-assembly copy success destination=\(DiagnosticPath.name(destinationURL))"
         )
         return destinationURL
     }
@@ -373,13 +386,13 @@ extension DownloaderAssemblyExecutor {
             emit(
                 percent: nil,
                 status: "Instalowanie składników systemu...",
-                logLine: "legacy-dist patch: no content changes (pattern not matched) source=\(originalDistributionURL.path)"
+                logLine: "legacy-dist patch: no content changes (pattern not matched) source=\(DiagnosticPath.name(originalDistributionURL))"
             )
         } else {
             emit(
                 percent: nil,
                 status: "Instalowanie składników systemu...",
-                logLine: "legacy-dist patch: applied compatibility changes source=\(originalDistributionURL.path) chars_before=\(originalLength) chars_after=\(text.count)"
+                logLine: "legacy-dist patch: applied compatibility changes source=\(DiagnosticPath.name(originalDistributionURL)) chars_before=\(originalLength) chars_after=\(text.count)"
             )
         }
 
@@ -405,7 +418,7 @@ extension DownloaderAssemblyExecutor {
         emit(
             percent: nil,
             status: "Instalowanie składników systemu...",
-            logLine: "legacy-dist patch: backup original=\(backupOriginalURL.path) patched-in-place=\(patchedURL.path)"
+            logLine: "legacy-dist patch: backup original=\(DiagnosticPath.name(backupOriginalURL)) patched-in-place=\(DiagnosticPath.name(patchedURL))"
         )
         return patchedURL
     }
@@ -491,7 +504,7 @@ extension DownloaderAssemblyExecutor {
         emit(
             percent: 0.93,
             status: "Ustawianie własności instalatora...",
-            logLine: "assembly ownership: chown -R \(requesterUID):\(requesterGID) \(installerAppURL.path)"
+            logLine: "assembly ownership: chown -R \(requesterUID):\(requesterGID) \(DiagnosticPath.name(installerAppURL))"
         )
         try runCommand(
             executable: "/usr/sbin/chown",
@@ -500,7 +513,7 @@ extension DownloaderAssemblyExecutor {
         emit(
             percent: nil,
             status: "Ustawianie własności instalatora...",
-            logLine: "assembly ownership: completed for \(installerAppURL.path)"
+            logLine: "assembly ownership: completed for \(DiagnosticPath.name(installerAppURL))"
         )
     }
 
@@ -800,6 +813,7 @@ extension DownloaderAssemblyExecutor {
         }
     }
     func emit(percent: Double?, status: String, logLine: String? = nil) {
+        stateQueue.sync { lastStatusText = status }
         let payload = DownloaderAssemblyProgressPayload(
             workflowID: workflowID,
             percent: percent ?? 0,

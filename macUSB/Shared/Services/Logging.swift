@@ -30,6 +30,7 @@ public enum AppLogging {
         case modern = "MODERN"
         case legacy = "LEGACY"
         case oldest = "OLDEST"
+        case ipsw = "IPSW"
         case repair = "REPAIR"
     }
 
@@ -318,7 +319,7 @@ private extension AppLogging {
 
     static func formattedLine(_ message: String, label: String, helperOrigin: Bool) -> String {
         let prefix = "[\(currentTimeString())] [\(label)]\(helperOrigin ? " [HELPER]" : "")"
-        return message.components(separatedBy: "\n")
+        return DiagnosticPath.redact(message).components(separatedBy: "\n")
             .map { "\(prefix) \($0)" }
             .joined(separator: "\n")
     }

@@ -73,7 +73,7 @@ extension HelperWorkflowExecutor {
                 let sourceExt = imageURL.pathExtension.lowercased()
 
                 if (sourceExt == "iso" || sourceExt == "cdr"), mountedSourceAvailable {
-                    let message = "PPC helper strategy: asr restore from mounted source (ISO/CDR) -> /Volumes/PPC"
+                    let message = "PPC helper strategy: asr restore from mounted source (ISO/CDR) -> PPC"
                     emitProgress(
                         stageKey: stageKey,
                         titleKey: stageTitleKey,
@@ -87,7 +87,7 @@ extension HelperWorkflowExecutor {
                     let stagedImageURL = URL(fileURLWithPath: request.tempWorkPath)
                         .appendingPathComponent("PPC_\(imageURL.lastPathComponent)")
                     try copyReplacingItem(at: imageURL, to: stagedImageURL)
-                    let message = "PPC helper strategy: asr restore from staged image -> /Volumes/PPC"
+                    let message = "PPC helper strategy: asr restore from staged image -> PPC"
                     emitProgress(
                         stageKey: stageKey,
                         titleKey: stageTitleKey,
@@ -99,7 +99,7 @@ extension HelperWorkflowExecutor {
                     context = PreparedWorkflowContext(sourcePath: stagedImageURL.path, postInstallSourceAppPath: nil)
                 }
             } else if mountedSourceAvailable {
-                let message = "PPC helper strategy: asr restore from mounted source fallback -> /Volumes/PPC"
+                let message = "PPC helper strategy: asr restore from mounted source fallback -> PPC"
                 emitProgress(
                     stageKey: stageKey,
                     titleKey: stageTitleKey,
@@ -117,11 +117,17 @@ extension HelperWorkflowExecutor {
             let sourceAppURL = URL(fileURLWithPath: request.sourceAppPath)
             var effectiveAppURL = sourceAppURL
             let sourceIsMountedVolume = request.sourceAppPath.hasPrefix("/Volumes/")
+            // A copy is made from the real application folder, so a selected application that
+            // is itself a symbolic link is copied as a folder instead of as a link.
+            let copySourceAppURL = physicalApplicationURL(for: sourceAppURL)
+            try verifyCreateInstallMediaSource(appURL: sourceAppURL)
 
             if request.isSierra {
-                let destinationAppURL = URL(fileURLWithPath: request.tempWorkPath)
+                let destinationAppURL = try preparePrivateWorkDirectory()
                     .appendingPathComponent(sourceAppURL.lastPathComponent)
-                try copyReplacingItem(at: sourceAppURL, to: destinationAppURL)
+                try copyReplacingItem(at: copySourceAppURL, to: destinationAppURL)
+                try verifyCopiedInstallerLinks(appURL: destinationAppURL)
+                try verifyCreateInstallMediaCopy(appURL: destinationAppURL, willBeModified: true)
 
                 try runSimpleCommand(
                     executable: "/usr/bin/plutil",
@@ -147,9 +153,14 @@ extension HelperWorkflowExecutor {
 
                 effectiveAppURL = destinationAppURL
             } else if sourceIsMountedVolume || request.isCatalina || request.needsCodesign {
-                let destinationAppURL = URL(fileURLWithPath: request.tempWorkPath)
+                let destinationAppURL = try preparePrivateWorkDirectory()
                     .appendingPathComponent(sourceAppURL.lastPathComponent)
-                try copyReplacingItem(at: sourceAppURL, to: destinationAppURL)
+                try copyReplacingItem(at: copySourceAppURL, to: destinationAppURL)
+                try verifyCopiedInstallerLinks(appURL: destinationAppURL)
+                try verifyCreateInstallMediaCopy(
+                    appURL: destinationAppURL,
+                    willBeModified: request.isCatalina || request.needsCodesign
+                )
 
                 if request.isCatalina || request.needsCodesign {
                     try performLocalCodesign(
@@ -190,17 +201,14 @@ extension HelperWorkflowExecutor {
     }
     func buildStages(using context: PreparedWorkflowContext) throws -> [WorkflowStage] {
         let wholeDisk = try extractWholeDiskName(from: request.targetBSDName)
-        let formatTargetWholeDisk = resolvePartitionTargetWholeDisk(
-            fromRequestedBSDName: request.targetBSDName,
-            targetVolumePath: request.targetVolumePath,
-            fallbackWholeDisk: wholeDisk
-        )
+        try requireTarget(wholeDisk == monitor.target.disk)
+        let formatTargetWholeDisk = monitor.target.disk
         emitProgress(
             stageKey: "prepare_source",
             titleKey: HelperWorkflowLocalizationKeys.prepareSourceTitle,
             percent: latestPercent,
             statusKey: HelperWorkflowLocalizationKeys.prepareSourceStatus,
-            logLine: "Format target resolution: requested=\(request.targetBSDName), fallbackWhole=\(wholeDisk), resolvedWhole=\(formatTargetWholeDisk), targetVolumePath=\(request.targetVolumePath)",
+            logLine: "Format target resolution: requested=\(request.targetBSDName), fallbackWhole=\(wholeDisk), resolvedWhole=\(formatTargetWholeDisk), targetVolume=\(DiagnosticPath.name(request.targetVolumePath))",
             shouldAdvancePercent: false
         )
         let rawTargetPath = request.targetVolumePath
@@ -234,7 +242,7 @@ extension HelperWorkflowExecutor {
                     startPercent: request.needsPreformat ? 30 : 15,
                     endPercent: request.needsPreformat ? 50 : 35,
                     executable: "/usr/sbin/asr",
-                    arguments: ["imagescan", "--source", context.sourcePath],
+                    arguments: ["imagescan", "--source", context.sourcePath, "--nostream"],
                     parseToolPercent: true
                 )
             )
@@ -260,7 +268,7 @@ extension HelperWorkflowExecutor {
                     startPercent: request.needsPreformat ? 30 : 15,
                     endPercent: request.needsPreformat ? 50 : 35,
                     executable: "/usr/sbin/asr",
-                    arguments: ["imagescan", "--source", context.sourcePath],
+                    arguments: ["imagescan", "--source", context.sourcePath, "--nostream"],
                     parseToolPercent: true
                 )
             )

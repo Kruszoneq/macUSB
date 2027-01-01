@@ -1,13 +1,13 @@
+import Foundation
+
 enum MacUSBBranding {
     static let appName = "macUSB"
-    static let sloganPrimary = "Download. Flash. Boot."
-    static let sloganSecondary = "The all-in-one bootable USB creator for Mac"
 
-    static var welcomeSlogan: String {
-        "\(sloganPrimary)\n\(sloganSecondary)"
-    }
-
+    // The Touch Bar has one line, so the line break of the welcome slogan becomes a space.
+    // Directional isolates keep the Persian text in order after the Latin app name.
     static var touchBarSlogan: String {
-        "\(sloganPrimary) \(sloganSecondary)"
+        let slogan = String(localized: "app.welcome.hero.slogan", table: "App")
+            .replacingOccurrences(of: "\n", with: " ")
+        return "\u{2068}\(slogan)\u{2069}"
     }
 }

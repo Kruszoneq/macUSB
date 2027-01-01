@@ -10,6 +10,9 @@ extension MacOSDownloaderLogic {
                     if lhs.version.compare(rhs.version, options: .numeric) != .orderedSame {
                         return lhs.version.compare(rhs.version, options: .numeric) == .orderedDescending
                     }
+                    if lhs.isModelSpecific != rhs.isModelSpecific {
+                        return !lhs.isModelSpecific
+                    }
                     if lhs.build.compare(rhs.build, options: .numeric) != .orderedSame {
                         return lhs.build.compare(rhs.build, options: .numeric) == .orderedDescending
                     }

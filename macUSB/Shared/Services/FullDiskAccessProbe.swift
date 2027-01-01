@@ -3,7 +3,6 @@ import Darwin
 
 struct FullDiskAccessProbe {
     private struct Candidate {
-        let identifier: FullDiskAccessProbeIdentifier
         let url: URL
         let operation: FullDiskAccessProbeOperation
     }
@@ -11,7 +10,6 @@ struct FullDiskAccessProbe {
     static func evaluate() -> FullDiskAccessEvaluation {
         let timeMachineResult = execute(
             Candidate(
-                identifier: .timeMachine,
                 url: URL(fileURLWithPath: "/Library/Preferences/com.apple.TimeMachine.plist"),
                 operation: .readFile
             )
@@ -29,22 +27,18 @@ struct FullDiskAccessProbe {
         let homeDirectory = FileManager.default.homeDirectoryForCurrentUser
         let fallbackCandidates = [
             Candidate(
-                identifier: .mail,
                 url: homeDirectory.appendingPathComponent("Library/Mail", isDirectory: true),
                 operation: .listDirectory
             ),
             Candidate(
-                identifier: .messages,
                 url: homeDirectory.appendingPathComponent("Library/Messages", isDirectory: true),
                 operation: .listDirectory
             ),
             Candidate(
-                identifier: .safari,
                 url: homeDirectory.appendingPathComponent("Library/Safari", isDirectory: true),
                 operation: .listDirectory
             ),
             Candidate(
-                identifier: .homeKit,
                 url: homeDirectory.appendingPathComponent("Library/HomeKit", isDirectory: true),
                 operation: .listDirectory
             )
@@ -75,7 +69,7 @@ struct FullDiskAccessProbe {
         errno = 0
         let descriptor = open(candidate.url.path, O_RDONLY | O_CLOEXEC)
         guard descriptor >= 0 else {
-            return failureResult(for: candidate, errnoCode: errno)
+            return failureResult(errnoCode: errno)
         }
         defer {
             close(descriptor)
@@ -87,16 +81,16 @@ struct FullDiskAccessProbe {
             Darwin.read(descriptor, pointer, 1)
         }
         guard readCount >= 0 else {
-            return failureResult(for: candidate, errnoCode: errno)
+            return failureResult(errnoCode: errno)
         }
 
-        return successResult(for: candidate)
+        return successResult()
     }
 
     private static func listDirectory(_ candidate: Candidate) -> FullDiskAccessProbeResult {
         errno = 0
         guard let directory = opendir(candidate.url.path) else {
-            return failureResult(for: candidate, errnoCode: errno)
+            return failureResult(errnoCode: errno)
         }
         defer {
             closedir(directory)
@@ -104,40 +98,16 @@ struct FullDiskAccessProbe {
 
         errno = 0
         if readdir(directory) != nil || errno == 0 {
-            return successResult(for: candidate)
+            return successResult()
         }
-        return failureResult(for: candidate, errnoCode: errno)
+        return failureResult(errnoCode: errno)
     }
 
-    private static func successResult(for candidate: Candidate) -> FullDiskAccessProbeResult {
-        FullDiskAccessProbeResult(
-            identifier: candidate.identifier,
-            path: candidate.url.path,
-            operation: candidate.operation,
-            signal: .granted,
-            errnoCode: nil,
-            errorDescription: nil
-        )
+    private static func successResult() -> FullDiskAccessProbeResult {
+        FullDiskAccessProbeResult(signal: .granted)
     }
 
-    private static func failureResult(
-        for candidate: Candidate,
-        errnoCode: Int32
-    ) -> FullDiskAccessProbeResult {
-        FullDiskAccessProbeResult(
-            identifier: candidate.identifier,
-            path: candidate.url.path,
-            operation: candidate.operation,
-            signal: errnoCode == EPERM ? .denied : .unknown,
-            errnoCode: errnoCode,
-            errorDescription: errnoDescription(errnoCode)
-        )
-    }
-
-    private static func errnoDescription(_ errnoCode: Int32) -> String {
-        guard let description = strerror(errnoCode) else {
-            return "Unknown error"
-        }
-        return String(cString: description)
+    private static func failureResult(errnoCode: Int32) -> FullDiskAccessProbeResult {
+        FullDiskAccessProbeResult(signal: errnoCode == EPERM ? .denied : .unknown)
     }
 }

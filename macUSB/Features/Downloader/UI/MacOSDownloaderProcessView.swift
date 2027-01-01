@@ -56,9 +56,10 @@ extension MacOSDownloaderWindowShellView {
                                             VStack(alignment: .leading, spacing: 4) {
                                                 Text(String(localized: "downloader.network.warning.title", table: "Downloader"))
                                                     .font(.subheadline.weight(.semibold))
+                                                    .foregroundStyle(.macUSBStatusText(.warning))
                                                 Text(networkWarningMessage)
                                                     .font(.caption)
-                                                    .foregroundStyle(.secondary)
+                                                    .foregroundStyle(.macUSBStatusText(.warning))
                                             }
                                             Spacer(minLength: 0)
                                         }
@@ -72,9 +73,10 @@ extension MacOSDownloaderWindowShellView {
                                         VStack(alignment: .leading, spacing: 4) {
                                             Text(String(localized: "downloader.summary.failed.title", table: "Downloader"))
                                                 .font(.subheadline.weight(.semibold))
+                                                .foregroundStyle(.macUSBStatusText(.warning))
                                             Text(failureMessage)
                                                 .font(.caption)
-                                                .foregroundStyle(.secondary)
+                                                .foregroundStyle(.macUSBStatusText(.warning))
                                         }
                                     }
                                 }
@@ -167,14 +169,14 @@ extension MacOSDownloaderWindowShellView {
                                 Text(downloadProgressText())
                                     .font(.title3.monospacedDigit())
                                     .fontWeight(.semibold)
-                                    .foregroundColor(.accentColor)
+                                    .foregroundStyle(.macUSBStatusText(.active))
                             }
                         }
 
                         if let description = downloadStageDescription(for: stage) {
                             Text(description)
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.macUSBStatusSecondaryText)
                         }
 
                         if let progress = downloadStageProgress(for: stage) {
@@ -189,12 +191,21 @@ extension MacOSDownloaderWindowShellView {
                             HStack {
                                 Text(verbatim: downloadSpeedLabelText())
                                     .font(.subheadline.monospacedDigit())
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.macUSBStatusSecondaryText)
                                 Spacer()
                                 Text(downloadFlowModel.downloadTransferredText)
                                     .font(.caption.monospacedDigit())
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.macUSBStatusSecondaryText)
                             }
+
+                            Text(verbatim: downloadRemainingTimeLabelText())
+                                .font(.subheadline.monospacedDigit())
+                                .foregroundStyle(.macUSBStatusSecondaryText)
+                                .contentTransition(.opacity)
+                                .animation(
+                                    .easeInOut(duration: 0.24),
+                                    value: downloadFlowModel.downloadRemainingSeconds == nil
+                                )
                         }
                     }
                 }
@@ -224,7 +235,16 @@ extension MacOSDownloaderWindowShellView {
 
     private var visibleDownloadStages: [MontereyDownloadFlowStage] {
         MontereyDownloadFlowStage.allCases.filter { stage in
-            stage != .creatingDiskImage || downloadFlowModel.activeDiskImageConfiguration.isEnabled
+            switch stage {
+            case .buildingInstaller:
+                return activeDownloadEntry?.isRestoreImage != true
+            case .creatingDiskImage:
+                return downloadFlowModel.diskImageDestination != nil
+            case .savingRestoreImage:
+                return activeDownloadEntry?.isRestoreImage == true
+            case .connection, .downloading, .verifying, .cleanup:
+                return true
+            }
         }
     }
 
@@ -240,6 +260,8 @@ extension MacOSDownloaderWindowShellView {
             return "shippingbox"
         case .creatingDiskImage:
             return "externaldrive.badge.plus"
+        case .savingRestoreImage:
+            return "folder"
         case .cleanup:
             return "checkmark.circle"
         }
@@ -257,6 +279,8 @@ extension MacOSDownloaderWindowShellView {
             return "shippingbox.fill"
         case .creatingDiskImage:
             return "externaldrive.fill.badge.plus"
+        case .savingRestoreImage:
+            return "folder.fill"
         case .cleanup:
             return "checkmark.circle.fill"
         }
@@ -277,6 +301,8 @@ extension MacOSDownloaderWindowShellView {
             )
         case .creatingDiskImage:
             return String(localized: "downloader.disk_image.stage.title", table: "Downloader")
+        case .savingRestoreImage:
+            return String(localized: "downloader.ipsw.save.stage.title", table: "Downloader")
         case .cleanup:
             return String(localized: "downloader.cleanup.stage.title", table: "Downloader")
         }
@@ -330,6 +356,8 @@ extension MacOSDownloaderWindowShellView {
             case .completed:
                 return String(localized: "downloader.disk_image.stage.completed", table: "Downloader")
             }
+        case .savingRestoreImage:
+            return String(localized: "downloader.ipsw.save.status.moving", table: "Downloader")
         case .cleanup:
             return downloadFlowModel.cleanupStatusText
         }
@@ -342,11 +370,13 @@ extension MacOSDownloaderWindowShellView {
         case .downloading:
             return downloadFlowModel.downloadProgress
         case .verifying:
-            return nil
+            return activeDownloadEntry?.isRestoreImage == true ? downloadFlowModel.verifyProgress : nil
         case .buildingInstaller:
             return nil
         case .creatingDiskImage:
             return nil
+        case .savingRestoreImage:
+            return downloadFlowModel.restoreImageSaveProgress
         case .cleanup:
             return nil
         }
@@ -366,6 +396,43 @@ extension MacOSDownloaderWindowShellView {
         return String(
             format: String(localized: "downloader.transfer.speed.format", table: "Downloader"),
             speed
+        )
+    }
+
+    private func remainingTimeText(_ format: String, _ count: Int) -> String {
+        String(format: format, locale: LocalizedValueFormatter.languageLocale, count)
+    }
+
+    func downloadRemainingTimeLabelText() -> String {
+        guard let seconds = downloadFlowModel.downloadRemainingSeconds, seconds.isFinite else {
+            return String(localized: "downloader.transfer.remaining_time.estimating", table: "Downloader")
+        }
+        let bounded = min(max(seconds, 0), 999_999 * 86_400)
+
+        let wholeSeconds = max(1, Int(bounded.rounded()))
+        if wholeSeconds < 60 {
+            return remainingTimeText(
+                String(localized: "downloader.transfer.remaining_time.seconds", table: "Downloader"),
+                wholeSeconds
+            )
+        }
+        let wholeMinutes = max(1, Int((bounded / 60).rounded()))
+        if wholeMinutes < 60 {
+            return remainingTimeText(
+                String(localized: "downloader.transfer.remaining_time.minutes", table: "Downloader"),
+                wholeMinutes
+            )
+        }
+        let wholeHours = max(1, Int((bounded / 3_600).rounded()))
+        if wholeHours < 24 {
+            return remainingTimeText(
+                String(localized: "downloader.transfer.remaining_time.hours", table: "Downloader"),
+                wholeHours
+            )
+        }
+        return remainingTimeText(
+            String(localized: "downloader.transfer.remaining_time.days", table: "Downloader"),
+            max(1, Int((bounded / 86_400).rounded()))
         )
     }
 

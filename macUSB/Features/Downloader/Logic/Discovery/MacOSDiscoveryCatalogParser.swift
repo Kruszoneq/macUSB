@@ -65,9 +65,9 @@ extension MacOSCatalogService {
         let legacyEntries = try await fetchLegacySupportEntries()
         entries.append(contentsOf: legacyEntries)
 
-        let uniqueEntries = deduplicated(entries)
+        let uniqueEntries = classifyingModelSpecificEntries(deduplicated(entries))
         AppLogging.info(
-            "After deduplication, \(uniqueEntries.count) entries remain across all active channels.",
+            "After deduplication, \(uniqueEntries.count) entries remain across all active channels; model-specific entries: \(uniqueEntries.filter(\.isModelSpecific).count).",
             stage: .downloader, workflow: .discovery
         )
 
@@ -122,6 +122,10 @@ extension MacOSCatalogService {
         phase: @escaping PhaseSink
     ) async throws -> DownloadManifest {
         try Task.checkCancellation()
+
+        if entry.isRestoreImage {
+            return try await fetchRestoreImageManifest(for: entry, phase: phase)
+        }
 
         if isOldestInstallerTarget(entry) {
             return try await fetchOldestDownloadManifest(for: entry, phase: phase)

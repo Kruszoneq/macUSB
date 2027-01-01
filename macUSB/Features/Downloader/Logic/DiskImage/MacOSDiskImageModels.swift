@@ -1,32 +1,8 @@
 import Foundation
 
-struct MacOSDiskImageConfiguration: Equatable {
-    let isEnabled: Bool
-    let destinationDirectoryURL: URL?
-
-    static let disabled = MacOSDiskImageConfiguration(
-        isEnabled: false,
-        destinationDirectoryURL: nil
-    )
-}
-
 enum MacOSDiskImageSpaceLocation: Equatable {
     case systemVolume
     case destinationVolume
-}
-
-struct MacOSDiskImageCollisionContext: Equatable {
-    let directoryURL: URL
-    let existingFileName: String
-    let proposedFileName: String
-}
-
-struct MacOSDiskImagePreflightPlan: Equatable {
-    let destinationDirectoryURL: URL
-    let preferredFileName: String
-    let destinationURL: URL
-    let volumeName: String
-    let collisionContext: MacOSDiskImageCollisionContext?
 }
 
 enum MacOSDiskImageStageStatus: Equatable {
@@ -56,7 +32,6 @@ enum MacOSDiskImageCreationError: Error {
     case missingInstaller
     case missingSessionOutput
     case destinationUnavailable
-    case destinationCollision
     case stagingFailed(String)
     case processFailed(String)
     case invalidOutput
@@ -68,5 +43,3 @@ struct MacOSDiskImageProcessResult {
     let standardOutput: String
     let standardError: String
 }
-
-struct MacOSDiskImagePreflightCancelled: Error {}

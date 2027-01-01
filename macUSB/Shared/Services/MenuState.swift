@@ -26,10 +26,15 @@ final class MenuState: ObservableObject {
     private var hasActiveOperations = false
     private var cancellables: Set<AnyCancellable> = []
     
-    func enableExternalDrives() {
-        UserDefaults.standard.set(true, forKey: "AllowExternalDrives")
+    /// From the installation summary until the finish screen closes, the target is already
+    /// handed off, so changing the setting would no longer affect it. The downloader block
+    /// covers exactly these screens.
+    var isExternalDriveSupportChangeEnabled: Bool { !isDownloaderAccessBlocked }
+
+    func setExternalDrivesEnabled(_ enabled: Bool) {
+        UserDefaults.standard.set(enabled, forKey: "AllowExternalDrives")
         UserDefaults.standard.synchronize()
-        self.externalDrivesEnabled = true
+        externalDrivesEnabled = enabled
     }
 
     func updateDebugCopiedData(bytes: Int64) {

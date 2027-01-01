@@ -43,18 +43,38 @@ extension HelperWorkflowExecutor {
             return
         }
 
+        let checkedArguments = try approvedArguments(stage)
         let process = Process()
         if let requesterUID = request.requesterUID, requesterUID > 0 {
             process.executableURL = URL(fileURLWithPath: "/bin/launchctl")
-            process.arguments = ["asuser", "\(requesterUID)", stage.executable] + stage.arguments
+            process.arguments = ["asuser", "\(requesterUID)", stage.executable] + checkedArguments
         } else {
             process.executableURL = URL(fileURLWithPath: stage.executable)
-            process.arguments = stage.arguments
+            process.arguments = checkedArguments
         }
 
         let pipe = Pipe()
-        process.standardOutput = pipe
+        // dd writes only to the already validated descriptor. Its progress
+        // and diagnostics remain on stderr.
+        var rawOutput: FileHandle?
+        defer { try? rawOutput?.close() }
+        if stage.key == "linux_raw_copy" {
+            let path = try resolveLinuxRawTargetDevicePath()
+            let fd = open(path, O_WRONLY | O_CLOEXEC | O_NOFOLLOW)
+            guard fd >= 0 else { throw POSIXError(.EIO) }
+            rawOutput = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
+            try monitor.validateRaw(fd, path: path)
+            process.executableURL = URL(fileURLWithPath: stage.executable)
+            process.arguments = checkedArguments
+            process.standardOutput = rawOutput
+        } else {
+            process.standardOutput = pipe
+        }
         process.standardError = pipe
+
+        if stage.key == "createinstallmedia" {
+            try verifyCreateInstallMediaBeforeLaunchIfNeeded(executablePath: stage.executable)
+        }
 
         stateQueue.sync {
             activeProcess = process
@@ -63,7 +83,8 @@ extension HelperWorkflowExecutor {
         var buffer = Data()
 
         do {
-            try process.run()
+            try requireTarget(try approvedArguments(stage) == checkedArguments)
+            try launchChecked(process)
         } catch {
             throw HelperExecutionError.failed(
                 stage: stage.key,
@@ -115,6 +136,8 @@ extension HelperWorkflowExecutor {
         }
     }
     func runBestEffortTempCleanupStage() {
+        waitForTargetChildren()
+        cleanupSucceeded = true
         let stageKey: String
         let stageTitleKey: String
         let statusKey: String
@@ -140,6 +163,15 @@ extension HelperWorkflowExecutor {
             detachWindowsMountedSourceIfNeeded()
         }
 
+        if !removePrivateWorkDirectoryIfNeeded(
+            stageKey: stageKey,
+            titleKey: stageTitleKey,
+            statusKey: statusKey,
+            percent: stageStart
+        ) {
+            cleanupSucceeded = false
+        }
+
         guard !request.tempWorkPath.isEmpty else {
             emitProgress(
                 stageKey: stageKey,
@@ -151,10 +183,16 @@ extension HelperWorkflowExecutor {
         }
 
         let tempURL = URL(fileURLWithPath: request.tempWorkPath)
+        guard tempURL.lastPathComponent == monitor.target.attempt.uuidString,
+              !tempURL.resolvingSymlinksInPath().path.hasPrefix("/Volumes/") else {
+            cleanupSucceeded = false
+            return
+        }
         if fileManager.fileExists(atPath: tempURL.path) {
             do {
                 try fileManager.removeItem(at: tempURL)
             } catch {
+                cleanupSucceeded = false
                 emitProgress(
                     stageKey: stageKey,
                     titleKey: stageTitleKey,
@@ -193,6 +231,7 @@ extension HelperWorkflowExecutor {
         if fileManager.fileExists(atPath: destination.path) {
             try fileManager.removeItem(at: destination)
         }
+        try throwIfCancelled()
         try fileManager.copyItem(at: source, to: destination)
     }
     func performLocalCodesign(
@@ -259,7 +298,7 @@ extension HelperWorkflowExecutor {
         var buffer = Data()
 
         do {
-            try process.run()
+            try launchChecked(process)
         } catch {
             stateQueue.sync {
                 activeProcess = nil
@@ -336,7 +375,7 @@ extension HelperWorkflowExecutor {
         lowered.contains("could not validate sizes - operacja nie jest dozwolona")
     }
     func throwIfCancelled() throws {
-        let cancelled = stateQueue.sync { isCancelled }
+        let cancelled = !monitor.check() || stateQueue.sync { isCancelled }
         if cancelled {
             throw HelperExecutionError.cancelled
         }

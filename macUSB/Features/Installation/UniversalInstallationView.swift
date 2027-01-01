@@ -7,7 +7,9 @@ struct UniversalInstallationView: View {
 
     let sourceAppURL: URL
     let targetDrive: USBDrive?
-    let targetDriveDisplayName: String?
+    /// Registry identity verified at the analysis handoff.
+    let targetDriveIdentity: String?
+    let usbMonitor: USBTargetMonitor?
     let systemName: String
     let detectedSystemIcon: NSImage?
     let isBetaInstaller: Bool
@@ -31,6 +33,7 @@ struct UniversalInstallationView: View {
     let isSierra: Bool
     let isMavericks: Bool
     let isPPC: Bool
+    var createInstallMediaAnalysisHandoff: MacOSCreateInstallMediaAnalysisHandoff? = nil
     
     @Binding var rootIsActive: Bool
     @Binding var isTabLocked: Bool
@@ -70,13 +73,15 @@ struct UniversalInstallationView: View {
     @State var cancellationRequestedBeforeWorkflowStart: Bool = false
     @State var isCancelled: Bool = false
     @State var isUSBDisconnectedLock: Bool = false
-    @State var usbCheckTimer: Timer?
+    @State var interruption: CreatorTargetInterruption?
+    @State var lossCleanupStarted = false
+    @State var helperCleanupSucceeded: Bool?
+    @State var transportPending = false
+    @State var awaitingUSBResult = false
 
     @State var helperOperationFailed: Bool = false
     @State var workflowResultDetailMessage: String? = nil
     @State var workflowResultErrorPresentation: LinuxWorkflowErrorPresentation? = nil
-    @State var windowsPrerequisiteToolchainPresence: WindowsToolchainPresence? = WindowsToolchainProbeService.shared.detectPresence()
-    @State var windowsPrerequisiteProbeInProgress: Bool = false
     @State var windowsAutounattendConfiguration: CreatorWindowsAutounattendConfiguration = CreatorWindowsAutounattendConfiguration()
     @State var windowsAutounattendOptionsPresented: Bool = false
     @State var selectedWindowsBootMode: WindowsBootMode? = nil
@@ -97,7 +102,8 @@ struct UniversalInstallationView: View {
     @State var hostingWindow: NSWindow?
     
     var tempWorkURL: URL {
-        return FileManager.default.temporaryDirectory.appendingPathComponent("macUSB_temp")
+        FileManager.default.temporaryDirectory.appendingPathComponent("macUSB_temp", isDirectory: true)
+            .appendingPathComponent(usbMonitor?.target.attempt.uuidString ?? "unavailable", isDirectory: true)
     }
     private var targetWholeDiskBSDNameForFinish: String? {
         guard let targetDrive else { return nil }
@@ -107,14 +113,17 @@ struct UniversalInstallationView: View {
     private var showsIdleActions: Bool {
         !isProcessing && !isHelperWorking && !isCancelled && !isUSBDisconnectedLock && !isCancelling
     }
-    private var isRawImageWorkflow: Bool {
+    var isRawImageWorkflow: Bool {
         linuxFlowContext?.isRawImageSelection == true
     }
-    private var selectedDriveSummaryName: String? {
-        if let drive = targetDrive, drive.isWholeDiskTarget {
-            return drive.wholeDiskDisplayName
-        }
-        return targetDriveDisplayName ?? targetDrive?.displayName
+    /// An Option-selected volume is erased on its own; the rest of its disk stays intact.
+    var isTargetVolumeSelection: Bool {
+        targetDrive?.isWholeDiskTarget == false
+    }
+    private var macOSTargetPreparationStep: LocalizedStringResource {
+        isTargetVolumeSelection
+            ? LocalizedStringResource("summary.macos.process.erase_volume", table: "Summary")
+            : LocalizedStringResource("summary.macos.process.format", table: "Summary")
     }
     private var missingFullDiskAccess: Bool { !menuState.hasFullDiskAccess }
     private var missingHelperBackgroundApproval: Bool { menuState.helperRequiresBackgroundApproval }
@@ -157,8 +166,7 @@ struct UniversalInstallationView: View {
         return true
     }
     private var shouldBlockStartAction: Bool {
-        windowsPrerequisiteShouldBlockStart
-            || windowsAutounattendShouldBlockStart
+        windowsAutounattendShouldBlockStart
             || windowsMacUSBootPreflightInProgress
             || macOSRosettaShouldBlockStart
     }
@@ -167,16 +175,9 @@ struct UniversalInstallationView: View {
             Capsule()
                 .fill(Color.secondary.opacity(0.20))
                 .frame(height: 1)
-            if windowsPrerequisiteShouldBlockStart {
-                Text(String(localized: "summary.windows.wimlib.divider.warning", table: "Summary"))
-                    .font(.caption)
-                    .foregroundColor(.orange)
-                    .fontWeight(.semibold)
-            } else {
-                Text(LocalizedStringKey(isRawImageWorkflow ? "summary.raw_image.title" : "summary.title"), tableName: "Summary")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
+            Text(LocalizedStringKey(isRawImageWorkflow ? "summary.raw_image.title" : "summary.title"), tableName: "Summary")
+                .font(.caption)
+                .foregroundColor(.secondary)
             Capsule()
                 .fill(Color.secondary.opacity(0.20))
                 .frame(height: 1)
@@ -223,7 +224,7 @@ struct UniversalInstallationView: View {
                                 Spacer()
                             }
 
-                            if let name = selectedDriveSummaryName {
+                            if let name = targetDrive?.displayName {
                                 Divider()
                                     .overlay(Color.secondary.opacity(0.18))
 
@@ -260,12 +261,12 @@ struct UniversalInstallationView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(LocalizedStringKey(isRawImageWorkflow ? "summary.raw_image.unreadable.title" : "summary.linux.unreadable.title"), tableName: "Summary")
                                         .font(.headline)
-                                        .foregroundColor(.accentColor)
+                                        .foregroundStyle(.macUSBStatusText(.active))
                                     Text(LocalizedStringKey(isRawImageWorkflow
                                          ? "summary.raw_image.unreadable.description"
                                          : "summary.linux.unreadable.description"), tableName: "Summary")
                                         .font(.subheadline)
-                                        .foregroundColor(.accentColor)
+                                        .foregroundStyle(.macUSBStatusText(.active))
                                 }
                                 Spacer()
                             }
@@ -273,8 +274,7 @@ struct UniversalInstallationView: View {
                         .transition(.opacity)
                     }
 
-                    if !windowsPrerequisiteShouldBlockStart,
-                       let windowsBootModeCardStyle {
+                    if let windowsBootModeCardStyle {
                         CreatorWindowsBootModeCardView(
                             style: windowsBootModeCardStyle,
                             eligibleModes: windowsBootCapabilities?.eligibleModes ?? [],
@@ -283,8 +283,7 @@ struct UniversalInstallationView: View {
                         .transition(.opacity)
                     }
 
-                    if !windowsPrerequisiteShouldBlockStart,
-                       let windowsAutounattendVersion {
+                    if let windowsAutounattendVersion {
                         CreatorWindowsAutounattendCardView(
                             windowsVersion: windowsAutounattendVersion,
                             configuration: $windowsAutounattendConfiguration,
@@ -305,10 +304,10 @@ struct UniversalInstallationView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(LocalizedStringKey("summary.permissions.warning.title"), tableName: "Summary")
                                         .font(.headline)
-                                        .foregroundColor(.orange)
+                                        .foregroundStyle(.macUSBStatusText(.warning))
                                     Text(requiredPermissionsWarningMessage)
                                         .font(.subheadline)
-                                        .foregroundColor(.orange.opacity(0.8))
+                                        .foregroundStyle(.macUSBStatusText(.warning))
                                 }
                                 Spacer()
                             }
@@ -326,12 +325,12 @@ struct UniversalInstallationView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(LocalizedStringKey("summary.usb_legacy.title"), tableName: "Summary")
                                         .font(.headline)
-                                        .foregroundColor(.orange)
+                                        .foregroundStyle(.macUSBStatusText(.warning))
                                     Text(LocalizedStringKey(isRawImageWorkflow
                                          ? "summary.raw_image.usb_legacy.description"
                                          : "summary.usb_legacy.description"), tableName: "Summary")
                                         .font(.subheadline)
-                                        .foregroundColor(.orange.opacity(0.8))
+                                        .foregroundStyle(.macUSBStatusText(.warning))
                                 }
                                 Spacer()
                             }
@@ -341,68 +340,59 @@ struct UniversalInstallationView: View {
 
                     processSectionDivider
 
-                    if windowsPrerequisiteShouldBlockStart {
-                        CreatorWindowsPrerequisiteCardView(
-                            hasHomebrew: windowsPrerequisiteHasHomebrew,
-                            isRefreshing: windowsPrerequisiteProbeInProgress,
-                            onOpenHomebrewWebsite: openHomebrewWebsite,
-                            onRefreshProbe: refreshWindowsPrerequisiteToolchainPresence
-                        )
-                    } else {
-                        StatusCard(tone: .neutral, density: .compact) {
-                            HStack(alignment: .top) {
-                                Image(systemName: "gearshape.2").font(sectionIconFont).foregroundColor(.secondary).frame(width: MacUSBDesignTokens.iconColumnWidth)
-                                VStack(alignment: .leading, spacing: 8) {
-                                    Text(LocalizedStringKey("summary.process.title"), tableName: "Summary").font(.headline)
-                                    VStack(alignment: .leading, spacing: 4) {
-                                        if isRawImageWorkflow {
-                                            Text(LocalizedStringKey("summary.raw_image.process.prepare"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.process.unmount"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.raw_image.process.copy"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.raw_image.process.verify"), tableName: "Summary")
-                                        } else if isLinuxWorkflow {
-                                            Text(LocalizedStringKey("summary.linux.process.prepare"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.process.unmount"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.linux.process.copy"), tableName: "Summary")
-                                        } else if isWindowsWorkflow {
-                                            Text(LocalizedStringKey("summary.windows.process.prepare_source"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.windows.process.prepare_target"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.windows.process.create_and_verify"), tableName: "Summary")
-                                            if resolvedWindowsBootMode == .bios {
-                                                Text(LocalizedStringKey("summary.windows.macusboot"), tableName: "Summary")
-                                            }
-                                        } else if isRestoreLegacy {
-                                            Text(LocalizedStringKey("summary.macos.process.verify"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.macos.process.format"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.macos.process.restore"), tableName: "Summary")
-                                        } else if isPPC {
-                                            Text(LocalizedStringKey("summary.macos.ppc.process.format"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.macos.ppc.process.restore"), tableName: "Summary")
-                                        } else {
-                                            Text(LocalizedStringKey("summary.macos.process.prepare"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.macos.process.format"), tableName: "Summary")
-                                            Text(LocalizedStringKey("summary.macos.process.copy"), tableName: "Summary")
-                                            if isCatalina {
-                                                Text(LocalizedStringKey("summary.macos.catalina.process.finalize"), tableName: "Summary")
-                                            }
+                    StatusCard(tone: .neutral, density: .compact) {
+                        HStack(alignment: .top) {
+                            Image(systemName: "gearshape.2").font(sectionIconFont).foregroundColor(.secondary).frame(width: MacUSBDesignTokens.iconColumnWidth)
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(LocalizedStringKey("summary.process.title"), tableName: "Summary").font(.headline)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    if isRawImageWorkflow {
+                                        Text(LocalizedStringKey("summary.raw_image.process.prepare"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.process.unmount"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.raw_image.process.copy"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.raw_image.process.verify"), tableName: "Summary")
+                                    } else if isLinuxWorkflow {
+                                        Text(LocalizedStringKey("summary.linux.process.prepare"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.process.unmount"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.linux.process.copy"), tableName: "Summary")
+                                    } else if isWindowsWorkflow {
+                                        Text(LocalizedStringKey("summary.windows.process.prepare_source"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.windows.process.prepare_target"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.windows.process.create_and_verify"), tableName: "Summary")
+                                        if resolvedWindowsBootMode == .bios {
+                                            Text(LocalizedStringKey("summary.windows.macusboot"), tableName: "Summary")
                                         }
-                                        if !isRawImageWorkflow {
-                                            Text(LocalizedStringKey("summary.process.cleanup_temp"), tableName: "Summary")
+                                    } else if isRestoreLegacy {
+                                        Text(LocalizedStringKey("summary.macos.process.verify"), tableName: "Summary")
+                                        Text(macOSTargetPreparationStep)
+                                        Text(LocalizedStringKey("summary.macos.process.restore"), tableName: "Summary")
+                                    } else if isPPC {
+                                        Text(LocalizedStringKey("summary.macos.ppc.process.format"), tableName: "Summary")
+                                        Text(LocalizedStringKey("summary.macos.ppc.process.restore"), tableName: "Summary")
+                                    } else {
+                                        Text(LocalizedStringKey("summary.macos.process.prepare"), tableName: "Summary")
+                                        Text(macOSTargetPreparationStep)
+                                        Text(LocalizedStringKey("summary.macos.process.copy"), tableName: "Summary")
+                                        if isCatalina {
+                                            Text(LocalizedStringKey("summary.macos.catalina.process.finalize"), tableName: "Summary")
                                         }
                                     }
-                                    .font(.subheadline).foregroundColor(.secondary)
+                                    if !isRawImageWorkflow {
+                                        Text(LocalizedStringKey("summary.process.cleanup_temp"), tableName: "Summary")
+                                    }
                                 }
-                                Spacer()
+                                .font(.subheadline).foregroundColor(.secondary)
                             }
+                            Spacer()
                         }
+                    }
 
-                        if shouldShowProcessDurationCard {
-                            StatusCard(tone: .neutral, density: .compact) {
-                                HStack(alignment: .center, spacing: 15) {
-                                    Image(systemName: "clock").font(sectionIconFont).foregroundColor(.secondary).frame(width: MacUSBDesignTokens.iconColumnWidth)
-                                    Text(LocalizedStringKey("summary.duration.description"), tableName: "Summary").font(.subheadline).foregroundColor(.secondary)
-                                    Spacer()
-                                }
+                    if shouldShowProcessDurationCard {
+                        StatusCard(tone: .neutral, density: .compact) {
+                            HStack(alignment: .center, spacing: 15) {
+                                Image(systemName: "clock").font(sectionIconFont).foregroundColor(.secondary).frame(width: MacUSBDesignTokens.iconColumnWidth)
+                                Text(LocalizedStringKey("summary.duration.description"), tableName: "Summary").font(.subheadline).foregroundColor(.secondary)
+                                Spacer()
                             }
                         }
                     }
@@ -417,10 +407,10 @@ struct UniversalInstallationView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(LocalizedStringKey("summary.error.card.title"), tableName: "Summary")
                                         .font(.headline)
-                                        .foregroundColor(.red)
+                                        .foregroundStyle(.macUSBStatusText(.error))
                                     Text(errorMessage)
                                         .font(.subheadline)
-                                        .foregroundColor(.red.opacity(0.8))
+                                        .foregroundStyle(.macUSBStatusText(.error))
                                 }
                                 Spacer()
                             }
@@ -444,7 +434,7 @@ struct UniversalInstallationView: View {
                             .frame(maxWidth: .infinity)
                             .padding(8)
                         }
-                        .macUSBPrimaryButtonStyle(isEnabled: !shouldBlockStartAction)
+                        .macUSBPrimaryButtonStyle()
                         .disabled(shouldBlockStartAction)
 
                         Button(action: returnToAnalysisViewPreservingSelection) {
@@ -471,10 +461,10 @@ struct UniversalInstallationView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(LocalizedStringKey("summary.cancelling.card.title"), tableName: "Summary")
                                     .font(.headline)
-                                    .foregroundColor(.orange)
+                                    .foregroundStyle(.macUSBStatusText(.warning))
                                 Text(LocalizedStringKey("summary.wait.description"), tableName: "Summary")
                                     .font(.caption)
-                                    .foregroundColor(.orange.opacity(0.8))
+                                    .foregroundStyle(.macUSBStatusText(.warning))
                             }
                             Spacer()
                             ProgressView().controlSize(.small)
@@ -493,10 +483,10 @@ struct UniversalInstallationView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(LocalizedStringKey("summary.cancelled.card.title"), tableName: "Summary")
                                     .font(.headline)
-                                    .foregroundColor(.orange)
+                                    .foregroundStyle(.macUSBStatusText(.warning))
                                 Text(LocalizedStringKey("summary.cancelled.card.description"), tableName: "Summary")
                                     .font(.caption)
-                                    .foregroundColor(.orange.opacity(0.8))
+                                    .foregroundStyle(.macUSBStatusText(.warning))
                             }
                             Spacer()
                         }
@@ -518,40 +508,6 @@ struct UniversalInstallationView: View {
                     .macUSBSecondaryButtonStyle()
                 }
 
-                if isUSBDisconnectedLock {
-                    StatusCard(tone: .error, density: .compact) {
-                        HStack(alignment: .center) {
-                            Image(systemName: "xmark.octagon.fill")
-                                .font(sectionIconFont)
-                                .foregroundColor(.red)
-                                .frame(width: MacUSBDesignTokens.iconColumnWidth)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(LocalizedStringKey("summary.disconnected.title"), tableName: "Summary")
-                                    .font(.headline)
-                                    .foregroundColor(.red)
-                                Text(LocalizedStringKey("summary.disconnected.card.description"), tableName: "Summary")
-                                    .font(.caption)
-                                    .foregroundColor(.red.opacity(0.8))
-                            }
-                            Spacer()
-                        }
-                    }
-                    .transition(.opacity)
-
-                    Button(action: {
-                        NotificationCenter.default.post(name: .macUSBResetToStart, object: nil)
-                        self.isTabLocked = false
-                        self.rootIsActive = false
-                    }) {
-                        HStack {
-                            Text(LocalizedStringKey("summary.action.restart"), tableName: "Summary")
-                            Image(systemName: "arrow.counterclockwise")
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(8)
-                    }
-                    .macUSBSecondaryButtonStyle()
-                }
             }
         }
         .frame(width: MacUSBDesignTokens.windowWidth, height: MacUSBDesignTokens.windowHeight)
@@ -586,6 +542,10 @@ struct UniversalInstallationView: View {
                     windowsWillInstallMacUSBootExpected: resolvedWindowsBootMode == .bios,
                     shouldDetachMountPoint: shouldDetachMountPointAfterFinish,
                     targetWholeDiskBSDName: targetWholeDiskBSDNameForFinish,
+                    usbMonitor: usbMonitor,
+                    interruption: interruption,
+                    cleanupURL: tempWorkURL,
+                    sourceImage: isRawImageWorkflow ? nil : (originalImageURL ?? (isWindowsWorkflow ? sourceAppURL : nil)),
                     needsPreformat: (targetDrive?.needsFormatting ?? false) && !isPPC,
                     onReset: {
                         NotificationCenter.default.post(name: .macUSBResetToStart, object: nil)
@@ -593,7 +553,7 @@ struct UniversalInstallationView: View {
                         self.rootIsActive = false
                     },
                     onCancelRequested: showCreationProgressCancelAlert,
-                    canCancelWorkflow: !didCancelCreation
+                    canCancelWorkflow: !transportPending && !isUSBDisconnectedLock && !didCancelCreation
                         && !navigateToFinish
                         && !isWindowsMacUSBootCancellationBlocked,
                     helperStageTitleKey: $helperStageTitleKey,
@@ -639,9 +599,6 @@ struct UniversalInstallationView: View {
             menuState.setDownloaderAccessBlocked(true, reason: downloaderBlockReason)
             AppLogging.info("Entered USB creation summary.", stage: .usb, workflow: creationLogWorkflow)
             refreshRequiredPermissionsState()
-            if isWindowsWorkflow {
-                refreshWindowsPrerequisiteToolchainPresence()
-            }
             if !isProcessing && !isHelperWorking && !isCancelled && !isUSBDisconnectedLock && !navigateToCreationProgress {
                 startUSBMonitoring()
             }
@@ -652,7 +609,6 @@ struct UniversalInstallationView: View {
         .onDisappear {
             invalidateMacOSRosettaChecks()
             menuState.setDownloaderAccessBlocked(false, reason: downloaderBlockReason)
-            stopUSBMonitoring()
             if !navigateToCreationProgress && !isHelperWorking {
                 stopHelperWriteSpeedMonitoring()
             }

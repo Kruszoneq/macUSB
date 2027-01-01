@@ -16,19 +16,19 @@ extension AnalysisLogic {
 
         for installerURL in self.candidateInstallerLocations(from: appURL) {
             let resourcesURL = installerURL.appendingPathComponent("Contents/Resources", isDirectory: true)
-            self.logMacOS("Attempting to read system icon from directory: \(resourcesURL.path)")
+            self.logMacOS("Attempting to read system icon from directory: \(DiagnosticPath.name(resourcesURL))")
             guard let iconURL = self.findIconURL(in: resourcesURL, preferredFileNames: iconFileCandidates),
                   let icon = NSImage(contentsOf: iconURL) else {
                 continue
             }
 
             self.detectedSystemIcon = icon
-            self.logMacOS("Read system icon from file: \(iconURL.path)")
+            self.logMacOS("Read system icon from file: \(DiagnosticPath.name(iconURL))")
             return
         }
 
         self.detectedSystemIcon = nil
-        self.logMacOS("Installer icon not found (\(iconFileCandidates.joined(separator: ", "))) for: \(appURL.path)")
+        self.logMacOS("Installer icon not found (\(iconFileCandidates.joined(separator: ", "))) for: \(DiagnosticPath.name(appURL))")
     }
 
     private func candidateInstallerLocations(from url: URL) -> [URL] {

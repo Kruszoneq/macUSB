@@ -14,19 +14,16 @@ extension MacOSDownloaderWindowShellView {
                     Button {
                         handlePrerequisiteWarningTap()
                     } label: {
+                        // The system does not dim an explicit color in a disabled button.
                         Image(systemName: "exclamationmark.triangle.fill")
                             .foregroundStyle(.orange)
+                            .opacity(isDiscoveryInProgress || prerequisiteController.isChecking ? 0.5 : 1)
                             .padding(.horizontal, 10)
                             .padding(.vertical, 6)
                     }
                     .macUSBSecondaryButtonStyle()
                     .tint(.orange)
                     .disabled(isDiscoveryInProgress || prerequisiteController.isChecking)
-                    .opacity(
-                        isDiscoveryInProgress || prerequisiteController.isChecking
-                            ? 0.65
-                            : 1.0
-                    )
                     .help(String(localized: "downloader.prerequisites.warning_help", table: "Downloader"))
                     .transition(.scale(scale: 0.85).combined(with: .opacity))
                 }
@@ -40,7 +37,6 @@ extension MacOSDownloaderWindowShellView {
                 }
                 .macUSBSecondaryButtonStyle()
                 .disabled(isDiscoveryInProgress)
-                .opacity(isDiscoveryInProgress ? 0.65 : 1.0)
                 .help(String(localized: "downloader.selection.refresh.help", table: "Downloader"))
 
                 Button {
@@ -55,7 +51,6 @@ extension MacOSDownloaderWindowShellView {
                 }
                 .macUSBSecondaryButtonStyle()
                 .disabled(isDiscoveryInProgress)
-                .opacity(isDiscoveryInProgress ? 0.65 : 1.0)
             }
             .animation(
                 .easeInOut(duration: 0.22),
@@ -111,7 +106,9 @@ extension MacOSDownloaderWindowShellView {
             if logic.familyGroups.isEmpty {
                 listMessageView(
                     title: String(localized: "downloader.discovery.empty.title", table: "Downloader"),
-                    description: String(localized: "downloader.discovery.empty.message", table: "Downloader")
+                    description: isRestoreImageMode
+                        ? String(localized: "downloader.ipsw.discovery.empty.message", table: "Downloader")
+                        : String(localized: "downloader.discovery.empty.message", table: "Downloader")
                 )
             } else {
                 installerSectionsView
@@ -145,7 +142,9 @@ extension MacOSDownloaderWindowShellView {
 
                 Text(
                     logic.statusText.isEmpty
-                        ? String(localized: "downloader.discovery.status.searching", table: "Downloader")
+                        ? (isRestoreImageMode
+                            ? String(localized: "downloader.ipsw.discovery.status.searching", table: "Downloader")
+                            : String(localized: "downloader.discovery.status.searching", table: "Downloader"))
                         : logic.statusText
                 )
                 .font(.caption)
@@ -181,10 +180,10 @@ extension MacOSDownloaderWindowShellView {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(.macUSBStatusText(.warning))
                     Text(description)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.macUSBStatusText(.warning))
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -261,12 +260,28 @@ extension MacOSDownloaderWindowShellView {
 
                         betaBadge(for: entry, isSelected: isSelected)
                         downloadedBadge(for: entry)
+                        modelSpecificBadge(for: entry)
                     }
 
                     if let secondaryText = entrySecondaryText(for: entry) {
                         Text(secondaryText)
                             .font(.caption2.italic())
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(isSelected ? AnyShapeStyle(.macUSBStatusSecondaryText) : AnyShapeStyle(.secondary))
+                    }
+
+                    if isSelected, entry.isModelSpecific {
+                        Text(String(
+                            format: String(
+                                localized: "downloader.model_specific.supported_models.format",
+                                table: "Downloader"
+                            ),
+                            entry.compatibleModelIDs.joined(separator: ", ")
+                        ))
+                            .font(.caption2)
+                            .foregroundStyle(.macUSBStatusSecondaryText)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.top, 2)
+                            .transition(.move(edge: .top).combined(with: .opacity))
                     }
                 }
                 .textSelection(.disabled)
@@ -291,11 +306,6 @@ extension MacOSDownloaderWindowShellView {
                     .macUSBPrimaryButtonStyle()
                     .disabled(
                         !supportsProductionDownload || prerequisiteController.isChecking
-                    )
-                    .opacity(
-                        supportsProductionDownload && !prerequisiteController.isChecking
-                            ? 1
-                            : 0.6
                     )
                 }
                 .transition(.opacity.combined(with: .move(edge: .top)))
@@ -346,17 +356,13 @@ extension MacOSDownloaderWindowShellView {
         }
 
         return channelFilteredGroups.compactMap { group in
-            var seenChannels: Set<MacOSInstallerReleaseChannel> = []
-            var seenEntryIDs: Set<String> = []
-            let newestPerChannelAndDownloaded = group.entries.filter { entry in
-                let isNewestInChannel = seenChannels.insert(entry.releaseChannel).inserted
-                let shouldInclude = isNewestInChannel || entry.isDownloaded
-                return shouldInclude && seenEntryIDs.insert(entry.id).inserted
-            }
-            guard !newestPerChannelAndDownloaded.isEmpty else { return nil }
+            let defaultVisibleEntries = MacOSInstallerListVisibilityPolicy.defaultVisibleEntries(
+                in: group.entries
+            )
+            guard !defaultVisibleEntries.isEmpty else { return nil }
             return MacOSInstallerFamilyGroup(
                 family: group.family,
-                entries: newestPerChannelAndDownloaded
+                entries: defaultVisibleEntries
             )
         }
     }
@@ -456,7 +462,7 @@ extension MacOSDownloaderWindowShellView {
         if entry.isBeta {
             Text(verbatim: "BETA")
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
+                .foregroundStyle(isSelected ? AnyShapeStyle(.macUSBStatusText(.active)) : AnyShapeStyle(Color.secondary))
                 .padding(.horizontal, 7)
                 .padding(.vertical, 2)
                 .background(
@@ -484,7 +490,7 @@ extension MacOSDownloaderWindowShellView {
         if entry.isDownloaded {
             Text(String(localized: "downloader.local_installers.downloaded_badge", table: "Downloader"))
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(Color.accentColor)
+                .foregroundStyle(.macUSBStatusText(.active))
                 .padding(.horizontal, 7)
                 .padding(.vertical, 2)
                 .background(
@@ -494,6 +500,27 @@ extension MacOSDownloaderWindowShellView {
                 .overlay(
                     Capsule(style: .continuous)
                         .stroke(Color.accentColor.opacity(0.46), lineWidth: 0.7)
+                )
+        }
+    }
+
+    @ViewBuilder
+    func modelSpecificBadge(for entry: MacOSInstallerEntry) -> some View {
+        if entry.isModelSpecific {
+            Text(String(localized: "downloader.model_specific.badge", table: "Downloader"))
+                .font(.caption2.weight(.bold))
+                .foregroundStyle(.macUSBStatusText(.warning))
+                .lineLimit(1)
+                .fixedSize()
+                .padding(.horizontal, 7)
+                .padding(.vertical, 2)
+                .background(
+                    Capsule(style: .continuous)
+                        .fill(Color.orange.opacity(0.14))
+                )
+                .overlay(
+                    Capsule(style: .continuous)
+                        .stroke(Color.orange.opacity(0.46), lineWidth: 0.7)
                 )
         }
     }

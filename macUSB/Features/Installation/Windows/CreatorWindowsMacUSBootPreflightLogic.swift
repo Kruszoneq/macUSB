@@ -12,6 +12,7 @@ extension UniversalInstallationView {
         log("macUSBoot preflight: checking helper readiness and capability.", category: "WindowsInstallFlow")
 
         HelperServiceManager.shared.ensureReadyForPrivilegedWork { ready, message in
+            guard usbMonitor?.check(original: true) == true else { return }
             guard ready else {
                 logError("macUSBoot preflight: helper is not ready: \(message ?? "no details")", category: "WindowsInstallFlow")
                 windowsMacUSBootPreflightInProgress = false
@@ -31,9 +32,11 @@ extension UniversalInstallationView {
         completion: @escaping (Bool, String?) -> Void
     ) {
         PrivilegedOperationClient.shared.queryCapabilities { result in
+            guard usbMonitor?.check(original: true) == true else { return }
             switch result {
             case .success(let capabilities):
-                if capabilities.contains(PrivilegedOperationClient.windowsMacUSBootCapability) {
+                if capabilities.contains(PrivilegedOperationClient.windowsMacUSBootCapability),
+                   capabilities.contains(HelperTargetRequest.capability) {
                     log(
                         "macUSBoot preflight: capability \(PrivilegedOperationClient.windowsMacUSBootCapability) is available.",
                         category: "WindowsInstallFlow"
@@ -62,6 +65,7 @@ extension UniversalInstallationView {
 
         log("macUSBoot preflight: capability unavailable; reloading the helper.", category: "WindowsInstallFlow")
         HelperServiceManager.shared.forceReloadForIPCContractMismatch { ready, message in
+            guard usbMonitor?.check(original: true) == true else { return }
             guard ready else {
                 completion(false, message)
                 return

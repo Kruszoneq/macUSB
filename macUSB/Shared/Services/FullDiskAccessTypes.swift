@@ -18,14 +18,6 @@ enum FullDiskAccessCheckTrigger: String {
     case settingsPanel
 }
 
-enum FullDiskAccessProbeIdentifier: String {
-    case timeMachine
-    case mail
-    case messages
-    case safari
-    case homeKit
-}
-
 enum FullDiskAccessProbeOperation: String {
     case readFile
     case listDirectory
@@ -38,12 +30,7 @@ enum FullDiskAccessProbeSignal: String {
 }
 
 struct FullDiskAccessProbeResult {
-    let identifier: FullDiskAccessProbeIdentifier
-    let path: String
-    let operation: FullDiskAccessProbeOperation
     let signal: FullDiskAccessProbeSignal
-    let errnoCode: Int32?
-    let errorDescription: String?
 }
 
 struct FullDiskAccessEvaluation {

@@ -76,6 +76,8 @@ extension HelperWorkflowExecutor {
             }
         }
 
+        try throwIfCancelled()
+        markWindowsFormatting()
         try runWindowsFormatCommand(stage: stage, wholeDisk: wholeDisk)
         let target = try waitForWindowsTargetVolume(stage: stage, wholeDisk: wholeDisk)
         windowsPreparedTargetPartitionBSDName = target.partitionBSDName
@@ -87,7 +89,7 @@ extension HelperWorkflowExecutor {
             titleKey: stage.titleKey,
             percent: latestPercent,
             statusKey: stage.statusKey,
-            logLine: "Windows target prepared: disk=\(wholeDisk), partition=\(target.partitionBSDName), label=\(request.targetLabel), mountPath=\(target.mountPath), volumeUUID=\(target.volumeUUID)",
+            logLine: "Windows target prepared: disk=\(wholeDisk), partition=\(target.partitionBSDName), label=\(request.targetLabel), mount=\(DiagnosticPath.name(target.mountPath)), volumeUUID=\(target.volumeUUID)",
             shouldAdvancePercent: false
         )
     }
@@ -115,7 +117,7 @@ extension HelperWorkflowExecutor {
         var lastLine: String?
 
         do {
-            try process.run()
+            try launchChecked(process)
         } catch {
             stateQueue.sync {
                 activeProcess = nil

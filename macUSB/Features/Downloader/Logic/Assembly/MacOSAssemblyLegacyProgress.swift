@@ -47,7 +47,7 @@ extension MontereyDownloadFlowModel {
         stepName: String
     ) async throws -> String {
         AppLogging.info(
-            "Legacy assembly: \(stepName) start executable=\(URL(fileURLWithPath: executable).lastPathComponent) args=\(arguments.joined(separator: " "))",
+            "Legacy assembly: \(stepName) start executable=\(URL(fileURLWithPath: executable).lastPathComponent) args=\(DiagnosticPath.arguments(arguments))",
             stage: .downloader, workflow: loggingWorkflow
         )
         buildStatusText = statusText

@@ -65,7 +65,7 @@ final class AppTerminationCoordinator {
         alert.icon = NSApp.applicationIconImage
         alert.messageText = String(localized: "app.termination.active.title", table: "App")
         alert.informativeText = String(localized: "app.termination.active.message", table: "App")
-        alert.addButton(withTitle: String(localized: "app.termination.active.confirm", table: "App"))
+        alert.addButton(withTitle: String(localized: "app.action.ok", table: "App"))
         blockedAlert = alert
 
         let completion: (NSApplication.ModalResponse) -> Void = { [weak self] _ in

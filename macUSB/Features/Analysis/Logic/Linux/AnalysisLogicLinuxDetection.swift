@@ -85,6 +85,7 @@ extension AnalysisLogic {
             "rd.live.image",
             "rd.live.dir=",
             "boot=casper",
+            "boot=live",
             "archisobasedir",
             "misolabel=",
             "misobasedir=",
@@ -134,6 +135,15 @@ extension AnalysisLogic {
             gateSignals.insert("boot-config:menuentry+linux")
         }
 
+        if metadata.hasLiveBootLayout {
+            gateSignals.insert("layout:live-boot")
+        }
+
+        let treeInfoFamily = metadata.treeInfo["general"]?["family"] ?? metadata.treeInfo["release"]?["name"] ?? ""
+        if !treeInfoFamily.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            gateSignals.insert("treeinfo:family")
+        }
+
         let strongMarkerCount = [
             metadata.diskInfo != nil,
             !metadata.treeInfo.isEmpty,
@@ -144,6 +154,7 @@ extension AnalysisLogic {
             !metadata.readmeHints.isEmpty,
             !matchedTopLevelSignals.isEmpty,
             metadata.hasBootConfigWithLinuxKernel,
+            metadata.hasLiveBootLayout,
             !gateSignals.isEmpty
         ].filter { $0 }.count
 

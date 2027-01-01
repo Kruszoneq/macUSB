@@ -45,11 +45,16 @@ extension UniversalInstallationView {
         alert.alertStyle = .warning
         alert.messageText = String(localized: "creator.unmount.alert.title", table: "Creator")
         alert.informativeText = String(localized: "creator.windows.unmount.alert.description", table: "Creator")
-        alert.addButton(withTitle: String(localized: "creator.action.cancel", table: "Creator"))
-        alert.addButton(withTitle: String(localized: "creator.action.force_unmount", table: "Creator"))
+        // No default button: forcing the unmount may lose data, so it must be chosen deliberately.
+        let forceButton = alert.addButton(withTitle: String(localized: "creator.action.force_unmount", table: "Creator"))
+        forceButton.keyEquivalent = ""
+        forceButton.hasDestructiveAction = true
+        let cancelButton = alert.addButton(withTitle: String(localized: "creator.action.cancel", table: "Creator"))
+        cancelButton.keyEquivalent = "\u{1b}"
 
         let completionHandler = { (response: NSApplication.ModalResponse) in
-            if response == .alertSecondButtonReturn {
+            guard self.usbMonitor?.check(original: true) == true else { return }
+            if response == .alertFirstButtonReturn {
                 onForce()
             } else {
                 onCancel()
@@ -70,16 +75,7 @@ extension UniversalInstallationView {
         helperStatusKey = HelperWorkflowLocalizationKeys.windowsCleanupTempStatus
         helperWriteSpeedText = "- MB/s"
 
-        withAnimation {
-            isHelperWorking = true
-        }
-
-        DispatchQueue.global(qos: .userInitiated).async {
-            performEmergencyCleanupIfNeeded(tempURL: tempWorkURL)
-            DispatchQueue.main.async {
-                isHelperWorking = false
-                completeCancellationFlow()
-            }
-        }
+        // Finish owns source detach and attempt-directory cleanup.
+        completeCancellationFlow()
     }
 }

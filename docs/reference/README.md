@@ -6,6 +6,7 @@ Use this map before reading feature-specific references:
 - Process/commit/PR/changelog rules for agents: `docs/AGENTS.md`
 - Helper-only runtime: `docs/reference/features/helper/HELPER.md`
 - Downloader-only runtime: `docs/reference/features/downloader/DOWNLOADER.md`
+- User-facing Full Disk Access explanation (not a runtime reference): `docs/FULL_DISK_ACCESS.md`
 
 ## Read By Topic
 

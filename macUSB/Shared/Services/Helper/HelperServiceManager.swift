@@ -34,6 +34,7 @@ final class HelperServiceManager: NSObject {
     var helperTrustVerificationAlertWindow: NSWindow?
     let repairLogFormatter: DateFormatter = {
         let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "HH:mm:ss"
         return formatter
     }()

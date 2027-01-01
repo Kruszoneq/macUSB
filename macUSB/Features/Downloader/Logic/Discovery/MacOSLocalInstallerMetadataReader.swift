@@ -70,7 +70,7 @@ final class MacOSLocalInstallerMetadataReader: @unchecked Sendable {
                 throw CancellationError()
             } catch {
                 AppLogging.error(
-                    "Reading Distribution from \(packageURL.path) failed; trying the next metadata source: \(error.localizedDescription)",
+                    "Reading Distribution from \(DiagnosticPath.name(packageURL)) failed; trying the next metadata source: \(error.localizedDescription)",
                     stage: .downloader, workflow: .discovery
                 )
             }
@@ -144,7 +144,7 @@ final class MacOSLocalInstallerMetadataReader: @unchecked Sendable {
             options: [.skipsPackageDescendants],
             errorHandler: { url, error in
                 AppLogging.error(
-                    "Failed to scan mounted image \(url.path): \(error.localizedDescription)",
+                    "Failed to scan mounted image \(DiagnosticPath.name(url)): \(error.localizedDescription)",
                     stage: .downloader, workflow: .discovery
                 )
                 return true

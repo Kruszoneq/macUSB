@@ -38,7 +38,7 @@ struct WelcomeView: View {
                 .font(.system(size: 40 * MacUSBDesignTokens.headlineScale(for: visualMode), weight: .semibold))
             
             // Opis z obsługą tłumaczeń
-            Text(verbatim: MacUSBBranding.welcomeSlogan)
+            Text("app.welcome.hero.slogan", tableName: "App")
                 .font(.system(size: 17 * MacUSBDesignTokens.subheadlineScale(for: visualMode), weight: .regular))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)

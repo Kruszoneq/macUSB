@@ -6,7 +6,7 @@ The `macUSB` Touch Bar must always display exactly one branding element:
 - app icon,
 - bold `macUSB` name,
 - separator `-`,
-- full slogan shared with the `WelcomeView` screen.
+- full slogan shared with the `WelcomeView` screen, in the app language and on one line.
 
 ## Runtime Contract
 
@@ -18,4 +18,4 @@ The `macUSB` Touch Bar must always display exactly one branding element:
 
 - Module: `macUSB/Shared/UI/TouchBar/TouchbarSupport.swift`
 - Attachment point: `WindowConfigurator` in `macUSB/App/ContentView.swift`
-- Shared branding text source: `macUSB/Features/Welcome/AppBranding.swift`
+- Shared branding text source: `macUSB/Features/Welcome/AppBranding.swift`, with the localized part in `app.welcome.hero.slogan` (`App.xcstrings`)

@@ -42,11 +42,16 @@ struct StatusCard<Content: View>: View {
 
 struct MacOSBetaBadge: View {
     let tint: Color
+    var textTone: MacUSBSurfaceTone?
+
+    private var textStyle: AnyShapeStyle {
+        textTone.map { AnyShapeStyle(.macUSBStatusText($0)) } ?? AnyShapeStyle(tint)
+    }
 
     var body: some View {
         Text(verbatim: "BETA")
             .font(.caption2.weight(.bold))
-            .foregroundStyle(tint)
+            .foregroundStyle(textStyle)
             .padding(.horizontal, 7)
             .padding(.vertical, 2)
             .background(

@@ -51,14 +51,7 @@ extension HelperWorkflowExecutor {
         )
 
         if shouldSplitWim {
-            guard let executable = resolveExecutablePath(named: "wimlib-imagex") else {
-                throw HelperExecutionError.failed(
-                    stage: stage.key,
-                    exitCode: -1,
-                    description: "Plik install.wim przekracza limit FAT32, ale nie znaleziono polecenia wimlib-imagex. Zainstaluj wimlib i spróbuj ponownie."
-                )
-            }
-            windowsWimlibExecutablePath = executable
+            windowsWimlibExecutablePath = try prepareWindowsBundledWimlibExecutable(stage: stage)
 
             if let installWimInfo, isWindowsWimSolid(atPath: installWimInfo.path) {
                 windowsInstallWimIsSolid = true
@@ -71,7 +64,7 @@ extension HelperWorkflowExecutor {
             titleKey: stage.titleKey,
             percent: latestPercent,
             statusKey: stage.statusKey,
-            logLine: "Windows source prepared: mount=\(mountedSourcePath), splitWIM=\(shouldSplitWim ? "yes" : "no"), solidWIM=\(windowsInstallWimIsSolid ? "yes" : "no"), hasESD=\(windowsHasInstallESD ? "yes" : "no"), copyBytes=\(windowsCopyStageTotalBytes ?? -1)",
+            logLine: "Windows source prepared: mount=\(DiagnosticPath.name(mountedSourcePath)), splitWIM=\(shouldSplitWim ? "yes" : "no"), solidWIM=\(windowsInstallWimIsSolid ? "yes" : "no"), hasESD=\(windowsHasInstallESD ? "yes" : "no"), copyBytes=\(windowsCopyStageTotalBytes ?? -1)",
             shouldAdvancePercent: false
         )
     }
@@ -87,9 +80,9 @@ extension HelperWorkflowExecutor {
             let reusedFromRequest = requestedMountPath.map { normalizedPath($0) == normalizedPath(resolvedMountPath) } ?? false
             let reuseLog: String
             if reusedFromRequest {
-                reuseLog = "Windows source mount reused from analysis: \(resolvedMountPath)"
+                reuseLog = "Windows source mount reused from analysis: \(DiagnosticPath.name(resolvedMountPath))"
             } else {
-                reuseLog = "Windows source mount reused after source-image verification (requestMount=\(requestedMountPath ?? "brak"), verifiedMount=\(resolvedMountPath))."
+                reuseLog = "Windows source mount reused after source-image verification (requestMount=\(DiagnosticPath.name(requestedMountPath)), verifiedMount=\(DiagnosticPath.name(resolvedMountPath)))."
             }
             emitProgress(
                 stageKey: stage.key,
@@ -108,7 +101,7 @@ extension HelperWorkflowExecutor {
                 titleKey: stage.titleKey,
                 percent: latestPercent,
                 statusKey: stage.statusKey,
-                logLine: "Windows source mount from analysis ignored: does not match selected ISO source (\(requestedMountPath)).",
+                logLine: "Windows source mount from analysis ignored: does not match selected ISO source (\(DiagnosticPath.name(requestedMountPath))).",
                 shouldAdvancePercent: false
             )
         }
@@ -116,12 +109,14 @@ extension HelperWorkflowExecutor {
         let attachResult = try attachWindowsSourceISO(stage: stage)
         windowsMountedByHelper = true
         windowsMountedImageDevice = attachResult.device
+        let imageBSD = (attachResult.device as NSString).lastPathComponent
+        windowsImageEntry = USBTargetIdentity.entry(imageBSD, whole: !imageBSD.dropFirst(4).contains("s"))
         emitProgress(
             stageKey: stage.key,
             titleKey: stage.titleKey,
             percent: latestPercent,
             statusKey: stage.statusKey,
-            logLine: "Windows source mounted as hidden volume: \(attachResult.mountPath)",
+            logLine: "Windows source mounted as hidden volume: \(DiagnosticPath.name(attachResult.mountPath))",
             shouldAdvancePercent: false
         )
         return attachResult.mountPath
@@ -135,7 +130,7 @@ extension HelperWorkflowExecutor {
         process.standardError = Pipe()
 
         do {
-            try process.run()
+            try launchChecked(process)
         } catch {
             throw HelperExecutionError.failed(
                 stage: stage.key,
@@ -194,7 +189,7 @@ extension HelperWorkflowExecutor {
         process.standardError = Pipe()
 
         do {
-            try process.run()
+            try launchChecked(process)
         } catch {
             return nil
         }
@@ -367,7 +362,8 @@ extension HelperWorkflowExecutor {
 
     private func validateWindowsSolidWimExportSpace(installWimSizeBytes: Int64, stage: WorkflowStage) throws {
         let requiredBytes = Int64(Double(installWimSizeBytes) * 1.6)
-        let tempVolumeURL = URL(fileURLWithPath: request.tempWorkPath).deletingLastPathComponent()
+        // The export is written to the helper's private work directory, so measure its volume.
+        let tempVolumeURL = privateWorkDirectoryURL ?? HelperPrivateWorkDirectory.baseURL
         let values = try? tempVolumeURL.resourceValues(forKeys: [
             .volumeAvailableCapacityForImportantUsageKey,
             .volumeAvailableCapacityKey
@@ -380,7 +376,7 @@ extension HelperWorkflowExecutor {
             titleKey: stage.titleKey,
             percent: latestPercent,
             statusKey: stage.statusKey,
-            logLine: "Solid install.wim temp space check: path=\(tempVolumeURL.path), required=\(requiredBytes), available=\(availableBytes ?? -1)",
+            logLine: "Solid install.wim temp space check: volume=\(DiagnosticPath.name(tempVolumeURL)), required=\(requiredBytes), available=\(availableBytes ?? -1)",
             shouldAdvancePercent: false
         )
 
@@ -393,61 +389,6 @@ extension HelperWorkflowExecutor {
             exitCode: -1,
             description: HelperWindowsWimErrorLocalizationKey.insufficientSpace.rawValue
         )
-    }
-
-    private func resolveExecutablePath(named executable: String) -> String? {
-        let fm = fileManager
-        let fixedSearchRoots = [
-            "/opt/homebrew/bin",
-            "/usr/local/bin",
-            "/opt/local/bin",
-            "/usr/bin",
-            "/bin",
-            "/usr/sbin",
-            "/sbin"
-        ]
-
-        for root in fixedSearchRoots {
-            let candidate = URL(fileURLWithPath: root).appendingPathComponent(executable).path
-            if fm.isExecutableFile(atPath: candidate) {
-                return candidate
-            }
-        }
-
-        if let pathEnv = ProcessInfo.processInfo.environment["PATH"], !pathEnv.isEmpty {
-            for root in pathEnv.split(separator: ":").map(String.init) {
-                let candidate = URL(fileURLWithPath: root).appendingPathComponent(executable).path
-                if fm.isExecutableFile(atPath: candidate) {
-                    return candidate
-                }
-            }
-        }
-
-        let process = Process()
-        process.executableURL = URL(fileURLWithPath: "/usr/bin/which")
-        process.arguments = [executable]
-        process.standardOutput = Pipe()
-        process.standardError = Pipe()
-
-        do {
-            try process.run()
-        } catch {
-            return nil
-        }
-
-        process.waitUntilExit()
-        guard process.terminationStatus == 0 else {
-            return nil
-        }
-
-        let outputData = (process.standardOutput as? Pipe)?.fileHandleForReading.readDataToEndOfFile() ?? Data()
-        guard let output = String(data: outputData, encoding: .utf8)?
-            .trimmingCharacters(in: .whitespacesAndNewlines),
-              !output.isEmpty else {
-            return nil
-        }
-
-        return output
     }
 
     private func fileSize(at path: String) -> Int64? {

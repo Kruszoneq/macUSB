@@ -216,7 +216,7 @@ extension HelperServiceManager {
         let timestamp = repairLogFormatter.string(from: Date())
         let prefix = "[\(timestamp)] [HELPER_REPAIR]"
         repairTechnicalLogs.append(
-            trimmed.components(separatedBy: "\n")
+            DiagnosticPath.redact(trimmed).components(separatedBy: "\n")
                 .map { "\(prefix) \($0)" }
                 .joined(separator: "\n")
         )

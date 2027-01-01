@@ -12,7 +12,7 @@ extension HelperWorkflowExecutor {
             titleKey: HelperWorkflowLocalizationKeys.prepareSourceTitle,
             percent: latestPercent,
             statusKey: HelperWorkflowLocalizationKeys.prepareSourceStatus,
-            logLine: "Raw-copy source: \(request.sourceAppPath), size=\(linuxSourceImageSizeBytes.map(String.init) ?? "?") bytes",
+            logLine: "Raw-copy source: \(DiagnosticPath.name(request.sourceAppPath)), size=\(linuxSourceImageSizeBytes.map(String.init) ?? "?") bytes",
             shouldAdvancePercent: false
         )
 
@@ -52,7 +52,6 @@ extension HelperWorkflowExecutor {
                 executable: "/bin/dd",
                 arguments: [
                     "if=\(context.sourcePath)",
-                    "of=\(rawTargetDevice)",
                     "bs=4m",
                     "status=progress",
                     "conv=fsync"

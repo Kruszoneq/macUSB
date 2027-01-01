@@ -20,22 +20,18 @@ final class FinishUSBEjectLogic: ObservableObject {
     private let targetWholeDiskBSDName: String?
     private let isDebugMode: Bool
     private let loggingWorkflow: AppLogging.Workflow
-    private var availabilityTimer: Timer?
+    private let monitor: USBTargetMonitor?
     private var operationToken: AppActiveOperationToken?
 
-    init(targetWholeDiskBSDName: String?, isDebugMode: Bool, loggingWorkflow: AppLogging.Workflow) {
+    init(monitor: USBTargetMonitor? = nil, targetWholeDiskBSDName: String?, isDebugMode: Bool, loggingWorkflow: AppLogging.Workflow) {
         if let targetWholeDiskBSDName, !targetWholeDiskBSDName.isEmpty {
             self.targetWholeDiskBSDName = USBDriveLogic.wholeDiskName(from: targetWholeDiskBSDName)
         } else {
             self.targetWholeDiskBSDName = nil
         }
+        self.monitor = monitor
         self.isDebugMode = isDebugMode
         self.loggingWorkflow = loggingWorkflow
-    }
-
-    deinit {
-        availabilityTimer?.invalidate()
-        operationToken?.finish()
     }
 
     func prepareForPresentation() {
@@ -48,19 +44,13 @@ final class FinishUSBEjectLogic: ObservableObject {
     }
 
     func startAvailabilityMonitoring() {
-        availabilityTimer?.invalidate()
-
-        availabilityTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
-            Task { @MainActor [weak self] in
-                self?.refreshAvailabilityStateIfNeeded()
-            }
+        monitor?.observe { [weak self] _ in
+            DispatchQueue.main.async { self?.refreshAvailabilityStateIfNeeded() }
         }
+        refreshAvailabilityStateIfNeeded()
     }
 
-    func stopAvailabilityMonitoring() {
-        availabilityTimer?.invalidate()
-        availabilityTimer = nil
-    }
+    func stopAvailabilityMonitoring() { monitor?.close() }
 
     func performEject() {
         guard !isDebugMode else {
@@ -76,7 +66,7 @@ final class FinishUSBEjectLogic: ObservableObject {
             return
         }
 
-        guard isDiskAvailable(disk) else {
+        guard let monitor, isDiskAvailable(disk) else {
             AppLogging.info("Eject unavailable: /dev/\(disk) is no longer present.", stage: .usb, workflow: loggingWorkflow)
             state = .unavailable
             return
@@ -93,7 +83,7 @@ final class FinishUSBEjectLogic: ObservableObject {
         state = shouldForceEject ? .forceInProgress : .inProgress
 
         DispatchQueue.global(qos: .userInitiated).async {
-            let result = Self.executeDiskutilEject(for: disk, force: shouldForceEject)
+            let result = Self.executeDiskutilEject(for: disk, force: shouldForceEject, monitor: monitor)
 
             DispatchQueue.main.async {
                 defer {
@@ -103,6 +93,7 @@ final class FinishUSBEjectLogic: ObservableObject {
                 if result.exitCode == 0 {
                     let mode = shouldForceEject ? "force" : "standard"
                     AppLogging.info("Ejected /dev/\(disk) successfully: mode=\(mode).", stage: .usb, workflow: self.loggingWorkflow)
+                    monitor.close()
                     self.state = .ejected
                     return
                 }
@@ -170,13 +161,13 @@ final class FinishUSBEjectLogic: ObservableObject {
     }
 
     private func isDiskAvailable(_ wholeDiskBSDName: String) -> Bool {
-        let devicePath = "/dev/\(wholeDiskBSDName)"
-        return FileManager.default.fileExists(atPath: devicePath)
+        monitor?.target.disk == wholeDiskBSDName && monitor?.check() == true
     }
 
     nonisolated private static func executeDiskutilEject(
         for wholeDiskBSDName: String,
-        force: Bool
+        force: Bool,
+        monitor: USBTargetMonitor
     ) -> (exitCode: Int32, stderr: String) {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/sbin/diskutil")
@@ -190,7 +181,8 @@ final class FinishUSBEjectLogic: ObservableObject {
         process.standardError = stderrPipe
 
         do {
-            try process.run()
+            guard monitor.target.disk == wholeDiskBSDName, monitor.check() else { return (1, "Target unavailable") }
+            guard try monitor.submit({ try process.run() }) else { return (1, "Target unavailable") }
         } catch {
             return (1, error.localizedDescription)
         }

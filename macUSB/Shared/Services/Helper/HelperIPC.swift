@@ -83,6 +83,47 @@ struct WindowsAutounattendConfigurationPayload: Codable {
     }
 }
 
+struct HelperTargetRequest: Codable {
+    static let capability = "usb.target.identity.v1"
+    let target: USBTargetIdentity
+    let execution: UUID
+    let request: HelperWorkflowRequestPayload
+    var id: String { target.attempt.uuidString + ":" + execution.uuidString }
+}
+
+struct HelperTargetStatus: Codable {
+    enum Phase: String, Codable { case starting, running, stopping, finished, unknown }
+    let id: String
+    let phase: Phase
+    let result: HelperWorkflowResultPayload?
+}
+
+/// Analysis evidence for `createinstallmedia`, sent only for the standard macOS workflow.
+/// Helpers advertise support with `capability`.
+struct HelperCreateInstallMediaVerificationPayload: Codable {
+    static let capability = "createinstallmedia-verification-v3"
+    /// Raw value of the Apple requirement rule recognized during analysis, if any.
+    let analysisSignatureRule: String?
+    /// First SHA-256 computed during analysis, if any.
+    let analysisSHA256: String?
+    /// The user accepted running a file whose Apple signature was not recognized.
+    let consentToUnverifiedSignature: Bool
+    /// SHA-256 the consent is bound to; `nil` when the consent also covered a missing SHA-256.
+    let consentSHA256: String?
+}
+
+/// Reported by the helper when `createinstallmedia` verification stopped a standard workflow.
+struct HelperCreateInstallMediaVerificationResultPayload: Codable {
+    /// `failed` for a verification error, `auto_cancelled` for a missing analysis consent.
+    let outcome: String
+    /// `source`, `copy`, or `pre_launch`.
+    let stage: String
+    /// Stable reason identifiers, for example `sha256_mismatch` or `signature_lost`.
+    let reasons: [String]
+    /// The target had already been formatted by the workflow when the check stopped it.
+    let afterFormatting: Bool
+}
+
 struct HelperWorkflowRequestPayload: Codable {
     let workflowKind: HelperWorkflowKind
     let systemName: String
@@ -103,6 +144,7 @@ struct HelperWorkflowRequestPayload: Codable {
     let windowsMountedSourcePath: String?
     let windowsAutounattendConfiguration: WindowsAutounattendConfigurationPayload?
     let windowsBootMode: HelperWindowsBootMode?
+    let createInstallMediaVerification: HelperCreateInstallMediaVerificationPayload?
 
     init(
         workflowKind: HelperWorkflowKind,
@@ -123,7 +165,8 @@ struct HelperWorkflowRequestPayload: Codable {
         windowsForceUnmount: Bool,
         windowsMountedSourcePath: String?,
         windowsAutounattendConfiguration: WindowsAutounattendConfigurationPayload? = nil,
-        windowsBootMode: HelperWindowsBootMode? = nil
+        windowsBootMode: HelperWindowsBootMode? = nil,
+        createInstallMediaVerification: HelperCreateInstallMediaVerificationPayload? = nil
     ) {
         self.workflowKind = workflowKind
         self.systemName = systemName
@@ -144,6 +187,7 @@ struct HelperWorkflowRequestPayload: Codable {
         self.windowsMountedSourcePath = windowsMountedSourcePath
         self.windowsAutounattendConfiguration = windowsAutounattendConfiguration
         self.windowsBootMode = windowsBootMode
+        self.createInstallMediaVerification = createInstallMediaVerification
     }
 }
 
@@ -231,12 +275,17 @@ struct HelperProgressEventPayload: Codable {
 }
 
 struct HelperWorkflowResultPayload: Codable {
+    var loss: USBTargetLoss? = nil
+    var interruptionStage: String? = nil
+    var mayHaveWritten: Bool = false
+    var cleanupSucceeded: Bool? = nil
     let workflowID: String
     let success: Bool
     let failedStage: String?
     let errorCode: Int?
-    let errorMessage: String?
+    var errorMessage: String?
     let isUserCancelled: Bool
+    var createInstallMediaVerification: HelperCreateInstallMediaVerificationResultPayload? = nil
 }
 
 struct DownloaderAssemblyRequestPayload: Codable {
@@ -264,6 +313,9 @@ struct DownloaderAssemblyResultPayload: Codable {
     let cleanupRequested: Bool
     let cleanupSucceeded: Bool
     let cleanupErrorMessage: String?
+    /// Localization key (`HelperDownloaderErrorLocalizationKey`) for a failure the app presents
+    /// with its own text. Absent for other failures and from older helpers.
+    var errorKey: String? = nil
 }
 
 struct DownloaderCleanupRequestPayload: Codable {
@@ -287,7 +339,9 @@ struct RosettaInstallationResultPayload: Codable {
 
 @objc(MacUSBPrivilegedHelperToolXPCProtocol)
 protocol PrivilegedHelperToolXPCProtocol {
-    func startWorkflow(_ requestData: NSData, reply: @escaping (NSString?, NSError?) -> Void)
+    func targetStatus(_ id: String, reply: @escaping (NSData?) -> Void)
+    func invalidateTarget(_ id: String, reason: String)
+    func startMonitoredWorkflow(_ requestData: NSData, reply: @escaping (NSString?, NSError?) -> Void)
     func cancelWorkflow(_ workflowID: String, reply: @escaping (Bool, NSError?) -> Void)
     func startDownloaderAssembly(_ requestData: NSData, reply: @escaping (NSString?, NSError?) -> Void)
     func cancelDownloaderAssembly(_ workflowID: String, reply: @escaping (Bool, NSError?) -> Void)
@@ -299,6 +353,7 @@ protocol PrivilegedHelperToolXPCProtocol {
 
 @objc(MacUSBPrivilegedHelperClientXPCProtocol)
 protocol PrivilegedHelperClientXPCProtocol {
+    func targetLost(_ id: String, reason: String, stage: String, modified: Bool)
     func receiveProgressEvent(_ eventData: NSData)
     func finishWorkflow(_ resultData: NSData)
     func receiveDownloaderAssemblyProgress(_ eventData: NSData)

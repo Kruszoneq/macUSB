@@ -14,10 +14,12 @@ extension AnalysisLogic {
     private func loadWindowsDetectedSystemIcon(for family: WindowsFamily) -> NSImage? {
         let iconName: String
         switch family {
+        case .xp, .vista, .seven, .server2003, .server2008R2:
+            iconName = "Win7"
+        case .eight, .eightOne, .ten, .server2012, .server2012R2, .server2016, .server2019, .server2022:
+            iconName = "Win10"
         case .eleven, .server2025:
             iconName = "Win11"
-        default:
-            iconName = "Win10"
         }
 
         let iconURL =
@@ -84,14 +86,6 @@ extension AnalysisLogic {
         self.legacyArchInfo = nil
         self.userSkippedAnalysis = false
 
-        let windowsToolchainPresence = detectWindowsToolchainPresence()
-        self.logWindows(
-            "Windows toolchain presence: brew=\(windowsToolchainPresence.hasHomebrew), wimlib=\(windowsToolchainPresence.hasWimlib)"
-        )
-        self.logWindows(
-            "Windows toolchain paths: brew=\(windowsToolchainPresence.homebrewPath ?? "not_found"), wimlib=\(windowsToolchainPresence.wimlibPath ?? "not_found")"
-        )
-
         if result.isSupported {
             applySourceCapacityRequirement(
                 try? USBTargetCapacityRequirement.forSource(at: sourceURL),
@@ -118,7 +112,7 @@ extension AnalysisLogic {
         )
         self.logWindows("Windows workflow flag: isWindowsWorkflowSupported=\(self.isWindowsWorkflowSupported ? "yes" : "no")")
         self.logWindows("Windows workflow split-wim flag: \(self.windowsWillSplitWIM ? "yes" : "no")")
-        self.logWindows("Windows source file: \(sourceURL.path)")
+        self.logWindows("Windows source file: \(DiagnosticPath.name(sourceURL))")
         self.logWindows(
             "Windows boot capabilities: detected=\(windowsBootModesLogValue(result.bootCapabilities.detectedModes)), eligible=\(windowsBootModesLogValue(result.bootCapabilities.eligibleModes)), family=\(result.family.rawValue), arch=\(result.arch.rawValue), workflow_supported=\(result.isSupported ? "yes" : "no")"
         )
@@ -153,7 +147,7 @@ extension AnalysisLogic {
         let macLanguage = CreatorWindowsAutounattendMacLocale.normalizedWindowsTag(Locale.preferredLanguages.first) ?? "unknown"
         let macRegion = CreatorWindowsAutounattendMacLocale.normalizedWindowsTag(Locale.current.identifier) ?? "unknown"
         self.logWindows(
-            "Windows autounattend language check: reading sources/lang.ini from Windows image (mount=\(mountedImagePath ?? "nil"))."
+            "Windows autounattend language check: reading sources/lang.ini from Windows image (mount=\(DiagnosticPath.name(mountedImagePath)))."
         )
 
         let isoLanguageTags = CreatorWindowsAutounattendSourceInspection.availableLanguageTags(in: mountedImagePath)

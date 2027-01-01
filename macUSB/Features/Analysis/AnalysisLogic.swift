@@ -6,7 +6,12 @@ import Combine
 final class AnalysisLogic: ObservableObject {
     // MARK: - Published State (moved from SystemAnalysisView)
     @Published var selectedFilePath: String = ""
-    @Published var selectedFileUrl: URL?
+    @Published var selectedFileUrl: URL? {
+        didSet {
+            guard oldValue != selectedFileUrl else { return }
+            refreshSourceMedia(reason: "source changed")
+        }
+    }
     @Published var recognizedVersion: String = ""
     @Published var sourceAppURL: URL?
     @Published var detectedSystemIcon: NSImage?
@@ -38,6 +43,8 @@ final class AnalysisLogic: ObservableObject {
     @Published var createInstallMediaInspection: MacOSCreateInstallMediaInspection = .notApplicable
     @Published var macOSArchitectureBlockReason: MacOSArchitectureBlockReason? = nil
     @Published var macOSRosettaRequirement: MacOSRosettaRequirement = .notRequired
+    @Published var macOSCreateInstallMediaVerification: MacOSCreateInstallMediaVerificationState = .notApplicable
+    @Published var macOSCreateInstallMediaAlertRequest: MacOSCreateInstallMediaAnalysisAlertRequest? = nil
     @Published var userSkippedAnalysis: Bool = false
     @Published var isLinuxDetected: Bool = false
     @Published var isRawImageSelection: Bool = false
@@ -117,6 +124,8 @@ final class AnalysisLogic: ObservableObject {
               proof.identity == selectedTargetIdentity,
               case .success(let bytes) = proof.capacity,
               let required = usbTargetCapacityRequirement?.minimumBytes, bytes >= required else { return nil }
+        // A disk that stores the source file is never handed off as a target.
+        guard !isSourceMediaTarget(drive) else { return nil }
         let installationDrive: USBDrive
         if requiresWholeDiskMacOSTarget {
             if drive.isWholeDiskTarget {
@@ -135,6 +144,7 @@ final class AnalysisLogic: ObservableObject {
         guard isPPC else { return installationDrive }
         return USBDrive(
             name: installationDrive.name,
+            hardwareName: installationDrive.hardwareName,
             device: installationDrive.device,
             size: installationDrive.size,
             url: installationDrive.url,
@@ -157,6 +167,9 @@ final class AnalysisLogic: ObservableObject {
     var physicalDriveRefreshGeneration: UInt = 0
     var selectedTargetIdentity: String?
     var isUSBSelectionAlertPresented = false
+    /// Whole disks that store the selected source file; their targets are blocked.
+    @Published var sourceMedia: USBSourceMediaProbe.Media = .none
+    var sourceMediaProbeGeneration: UInt = 0
     let usbDiscoveryDiagnostics = USBDiscoveryDiagnostics()
     var isMacOSCreateInstallMediaVolumeOverrideActive: Bool = false
 
@@ -188,11 +201,7 @@ final class AnalysisLogic: ObservableObject {
     var requiredVolumeCapacityDisplayValue: String {
         guard let minimumBytes = usbTargetCapacityRequirement?.minimumBytes else { return "--" }
         let tenths = minimumBytes / 100_000_000 + (minimumBytes % 100_000_000 == 0 ? 0 : 1)
-        let formatter = NumberFormatter()
-        formatter.numberStyle = .decimal
-        formatter.minimumFractionDigits = 1
-        formatter.maximumFractionDigits = 1
-        return formatter.string(from: NSNumber(value: Double(tenths) / 10)) ?? "--"
+        return LocalizedValueFormatter.decimal(Double(tenths) / 10, fractionDigits: 1)
     }
 
     // Computed: true only when app has recognized a supported system and can proceed normally
@@ -406,19 +415,19 @@ extension AnalysisLogic {
                 try task.run()
                 task.waitUntilExit()
             } catch {
-                logError("Image analysis timeout: failed to start detaching \(mountPath): \(error.localizedDescription)")
+                logError("Image analysis timeout: failed to start detaching \(DiagnosticPath.name(mountPath)): \(error.localizedDescription)")
                 continue
             }
 
             if task.terminationStatus == 0 {
-                log("Image analysis timeout: detached image \(mountPath).")
+                log("Image analysis timeout: detached image \(DiagnosticPath.name(mountPath)).")
             } else {
                 let stderrText = String(decoding: errorPipe.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
                     .trimmingCharacters(in: .whitespacesAndNewlines)
                 if stderrText.isEmpty {
-                    logError("Image analysis timeout: detaching failed for \(mountPath) (exit code \(task.terminationStatus)).")
+                    logError("Image analysis timeout: detaching failed for \(DiagnosticPath.name(mountPath)) (exit code \(task.terminationStatus)).")
                 } else {
-                    logError("Image analysis timeout: detaching failed for \(mountPath): \(stderrText)")
+                    logError("Image analysis timeout: detaching failed for \(DiagnosticPath.name(mountPath)): \(stderrText)")
                 }
             }
         }

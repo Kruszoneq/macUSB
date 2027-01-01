@@ -47,7 +47,7 @@ extension UniversalInstallationView {
             return
         }
 
-        log("Windows source answer file detected: path=\(existingPath).", category: "WindowsInstallFlow")
+        log("Windows source answer file detected: name=\(DiagnosticPath.name(existingPath)).", category: "WindowsInstallFlow")
 
         let alert = NSAlert()
         alert.icon = NSApp.applicationIconImage
@@ -56,7 +56,8 @@ extension UniversalInstallationView {
         alert.informativeText = String(localized: "summary.windows.autounattend.conflict.body", table: "Summary")
         alert.addButton(withTitle: String(localized: "summary.windows.autounattend.conflict.use_existing", table: "Summary"))
         alert.addButton(withTitle: String(localized: "summary.windows.autounattend.conflict.replace", table: "Summary"))
-        alert.addButton(withTitle: String(localized: "summary.windows.autounattend.conflict.stop", table: "Summary"))
+        let cancelButton = alert.addButton(withTitle: String(localized: "summary.action.cancel", table: "Summary"))
+        cancelButton.keyEquivalent = "\u{1b}"
 
         let completionHandler = { (response: NSApplication.ModalResponse) in
             switch response {

@@ -35,6 +35,10 @@ struct CreationProgressView: View {
     let windowsWillInstallMacUSBootExpected: Bool
     let shouldDetachMountPoint: Bool
     let targetWholeDiskBSDName: String?
+    let usbMonitor: USBTargetMonitor?
+    let interruption: CreatorTargetInterruption?
+    let cleanupURL: URL
+    let sourceImage: URL?
     let needsPreformat: Bool
     let onReset: () -> Void
     let onCancelRequested: () -> Void
@@ -181,7 +185,7 @@ struct CreationProgressView: View {
                     .frame(maxWidth: .infinity)
                     .padding(8)
                 }
-                .macUSBSecondaryButtonStyle(isEnabled: !(isCancelling || !canCancelWorkflow))
+                .macUSBSecondaryButtonStyle()
                 .disabled(isCancelling || !canCancelWorkflow)
             }
         }
@@ -209,11 +213,15 @@ struct CreationProgressView: View {
                     didFail: helperOperationFailed,
                     didCancel: didCancelCreation,
                     creationStartedAt: creationStartedAt,
+                    cleanupTempWorkURL: cleanupURL,
                     shouldDetachMountPoint: shouldDetachMountPoint,
                     detectedSystemIcon: detectedSystemIcon,
                     resultDetailMessage: workflowResultDetailMessage,
                     linuxErrorPresentation: workflowResultErrorPresentation,
-                    targetWholeDiskBSDName: targetWholeDiskBSDName
+                    targetWholeDiskBSDName: targetWholeDiskBSDName,
+                    usbMonitor: usbMonitor,
+                    sourceImage: sourceImage,
+                    interruption: interruption
                 ),
                 isActive: $navigateToFinish
             ) { EmptyView() }
@@ -259,12 +267,12 @@ struct CreationProgressView: View {
                                 Text(copyProgressText())
                                     .font(.title3.monospacedDigit())
                                     .fontWeight(.semibold)
-                                    .foregroundColor(.accentColor)
+                                    .foregroundStyle(.macUSBStatusText(.active))
                             }
                         }
                         Text(LocalizedStringKey(effectiveStatusKey(for: stage.key)), tableName: "Creator")
                             .font(.subheadline)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.macUSBStatusSecondaryText)
                         if shouldShowCopyProgress(for: stage.key) {
                             ProgressView(value: boundedCopyProgressPercent() / 100.0)
                                 .progressViewStyle(.linear)
@@ -275,7 +283,7 @@ struct CreationProgressView: View {
                         if shouldShowWriteSpeed(for: stage.key) {
                             Text(verbatim: writeSpeedLabelText())
                                 .font(.subheadline.monospacedDigit())
-                                .foregroundColor(.secondary)
+                                .foregroundStyle(.macUSBStatusSecondaryText)
                         }
                     }
                 }

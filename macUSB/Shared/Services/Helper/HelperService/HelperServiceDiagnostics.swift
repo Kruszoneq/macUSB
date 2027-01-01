@@ -103,7 +103,7 @@ extension HelperServiceManager {
         alert.alertStyle = .warning
         alert.messageText = String(localized: "app.helper.auto_update.failure.title", table: "App")
         alert.informativeText = String(localized: "app.helper.auto_update.failure.message", table: "App")
-        alert.addButton(withTitle: String(localized: "app.action.acknowledge", table: "App"))
+        alert.addButton(withTitle: String(localized: "app.action.ok", table: "App"))
         presentAlert(alert)
     }
     func presentHelperTrustVerificationFailureAlert() {

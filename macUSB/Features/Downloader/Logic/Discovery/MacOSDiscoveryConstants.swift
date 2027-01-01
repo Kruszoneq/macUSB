@@ -39,6 +39,9 @@ extension MacOSCatalogService {
             URL(string: "https://swscan.apple.com/content/catalogs/others/index-26beta-26-15-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz")!,
             URL(string: "https://swscan.apple.com/content/catalogs/others/index-15beta-15-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz")!
         ]
+        static let restoreImageIndexURL = URL(string: "https://mesu.apple.com/assets/macos/com_apple_macOSIPSW/com_apple_macOSIPSW.xml")!
+        static let restoreImageChecksumHeader = "x-amz-meta-digest-sha256"
+        static let maxRestoreImageProbeConcurrency = 6
         static let supportArticleURL = URL(string: "https://support.apple.com/en-us/102662")!
         static let requestTimeout: TimeInterval = 30
         static let byteRangeProbe = "bytes=0-0"
@@ -47,6 +50,7 @@ extension MacOSCatalogService {
         static let sizeProbeRetryBaseDelayNanoseconds: UInt64 = 400_000_000
         static let downloadableExtensions: Set<String> = ["pkg", "dmg", "ipsw"]
         static let allowedHosts: Set<String> = [
+            "mesu.apple.com",
             "swscan.apple.com",
             "swdist.apple.com",
             "swcdn.apple.com",

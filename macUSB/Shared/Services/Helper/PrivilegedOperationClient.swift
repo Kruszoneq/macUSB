@@ -15,15 +15,16 @@ final class PrivilegedOperationClient: NSObject {
     typealias DownloaderAssemblyCompletionHandler = (DownloaderAssemblyResultPayload) -> Void
 
     let lock = NSLock()
-    private var connection: NSXPCConnection?
-    private var eventHandlers: [String: EventHandler] = [:]
-    private var completionHandlers: [String: CompletionHandler] = [:]
-    private var workflowLogWorkflows: [String: AppLogging.Workflow] = [:]
+    var connection: NSXPCConnection?
+    var eventHandlers: [String: EventHandler] = [:]
+    var completionHandlers: [String: CompletionHandler] = [:]
+    var workflowLogWorkflows: [String: AppLogging.Workflow] = [:]
     private var pendingWorkflowLogWorkflow: AppLogging.Workflow?
     private var downloaderAssemblyEventHandlers: [String: DownloaderAssemblyEventHandler] = [:]
     private var downloaderAssemblyCompletionHandlers: [String: DownloaderAssemblyCompletionHandler] = [:]
     var workflowActivityTokens: [String: AppActiveOperationToken] = [:]
     var downloaderAssemblyActivityTokens: [String: AppActiveOperationToken] = [:]
+    private var downloaderAssemblyEarlyDelivery = DownloaderAssemblyEarlyDelivery()
     private let startReplyTimeout: TimeInterval = 10
     private let healthReplyTimeout: TimeInterval = 5
 
@@ -31,111 +32,7 @@ final class PrivilegedOperationClient: NSObject {
         super.init()
     }
 
-    func startWorkflow(
-        request: HelperWorkflowRequestPayload,
-        logWorkflow: AppLogging.Workflow,
-        onEvent: @escaping EventHandler,
-        onCompletion: @escaping CompletionHandler,
-        onStartError: @escaping (String) -> Void,
-        onStarted: @escaping (String) -> Void
-    ) {
-        lock.lock()
-        pendingWorkflowLogWorkflow = logWorkflow
-        lock.unlock()
-        let stateLock = NSLock()
-        var didFinish = false
-        let finishOnce: (@escaping () -> Void) -> Void = { action in
-            stateLock.lock()
-            let shouldRun = !didFinish
-            if shouldRun {
-                didFinish = true
-            }
-            stateLock.unlock()
-            guard shouldRun else { return }
-            action()
-        }
-
-        var timeoutWorkItem: DispatchWorkItem?
-        let failStart: (String) -> Void = { [weak self] message in
-            DispatchQueue.main.async {
-                timeoutWorkItem?.cancel()
-                self?.lock.lock()
-                self?.pendingWorkflowLogWorkflow = nil
-                self?.lock.unlock()
-                self?.resetConnection()
-                finishOnce {
-                    onStartError(message)
-                }
-            }
-        }
-
-        guard let proxy = helperProxy(presentsTrustFailureAlert: true, onError: { message in
-            failStart(message)
-        }) else {
-            failStart(String(localized: "app.helper.xpc.connection_failed.message", table: "App"))
-            return
-        }
-
-        let requestData: Data
-        do {
-            requestData = try HelperXPCCodec.encode(request)
-        } catch {
-            let message = String(
-                format: String(localized: "app.helper.xpc.encoding_failed.message", table: "App"),
-                error.localizedDescription
-            )
-            failStart(message)
-            return
-        }
-
-        timeoutWorkItem = DispatchWorkItem { [weak self] in
-            self?.resetConnection()
-            DispatchQueue.main.async {
-                finishOnce {
-                    onStartError(String(localized: "app.helper.xpc.response_timeout.message", table: "App"))
-                }
-            }
-        }
-        if let timeoutWorkItem {
-            DispatchQueue.global(qos: .userInitiated).asyncAfter(
-                deadline: .now() + startReplyTimeout,
-                execute: timeoutWorkItem
-            )
-        }
-
-        proxy.startWorkflow(requestData as NSData) { [weak self] workflowID, error in
-            DispatchQueue.main.async {
-                finishOnce {
-                    timeoutWorkItem?.cancel()
-
-                    if let error {
-                        self?.lock.lock()
-                        self?.pendingWorkflowLogWorkflow = nil
-                        self?.lock.unlock()
-                        onStartError(error.localizedDescription)
-                        return
-                    }
-                    guard let workflowID = workflowID as String?, !workflowID.isEmpty else {
-                        self?.lock.lock()
-                        self?.pendingWorkflowLogWorkflow = nil
-                        self?.lock.unlock()
-                        onStartError(String(localized: "app.helper.xpc.task_identifier_missing.message", table: "App"))
-                        return
-                    }
-
-                    self?.lock.lock()
-                    self?.eventHandlers[workflowID] = onEvent
-                    self?.completionHandlers[workflowID] = onCompletion
-                    self?.workflowLogWorkflows[workflowID] = logWorkflow
-                    self?.pendingWorkflowLogWorkflow = nil
-                    self?.registerWorkflowActivityLocked(workflowID: workflowID, logWorkflow: logWorkflow)
-                    self?.lock.unlock()
-
-                    onStarted(workflowID)
-                }
-            }
-        }
-    }
+    var targetRun: ClientTargetRun?
 
     func cancelWorkflow(_ workflowID: String, completion: @escaping (Bool, String?) -> Void) {
         guard let proxy = helperProxy(presentsTrustFailureAlert: true, onError: { message in
@@ -237,9 +134,16 @@ final class PrivilegedOperationClient: NSObject {
                     self?.downloaderAssemblyEventHandlers[workflowID] = onEvent
                     self?.downloaderAssemblyCompletionHandlers[workflowID] = onCompletion
                     self?.registerDownloaderAssemblyActivityLocked(workflowID: workflowID)
+                    let early = self?.downloaderAssemblyEarlyDelivery.take(workflowID)
                     self?.lock.unlock()
 
                     onStarted(workflowID)
+
+                    // Deliver what the helper sent before this reply was handled, in order.
+                    early?.events.forEach { onEvent($0) }
+                    if let result = early?.result {
+                        self?.deliverDownloaderAssemblyResult(result)
+                    }
                 }
             }
         }
@@ -394,11 +298,13 @@ final class PrivilegedOperationClient: NSObject {
         workflowLogWorkflows.removeValue(forKey: workflowID)
         downloaderAssemblyEventHandlers.removeValue(forKey: workflowID)
         downloaderAssemblyCompletionHandlers.removeValue(forKey: workflowID)
+        _ = downloaderAssemblyEarlyDelivery.take(workflowID)
         lock.unlock()
     }
 
     func resetConnectionForRecovery() {
         lock.lock()
+        guard targetRun == nil else { lock.unlock(); return }
         let existingConnection = connection
         connection = nil
         eventHandlers.removeAll()
@@ -407,6 +313,7 @@ final class PrivilegedOperationClient: NSObject {
         pendingWorkflowLogWorkflow = nil
         downloaderAssemblyEventHandlers.removeAll()
         downloaderAssemblyCompletionHandlers.removeAll()
+        downloaderAssemblyEarlyDelivery.removeAll()
         let activityTokens = removeAllActivityTokensLocked()
         lock.unlock()
         activityTokens.forEach { $0.finish() }
@@ -423,6 +330,7 @@ final class PrivilegedOperationClient: NSObject {
         pendingWorkflowLogWorkflow = nil
         downloaderAssemblyEventHandlers.removeAll()
         downloaderAssemblyCompletionHandlers.removeAll()
+        downloaderAssemblyEarlyDelivery.removeAll()
         let activityTokens = removeAllActivityTokensLocked()
         lock.unlock()
 
@@ -467,7 +375,7 @@ final class PrivilegedOperationClient: NSObject {
         return typedProxy
     }
 
-    private func ensureConnection() -> NSXPCConnection {
+    func ensureConnection() -> NSXPCConnection {
         lock.lock()
         defer { lock.unlock() }
 
@@ -486,11 +394,13 @@ final class PrivilegedOperationClient: NSObject {
         newConnection.remoteObjectInterface = NSXPCInterface(with: PrivilegedHelperToolXPCProtocol.self)
         newConnection.exportedInterface = NSXPCInterface(with: PrivilegedHelperClientXPCProtocol.self)
         newConnection.exportedObject = self
-        newConnection.invalidationHandler = { [weak self] in
-            self?.handleConnectionInvalidation(String(localized: "app.helper.xpc.connection_invalidated.message", table: "App"))
+        newConnection.invalidationHandler = { [weak self, weak newConnection] in
+            guard let newConnection else { return }
+            self?.handleConnectionInvalidation(newConnection, String(localized: "app.helper.xpc.connection_invalidated.message", table: "App"))
         }
-        newConnection.interruptionHandler = { [weak self] in
-            self?.handleConnectionInvalidation(String(localized: "app.helper.xpc.connection_interrupted.message", table: "App"))
+        newConnection.interruptionHandler = { [weak self, weak newConnection] in
+            guard let newConnection else { return }
+            self?.handleConnectionInvalidation(newConnection, String(localized: "app.helper.xpc.connection_interrupted.message", table: "App"))
         }
         newConnection.resume()
         connection = newConnection
@@ -499,41 +409,29 @@ final class PrivilegedOperationClient: NSObject {
 
     private func resetConnection() {
         lock.lock()
+        guard targetRun == nil else { lock.unlock(); return }
         let existingConnection = connection
         connection = nil
         lock.unlock()
         existingConnection?.invalidate()
     }
 
-    private func handleConnectionInvalidation(_ message: String) {
+    private func handleConnectionInvalidation(_ owner: NSXPCConnection, _ message: String) {
         lock.lock()
-        let completionSnapshot = completionHandlers
+        guard owner === connection else { lock.unlock(); return }
+        let run = targetRun
         let downloaderAssemblyCompletionSnapshot = downloaderAssemblyCompletionHandlers
-        eventHandlers.removeAll()
-        completionHandlers.removeAll()
-        workflowLogWorkflows.removeAll()
-        pendingWorkflowLogWorkflow = nil
         downloaderAssemblyEventHandlers.removeAll()
         downloaderAssemblyCompletionHandlers.removeAll()
-        let activityTokens = removeAllActivityTokensLocked()
+        downloaderAssemblyEarlyDelivery.removeAll()
+        let activityTokens = Array(downloaderAssemblyActivityTokens.values)
+        downloaderAssemblyActivityTokens.removeAll()
         connection = nil
         lock.unlock()
+        owner.invalidate()
         activityTokens.forEach { $0.finish() }
-
         DispatchQueue.main.async {
-            for (workflowID, handler) in completionSnapshot {
-                handler(
-                    HelperWorkflowResultPayload(
-                        workflowID: workflowID,
-                        success: false,
-                        failedStage: "xpc_connection",
-                        errorCode: nil,
-                        errorMessage: message,
-                        isUserCancelled: false
-                    )
-                )
-            }
-
+            if let run { self.recoverTarget(run) }
             for (workflowID, handler) in downloaderAssemblyCompletionSnapshot {
                 handler(
                     DownloaderAssemblyResultPayload(
@@ -637,11 +535,13 @@ extension PrivilegedOperationClient: PrivilegedHelperClientXPCProtocol {
             result = try HelperXPCCodec.decode(HelperWorkflowResultPayload.self, from: resultData as Data)
         } catch {
             AppLogging.error("Could not decode helper workflow result: \(error.localizedDescription)", stage: .usb)
-            finishAllWorkflowActivityAfterDecodeFailure()
+            if let run = lock.withLock({ targetRun }) { DispatchQueue.main.async { self.recoverTarget(run) } }
             return
         }
 
         lock.lock()
+        guard targetRun?.id == result.workflowID else { lock.unlock(); return }
+        targetRun = nil
         let completion = completionHandlers[result.workflowID]
         eventHandlers.removeValue(forKey: result.workflowID)
         completionHandlers.removeValue(forKey: result.workflowID)
@@ -671,6 +571,9 @@ extension PrivilegedOperationClient: PrivilegedHelperClientXPCProtocol {
 
         lock.lock()
         let handler = downloaderAssemblyEventHandlers[event.workflowID]
+        if handler == nil {
+            downloaderAssemblyEarlyDelivery.add(event)
+        }
         lock.unlock()
 
         if let handler {
@@ -692,19 +595,25 @@ extension PrivilegedOperationClient: PrivilegedHelperClientXPCProtocol {
             finishAllDownloaderAssemblyActivityAfterDecodeFailure()
             return
         }
+        deliverDownloaderAssemblyResult(result)
+    }
 
+    /// Completes a registered assembly, or keeps the result until its start reply registers it.
+    private func deliverDownloaderAssemblyResult(_ result: DownloaderAssemblyResultPayload) {
         lock.lock()
-        let completion = downloaderAssemblyCompletionHandlers[result.workflowID]
+        guard let completion = downloaderAssemblyCompletionHandlers[result.workflowID] else {
+            downloaderAssemblyEarlyDelivery.add(result)
+            lock.unlock()
+            return
+        }
         downloaderAssemblyEventHandlers.removeValue(forKey: result.workflowID)
         downloaderAssemblyCompletionHandlers.removeValue(forKey: result.workflowID)
         let activityToken = downloaderAssemblyActivityTokens.removeValue(forKey: result.workflowID)
         lock.unlock()
         activityToken?.finish()
 
-        if let completion {
-            DispatchQueue.main.async {
-                completion(result)
-            }
+        DispatchQueue.main.async {
+            completion(result)
         }
     }
 }

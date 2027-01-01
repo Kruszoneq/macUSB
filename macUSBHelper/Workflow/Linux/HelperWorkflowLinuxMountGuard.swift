@@ -2,6 +2,7 @@ import Foundation
 import DiskArbitration
 
 final class HelperWorkflowLinuxMountGuard {
+    private let monitor: USBTargetMonitor
     private let targetWholeDisk: String
     private let log: (String) -> Void
     private let callbackQueue = DispatchQueue(label: "macUSB.helper.linux.mountguard")
@@ -11,7 +12,8 @@ final class HelperWorkflowLinuxMountGuard {
     private var blockedMountAttempts: Int = 0
     private var isStarted = false
 
-    init(targetWholeDisk: String, log: @escaping (String) -> Void) {
+    init(monitor: USBTargetMonitor, targetWholeDisk: String, log: @escaping (String) -> Void) {
+        self.monitor = monitor
         self.targetWholeDisk = targetWholeDisk
         self.log = log
     }
@@ -66,6 +68,7 @@ final class HelperWorkflowLinuxMountGuard {
     }
 
     fileprivate func approveOrDenyMount(for disk: DADisk) -> Unmanaged<DADissenter>? {
+        guard monitor.loss == nil, monitor.target.connected else { return nil }
         guard let diskBSDName = resolveDiskBSDName(disk),
               matchesTargetDiskOrPartition(diskBSDName) else {
             return nil

@@ -5,6 +5,7 @@ enum HelperDiagnosticLogging {
     enum Stage: String {
         case helper = "HELPER"
         case usb = "USB"
+        case downloader = "DOWNLOADER"
     }
 
     private static let defaultLog = OSLog(subsystem: "com.kruszoneq.macusb.helper", category: "Diagnostics")
@@ -21,7 +22,7 @@ enum HelperDiagnosticLogging {
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm:ss"
         let prefix = "[\(formatter.string(from: Date()))] [\(stage.rawValue)] [HELPER]"
-        for line in message.components(separatedBy: "\n") {
+        for line in DiagnosticPath.redact(message).components(separatedBy: "\n") {
             os_log("%{public}@", log: log, type: type, "\(prefix) \(line)")
         }
     }

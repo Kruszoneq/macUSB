@@ -10,6 +10,23 @@ struct SystemAnalysisUSBSectionView: View {
         return false
     }
 
+    /// An Option-selected volume is erased on its own; the rest of its disk stays intact.
+    private var isSelectedTargetVolume: Bool {
+        logic.selectedDrive?.isWholeDiskTarget == false
+    }
+
+    private var destructiveWarningTitle: LocalizedStringResource {
+        isSelectedTargetVolume
+            ? LocalizedStringResource("analysis.macos.usb.destructive.volume.title", table: "Analysis")
+            : LocalizedStringResource("analysis.usb.destructive.title", table: "Analysis")
+    }
+
+    private var destructiveWarningDescription: LocalizedStringResource {
+        isSelectedTargetVolume
+            ? LocalizedStringResource("analysis.macos.usb.destructive.volume.description", table: "Analysis")
+            : LocalizedStringResource("analysis.usb.destructive.description", table: "Analysis")
+    }
+
     private var shouldShowWaitingForSystemDetectionCard: Bool {
         let isUSBConnected = !logic.presentedUSBTargets.isEmpty
         let isAwaitingSystemRecognition = logic.recognizedVersion.isEmpty || logic.isAnalyzing
@@ -22,11 +39,9 @@ struct SystemAnalysisUSBSectionView: View {
 
     private func pickerDisplayName(for drive: USBDrive) -> String {
         if logic.usbDiscoveryPresentationState.failure != nil || logic.usbDiscoveryPresentationState.snapshot?.verification[drive.selectionID]?.problem != nil {
-            let mediaSuffix = drive.mediaKind == .sdCard ? " - \(drive.mediaDisplayName)" : ""
-            return "\(drive.device) - " + String(localized: "analysis.usb.discovery.unavailable.label", table: "Analysis") + mediaSuffix
+            return drive.displayName(detail: String(localized: "analysis.usb.discovery.unavailable.label", table: "Analysis"))
         }
-        guard drive.isWholeDiskTarget else { return drive.displayName }
-        return drive.wholeDiskDisplayName
+        return drive.displayName
     }
 
     private var preservedPickerSelection: USBDrive? {
@@ -43,30 +58,24 @@ struct SystemAnalysisUSBSectionView: View {
         return problem != .query(.busy) && problem != .query(.cancelled) && problem != .confirmationExpired
     }
 
-    /// A failed selection must remain actionable even if the user chooses the
-    /// same value again. Picker change notifications do not guarantee that.
-    /// The explicit menu occupies the same selector only during an error;
-    /// recovery restores the standard Picker.
-    private var unavailableSelectionMenu: some View {
-        Menu {
-            Button { logic.selectUSBTarget(nil) } label: {
-                Text("analysis.usb.target.placeholder", tableName: "Analysis")
-            }
-            if let preservedPickerSelection {
-                Button { logic.selectUSBTarget(preservedPickerSelection.selectionID) } label: {
-                    Text(verbatim: pickerDisplayName(for: preservedPickerSelection))
-                }
-            }
-            ForEach(logic.presentedUSBTargets) { drive in
-                Button { logic.selectUSBTarget(drive.selectionID) } label: {
-                    Text(verbatim: pickerDisplayName(for: drive))
-                }
-            }
-        } label: {
-            Text(verbatim: logic.selectedDrive.map { pickerDisplayName(for: $0) } ?? "")
-                .frame(maxWidth: .infinity, alignment: .leading)
+    /// Placeholder, a retained selection that left the presented list, then the
+    /// presented targets. The disk that stores the source file is shown but blocked.
+    private var targetSelectorItems: [AnalysisUSBTargetPopUpButton.Item] {
+        let drives = (preservedPickerSelection.map { [$0] } ?? []) + logic.presentedUSBTargets
+        let placeholder = AnalysisUSBTargetPopUpButton.Item(
+            selectionID: nil,
+            title: String(localized: "analysis.usb.target.placeholder", table: "Analysis"),
+            isBlocked: false
+        )
+        return [placeholder] + drives.map { drive in
+            let isBlocked = logic.isSourceMediaTarget(drive)
+            let suffix = isBlocked ? " - " + String(localized: "analysis.usb.source_drive.label", table: "Analysis") : ""
+            return AnalysisUSBTargetPopUpButton.Item(
+                selectionID: drive.selectionID,
+                title: pickerDisplayName(for: drive) + suffix,
+                isBlocked: isBlocked
+            )
         }
-        .menuStyle(.borderedButton)
     }
 
     private func sectionDivider(_ title: LocalizedStringResource) -> some View {
@@ -142,39 +151,36 @@ struct SystemAnalysisUSBSectionView: View {
                             .controlSize(.small)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     } else if logic.presentedUSBTargets.isEmpty && logic.usbDiscoveryPresentationState.hasCurrentSnapshot && logic.usbDiscoveryPresentationState.snapshot?.issues.isEmpty == true {
-                        StatusCard(tone: .error, density: .compact) {
-                            HStack {
-                                Image(systemName: "externaldrive.badge.xmark").font(sectionIconFont).foregroundColor(.red).frame(width: MacUSBDesignTokens.iconColumnWidth)
-                                VStack(alignment: .leading) {
-                                    Text("analysis.usb.missing.title", tableName: "Analysis").font(.headline).foregroundColor(.red)
-                                    Text("analysis.usb.missing.description", tableName: "Analysis").font(.caption).foregroundColor(.red.opacity(0.8))
+                        StatusCard(tone: .subtle, density: .compact) {
+                            HStack(alignment: .center, spacing: 10) {
+                                Image(systemName: "externaldrive.badge.questionmark")
+                                    .font(sectionIconFont)
+                                    .foregroundColor(.secondary)
+                                    .frame(width: MacUSBDesignTokens.iconColumnWidth)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("analysis.usb.missing.title", tableName: "Analysis")
+                                        .font(.headline)
+                                        .foregroundColor(.primary)
+                                    Text("analysis.usb.missing.description", tableName: "Analysis")
+                                        .font(.subheadline)
+                                        .foregroundColor(.secondary)
+                                        .fixedSize(horizontal: false, vertical: true)
                                 }
+                                Spacer()
                             }
                         }
                     } else if !logic.presentedUSBTargets.isEmpty {
-                        HStack {
-                            if needsExplicitReselectionAction {
-                                unavailableSelectionMenu
-                            } else {
-                                Picker("", selection: Binding(get: { logic.selectedDriveSelectionID }, set: { logic.selectUSBTarget($0) })) {
-                                    Text("analysis.usb.target.placeholder", tableName: "Analysis").tag(nil as String?)
-                                    if let preservedPickerSelection {
-                                        Text(pickerDisplayName(for: preservedPickerSelection))
-                                            .tag(Optional(preservedPickerSelection.selectionID))
-                                    }
-                                    ForEach(logic.presentedUSBTargets) { drive in
-                                        Text(pickerDisplayName(for: drive)).tag(Optional(drive.selectionID))
-                                    }
-                                }
-                                .labelsHidden()
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            }
-                        }
+                        AnalysisUSBTargetPopUpButton(
+                            items: targetSelectorItems,
+                            selectionID: logic.selectedDriveSelectionID,
+                            reselectsCurrentItem: needsExplicitReselectionAction,
+                            onSelect: { logic.selectUSBTarget($0) }
+                        )
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
             }
             .disabled(!isSelectionEnabled)
-            .opacity(isSelectionEnabled ? 1.0 : 0.5)
 
             if let notice = logic.usbDiscoveryNotice {
                 AnalysisUSBDiscoveryNoticeView(logic: logic, notice: notice, sectionIconFont: sectionIconFont)
@@ -189,10 +195,10 @@ struct SystemAnalysisUSBSectionView: View {
                             VStack(alignment: .leading) {
                                 if logic.selectedDrive?.isWholeDiskTarget == false {
                                     Text("analysis.usb.volume_capacity_too_small.title", tableName: "Analysis")
-                                        .font(.headline).foregroundColor(.red)
+                                        .font(.headline).foregroundStyle(.macUSBStatusText(.error))
                                 } else {
                                     Text("analysis.usb.capacity_too_small.title", tableName: "Analysis")
-                                        .font(.headline).foregroundColor(.red)
+                                        .font(.headline).foregroundStyle(.macUSBStatusText(.error))
                                 }
                                 Text(
                                     String(
@@ -203,7 +209,7 @@ struct SystemAnalysisUSBSectionView: View {
                                     )
                                 )
                                 .font(.caption)
-                                .foregroundColor(.red.opacity(0.8))
+                                .foregroundStyle(.macUSBStatusText(.error))
                             }
                         }
                     }
@@ -214,8 +220,8 @@ struct SystemAnalysisUSBSectionView: View {
                         HStack(alignment: .center) {
                             Image(systemName: "exclamationmark.triangle.fill").font(sectionIconFont).foregroundColor(.orange).frame(width: MacUSBDesignTokens.iconColumnWidth)
                             VStack(alignment: .leading) {
-                                Text("analysis.usb.discovery.availability.title", tableName: "Analysis").font(.headline).foregroundColor(.orange)
-                                Text("analysis.usb.discovery.availability.description", tableName: "Analysis").font(.subheadline).foregroundColor(.orange.opacity(0.8))
+                                Text("analysis.usb.discovery.availability.title", tableName: "Analysis").font(.headline).foregroundStyle(.macUSBStatusText(.warning))
+                                Text("analysis.usb.discovery.availability.description", tableName: "Analysis").font(.subheadline).foregroundStyle(.macUSBStatusText(.warning))
                             }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -228,8 +234,8 @@ struct SystemAnalysisUSBSectionView: View {
                             HStack(alignment: .center) {
                                 Image(systemName: "exclamationmark.triangle.fill").font(sectionIconFont).foregroundColor(.orange).frame(width: MacUSBDesignTokens.iconColumnWidth)
                                 VStack(alignment: .leading) {
-                                    Text("analysis.usb.destructive.title", tableName: "Analysis").font(.headline).foregroundColor(.orange)
-                                    Text("analysis.usb.destructive.description", tableName: "Analysis").font(.subheadline).foregroundColor(.orange.opacity(0.8))
+                                    Text(destructiveWarningTitle).font(.headline).foregroundStyle(.macUSBStatusText(.warning))
+                                    Text(destructiveWarningDescription).font(.subheadline).foregroundStyle(.macUSBStatusText(.warning))
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)

@@ -8,7 +8,18 @@ struct HelperWorkflowStageLocalization {
 enum HelperWindowsWimErrorLocalizationKey: String {
     case insufficientSpace = "finish.windows.error.wim_export.insufficient_space.description"
     case directoryCreation = "finish.windows.error.wim_export.directory_creation.description"
-    case directoryOwnership = "finish.windows.error.wim_export.directory_ownership.description"
+    case bundledToolUnavailable = "finish.windows.error.wimlib_bundle.description"
+}
+
+enum HelperWindowsCopyErrorLocalizationKey: String {
+    case targetAccessDenied = "finish.windows.error.copy.target_access_denied.description"
+    case copyFailed = "finish.windows.error.copy.failed.description"
+}
+
+/// Keys the helper returns in `DownloaderAssemblyResultPayload.errorKey`; the app shows the
+/// matching `Downloader` catalog text.
+enum HelperDownloaderErrorLocalizationKey: String {
+    case securityCheckFailed = "downloader.assembly.error.security_check_failed"
 }
 
 enum HelperWorkflowLocalizationKeys {

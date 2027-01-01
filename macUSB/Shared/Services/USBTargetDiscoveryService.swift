@@ -68,12 +68,25 @@ enum USBTargetDiscoveryService {
 
         diagnostics.recover("Scan \(scanID): Whole-disk enumeration recovered.", key: "enumeration", workflow: workflow)
 
+        // The helper rejects these disks at start; discovery never offers them.
+        let systemDisks: Set<UInt64>
+        do {
+            systemDisks = try USBSystemDiskProbe.wholeDiskIdentities()
+        } catch {
+            systemDisks = []
+            record("Running system disk could not be identified: \(error).", key: "systemDisk", signature: "systemDiskUnknown")
+        }
+
         var drives: [USBDrive] = []
         var verification: [String: USBTargetVerification] = [:]
         var issues: [USBDiscoveryIssue] = []
         for device in wholeDisks {
             if cancellation.isCancelled { return .cancelled }
             let before = USBDiscoveryRegistryProbe.media(named: device)
+            if let identity = before?.identity, systemDisks.contains(identity) {
+                record("Device \(device) omitted: holds the running system.", key: "qualification.\(device)", signature: "systemDisk")
+                continue
+            }
             if let bus = before?.busProtocol, USBTargetMediaKind.from(busProtocol: bus) == nil {
                 record("Device \(device) omitted: transport=\(bus).", key: "qualification.\(device)", signature: "unsupportedTransport")
                 continue
@@ -89,13 +102,12 @@ enum USBTargetDiscoveryService {
             let confirmedAt = ProcessInfo.processInfo.systemUptime
             let sameMedia = before?.identity != nil && before?.identity == after?.identity
             let registryKind = sameMedia ? after?.mediaKind : nil
-            let registryConfirmed = registryKind == .usb || (registryKind == .sdCard && after?.removable == true)
-            // diskutil info names this field WholeDisk; IOMedia uses Whole.
+            let registryConfirmed = USBTargetQualification.isConfirmedByRegistry(kind: registryKind, removable: after?.removable)
             // Bind all info-derived metadata to the same validated device.
-            let matchingInfo = info.flatMap { $0["DeviceIdentifier"] as? String == device && $0["WholeDisk"] as? Bool == true ? $0 : nil }
-            let infoKind = USBTargetMediaKind.from(busProtocol: matchingInfo?["BusProtocol"] as? String)
-            let mediaKind = registryKind == .sdCard ? USBTargetMediaKind.sdCard : (infoKind ?? registryKind)
-            let removable = (matchingInfo?["RemovableMedia"] as? Bool) ?? (matchingInfo?["Removable"] as? Bool) ?? (sameMedia ? after?.removable : nil)
+            let matchingInfo = info.flatMap { USBTargetQualification.diskInfoMatches($0, device: device) ? $0 : nil }
+            let infoKind = USBTargetQualification.diskInfoKind(matchingInfo)
+            let mediaKind = USBTargetQualification.mediaKind(registryKind: registryKind, diskInfoKind: infoKind)
+            let removable = USBTargetQualification.removable(diskInfo: matchingInfo, registryRemovable: sameMedia ? after?.removable : nil)
 
             if let info {
                 let matchesRequestedDevice = matchingInfo != nil
@@ -111,10 +123,9 @@ enum USBTargetDiscoveryService {
                 if matchesRequestedDevice, info["RemovableMediaOrExternalDevice"] as? Bool == false {
                     record("Device \(device) omitted: not removable or external.", key: "qualification.\(device)", signature: "notExternal"); continue
                 }
-                let confirmedByInfo = ((infoKind == .usb && internalMedia == false)
-                    || (mediaKind == .sdCard && removable == true))
-                    && (info["VirtualOrPhysical"] as? String)?.lowercased() == "physical"
-                    && matchesRequestedDevice
+                let confirmedByInfo = USBTargetQualification.isConfirmedByDiskInfo(
+                    info, device: device, mediaKind: mediaKind, removable: removable
+                )
                 if (!confirmedByInfo && !registryConfirmed) || !matchesRequestedDevice || info["Error"] != nil {
                     problem = .incompleteData
                     let reportedDevice = info["DeviceIdentifier"] as? String ?? "missing or invalid"
@@ -132,7 +143,7 @@ enum USBTargetDiscoveryService {
 
             // SD admission always requires removable media, even when external
             // hard drives are enabled. An internal system disk cannot qualify.
-            if mediaKind == .sdCard, removable != true {
+            if !USBTargetQualification.satisfiesSDRemovablePolicy(mediaKind: mediaKind, removable: removable) {
                 record("Device \(device) omitted: SD media is not confirmed removable.", key: "qualification.\(device)", signature: "sdRemovablePolicy"); continue
             }
             if !allowExternalDrives, removable == false {
@@ -146,9 +157,14 @@ enum USBTargetDiscoveryService {
             if !sameMedia { problem = .identityUnavailable }
             let capacity = matchingInfo.flatMap { positiveCapacity($0["TotalSize"]) }
             if capacity == nil, problem == nil { problem = .capacityUnavailable }
+            let hardwareName = USBDriveHardwareName.resolve(
+                vendor: sameMedia ? after?.vendorName : nil,
+                product: sameMedia ? after?.productName : nil,
+                mediaName: matchingInfo?["MediaName"] as? String
+            )
             let drive = USBDrive(
-                name: matchingInfo?["MediaName"] as? String ?? device, device: device,
-                size: capacity.map { ByteCountFormatter.string(fromByteCount: $0, countStyle: .file) } ?? "--",
+                name: hardwareName ?? device, hardwareName: hardwareName, device: device,
+                size: capacity.map(LocalizedValueFormatter.byteCount) ?? "--",
                 url: URL(fileURLWithPath: "/dev/\(device)"),
                 usbSpeed: USBDriveLogic.detectUSBSpeed(forBSDName: device),
                 mediaKind: mediaKind ?? .usb,
