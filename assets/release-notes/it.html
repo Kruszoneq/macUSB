@@ -1,6 +1,6 @@
 <!-- Translated release notes, shown by release-notes.js. docs/SITE.md explains how to add a version. -->
 
-<article data-version="v2.7">
+<article data-version="v2.7" data-date="2027-01-01">
   <p>macUSB v2.7 rende più sicura la creazione di unità di installazione: controlla costantemente l’unità selezionata, verifica la firma Apple dei programmi di installazione di macOS e protegge meglio dall’inizializzazione dell’unità sbagliata. Inoltre, questa versione permette di scaricare file IPSW di macOS, riprende i download interrotti, riconosce più sistemi basati su Linux, include lo strumento necessario per suddividere le immagini di Windows di grandi dimensioni e perfeziona l’interfaccia e le traduzioni in tutta l’app.</p>
   <h3>Novità</h3>
   <ul>
@@ -46,6 +46,7 @@
     <li>La destinazione è più facile da identificare: al posto dello standard USB compare il nome dell’unità e la conferma di inizializzazione indica il nome dell’unità o del volume.</li>
     <li>Per i volumi selezionati con il tasto <strong>Opzione&nbsp;(⌥)</strong>, gli avvisi ora chiariscono che verrà inizializzato solo il volume selezionato.</li>
     <li>La preparazione delle unità di Mac OS X Lion, OS X Mountain Lion e OS X Mavericks non riscrive più l’intera immagine del programma di installazione.</li>
+    <li>Gli errori di copia dei file di Windows ora mostrano un messaggio chiaro, che spiega anche cosa fare se macOS blocca l’accesso all’unità USB.</li>
     <li>I testi e le traduzioni di tutta l’app sono stati uniformati secondo le Human Interface Guidelines di Apple e la terminologia attuale di macOS.</li>
     <li>Il formato di dimensioni, velocità di download e tempi è stato uniformato in base alla lingua dell’app e alla zona impostata in macOS. La quantità di dati scaricati ora si riferisce all’intero download.</li>
     <li>Le schede colorate, le etichette, i suggerimenti dell’analisi e i controlli non attivi sono più leggibili.</li>
@@ -53,6 +54,8 @@
     <li>L’assenza di un’unità USB non viene più mostrata come un errore.</li>
     <li>Sono stati rifiniti piccoli dettagli dell’interfaccia in tutta l’app.</li>
   </ul>
+  <hr>
+  <p>macUSB include <code>wimlib-imagex</code> 1.14.5, distribuito con licenza GPLv3 o successiva. <a href="https://github.com/Kruszoneq/macUSB/tree/v2.7/ThirdParty/wimlib">Licenza e codice sorgente</a></p>
 </article>
 
 <article data-version="v2.6" data-date="2026-10-25">

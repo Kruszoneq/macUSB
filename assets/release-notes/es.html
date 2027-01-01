@@ -1,6 +1,6 @@
 <!-- Translated release notes, shown by release-notes.js. docs/SITE.md explains how to add a version. -->
 
-<article data-version="v2.7">
+<article data-version="v2.7" data-date="2027-01-01">
   <p>macUSB v2.7 hace más segura la creación de unidades de instalación: supervisa de forma continua la unidad seleccionada, verifica la firma de Apple de los instaladores de macOS y protege mejor contra el borrado de la unidad equivocada. Además, esta versión permite descargar archivos IPSW de macOS, reanuda las descargas interrumpidas, reconoce más sistemas basados en Linux, incluye la herramienta necesaria para dividir imágenes grandes de Windows y perfecciona la interfaz y las traducciones en toda la app.</p>
   <h3>Novedades</h3>
   <ul>
@@ -46,6 +46,7 @@
     <li>El destino es más fácil de identificar: se muestra el nombre de la unidad en lugar del estándar USB, y la confirmación de borrado indica el nombre de la unidad o del volumen.</li>
     <li>Las advertencias sobre los volúmenes seleccionados con la tecla <strong>Opción&nbsp;(⌥)</strong> dejan claro que solo se borrará el volumen seleccionado.</li>
     <li>Al preparar unidades de Mac OS X Lion, OS X Mountain Lion y OS X Mavericks, ya no se reescribe toda la imagen del instalador.</li>
+    <li>Los errores al copiar archivos de Windows muestran ahora un mensaje claro, que también indica qué hacer si macOS bloquea el acceso a la unidad USB.</li>
     <li>Se han unificado los textos y las traducciones de toda la app conforme a las Human Interface Guidelines de Apple y a la terminología actual de macOS.</li>
     <li>Se ha unificado el formato de los tamaños, las velocidades de descarga y los tiempos según el idioma de la app y la región configurada en macOS. La cantidad de datos descargados corresponde ahora a toda la descarga.</li>
     <li>Las tarjetas de color, las etiquetas, las indicaciones del análisis y los controles inactivos se leen mejor.</li>
@@ -53,6 +54,8 @@
     <li>La ausencia de una unidad USB ya no se muestra como un error.</li>
     <li>Se han pulido pequeños detalles de la interfaz en toda la app.</li>
   </ul>
+  <hr>
+  <p>macUSB incluye <code>wimlib-imagex</code> 1.14.5, que se distribuye bajo la licencia GPLv3 o posterior. <a href="https://github.com/Kruszoneq/macUSB/tree/v2.7/ThirdParty/wimlib">Licencia y código fuente</a></p>
 </article>
 
 <article data-version="v2.6" data-date="2026-10-25">

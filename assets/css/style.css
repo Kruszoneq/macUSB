@@ -1429,6 +1429,12 @@ body.scrolled .theme-toggle::after {
   margin-top: 0;
 }
 
+.release-notes hr {
+  margin: 28px 0 20px;
+  border: 0;
+  border-top: 1px solid var(--color-hairline);
+}
+
 .release-item {
   border-bottom: 1px solid var(--color-hairline);
 }

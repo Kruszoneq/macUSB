@@ -1,6 +1,6 @@
 <!-- Translated release notes, shown by release-notes.js. docs/SITE.md explains how to add a version. -->
 
-<article data-version="v2.7">
+<article data-version="v2.7" data-date="2027-01-01">
   <p>macUSB v2.7 macht das Erstellen von Installationslaufwerken sicherer: Das ausgewählte Laufwerk wird durchgehend überwacht, die Apple-Signatur von macOS-Installationsprogrammen wird überprüft, und der Schutz vor dem Löschen des falschen Laufwerks wurde verstärkt. Außerdem kann macUSB jetzt IPSW-Dateien für macOS laden, setzt unterbrochene Downloads fort, erkennt weitere Linux-basierte Systeme und enthält das Programm, das zum Aufteilen großer Windows-Images nötig ist. Auch die Benutzeroberfläche und die Übersetzungen wurden in der gesamten App überarbeitet.</p>
   <h3>Neu</h3>
   <ul>
@@ -46,6 +46,7 @@
     <li>Das Ziel ist leichter zu erkennen: Statt des USB-Standards wird der Name des Laufwerks angezeigt, und die Bestätigung vor dem Löschen nennt das Laufwerk oder Volume beim Namen.</li>
     <li>Bei Volumes, die mit der <strong>Wahltaste&nbsp;(⌥)</strong> ausgewählt wurden, stellen die Warnungen jetzt klar, dass nur das ausgewählte Volume gelöscht wird.</li>
     <li>Beim Vorbereiten von Laufwerken für Mac OS X Lion, OS X Mountain Lion und OS X Mavericks wird nicht mehr das gesamte Image des Installationsprogramms neu geschrieben.</li>
+    <li>Bei Fehlern beim Kopieren von Windows-Dateien erscheint jetzt eine verständliche Meldung. Sie erklärt auch, was zu tun ist, wenn macOS den Zugriff auf das USB-Laufwerk blockiert.</li>
     <li>Texte und Übersetzungen in der gesamten App sind jetzt einheitlich und folgen den Apple Human Interface Guidelines und der aktuellen macOS-Terminologie.</li>
     <li>Größen, Downloadgeschwindigkeiten und Zeiten werden jetzt einheitlich in der Sprache der App und passend zur in macOS eingestellten Region dargestellt. Die Menge der geladenen Daten bezieht sich jetzt auf den gesamten Download.</li>
     <li>Farbige Karten, Kennzeichnungen, Hinweise in der Analyse und inaktive Bedienelemente sind besser lesbar.</li>
@@ -53,6 +54,8 @@
     <li>Ein fehlendes USB-Laufwerk wird nicht mehr als Fehler angezeigt.</li>
     <li>In der gesamten App wurden kleine Details der Benutzeroberfläche verfeinert.</li>
   </ul>
+  <hr>
+  <p>macUSB enthält <code>wimlib-imagex</code> 1.14.5, das unter der GPLv3 oder einer neueren Version steht. <a href="https://github.com/Kruszoneq/macUSB/tree/v2.7/ThirdParty/wimlib">Lizenz und Quellcode</a></p>
 </article>
 
 <article data-version="v2.6" data-date="2026-10-25">
